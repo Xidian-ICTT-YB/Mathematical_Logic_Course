@@ -1,0 +1,69 @@
+# Ubuntu 20.04 is the newest release whose default compiler can still build
+# this LLVM 7 tree. Official Ubuntu 16.04 mirrors no longer serve packages,
+# and a Debug build does not fit on this machine.
+FROM ubuntu:20.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+WORKDIR /home/UBITect
+
+RUN printf '%s\n' \
+      'deb [trusted=yes] http://host.docker.internal:8765/ubuntu focal main restricted universe multiverse' \
+      'deb [trusted=yes] http://host.docker.internal:8765/ubuntu focal-updates main restricted universe multiverse' \
+      'deb [trusted=yes] http://host.docker.internal:8765/ubuntu focal-security main restricted universe multiverse' \
+      > /etc/apt/sources.list \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends \
+      build-essential ca-certificates cmake curl file git \
+      libcap-dev libgoogle-perftools-dev libncurses5-dev libtcmalloc-minimal4 \
+      python2 python3 python3-psutil unzip zlib1g-dev \
+    && ln -sf /usr/bin/python2 /usr/bin/python \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY . /home/UBITect
+
+# BBTag calls find_package(LLVM), so it cannot be configured until LLVM itself
+# has been built. Upstream build-llvm.sh also has an invalid "cmake make -G".
+RUN cd /home/UBITect/llvm \
+    && mv llvm.src/projects/BBTag /tmp/BBTag \
+    && mkdir -p build \
+    && cd build \
+    && cmake -G "Unix Makefiles" \
+        -DLLVM_ENABLE_RTTI=ON \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DLLVM_TARGETS_TO_BUILD=X86 \
+        -DLLVM_INCLUDE_TESTS=OFF \
+        -DLLVM_INCLUDE_EXAMPLES=OFF \
+        -DLLVM_INCLUDE_BENCHMARKS=OFF \
+        -DLLVM_ENABLE_BINDINGS=OFF \
+        ../llvm.src \
+    && make -j2 \
+    && cmake -S /tmp/BBTag -B /tmp/BBTag/build \
+        -DLLVM_DIR=/home/UBITect/llvm/build/lib/cmake/llvm \
+    && cmake --build /tmp/BBTag/build -j2 \
+    && find /tmp/BBTag/build -name 'bbTaglib.so' -exec cp -v {} /home/UBITect/llvm/build/lib/ \;
+
+RUN cd /home/UBITect && make NPROC=2
+
+
+RUN cd /home/UBITect/KLEE/z3 \
+    && python2 scripts/mk_make.py \
+    && cd build \
+    && make -j2 \
+    && make install \
+    && ldconfig
+
+RUN cd /home/UBITect/KLEE/klee \
+    && cmake -S . -B build \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DENABLE_SOLVER_Z3=ON \
+        -DENABLE_UNIT_TESTS=OFF \
+        -DENABLE_SYSTEM_TESTS=OFF \
+        -DLLVM_CONFIG_BINARY=/home/UBITect/llvm/build/bin/llvm-config \
+        -DLLVMCC=/home/UBITect/llvm/build/bin/clang \
+        -DLLVMCXX=/home/UBITect/llvm/build/bin/clang++ \
+    && cmake --build build --parallel 2
+
+RUN sed -i 's|^home_path = .*|home_path = "/home/UBITect"|' /home/UBITect/path_verify.py \
+    && chmod +x /home/UBITect/run-tutorial.sh
+
+CMD ["/home/UBITect/run-tutorial.sh"]
