@@ -1,0 +1,87 @@
+COMMAND: /home/ok/kubo-repro/kubo/llvm/bins-9.0/bin/opt -load /home/ok/kubo-repro/kubo/pass/build/KSym/KSym.so -KSym -kubo-max-hops=2 -cgf '/mnt/c/Users/Lenovo/Desktop/数理逻辑大作业/paper_reproduction/results/hop-validation/20261110T030700020576Z/three-hop-negative/cg.txt' -outf /home/ok/kubo-repro/paper/hop-validation/20261110T030700020576Z/three-hop-negative-2.txt -taintf '/mnt/c/Users/Lenovo/Desktop/数理逻辑大作业/paper_reproduction/results/hop-validation/20261110T030700020576Z/three-hop-negative/taint.txt' -usrinputf '/mnt/c/Users/Lenovo/Desktop/数理逻辑大作业/paper_reproduction/results/hop-validation/20261110T030700020576Z/three-hop-negative/user.txt' -entryf '/mnt/c/Users/Lenovo/Desktop/数理逻辑大作业/paper_reproduction/results/hop-validation/20261110T030700020576Z/three-hop-negative/entry.txt' -disable-output '/mnt/c/Users/Lenovo/Desktop/数理逻辑大作业/paper_reproduction/results/hop-validation/20261110T030700020576Z/three-hop-negative/module.bc'
+parsing callgraph...done in 3.640000e-04s
+parsing __user pointer...done
+parsing taint summary...done
+parsing ioctl/syscall functions...
+done
+parsing sysctl...
+done
+[info]dealing with func:divide_leaf
+analyzing seeds:  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %n, i64 0) #3, !dbg !10, !nosanitize !2
+total seed num:1
+ true seed num:0
+ unsure seed num:1
+ false seed num:0
+for current function:divide_leaf:
+inter trace order by dep idx:
+    idx:    0,1,
+    size of traces:1
+inter trace order by seed :
+seed:  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %n, i64 0) #3, !dbg !10, !nosanitize !2
+size:1
+[info] hop 0 takes 0.001722s for divide_leaf
+[info]begin to check:divide_leaf(0)--->middle_one(1)
+taint satisfied by current callInst
+total seed num:1
+ true seed num:0
+ unsure seed num:1
+ false seed num:0
+for current function:middle_one:
+inter trace order by dep idx:
+    idx:    0,1,
+    size of traces:1
+inter trace order by seed :
+seed:  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %n, i64 0) #3, !dbg !10, !nosanitize !2
+size:1
+[info]begin to check:middle_one(1)--->middle_two(2)
+taint satisfied by current callInst
+total seed num:1
+ true seed num:0
+ unsure seed num:1
+ false seed num:0
+for current function:middle_two:
+inter trace order by dep idx:
+    idx:    0,1,
+    size of traces:1
+inter trace order by seed :
+seed:  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %n, i64 0) #3, !dbg !10, !nosanitize !2
+size:1
+[info]dealing with func:middle_one
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:middle_one:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.3e-05s for middle_one
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:middle_two
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:middle_two:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 6e-06s for middle_two
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:__x64_sys_three_hop_guarded
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:__x64_sys_three_hop_guarded:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 6e-06s for __x64_sys_three_hop_guarded
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0

@@ -1,0 +1,32 @@
+--- sound-batched-pass/KSym/AnalysisDriver.cpp
++++ sound-recovery-pass/KSym/AnalysisDriver.cpp
+@@ -1,5 +1,9 @@
+ #include "Project.h"
+ #include <chrono>
++cl::opt<bool> REPRO_LIST_SEEDS("kubo-list-seeds", cl::init(false),
++    cl::desc("List retained seed coordinates without analyzing them"));
++cl::opt<string> REPRO_SEED_COORD("kubo-seed-coordinate", cl::init(""),
++    cl::desc("Analyze one retained root seed, keeping the full module and caller analysis"));
+ // utils
+ const int NUM_INTER_TRACES = 32;
+ 
+@@ -918,6 +922,19 @@
+     while(seeds.size() > MAX_NUM_SEEDS_PER_FUNC){
+         seeds.erase(seeds.begin());
+     }
++    if (REPRO_LIST_SEEDS || !REPRO_SEED_COORD.getValue().empty()) {
++        CallInst *chosen = nullptr;
++        for (CallInst *seed : seeds) {
++            auto idx = mo.getSeedIndex(seed);
++            string coordinate = fmt::format("{},{},{}", get<0>(idx), get<1>(idx), get<2>(idx));
++            errs() << "[seed-checkpoint] " << func.getName() << " " << coordinate << " " << *seed << "\n";
++            if (coordinate == REPRO_SEED_COORD.getValue()) chosen = seed;
++        }
++        if (REPRO_LIST_SEEDS) return;
++        if (!chosen) report_fatal_error("Requested seed is not in the retained root seed set");
++        seeds.clear();
++        seeds.insert(chosen);
++    }
+     int numAbort = 0;
+     //int count = 0;
+     for(auto &i : seeds){

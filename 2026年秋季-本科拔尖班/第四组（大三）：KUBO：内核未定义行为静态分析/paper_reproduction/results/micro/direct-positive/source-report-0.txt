@@ -1,0 +1,18 @@
+  tail call void @__ubsan_handle_divrem_overflow(i8* bitcast ({ { [101 x i8]*, i32, i32 }, { i16, i16, [16 x i8] }* }* @1 to i8*), i64 %numerator, i64 0) #2, !dbg !10, !nosanitize !2
+/mnt/c/Users/Lenovo/Desktop/数理逻辑大作业/paper_reproduction/sources/micro/direct-positive.c|__x64_sys_kubo_direct|4
+
+; Function Attrs: nounwind uwtable
+define dso_local i64 @__x64_sys_kubo_direct(i64 %numerator, i64 %denominator) local_unnamed_addr #0 !dbg !7 {
+entry:
+  %0 = icmp eq i64 %denominator, 0, !dbg !10, !nosanitize !2
+  br i1 %0, label %handler.divrem_overflow, label %cont, !dbg !10, !prof !11, !nosanitize !2, !kubo_edge_san !2
+
+handler.divrem_overflow:                          ; preds = %entry
+  tail call void @__ubsan_handle_divrem_overflow(i8* bitcast ({ { [101 x i8]*, i32, i32 }, { i16, i16, [16 x i8] }* }* @1 to i8*), i64 %numerator, i64 0) #2, !dbg !10, !nosanitize !2
+  br label %cont, !dbg !10, !nosanitize !2
+
+cont:                                             ; preds = %entry, %handler.divrem_overflow
+  %div = udiv i64 %numerator, %denominator, !dbg !10
+  ret i64 %div, !dbg !12
+}
+

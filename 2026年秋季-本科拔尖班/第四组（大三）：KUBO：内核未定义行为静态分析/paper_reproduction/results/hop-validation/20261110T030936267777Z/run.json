@@ -1,0 +1,98 @@
+{
+  "scope": "synthetic three-call-edge depth sensitivity, not paper FNR/FDR benchmark",
+  "runtime_validated": false,
+  "status": "failed",
+  "analyzer_sha256": "9bbb0cf645d642ccee38ae59b2a91c6d46da48dd3d58edc11110afbdfc31c02e",
+  "max_hops_values": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "cases": {
+    "three-hop-positive": {
+      "prepared_output": "/mnt/c/Users/Lenovo/Desktop/\u6570\u7406\u903b\u8f91\u5927\u4f5c\u4e1a/paper_reproduction/results/custom/three-hop-positive-20261110T030936400581Z",
+      "handler_sites": 1,
+      "hops": {
+        "0": {
+          "confirmed_records": 0,
+          "false_log_records": 0,
+          "expected_confirmed": 0,
+          "passed": true,
+          "seconds": 0.071
+        },
+        "1": {
+          "confirmed_records": 0,
+          "false_log_records": 0,
+          "expected_confirmed": 0,
+          "passed": true,
+          "seconds": 0.122
+        },
+        "2": {
+          "confirmed_records": 0,
+          "false_log_records": 0,
+          "expected_confirmed": 0,
+          "passed": true,
+          "seconds": 0.12
+        },
+        "3": {
+          "confirmed_records": 1,
+          "false_log_records": 0,
+          "expected_confirmed": 1,
+          "passed": true,
+          "seconds": 0.171
+        },
+        "4": {
+          "confirmed_records": 1,
+          "false_log_records": 0,
+          "expected_confirmed": 1,
+          "passed": true,
+          "seconds": 0.122
+        }
+      }
+    },
+    "three-hop-negative": {
+      "prepared_output": "/mnt/c/Users/Lenovo/Desktop/\u6570\u7406\u903b\u8f91\u5927\u4f5c\u4e1a/paper_reproduction/results/custom/three-hop-negative-20261110T030937974662Z",
+      "handler_sites": 1,
+      "hops": {
+        "0": {
+          "confirmed_records": 0,
+          "false_log_records": 0,
+          "expected_confirmed": 0,
+          "passed": true,
+          "seconds": 0.072
+        },
+        "1": {
+          "confirmed_records": 0,
+          "false_log_records": 0,
+          "expected_confirmed": 0,
+          "passed": true,
+          "seconds": 0.123
+        },
+        "2": {
+          "confirmed_records": 0,
+          "false_log_records": 0,
+          "expected_confirmed": 0,
+          "passed": true,
+          "seconds": 0.121
+        },
+        "3": {
+          "confirmed_records": 1,
+          "false_log_records": 0,
+          "expected_confirmed": 0,
+          "passed": false,
+          "seconds": 0.173
+        },
+        "4": {
+          "confirmed_records": 1,
+          "false_log_records": 0,
+          "expected_confirmed": 0,
+          "passed": false,
+          "seconds": 0.148
+        }
+      }
+    }
+  },
+  "passed": false
+}

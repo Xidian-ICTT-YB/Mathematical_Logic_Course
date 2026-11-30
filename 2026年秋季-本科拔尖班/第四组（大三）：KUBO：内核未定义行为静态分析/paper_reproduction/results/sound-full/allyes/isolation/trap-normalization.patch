@@ -1,0 +1,27 @@
+--- pass/KSym/IntrinsicCleaner.cpp
++++ sound-batched-pass/KSym/IntrinsicCleaner.cpp
+@@ -19,6 +19,7 @@
+ #include "llvm/IR/IRBuilder.h"
+ #include "llvm/Transforms/Scalar.h"
+ #include "llvm/Transforms/Utils/BasicBlockUtils.h"
++#include "llvm/Transforms/Utils/Local.h"
+ #include "llvm/CodeGen/IntrinsicLowering.h"
+ #include "Project.h"
+ 
+@@ -222,12 +223,10 @@
+                 F->setDoesNotThrow();
+ 
+                 CallInst::Create(F, Twine(), ii);
+-                new UnreachableInst(ctx, ii);
+-
+-                ii->eraseFromParent();
+-
+-                dirty = true;
+-                break;
++                // Keep the abort call and remove the trap and all following
++                // instructions, including the old terminator and successor edges.
++                changeToUnreachable(ii, false);
++                return true;
+             }
+             case Intrinsic::objectsize: {
+                 // We don't know the size of an object in general so we replace

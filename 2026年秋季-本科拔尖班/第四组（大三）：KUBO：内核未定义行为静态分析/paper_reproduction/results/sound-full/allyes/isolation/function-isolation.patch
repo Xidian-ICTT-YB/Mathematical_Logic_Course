@@ -1,0 +1,101 @@
+--- pass/KSym/Tool.cpp
++++ sound-isolated-pass/KSym/Tool.cpp
+@@ -1,6 +1,22 @@
+ #include "Project.h"
+ #include <ctime>
+ #include <future>
++#include <sys/types.h>
++#include <sys/wait.h>
++#include <sys/resource.h>
++#include <unistd.h>
++#include <cerrno>
++cl::opt<bool> REPRO_ISOLATE("kubo-isolate-functions", cl::init(false),
++    cl::desc("Run each root function in a fresh child process with the full input module"));
++cl::opt<string> REPRO_COMPLETED("kubo-completed-functions", cl::init(""),
++    cl::desc("File listing root functions already completed on the identical module"));
++cl::opt<unsigned> REPRO_FUNCTION_SECONDS("kubo-function-seconds", cl::init(900),
++    cl::desc("Wall-clock limit per isolated root function"));
++cl::opt<bool> REPRO_INCLUDE_BLACKLIST("kubo-include-blacklisted", cl::init(false),
++    cl::desc("Attempt the upstream skipped roots in isolated child processes"));
++cl::opt<string> REPRO_ONLY_FUNCTIONS("kubo-only-functions", cl::init(""),
++    cl::desc("Optional file listing the root functions to analyze"));
++
+ // option setup
+ cl::opt<unsigned> REPRO_MAX_HOPS("kubo-max-hops", cl::init(4),
+     cl::desc("Maximum caller hops; original KUBO default is 4"));
+@@ -181,6 +197,18 @@
+     vector<string> alreadyProcess;
+     parseCheckPoint(FILTERF.getValue(),alreadyProcess);
+     */
++    set<string> completed;
++    if (!REPRO_COMPLETED.getValue().empty()) {
++        ifstream input(REPRO_COMPLETED.getValue());
++        string name;
++        while (getline(input, name)) completed.insert(name);
++    }
++    set<string> selected;
++    if (!REPRO_ONLY_FUNCTIONS.getValue().empty()) {
++        ifstream input(REPRO_ONLY_FUNCTIONS.getValue());
++        string name;
++        while (getline(input, name)) selected.insert(name);
++    }
+     int num_of_hops = REPRO_MAX_HOPS;
+     vector<Function*> timed_out_func;
+     for(Function &f : m){
+@@ -189,7 +217,7 @@
+         if(f.isIntrinsic() || f.isDeclaration()){
+             continue;
+         }
+-        if(BLACKLIST.find(f.getName().str()) != BLACKLIST.end()){
++        if(!REPRO_INCLUDE_BLACKLIST && BLACKLIST.find(f.getName().str()) != BLACKLIST.end()){
+             continue;
+         }
+         /*
+@@ -201,6 +229,36 @@
+         //    continue;
+         //}
+ 
++        bool isolatedChild = false;
++        if (REPRO_ISOLATE) {
++            if (completed.count(funcName)) continue;
++            if (!selected.empty() && !selected.count(funcName)) continue;
++            const string output = filterF + "." + to_string(totalFunCount) + ".txt";
++            const pid_t child = fork();
++            if (child < 0) report_fatal_error("Unable to fork isolated function analysis");
++            if (child > 0) {
++                int status = 0;
++                pid_t waited;
++                do { waited = waitpid(child, &status, 0); } while (waited < 0 && errno == EINTR);
++                if (waited < 0) report_fatal_error("Unable to wait for function analysis");
++                fw->writeLine(fmt::format("[isolation] {} exit={} signal={} result={}\n",
++                    funcName, WIFEXITED(status) ? WEXITSTATUS(status) : -1,
++                    WIFSIGNALED(status) ? WTERMSIG(status) : 0, output));
++                errs() << "[isolation] " << funcName << " exit="
++                       << (WIFEXITED(status) ? WEXITSTATUS(status) : -1)
++                       << " signal=" << (WIFSIGNALED(status) ? WTERMSIG(status) : 0) << "\n";
++                totalFunCount++;
++                continue;
++            }
++            isolatedChild = true;
++            struct rlimit memory = {8ULL * 1024 * 1024 * 1024, 8ULL * 1024 * 1024 * 1024};
++            setrlimit(RLIMIT_AS, &memory);
++            alarm(REPRO_FUNCTION_SECONDS);
++            // The parent's empty writer owns a separate status file. Child results
++            // are independent files, so an interrupted function cannot mix reports.
++            delete fw;
++            fw = new FileWriter(output);
++        }
+         string to_write = "[info]dealing with func:"+funcName + "\n";
+         fw->writeLine(to_write);
+         errs()<<to_write;
+@@ -362,6 +420,10 @@
+         }
+         calleeList.clear();
+         __asm__("nop");
++        if (isolatedChild) {
++            delete fw;
++            _exit(0);
++        }
+     }
+     fw->writeLine(fmt::format("totalFunCount:{}\n",totalFunCount));
+     // clean up

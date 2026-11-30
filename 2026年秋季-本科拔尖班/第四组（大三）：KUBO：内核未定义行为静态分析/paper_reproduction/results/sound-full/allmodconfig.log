@@ -1,0 +1,21 @@
+make -C /home/ok/kubo-repro/paper/sound-case/linux-5.4.1 O=/home/ok/kubo-repro/paper/sound-case/sound-full-build allmodconfig
+make: Entering directory '/home/ok/kubo-repro/paper/sound-case/linux-5.4.1'
+make[1]: Entering directory '/home/ok/kubo-repro/paper/sound-case/sound-full-build'
+  GEN     Makefile
+  HOSTCC  scripts/basic/fixdep
+  HOSTCC  scripts/kconfig/conf.o
+  HOSTCC  scripts/kconfig/confdata.o
+  HOSTCC  scripts/kconfig/expr.o
+  LEX     scripts/kconfig/lexer.lex.c
+  YACC    scripts/kconfig/parser.tab.[ch]
+  HOSTCC  scripts/kconfig/lexer.lex.o
+  HOSTCC  scripts/kconfig/parser.tab.o
+  HOSTCC  scripts/kconfig/preprocess.o
+  HOSTCC  scripts/kconfig/symbol.o
+  HOSTLD  scripts/kconfig/conf
+scripts/kconfig/conf  --allmodconfig Kconfig
+#
+# configuration written to .config
+#
+make[1]: Leaving directory '/home/ok/kubo-repro/paper/sound-case/sound-full-build'
+make: Leaving directory '/home/ok/kubo-repro/paper/sound-case/linux-5.4.1'

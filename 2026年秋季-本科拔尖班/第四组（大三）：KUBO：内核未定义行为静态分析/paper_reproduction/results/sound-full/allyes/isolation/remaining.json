@@ -1,0 +1,37 @@
+{
+  "status": "running",
+  "selected_functions": 12589,
+  "worker_memory_limit_gib": 4,
+  "parent_inherited_hard_limit": true,
+  "started_utc": "2026-11-11T14:00:39.432918+00:00",
+  "command": [
+    "/home/ok/kubo-repro/paper/sound-case/kubo/llvm/bins-9.0/bin/opt",
+    "-load",
+    "/home/ok/kubo-repro/paper/sound-case/sound-isolated-build/KSym/KSym.so",
+    "-KSym",
+    "-kubo-isolate-functions",
+    "-kubo-include-blacklisted",
+    "-kubo-only-functions=/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/remaining-roots.txt",
+    "-cgf",
+    "/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/cg.txt",
+    "-outf",
+    "/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/remaining-result",
+    "-taintf",
+    "/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/taint.txt",
+    "-usrinputf",
+    "/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/user.txt",
+    "-entryf",
+    "/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/entry.txt",
+    "-disable-output",
+    "/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/module.bc"
+  ],
+  "attempted": 1417,
+  "completed": 1417,
+  "failed": [],
+  "last_functions": [
+    "si3054_init",
+    "si3054_free",
+    "si3054_pcm_open",
+    "si3054_pcm_prepare"
+  ]
+}

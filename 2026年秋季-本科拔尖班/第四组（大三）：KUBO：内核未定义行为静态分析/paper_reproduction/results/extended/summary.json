@@ -1,0 +1,147 @@
+{
+  "created_utc": "2026-11-10T03:00:57.823587+00:00",
+  "scope": "partial reproduction of paper workflow on Linux 5.6.13 directory subsets",
+  "exact_whole_paper_reproduction": false,
+  "paper_completion_percentage": null,
+  "runtime_validated": false,
+  "independently_confirmed_new_vulnerabilities": 0,
+  "main_run": "/mnt/c/Users/Lenovo/Desktop/\u6570\u7406\u903b\u8f91\u5927\u4f5c\u4e1a/paper_reproduction/results/extended/20261110T024637Z",
+  "guarded_run": "/mnt/c/Users/Lenovo/Desktop/\u6570\u7406\u903b\u8f91\u5927\u4f5c\u4e1a/paper_reproduction/results/extended/20261110T024841Z",
+  "analyzer_sha256": "93dd3976f62ef440883788785030e49b2138531d301f7872806a5cbaac9bdf39",
+  "groups": {
+    "drivers/usb/misc/sisusbvga": {
+      "status": "complete",
+      "selected_units": 3,
+      "compiled_units": 3,
+      "ir_functions": 84,
+      "instrumentation_calls": 679,
+      "handler_types": {
+        "__ubsan_handle_add_overflow": 124,
+        "__ubsan_handle_out_of_bounds": 43,
+        "__ubsan_handle_implicit_conversion": 407,
+        "__ubsan_handle_sub_overflow": 56,
+        "__ubsan_handle_mul_overflow": 45,
+        "__ubsan_handle_shift_out_of_bounds": 2,
+        "__ubsan_handle_divrem_overflow": 2
+      },
+      "confirmed_records": 3,
+      "unresolved_branch_shapes": 0,
+      "branch_warnings": 0,
+      "seconds": 46.953,
+      "error": null,
+      "failed_steps": {},
+      "peak_rss_kib_for_completed_steps": 509628
+    },
+    "drivers/rapidio": {
+      "status": "complete_with_warnings",
+      "selected_units": 14,
+      "compiled_units": 14,
+      "ir_functions": 299,
+      "instrumentation_calls": 1388,
+      "handler_types": {
+        "__ubsan_handle_implicit_conversion": 268,
+        "__ubsan_handle_add_overflow": 412,
+        "__ubsan_handle_sub_overflow": 290,
+        "__ubsan_handle_mul_overflow": 145,
+        "__ubsan_handle_out_of_bounds": 246,
+        "__ubsan_handle_shift_out_of_bounds": 23,
+        "__ubsan_handle_divrem_overflow": 4
+      },
+      "confirmed_records": 0,
+      "unresolved_branch_shapes": 2,
+      "branch_warnings": 4,
+      "seconds": 98.728,
+      "error": null,
+      "failed_steps": {},
+      "peak_rss_kib_for_completed_steps": 479948
+    },
+    "fs/fat": {
+      "status": "complete_with_warnings",
+      "selected_units": 9,
+      "compiled_units": 9,
+      "ir_functions": 149,
+      "instrumentation_calls": 787,
+      "handler_types": {
+        "__ubsan_handle_sub_overflow": 116,
+        "__ubsan_handle_add_overflow": 151,
+        "__ubsan_handle_shift_out_of_bounds": 57,
+        "__ubsan_handle_implicit_conversion": 370,
+        "__ubsan_handle_out_of_bounds": 52,
+        "__ubsan_handle_mul_overflow": 31,
+        "__ubsan_handle_divrem_overflow": 5,
+        "__ubsan_handle_negate_overflow": 5
+      },
+      "confirmed_records": 0,
+      "unresolved_branch_shapes": 5,
+      "branch_warnings": 10,
+      "seconds": 215.149,
+      "error": null,
+      "failed_steps": {},
+      "peak_rss_kib_for_completed_steps": 2391488
+    },
+    "fs/isofs": {
+      "status": "complete",
+      "selected_units": 8,
+      "compiled_units": 8,
+      "ir_functions": 47,
+      "instrumentation_calls": 309,
+      "handler_types": {
+        "__ubsan_handle_shift_out_of_bounds": 24,
+        "__ubsan_handle_implicit_conversion": 133,
+        "__ubsan_handle_add_overflow": 80,
+        "__ubsan_handle_sub_overflow": 61,
+        "__ubsan_handle_out_of_bounds": 9,
+        "__ubsan_handle_mul_overflow": 2
+      },
+      "confirmed_records": 0,
+      "unresolved_branch_shapes": 0,
+      "branch_warnings": 0,
+      "seconds": 48.413,
+      "error": null,
+      "failed_steps": {},
+      "peak_rss_kib_for_completed_steps": 2156208
+    },
+    "block": {
+      "status": "failed",
+      "selected_units": 68,
+      "compiled_units": 68,
+      "ir_functions": 1508,
+      "instrumentation_calls": 4530,
+      "handler_types": {
+        "__ubsan_handle_implicit_conversion": 1593,
+        "__ubsan_handle_add_overflow": 1281,
+        "__ubsan_handle_shift_out_of_bounds": 79,
+        "__ubsan_handle_sub_overflow": 851,
+        "__ubsan_handle_mul_overflow": 164,
+        "__ubsan_handle_out_of_bounds": 353,
+        "__ubsan_handle_negate_overflow": 131,
+        "__ubsan_handle_divrem_overflow": 78
+      },
+      "confirmed_records": null,
+      "unresolved_branch_shapes": 0,
+      "branch_warnings": null,
+      "seconds": 394.121,
+      "error": "kubo: exit 124; /mnt/c/Users/Lenovo/Desktop/\u6570\u7406\u903b\u8f91\u5927\u4f5c\u4e1a/paper_reproduction/results/extended/20261110T024637Z/block/logs/kubo.log",
+      "failed_steps": {
+        "kubo": {
+          "exit_code": 124,
+          "seconds": 180.011,
+          "max_rss_kib": null
+        }
+      },
+      "peak_rss_kib_for_completed_steps": 128096
+    }
+  },
+  "independent_arithmetic_review_passed": true,
+  "experimental_guard_comparison": {
+    "comparable_successful_pipelines": true,
+    "original_confirmed_records": 3,
+    "guarded_confirmed_records": 0,
+    "original_instrumentation_calls": 679,
+    "guarded_instrumentation_calls": 676,
+    "eliminated_tool_records": 3,
+    "patch_is_upstream": false,
+    "proves_exploitability": false,
+    "note": "unsigned arithmetic/address remapping reports require semantic review; guards are an experiment"
+  }
+}

@@ -1,0 +1,26 @@
+COMMAND: /home/ok/kubo-repro/kubo/llvm/bins-9.0/bin/opt -load /home/ok/kubo-repro/kubo/pass/build/KSym/KSym.so -KSym -cgf /home/ok/kubo-repro/paper/old/cg_pex.txt -outf /home/ok/kubo-repro/paper/old/result.txt -taintf /home/ok/kubo-repro/paper/old/taint.txt -usrinputf /home/ok/kubo-repro/paper/old/built-in_kubo.txt -entryf /home/ok/kubo-repro/paper/old/entry.txt -disable-verify -disable-output /home/ok/kubo-repro/paper/old/built-in.ll
+parsing callgraph...done in 4.760000e-04s
+parsing __user pointer...terminate called after throwing an instance of 'std::out_of_range'
+  what():  basic_string::substr: __pos (which is 5) > this->size() (which is 997962816)
+Stack dump:
+0.	Program arguments: /home/ok/kubo-repro/kubo/llvm/bins-9.0/bin/opt -load /home/ok/kubo-repro/kubo/pass/build/KSym/KSym.so -KSym -cgf /home/ok/kubo-repro/paper/old/cg_pex.txt -outf /home/ok/kubo-repro/paper/old/result.txt -taintf /home/ok/kubo-repro/paper/old/taint.txt -usrinputf /home/ok/kubo-repro/paper/old/built-in_kubo.txt -entryf /home/ok/kubo-repro/paper/old/entry.txt -disable-verify -disable-output /home/ok/kubo-repro/paper/old/built-in.ll 
+1.	Running pass 'Kernel Static Symbolizer' on module '/home/ok/kubo-repro/paper/old/built-in.ll'.
+ #0 0x0000000001f66c74 PrintStackTraceSignalHandler(void*) (/home/ok/kubo-repro/kubo/llvm/bins-9.0/bin/opt+0x1f66c74)
+ #1 0x0000000001f64b2e llvm::sys::RunSignalHandlers() (/home/ok/kubo-repro/kubo/llvm/bins-9.0/bin/opt+0x1f64b2e)
+ #2 0x0000000001f67068 SignalHandler(int) (/home/ok/kubo-repro/kubo/llvm/bins-9.0/bin/opt+0x1f67068)
+ #3 0x00007b7a95c42520 (/lib/x86_64-linux-gnu/libc.so.6+0x42520)
+ #4 0x00007b7a95c969bc pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x969bc)
+ #5 0x00007b7a95c42476 raise (/lib/x86_64-linux-gnu/libc.so.6+0x42476)
+ #6 0x00007b7a95c287f3 abort (/lib/x86_64-linux-gnu/libc.so.6+0x287f3)
+ #7 0x00007b7a960a2b9e (/lib/x86_64-linux-gnu/libstdc++.so.6+0xa2b9e)
+ #8 0x00007b7a960ae20c (/lib/x86_64-linux-gnu/libstdc++.so.6+0xae20c)
+ #9 0x00007b7a960ae277 (/lib/x86_64-linux-gnu/libstdc++.so.6+0xae277)
+#10 0x00007b7a960ae4d8 (/lib/x86_64-linux-gnu/libstdc++.so.6+0xae4d8)
+#11 0x00007b7a960a54cd (/lib/x86_64-linux-gnu/libstdc++.so.6+0xa54cd)
+#12 0x00007b7a95f19b95 ModuleOracle::parseUserInputArg(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&) (/home/ok/kubo-repro/kubo/pass/build/KSym/KSym.so+0x9bb95)
+#13 0x00007b7a95f64d35 KSym::runOnModule(llvm::Module&) (/home/ok/kubo-repro/kubo/pass/build/KSym/KSym.so+0xe6d35)
+#14 0x0000000001a3f408 llvm::legacy::PassManagerImpl::run(llvm::Module&) (/home/ok/kubo-repro/kubo/llvm/bins-9.0/bin/opt+0x1a3f408)
+#15 0x000000000082a918 main (/home/ok/kubo-repro/kubo/llvm/bins-9.0/bin/opt+0x82a918)
+#16 0x00007b7a95c29d90 (/lib/x86_64-linux-gnu/libc.so.6+0x29d90)
+#17 0x00007b7a95c29e40 __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29e40)
+#18 0x0000000000815a99 _start (/home/ok/kubo-repro/kubo/llvm/bins-9.0/bin/opt+0x815a99)

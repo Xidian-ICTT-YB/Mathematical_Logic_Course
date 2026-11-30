@@ -1,0 +1,68 @@
+{
+  "status": "complete",
+  "source": "/mnt/c/Users/Lenovo/Desktop/\u6570\u7406\u903b\u8f91\u5927\u4f5c\u4e1a/paper_reproduction/sources/hops/three-hop-positive.c",
+  "source_sha256": "c72a499e56e49782560615e12beff8955ed6a861f06eb24c32a2348bff0c5ba9",
+  "work": "/home/ok/kubo-repro/paper/custom/three-hop-positive-20261110T030700155344Z",
+  "output": "/mnt/c/Users/Lenovo/Desktop/\u6570\u7406\u903b\u8f91\u5927\u4f5c\u4e1a/paper_reproduction/results/custom/three-hop-positive-20261110T030700155344Z",
+  "scope": "one C translation unit; integer division sanitizer; static only",
+  "explicit_user_argument_assumptions": [],
+  "steps": {
+    "compile": {
+      "exit_code": 0,
+      "seconds": 0.172
+    },
+    "verify": {
+      "exit_code": 0,
+      "seconds": 0.022
+    },
+    "disassemble": {
+      "exit_code": 0,
+      "seconds": 0.013
+    },
+    "entry": {
+      "exit_code": 0,
+      "seconds": 0.014
+    },
+    "callgraph": {
+      "exit_code": 0,
+      "seconds": 0.022
+    },
+    "taint": {
+      "exit_code": 0,
+      "seconds": 0.038
+    },
+    "kubo": {
+      "exit_code": 0,
+      "seconds": 0.171
+    },
+    "source-map-0": {
+      "exit_code": 0,
+      "seconds": 0.013
+    }
+  },
+  "analyzer_sha256": "b5e4ad66d5af1bb7a8cb6807c0fcd7cf53419a4a1d83a985a8e1977b6ef13a6b",
+  "recognized_entry_text": "is syscall:__x64_sys_three_hop",
+  "confirmed_records": 1,
+  "reports": [
+    {
+      "function": "divide_leaf",
+      "source": "three-hop-positive.c",
+      "line": 4,
+      "artifact": "source-report-0.txt"
+    }
+  ],
+  "false_records": 0,
+  "unsure_records": 3,
+  "handler_sites": 1,
+  "caller_propagation_observed": true,
+  "artifacts": {
+    "module.bc": "fbeafd5f384cad9395da18508723cdbb50333adf10dcf46a589683b8617977c2",
+    "module.ll": "c1cc3418cf7c4cd51608fc910d12896c0b640edeba7e283291cc836145aebf89",
+    "entry.txt": "b2d94f8af18cd4c4f6d46c01806c1ae3df3425b048b79f530fb1ed3dd4a6f231",
+    "cg.txt": "132781c6a2f21792168e024bdc24b4409b9639a7d4e97b9141bf4ac6f26a1dd7",
+    "taint.txt": "bc9fff781d11373626de317c7ea6562fba62191fdae2c96a16585c43214c77cd",
+    "user.txt": "20ace621e72db8f6622cb839b1f07dd8e18d896e5b1ef5ae1fc78765baef9872",
+    "result.txt": "91e1bde2a10453227090804091a19412eedbcaa94062cdff8aa040b5c58305b5",
+    "source-report-0.txt": "e88090cd0173bc7091df1c11e36c24da28e58329522d2ec0256d829a1ab0ae58"
+  }
+}

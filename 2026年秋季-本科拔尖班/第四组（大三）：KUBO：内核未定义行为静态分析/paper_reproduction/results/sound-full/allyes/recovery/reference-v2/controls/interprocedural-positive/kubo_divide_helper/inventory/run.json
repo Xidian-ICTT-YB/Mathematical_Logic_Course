@@ -1,0 +1,50 @@
+{
+  "status": "complete",
+  "signature": {
+    "command": [
+      "/home/ok/kubo-repro/paper/sound-case/kubo/llvm/bins-9.0/bin/opt",
+      "-load",
+      "/home/ok/kubo-repro/paper/sound-case/sound-recovery-build/KSym/KSym.so",
+      "-KSym",
+      "-kubo-isolate-functions",
+      "-kubo-include-blacklisted",
+      "-kubo-only-functions=/mnt/c/Users/Lenovo/Desktop/Mathematical Logic Course Project/paper_reproduction/results/sound-full/allyes/recovery/roots/controls/interprocedural-positive/kubo_divide_helper/inventory/function.txt",
+      "-kubo-worker-memory-gib=8",
+      "-kubo-function-seconds=120",
+      "-cgf",
+      "/home/ok/kubo-repro/paper/micro/interprocedural-positive/cg.txt",
+      "-outf",
+      "/mnt/c/Users/Lenovo/Desktop/Mathematical Logic Course Project/paper_reproduction/results/sound-full/allyes/recovery/roots/controls/interprocedural-positive/kubo_divide_helper/inventory/result",
+      "-taintf",
+      "/home/ok/kubo-repro/paper/micro/interprocedural-positive/taint.txt",
+      "-usrinputf",
+      "/home/ok/kubo-repro/paper/micro/interprocedural-positive/user.txt",
+      "-entryf",
+      "/home/ok/kubo-repro/paper/micro/interprocedural-positive/entry.txt",
+      "-disable-output",
+      "/home/ok/kubo-repro/paper/micro/interprocedural-positive/module.bc",
+      "-kubo-list-seeds",
+      "-kubo-check-probe-index"
+    ],
+    "plugin_sha256": "0aeeea8d7a67d45fb63d38d5370881824aa9d2ced3bcd439d32082846500d5ff",
+    "inputs": {
+      "module.bc": "58e1997283abcb811bdffe54ea7ed60b36298efa5de110e9b12ab72331f27d40",
+      "cg.txt": "f7f5afc40bd87f4a69e94c12ebaf7bc4f4f461b0fe5d3490b5ce285e88c49629",
+      "taint.txt": "bf4efe5cdfd01efb092755d2584de4be0d0c5e5f1712adda3411276bafaff1ad",
+      "user.txt": "768971dc7f1a64bed0e4ea7cf342087a4e590af3b5041b018d711c349fea6030",
+      "entry.txt": "cee27eecae51059cf2b50a5c82883d4fa2a8b8b1dd174ea5207adc60f7c2dd06"
+    }
+  },
+  "pid": 1881,
+  "started_utc": "2026-11-12T02:53:04.206555+00:00",
+  "function": "kubo_divide_helper",
+  "coordinate": null,
+  "exit_code": 0,
+  "seconds": 0.097,
+  "retained_coordinates": [
+    "0,1,0"
+  ],
+  "confirmed_records": 0,
+  "caller_timeouts": [],
+  "completed_utc": "2026-11-12T02:53:04.316001+00:00"
+}

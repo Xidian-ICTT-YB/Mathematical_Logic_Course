@@ -1,0 +1,74 @@
+[info]dealing with func:divide_leaf
+divide_leaf:0 out of 1 aborted
+total seed num:1
+ true seed num:0
+ unsure seed num:1
+ false seed num:0
+unsure UB:  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %n, i64 0) #3, !dbg !10, !nosanitize !2
+[info] hop 0 takes 0.001722s for divide_leaf
+[info]begin to check:divide_leaf(0)--->middle_one(1)
+taint satisfied by current callInst
+Traces to callInst:1|callee traces:1
+number of traces for each callInst * callee traces:
+1|1 
+total seed num:1
+ true seed num:0
+ unsure seed num:1
+ false seed num:0
+unsure UB:  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %n, i64 0) #3, !dbg !10, !nosanitize !2
+[info] hop 1 takes 0.002089s for divide_leaf, 1 callers processed for this hop, 0 timed out so far(across different hops) 
+[info]begin to check:middle_one(1)--->middle_two(2)
+taint satisfied by current callInst
+Traces to callInst:1|callee traces:1
+number of traces for each callInst * callee traces:
+1|1 
+total seed num:1
+ true seed num:0
+ unsure seed num:1
+ false seed num:0
+unsure UB:  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %n, i64 0) #3, !dbg !10, !nosanitize !2
+[info] hop 2 takes 0.001779s for divide_leaf, 1 callers processed for this hop, 0 timed out so far(across different hops) 
+[info] func divide_leaf is finished, 0 timed out, 2 callers in total
+[info]dealing with func:middle_one
+middle_one:0 out of 0 aborted
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info] hop 0 takes 1.3e-05s for middle_one
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info] hop 1 takes 3.5e-05s for middle_one, 1 callers processed for this hop, 0 timed out so far(across different hops) 
+all caller finished, analysis end
+[info] func middle_one is finished, 0 timed out, 0 callers in total
+[info]dealing with func:middle_two
+middle_two:0 out of 0 aborted
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info] hop 0 takes 6e-06s for middle_two
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info] hop 1 takes 2.5e-05s for middle_two, 1 callers processed for this hop, 0 timed out so far(across different hops) 
+all caller finished, analysis end
+[info] func middle_two is finished, 0 timed out, 0 callers in total
+[info]dealing with func:__x64_sys_three_hop_guarded
+__x64_sys_three_hop_guarded:0 out of 0 aborted
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info] hop 0 takes 6e-06s for __x64_sys_three_hop_guarded
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info] hop 1 takes 2.5e-05s for __x64_sys_three_hop_guarded, 1 callers processed for this hop, 0 timed out so far(across different hops) 
+all caller finished, analysis end
+[info] func __x64_sys_three_hop_guarded is finished, 0 timed out, 0 callers in total
+totalFunCount:4

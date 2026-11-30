@@ -1,0 +1,32 @@
+[info]dealing with func:__snd_timer_user_ioctl
+__snd_timer_user_ioctl:0 out of 3 aborted
+total seed num:2
+ true seed num:1
+ unsure seed num:1
+ false seed num:0
+confirmed UB:1280,12,1
+  call void @__ubsan_handle_add_overflow(i8* %33, i64 %32, i64 1) #10, !dbg !2372, !nosanitize !2
+unsure UB:  call void @__ubsan_handle_mul_overflow(i8* %253, i64 %retval.0.i.i, i64 %conv.i240) #10, !dbg !2977, !nosanitize !2
+[info] hop 0 takes 0.242808s for __snd_timer_user_ioctl
+[info]begin to check:__snd_timer_user_ioctl(0)--->snd_timer_user_ioctl(1)
+taint satisfied by current callInst
+Traces to callInst:1|callee traces:1
+number of traces for each callInst * callee traces:
+1|1 
+[info]begin to check:__snd_timer_user_ioctl(0)--->snd_timer_user_ioctl_compat(1)
+taint satisfied by current callInst
+number of traces for each callInst * callee traces:
+
+total seed num:1
+ true seed num:0
+ unsure seed num:1
+ false seed num:0
+unsure UB:  call void @__ubsan_handle_mul_overflow(i8* %253, i64 %retval.0.i.i, i64 %conv.i240) #10, !dbg !2977, !nosanitize !2
+[info] hop 1 takes 0.017053s for __snd_timer_user_ioctl, 1 callers processed for this hop, 0 timed out so far(across different hops) 
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info] hop 2 takes 8.5e-05s for __snd_timer_user_ioctl, 2 callers processed for this hop, 0 timed out so far(across different hops) 
+all caller finished, analysis end
+[info] func __snd_timer_user_ioctl is finished, 0 timed out, 2 callers in total

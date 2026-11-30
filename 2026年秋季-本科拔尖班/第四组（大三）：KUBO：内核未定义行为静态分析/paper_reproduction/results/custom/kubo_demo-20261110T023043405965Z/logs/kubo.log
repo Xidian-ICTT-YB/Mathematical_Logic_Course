@@ -1,0 +1,79 @@
+COMMAND: /home/ok/kubo-repro/kubo/llvm/bins-9.0/bin/opt -load /home/ok/kubo-repro/kubo/pass/build/KSym/KSym.so -KSym -cgf /home/ok/kubo-repro/paper/custom/kubo_demo-20261110T023043405965Z/cg.txt -outf /home/ok/kubo-repro/paper/custom/kubo_demo-20261110T023043405965Z/result.txt -taintf /home/ok/kubo-repro/paper/custom/kubo_demo-20261110T023043405965Z/taint.txt -usrinputf /home/ok/kubo-repro/paper/custom/kubo_demo-20261110T023043405965Z/user.txt -entryf /home/ok/kubo-repro/paper/custom/kubo_demo-20261110T023043405965Z/entry.txt -disable-output /home/ok/kubo-repro/paper/custom/kubo_demo-20261110T023043405965Z/module.bc
+parsing callgraph...done in 3.540000e-04s
+parsing __user pointer...done
+parsing taint summary...done
+parsing ioctl/syscall functions...
+done
+parsing sysctl...
+done
+[info]dealing with func:init_module
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:init_module:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 4.1e-05s for init_module
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:cleanup_module
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:cleanup_module:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 5e-06s for cleanup_module
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:kubo_demo_ioctl
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:kubo_demo_ioctl:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 7e-06s for kubo_demo_ioctl
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:average_bytes
+analyzing seeds:  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %bytes, i64 0) #5, !dbg !10, !nosanitize !2
+total seed num:1
+ true seed num:0
+ unsure seed num:1
+ false seed num:0
+for current function:average_bytes:
+inter trace order by dep idx:
+    idx:    0,1,
+    size of traces:1
+inter trace order by seed :
+seed:  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %bytes, i64 0) #5, !dbg !10, !nosanitize !2
+size:1
+[info] hop 0 takes 0.002292s for average_bytes
+[info]begin to check:average_bytes(0)--->kubo_demo_ioctl(1)
+taint satisfied by current callInst
+[info]  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %bytes, i64 0) #5, !dbg !10, !nosanitize !2
+doesn't need to be post-bug analyzed
+total seed num:1
+ true seed num:1
+ unsure seed num:0
+ false seed num:0
+confirmed UB:4,1,0
+  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %bytes, i64 0) #5, !dbg !10, !nosanitize !2
+
+for current function:kubo_demo_ioctl:
+inter trace order by dep idx:
+inter trace order by seed :
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0

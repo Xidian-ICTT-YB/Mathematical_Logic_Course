@@ -1,0 +1,21 @@
+COMMAND: /home/ok/kubo-repro/kubo/llvm/bins-9.0/bin/opt -load /home/ok/kubo-repro/kubo/pass/build/KSym/KSym.so -KSym -cgf /home/ok/kubo-repro/paper/micro/guarded-negative/cg.txt -outf /home/ok/kubo-repro/paper/micro/guarded-negative/result.txt -taintf /home/ok/kubo-repro/paper/micro/guarded-negative/taint.txt -usrinputf /home/ok/kubo-repro/paper/micro/guarded-negative/user.txt -entryf /home/ok/kubo-repro/paper/micro/guarded-negative/entry.txt -disable-output /home/ok/kubo-repro/paper/micro/guarded-negative/module.bc
+parsing callgraph...done in 1.280000e-04s
+parsing __user pointer...done
+parsing taint summary...done
+parsing ioctl/syscall functions...
+done
+parsing sysctl...
+done
+[info]dealing with func:__x64_sys_kubo_guarded
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:__x64_sys_kubo_guarded:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 4.4e-05s for __x64_sys_kubo_guarded
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0

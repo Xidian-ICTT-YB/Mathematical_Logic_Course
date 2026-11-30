@@ -1,0 +1,1074 @@
+COMMAND: /home/ok/kubo-repro/kubo/llvm/bins-9.0/bin/opt -load /home/ok/kubo-repro/kubo/pass/build/KSym/KSym.so -KSym -cgf /home/ok/kubo-repro/paper/old/cg_pex.txt -outf /home/ok/kubo-repro/paper/old/result.txt -taintf /home/ok/kubo-repro/paper/old/taint.txt -usrinputf /home/ok/kubo-repro/paper/old/built-in_kubo.txt -entryf /home/ok/kubo-repro/paper/old/entry.txt -disable-verify -disable-output /home/ok/kubo-repro/paper/old/built-in.ll
+parsing callgraph...done in 5.030000e-04s
+parsing __user pointer...done
+parsing taint summary...done
+parsing ioctl/syscall functions...
+done
+parsing sysctl...
+done
+[info]dealing with func:floppy_interrupt
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:floppy_interrupt:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 7.2e-05s for floppy_interrupt
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:result
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:result:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 7e-06s for result
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:output_byte
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:output_byte:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 5e-06s for output_byte
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:floppy_setup
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:floppy_setup:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.2e-05s for floppy_setup
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:floppy_init
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:floppy_init:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 8e-06s for floppy_init
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:floppy_shutdown
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:floppy_shutdown:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.2e-05s for floppy_shutdown
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:show_floppy
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:show_floppy:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.4e-05s for show_floppy
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:process_fd_request
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:process_fd_request:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 8e-06s for process_fd_request
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:floppy_work_workfn
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:floppy_work_workfn:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 7e-06s for floppy_work_workfn
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:fd_timer_workfn
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:fd_timer_workfn:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 6e-06s for fd_timer_workfn
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:redo_fd_request
+analyzing seeds:  tail call void @__ubsan_handle_divrem_overflow(i8* %156, i64 %155, i64 0) #15, !dbg !439, !nosanitize !2
+analyzing seeds:  tail call void @__ubsan_handle_divrem_overflow(i8* %178, i64 %177, i64 0) #15, !dbg !475, !nosanitize !2
+analyzing seeds:  tail call void @__ubsan_handle_divrem_overflow(i8* %181, i64 %180, i64 0) #15, !dbg !476, !nosanitize !2
+analyzing seeds:  tail call void @__ubsan_handle_divrem_overflow(i8* %82, i64 %81, i64 0) #15, !dbg !282, !nosanitize !2
+analyzing seeds:  tail call void @__ubsan_handle_divrem_overflow(i8* %87, i64 %86, i64 0) #15, !dbg !290, !nosanitize !2
+analyzing seeds:  tail call void @__ubsan_handle_divrem_overflow(i8* %105, i64 %104, i64 0) #15, !dbg !334, !nosanitize !2
+analyzing seeds:  tail call void @__ubsan_handle_divrem_overflow(i8* %138, i64 %137, i64 0) #15, !dbg !411, !nosanitize !2
+analyzing seeds:  tail call void @__ubsan_handle_divrem_overflow(i8* %148, i64 %147, i64 0) #15, !dbg !429, !nosanitize !2
+analyzing seeds:  tail call void @__ubsan_handle_divrem_overflow(i8* %222, i64 %221, i64 0) #15, !dbg !552, !nosanitize !2
+analyzing seeds:  tail call void @__ubsan_handle_divrem_overflow(i8* %224, i64 %223, i64 0) #15, !dbg !553, !nosanitize !2
+analyzing seeds:  tail call void @__ubsan_handle_divrem_overflow(i8* %301, i64 %300, i64 0) #15, !dbg !685, !nosanitize !2
+analyzing seeds:  tail call void @__ubsan_handle_divrem_overflow(i8* %303, i64 %302, i64 0) #15, !dbg !686, !nosanitize !2
+analyzing seeds:  tail call void @__ubsan_handle_divrem_overflow(i8* %377, i64 %376, i64 0) #15, !dbg !837, !nosanitize !2
+analyzing seeds:  tail call void @__ubsan_handle_divrem_overflow(i8* %379, i64 %378, i64 0) #15, !dbg !838, !nosanitize !2
+analyzing seeds:  tail call void @__ubsan_handle_divrem_overflow(i8* %405, i64 %shl606.i, i64 0) #15, !dbg !891, !nosanitize !2
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:redo_fd_request:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 3.372849s for redo_fd_request
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:rw_interrupt
+analyzing seeds:  tail call void @__ubsan_handle_divrem_overflow(i8* %21, i64 %20, i64 0) #15, !dbg !50, !nosanitize !2
+analyzing seeds:  tail call void @__ubsan_handle_divrem_overflow(i8* %24, i64 %sub55, i64 0) #15, !dbg !53, !nosanitize !2
+total seed num:2
+ true seed num:0
+ unsure seed num:0
+ false seed num:2
+for current function:rw_interrupt:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 0.004428s for rw_interrupt
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:bad_flp_intr
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:bad_flp_intr:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 9e-06s for bad_flp_intr
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:request_done
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:request_done:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.7e-05s for request_done
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:interpret_errors
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:interpret_errors:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1e-05s for interpret_errors
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:floppy_off
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:floppy_off:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 9e-06s for floppy_off
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:set_fdc
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:set_fdc:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.2e-05s for set_fdc
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:start_motor
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:start_motor:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.5e-05s for start_motor
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:disk_change
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:disk_change:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.7e-05s for disk_change
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:twaddle
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:twaddle:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1e-05s for twaddle
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:floppy_start
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:floppy_start:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 2e-05s for floppy_start
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:set_dor
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:set_dor:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.5e-05s for set_dor
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:reset_fdc
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:reset_fdc:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.2e-05s for reset_fdc
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:reset_interrupt
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:reset_interrupt:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 2.6e-05s for reset_interrupt
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:copy_buffer
+analyzing seeds:  tail call void @__ubsan_handle_divrem_overflow(i8* %7, i64 %6, i64 0) #15, !dbg !40, !nosanitize !2
+analyzing seeds:  tail call void @__ubsan_handle_divrem_overflow(i8* %10, i64 %9, i64 0) #15, !dbg !42, !nosanitize !2
+total seed num:2
+ true seed num:0
+ unsure seed num:2
+ false seed num:0
+for current function:copy_buffer:
+inter trace order by dep idx:
+    idx:    0,1,2,
+    size of traces:1
+    idx:    1,2,
+    size of traces:1
+inter trace order by seed :
+seed:  tail call void @__ubsan_handle_divrem_overflow(i8* %7, i64 %6, i64 0) #15, !dbg !40, !nosanitize !2
+size:1
+seed:  tail call void @__ubsan_handle_divrem_overflow(i8* %10, i64 %9, i64 0) #15, !dbg !42, !nosanitize !2
+size:1
+[info] hop 0 takes 0.003786s for copy_buffer
+[info]begin to check:copy_buffer(0)--->redo_fd_request(1)
+taint cannot be satisfied by current callInst
+taint cannot be satisfied by current callInst
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:redo_fd_request:
+inter trace order by dep idx:
+inter trace order by seed :
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:floppy_ready
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:floppy_ready:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 3.2e-05s for floppy_ready
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:fdc_specify
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:fdc_specify:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.3e-05s for fdc_specify
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:setup_rw_floppy
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:setup_rw_floppy:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.7e-05s for setup_rw_floppy
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:fdc_configure
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:fdc_configure:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1e-05s for fdc_configure
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:wait_til_ready
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:wait_til_ready:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.1e-05s for wait_til_ready
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:seek_interrupt
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:seek_interrupt:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.6e-05s for seek_interrupt
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:recal_interrupt
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:recal_interrupt:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.3e-05s for recal_interrupt
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:main_command_interrupt
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:main_command_interrupt:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 6.2e-05s for main_command_interrupt
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:fd_watchdog
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:fd_watchdog:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1e-05s for fd_watchdog
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:get_dma_residue
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:get_dma_residue:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 6e-06s for get_dma_residue
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:dma_mem_alloc
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:dma_mem_alloc:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 2.2e-05s for dma_mem_alloc
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:hard_dma_setup
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:hard_dma_setup:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1e-05s for hard_dma_setup
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:vdma_request_dma
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:vdma_request_dma:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 6e-06s for vdma_request_dma
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:vdma_nop
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:vdma_nop:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 5e-06s for vdma_nop
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:vdma_get_dma_residue
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:vdma_get_dma_residue:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 6e-06s for vdma_get_dma_residue
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:vdma_mem_alloc
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:vdma_mem_alloc:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 7e-06s for vdma_mem_alloc
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:vdma_dma_setup
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:vdma_dma_setup:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 7e-06s for vdma_dma_setup
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:daring
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:daring:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1e-05s for daring
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:floppy_set_flags
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:floppy_set_flags:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 8e-06s for floppy_set_flags
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:set_cmos
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:set_cmos:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 6e-06s for set_cmos
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:floppy_async_init
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:floppy_async_init:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 7e-06s for floppy_async_init
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:do_floppy_init
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:do_floppy_init:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 4.4e-05s for do_floppy_init
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:motor_off_callback
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:motor_off_callback:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.1e-05s for motor_off_callback
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:floppy_find
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:floppy_find:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 9e-06s for floppy_find
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:config_types
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:config_types:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.8e-05s for config_types
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:user_reset_fdc
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:user_reset_fdc:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.3e-05s for user_reset_fdc
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:floppy_release_regions
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:floppy_release_regions:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 9e-06s for floppy_release_regions
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:get_fdc_version
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:get_fdc_version:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.6e-05s for get_fdc_version
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:floppy_device_release
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:floppy_device_release:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 9e-06s for floppy_device_release
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:floppy_queue_rq
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:floppy_queue_rq:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 2.2e-05s for floppy_queue_rq
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:floppy_open
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:floppy_open:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 2e-05s for floppy_open
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:floppy_release
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:floppy_release:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.1e-05s for floppy_release
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:fd_ioctl
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:fd_ioctl:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 6.4e-05s for fd_ioctl
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:fd_compat_ioctl
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:fd_compat_ioctl:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 2.7e-05s for fd_compat_ioctl
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:floppy_check_events
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:floppy_check_events:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.3e-05s for floppy_check_events
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:floppy_revalidate
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:floppy_revalidate:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 2.6e-05s for floppy_revalidate
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:fd_getgeo
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:fd_getgeo:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 8e-06s for fd_getgeo
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:_fd_dma_mem_free
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:_fd_dma_mem_free:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.7e-05s for _fd_dma_mem_free
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:lock_fdc
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:lock_fdc:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.6e-05s for lock_fdc
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:set_geometry
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:set_geometry:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 2e-05s for set_geometry
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:wait_til_done
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:wait_til_done:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.4e-05s for wait_til_done
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:success_and_wakeup
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:success_and_wakeup:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 5e-06s for success_and_wakeup
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:generic_failure
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:generic_failure:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 6e-06s for generic_failure
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:generic_done
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:generic_done:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 6e-06s for generic_done
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:empty
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:empty:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 6e-06s for empty
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:do_wakeup
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:do_wakeup:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.8e-05s for do_wakeup
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:redo_format
+analyzing seeds:  tail call void @__ubsan_handle_divrem_overflow(i8* %42, i64 %41, i64 0) #15, !dbg !74, !nosanitize !2
+analyzing seeds:  tail call void @__ubsan_handle_divrem_overflow(i8* %57, i64 %56, i64 0) #15, !dbg !108, !nosanitize !2
+total seed num:2
+ true seed num:0
+ unsure seed num:0
+ false seed num:2
+for current function:redo_format:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 0.004452s for redo_format
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:format_interrupt
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:format_interrupt:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1e-05s for format_interrupt
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:raw_cmd_done
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:raw_cmd_done:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.8e-05s for raw_cmd_done
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:floppy_rb0_cb
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:floppy_rb0_cb:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.1e-05s for floppy_rb0_cb
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:floppy_resume
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:floppy_resume:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.6e-05s for floppy_resume
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:floppy_hardint
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:floppy_hardint:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.3e-05s for floppy_hardint
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:reset_intr
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:reset_intr:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 5e-06s for reset_intr
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:floppy_cmos_show
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:floppy_cmos_show:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 8e-06s for floppy_cmos_show
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0

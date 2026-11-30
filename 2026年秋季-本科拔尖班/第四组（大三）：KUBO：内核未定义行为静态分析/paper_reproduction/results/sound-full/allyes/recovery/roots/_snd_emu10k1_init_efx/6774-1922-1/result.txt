@@ -1,0 +1,35 @@
+[info]dealing with func:_snd_emu10k1_init_efx
+_snd_emu10k1_init_efx:0 out of 1 aborted
+total seed num:1
+ true seed num:0
+ unsure seed num:1
+ false seed num:0
+unsure UB:  tail call void @__ubsan_handle_add_overflow(i8* %4851, i64 %4850, i64 1) #10, !dbg !7587, !nosanitize !2
+[info] hop 0 takes 195.833793s for _snd_emu10k1_init_efx
+[info]begin to check:_snd_emu10k1_init_efx(0)--->snd_emu10k1_init_efx(1)
+taint satisfied by current callInst
+Traces to callInst:1|callee traces:384
+number of traces for each callInst * callee traces:
+1|384 
+total seed num:1
+ true seed num:0
+ unsure seed num:1
+ false seed num:0
+unsure UB:  tail call void @__ubsan_handle_add_overflow(i8* %4851, i64 %4850, i64 1) #10, !dbg !7587, !nosanitize !2
+[info] hop 1 takes 11.530436s for _snd_emu10k1_init_efx, 1 callers processed for this hop, 0 timed out so far(across different hops) 
+[info]begin to check:snd_emu10k1_init_efx(1)--->snd_emu10k1_create(2)
+taint satisfied by current callInst
+number of traces for each callInst * callee traces:
+
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info] hop 2 takes 0.051897s for _snd_emu10k1_init_efx, 1 callers processed for this hop, 0 timed out so far(across different hops) 
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info] hop 3 takes 2.3e-05s for _snd_emu10k1_init_efx, 1 callers processed for this hop, 0 timed out so far(across different hops) 
+all caller finished, analysis end
+[info] func _snd_emu10k1_init_efx is finished, 0 timed out, 2 callers in total

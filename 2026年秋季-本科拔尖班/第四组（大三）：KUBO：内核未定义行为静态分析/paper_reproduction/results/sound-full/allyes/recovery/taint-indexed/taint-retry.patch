@@ -1,0 +1,32 @@
+--- SoundyAliasAnalysis/src/SoundyAliasAnalysis.cpp
++++ SoundyAliasAnalysis/src/SoundyAliasAnalysis.cpp
+@@ -38,6 +38,10 @@
+ 
+ 
+ namespace DRCHECKER {
++    static cl::opt<std::string> recoveryFunction("recovery-function", cl::init(""),
++        cl::desc("Retry one root on the full unchanged module"));
++    static cl::opt<unsigned> recoverySeconds("recovery-seconds", cl::init(900),
++        cl::desc("Wall seconds for the selected summary"));
+ 
+ //#define DEBUG_SCC_GRAPH
+ //#define DEBUG_TRAVERSAL_ORDER
+@@ -911,6 +915,9 @@
+                 Function * curFunc = &*funcIt;
+                 if(curFunc->isDeclaration())
+                     continue;
++                if (!recoveryFunction.getValue().empty() && checkFunctionName != recoveryFunction.getValue())
++                    continue;
++                errs() << "[recovery-start] " << checkFunctionName << " id=" << func_id << "\n";
+                 //errs()<<"start analyzing "<<curFunc->getName().str()<<"\n";
+                 //std::string tarFunc("des3_ede_decrypt");
+                 //if(checkFunctionName != tarFunc)
+@@ -937,7 +944,7 @@
+                 GlobalVisitor *vis = new GlobalVisitor(currState,curFunc, func_id,callSites, traversalOrder, allCallBacks);
+ 
+                 std::future<void> fut = std::async(std::launch::async,&GlobalVisitor::analyze,vis);
+-                std::chrono::system_clock::time_point one_hundred_seconds = std::chrono::system_clock::now() + std::chrono::seconds(100);
++                std::chrono::system_clock::time_point one_hundred_seconds = std::chrono::system_clock::now() + std::chrono::seconds(recoverySeconds);
+                 if(fut.wait_until(one_hundred_seconds) == std::future_status::ready){
+                     //vis->summaries->dump(fw);
+                     errs()<<curFunc->getName().str()<<" finished\n";

@@ -1,0 +1,36 @@
+{
+  "status": "superseded",
+  "started_utc": "2026-11-12T02:47:41.716272+00:00",
+  "input_sha256": "1f515bb4aa65bfd1669e07b64091b6f04df23d1f2dcd84dbd2ff365de6c3664d",
+  "callgraph_sha256": "78e4ef50f6cf80a9b6500749eeb90409c6b3a8c4797d2f4afbee03b6019c845f",
+  "plugin_sha256": "7bbdb29dc0ed10ec4155a22573989572c241fe4b2bcf8251fb44b7a88425b43e",
+  "original_taint_sha256": "eef4d05218025108dd1b6f6f834c9beb79f963773bcc0f0de5f8dfdb51be8492",
+  "seconds_per_function": 900,
+  "memory_gib": 8,
+  "targets": [
+    "pcm_open.3148",
+    "snd_ac97_mixer",
+    "snd_hda_gen_parse_auto_config",
+    "omap_mcbsp_dai_hw_params",
+    "omap_mcbsp_dai_trigger"
+  ],
+  "results": [
+    {
+      "function": "pcm_open.3148",
+      "command": [
+        "/home/ok/kubo-repro/paper/sound-case/kubo/llvm/bins-9.0/bin/opt",
+        "-load",
+        "/home/ok/kubo-repro/paper/sound-case/sound-recovery-taint-build/SoundyAliasAnalysis/libSoundyAliasAnalysis.so",
+        "-dr_checker",
+        "-callgraphFile=/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/cg.txt",
+        "-disable-output",
+        "-outputFile=/mnt/c/Users/Lenovo/Desktop/Mathematical Logic Course Project/paper_reproduction/results/sound-full/allyes/recovery/taint/pcm_open.3148.txt",
+        "-recovery-function=pcm_open.3148",
+        "-recovery-seconds=900",
+        "/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/module.bc"
+      ],
+      "status": "running"
+    }
+  ],
+  "reason": "Exact equality index passed five old/new summary controls; indexed retry completed pcm_open while the linear reference was still running after over 480 seconds. Original partial logs retained."
+}

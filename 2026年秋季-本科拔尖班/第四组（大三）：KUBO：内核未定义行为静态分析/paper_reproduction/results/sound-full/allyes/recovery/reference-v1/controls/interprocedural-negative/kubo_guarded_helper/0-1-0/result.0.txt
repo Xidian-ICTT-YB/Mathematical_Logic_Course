@@ -1,0 +1,26 @@
+[info]dealing with func:kubo_guarded_helper
+kubo_guarded_helper:0 out of 1 aborted
+total seed num:1
+ true seed num:0
+ unsure seed num:1
+ false seed num:0
+unsure UB:  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %numerator, i64 0) #3, !dbg !10, !nosanitize !2
+[info] hop 0 takes 0.00336s for kubo_guarded_helper
+[info]begin to check:kubo_guarded_helper(0)--->__x64_sys_kubo_inter_guarded(1)
+taint satisfied by current callInst
+Traces to callInst:1|callee traces:1
+number of traces for each callInst * callee traces:
+1|1 
+total seed num:1
+ true seed num:0
+ unsure seed num:0
+ false seed num:1
+false UB:  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %numerator, i64 0) #3, !dbg !10, !nosanitize !2
+[info] hop 1 takes 0.015886s for kubo_guarded_helper, 1 callers processed for this hop, 0 timed out so far(across different hops) 
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info] hop 2 takes 3.6e-05s for kubo_guarded_helper, 1 callers processed for this hop, 0 timed out so far(across different hops) 
+all caller finished, analysis end
+[info] func kubo_guarded_helper is finished, 0 timed out, 1 callers in total

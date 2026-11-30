@@ -1,0 +1,38 @@
+{
+  "status": "partial",
+  "translation_units": 1125,
+  "included_c_files": 47,
+  "covered_c_sources": 1172,
+  "total_c_sources": 1341,
+  "not_selected": 169,
+  "ir_functions": 18939,
+  "finished_functions": 18937,
+  "unfinished_functions": [
+    "_snd_emu10k1_audigy_init_efx",
+    "_snd_emu10k1_init_efx"
+  ],
+  "confirmed_records": 3,
+  "unique_report_coordinates": 3,
+  "taint_timeouts": [
+    "pcm_open.3148",
+    "snd_ac97_mixer",
+    "snd_hda_gen_parse_auto_config",
+    "omap_mcbsp_dai_hw_params",
+    "omap_mcbsp_dai_trigger"
+  ],
+  "diagnostic_categories": [
+    "sanitizer location",
+    "switch predecessor",
+    "callbr terminator",
+    "unclear UB",
+    "callgraph arity",
+    "sanitizer branch"
+  ],
+  "normalization_validation": "passed",
+  "kubo_roots_with_caller_timeout": [],
+  "report_locations": {
+    "linux-5.4.1/sound/core/timer.c|snd_timer_user_next_device|1525": 1,
+    "linux-5.4.1/sound/isa/wavefront/wavefront_synth.c|wavefront_send_multisample|1244": 1,
+    "linux-5.4.1/sound/isa/wavefront/wavefront_synth.c|wavefront_send_alias|1193": 1
+  }
+}

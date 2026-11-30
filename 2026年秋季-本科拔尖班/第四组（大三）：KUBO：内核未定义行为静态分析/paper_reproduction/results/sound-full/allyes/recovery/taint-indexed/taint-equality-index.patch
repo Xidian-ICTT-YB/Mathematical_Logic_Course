@@ -1,0 +1,595 @@
+--- SoundyAliasAnalysis/src/TaintAnalysisVisitor.cpp
++++ SoundyAliasAnalysis/src/TaintAnalysisVisitor.cpp
+@@ -18,11 +18,11 @@
+ #define DEBUG_BIN_INSTR*/
+ 
+ //#define DEBUG_CALL_INSTR
+-    std::set<TaintFlag*>* TaintAnalysisVisitor::getTaintInfo(Value *targetVal) {
++    IndexedTaintSet* TaintAnalysisVisitor::getTaintInfo(Value *targetVal) {
+         return TaintUtils::getTaintInfo(this->currState, this->currFuncCallSites, targetVal);
+     }
+ 
+-    void TaintAnalysisVisitor::getPtrTaintInfo(Value *targetVal, std::set<TaintFlag*> &retTaintFlag) {
++    void TaintAnalysisVisitor::getPtrTaintInfo(Value *targetVal, IndexedTaintSet &retTaintFlag) {
+         std::set<PointerPointsTo*> currValPointsTo;
+         std::set<PointerPointsTo*> *currPtsTo = PointsToUtils::getPointsToObjects(this->currState, this->currFuncCallSites, targetVal);
+         if(currPtsTo != nullptr) {
+@@ -30,7 +30,7 @@
+         }
+ 
+         for(PointerPointsTo *currPtTo: currValPointsTo) {
+-            std::set<TaintFlag *> *currTaintSet = currPtTo->targetObject->getFieldTaintInfo(currPtTo->dstfieldId);
++            IndexedTaintSet *currTaintSet = currPtTo->targetObject->getFieldTaintInfo(currPtTo->dstfieldId);
+             if(currTaintSet != nullptr) {
+                 for(auto a: *currTaintSet) {
+                     if(std::find_if(retTaintFlag.begin(), retTaintFlag.end(), [a](const TaintFlag *n) {return  n->isTaintEquals(a);}) == retTaintFlag.end()) {
+@@ -42,15 +42,15 @@
+         }
+     }
+ 
+-    void TaintAnalysisVisitor::updateTaintInfo(Value *targetVal, std::set<TaintFlag*> *targetTaintInfo) {
++    void TaintAnalysisVisitor::updateTaintInfo(Value *targetVal, IndexedTaintSet *targetTaintInfo) {
+         TaintUtils::updateTaintInfo(this->currState, this->currFuncCallSites, targetVal, targetTaintInfo);
+     }
+ 
+-    std::set<TaintFlag*>* TaintAnalysisVisitor::makeTaintInfoCopy(Value *srcOperand, Instruction *targetInstruction,
+-                                                                  std::set<TaintFlag*>* srcTaintInfo,
+-                                                                  std::set<TaintFlag*> *dstTaintInfo) {
++    IndexedTaintSet* TaintAnalysisVisitor::makeTaintInfoCopy(Value *srcOperand, Instruction *targetInstruction,
++                                                                  IndexedTaintSet* srcTaintInfo,
++                                                                  IndexedTaintSet *dstTaintInfo) {
+         if(srcTaintInfo != nullptr) {
+-            std::set<TaintFlag *> *newTaintInfo = new std::set<TaintFlag *>();
++            IndexedTaintSet *newTaintInfo = new IndexedTaintSet();
+             bool add_taint = false;
+             for (auto currTaint:*srcTaintInfo) {
+                 add_taint = true;
+@@ -87,12 +87,12 @@
+         return nullptr;
+     }
+ 
+-    std::set<TaintFlag*>* TaintAnalysisVisitor::mergeTaintInfo(std::set<Value *> &srcVals, Value *targetInstr) {
+-
+-        std::set<TaintFlag*> *newTaintInfo = new std::set<TaintFlag*>();
++    IndexedTaintSet* TaintAnalysisVisitor::mergeTaintInfo(std::set<Value *> &srcVals, Value *targetInstr) {
++
++        IndexedTaintSet *newTaintInfo = new IndexedTaintSet();
+ 
+         for(auto currVal:srcVals) {
+-            std::set<TaintFlag*> *currValTaintInfo = getTaintInfo(currVal);
++            IndexedTaintSet *currValTaintInfo = getTaintInfo(currVal);
+             // we do not have taint info? strip and check
+             if(currValTaintInfo == nullptr) {
+                 currVal = currVal->stripPointerCasts();
+@@ -112,7 +112,7 @@
+ 
+     }
+ 
+-    void TaintAnalysisVisitor::addNewTaintFlag(std::set<TaintFlag*> *newTaintInfo, TaintFlag *newTaintFlag) {
++    void TaintAnalysisVisitor::addNewTaintFlag(IndexedTaintSet *newTaintInfo, TaintFlag *newTaintFlag) {
+         TaintUtils::addNewTaintFlag(newTaintInfo, newTaintFlag);
+     }
+ 
+@@ -126,7 +126,7 @@
+         // if the src operand is tainted then the instruction is tainted.
+ 
+         Value *srcOperand = I.getOperand(0);
+-        std::set<TaintFlag*>* srcTaintInfo = getTaintInfo(srcOperand);
++        IndexedTaintSet* srcTaintInfo = getTaintInfo(srcOperand);
+         if(srcTaintInfo == nullptr) {
+             srcOperand = srcOperand->stripPointerCasts();
+             srcTaintInfo = getTaintInfo(srcOperand);
+@@ -134,7 +134,7 @@
+ 
+         // if there exists some taintflags..propagate them
+         if(srcTaintInfo != nullptr) {
+-            std::set<TaintFlag*> *newTaintInfo = this->makeTaintInfoCopy(srcOperand, &I, srcTaintInfo);
++            IndexedTaintSet *newTaintInfo = this->makeTaintInfoCopy(srcOperand, &I, srcTaintInfo);
+             if(newTaintInfo != nullptr) {
+                 this->updateTaintInfo(&I, newTaintInfo);
+             } else {
+@@ -154,7 +154,7 @@
+         std::set<Value*> allVals;
+         allVals.insert(allVals.end(), I.getOperand(0));
+         allVals.insert(allVals.end(), I.getOperand(1));
+-        std::set<TaintFlag*> *newTaintInfo = mergeTaintInfo(allVals, &I);
++        IndexedTaintSet *newTaintInfo = mergeTaintInfo(allVals, &I);
+         if(newTaintInfo != nullptr) {
+ #ifdef DEBUG_BIN_INSTR
+             dbgs() << "Propagating taint in binary instruction\n";
+@@ -170,7 +170,7 @@
+         for(unsigned i=0;i<I.getNumIncomingValues(); i++) {
+             allVals.insert(allVals.end(), I.getIncomingValue(i));
+         }
+-        std::set<TaintFlag*> *newTaintInfo = mergeTaintInfo(allVals, &I);
++        IndexedTaintSet *newTaintInfo = mergeTaintInfo(allVals, &I);
+         if(newTaintInfo != nullptr) {
+             updateTaintInfo(&I, newTaintInfo);
+         }
+@@ -186,7 +186,7 @@
+         allVals.insert(allVals.end(), I.getTrueValue());
+         allVals.insert(allVals.end(), I.getFalseValue());
+ 
+-        std::set<TaintFlag*> *newTaintInfo = mergeTaintInfo(allVals, &I);
++        IndexedTaintSet *newTaintInfo = mergeTaintInfo(allVals, &I);
+         if(newTaintInfo != nullptr) {
+             updateTaintInfo(&I, newTaintInfo);
+         }
+@@ -206,7 +206,7 @@
+             }
+             allVals.insert(allVals.end(), currOp);
+         }
+-        std::set<TaintFlag*> *newTaintInfo = mergeTaintInfo(allVals, &I);
++        IndexedTaintSet *newTaintInfo = mergeTaintInfo(allVals, &I);
+         if(newTaintInfo != nullptr) {
+             updateTaintInfo(&I, newTaintInfo);
+         }
+@@ -222,9 +222,9 @@
+         dbgs() << "\n";
+ #endif
+         Value *srcPointer = I.getPointerOperand();
+-        std::set<TaintFlag*> *srcTaintInfo = getTaintInfo(srcPointer);
+-
+-        std::set<TaintFlag*> *newTaintInfo = new std::set<TaintFlag*>();
++        IndexedTaintSet *srcTaintInfo = getTaintInfo(srcPointer);
++
++        IndexedTaintSet *newTaintInfo = new IndexedTaintSet();
+ 
+         bool already_stripped = true;
+         if(srcTaintInfo == nullptr) {
+@@ -274,7 +274,7 @@
+                 long currFieldID = fieldObject.first;
+                 AliasObject *currObject = fieldObject.second;
+                 // get the taint info of the field.
+-                std::set<TaintFlag *> *fieldTaintInfo = currObject->getFieldTaintInfo(currFieldID);
++                IndexedTaintSet *fieldTaintInfo = currObject->getFieldTaintInfo(currFieldID);
+ #ifdef DEBUG_LOAD_INSTR
+                 dbgs() << "Trying to get taint from object:" << currObject << " fieldID:" << currFieldID << "\n";
+ #endif
+@@ -308,7 +308,7 @@
+ 
+     void TaintAnalysisVisitor::visitStoreInst(StoreInst &I) {
+         Value *srcPointer = I.getValueOperand();
+-        std::set<TaintFlag *> *srcTaintInfo = getTaintInfo(srcPointer);
++        IndexedTaintSet *srcTaintInfo = getTaintInfo(srcPointer);
+         if(srcTaintInfo == nullptr) {
+             srcPointer = srcPointer->stripPointerCasts();
+             srcTaintInfo = getTaintInfo(srcPointer);
+@@ -319,7 +319,7 @@
+         if(srcTaintInfo != nullptr) {
+ 
+             // create newTaintInfo set.
+-            std::set<TaintFlag *> *newTaintInfo = new std::set<TaintFlag *>();
++            IndexedTaintSet *newTaintInfo = new IndexedTaintSet();
+ 
+             bool add_taint;
+             for(auto currTaintFlag:*srcTaintInfo) {
+@@ -344,7 +344,7 @@
+             // check dstTaintInfo.
+ 
+             Value *dstPointer = I.getPointerOperand();
+-            std::set<TaintFlag *> *dstTaintInfo = getTaintInfo(dstPointer);
++            IndexedTaintSet *dstTaintInfo = getTaintInfo(dstPointer);
+ 
+             bool already_stripped = true;
+ 
+@@ -514,7 +514,7 @@
+     std::vector<int> TaintAnalysisVisitor::setupCallContext(CallInst &I, Function *currFunction,
+                                                 std::vector<std::pair<Instruction *,Function*> > *newCallContext) {
+ 
+-        std::map<Value *, std::set<TaintFlag*>*> *contextTaintInfo = currState.getTaintInfo(newCallContext);
++        std::map<Value *, IndexedTaintSet*> *contextTaintInfo = currState.getTaintInfo(newCallContext);
+         unsigned int arg_no = 0;
+         std::vector<int> taint_arg_idx;
+         for(User::op_iterator arg_begin = I.arg_begin(), arg_end = I.arg_end(); arg_begin != arg_end; arg_begin++) {
+@@ -538,7 +538,7 @@
+                     farg_begin != farg_end; farg_begin++) {
+                     Value *currfArgVal = &(*farg_begin);
+                     if(farg_no == arg_no) {
+-                        std::set<TaintFlag*> *currArgTaintInfo = mergeTaintInfo(valuesToMerge, &I);
++                        IndexedTaintSet *currArgTaintInfo = mergeTaintInfo(valuesToMerge, &I);
+                         // ensure that we didn't mess up.
+                         if(currArgTaintInfo == nullptr){
+                             errs()<<"ERR:src taint is not empty while dst is empty\n";
+@@ -585,7 +585,7 @@
+         std::set<Value*> mergeVals;
+         mergeVals.insert(srcOperand);
+ 
+-        std::set<TaintFlag*>* newTaintInfo = this->mergeTaintInfo(mergeVals, &I);
++        IndexedTaintSet* newTaintInfo = this->mergeTaintInfo(mergeVals, &I);
+         if(newTaintInfo != nullptr) {
+ #ifdef DEBUG_CALL_INSTR
+             dbgs() << "Trying to memcpy from tainted argument\n";
+@@ -616,24 +616,24 @@
+           // This is an atoi like function?
+            // if yes, get the taint of the object pointed by the first argument.
+             // propagate that to the return value.
+-            std::set<TaintFlag*> allPointerTaint;
++            IndexedTaintSet allPointerTaint;
+             allPointerTaint.clear();
+             this->getPtrTaintInfo(I.getArgOperand(0), allPointerTaint);
+             if(!allPointerTaint.empty()) {
+-                std::set<TaintFlag *> *newTaintSet = this->makeTaintInfoCopy(I.getArgOperand(0), &I, &allPointerTaint);
++                IndexedTaintSet *newTaintSet = this->makeTaintInfoCopy(I.getArgOperand(0), &I, &allPointerTaint);
+                 this->updateTaintInfo(&I, newTaintSet);
+             }
+ 
+         } else if(TaintAnalysisVisitor::functionChecker->is_sscanf_function(currFunc)) {
+             // This is a sscanf function?
+             // if yes? get the taint of the object pointed by the first argument.
+-            std::set<TaintFlag*> allPointerTaint;
++            IndexedTaintSet allPointerTaint;
+             allPointerTaint.clear();
+             this->getPtrTaintInfo(I.getArgOperand(0), allPointerTaint);
+             if(!allPointerTaint.empty()) {
+-                std::set<TaintFlag *> *newTaintSet = this->makeTaintInfoCopy(I.getArgOperand(0), &I, &allPointerTaint);
+-
+-                std::set<TaintFlag *> addedTaints;
++                IndexedTaintSet *newTaintSet = this->makeTaintInfoCopy(I.getArgOperand(0), &I, &allPointerTaint);
++
++                IndexedTaintSet addedTaints;
+ 
+                 // now add taint to all objects pointed by the arguments.
+                 unsigned int arg_idx;
+@@ -684,25 +684,25 @@
+         std::vector<int> taint_args = setupCallContext(I, currFunc, callSiteContext);
+         bool anything_new = false;
+ 
+-        std::map<Value *, std::set<TaintFlag*>*> *contextTaintInfo = currState.getTaintInfo(callSiteContext);
++        std::map<Value *, IndexedTaintSet*> *contextTaintInfo = currState.getTaintInfo(callSiteContext);
+         int farg_no = 0;
+         bool arg_is_taint = false;
+         for(Function::arg_iterator farg_begin = currFunc->arg_begin(), farg_end = currFunc->arg_end();farg_begin != farg_end; farg_begin++,farg_no++) {
+             Value *currfArgVal = &(*farg_begin);
+-            std::set<TaintFlag*> taint_set;
++            IndexedTaintSet taint_set;
+             std::set<PointerPointsTo*> *currPtsTo = PointsToUtils::getPointsToObjects(this->currState, callSiteContext, currfArgVal);
+             if(currPtsTo != nullptr){
+                 for(PointerPointsTo *currPtTo: *currPtsTo) {
+-                    std::set<TaintFlag*> *currTaintSet = currPtTo->targetObject->getFieldTaintInfo(currPtTo->dstfieldId);
++                    IndexedTaintSet *currTaintSet = currPtTo->targetObject->getFieldTaintInfo(currPtTo->dstfieldId);
+                     if(currTaintSet != nullptr)
+                         taint_set.insert(currTaintSet->begin(),currTaintSet->end());
+                 }
+             }
+ 
+-            std::map<Value *, std::set<TaintFlag*>*>::iterator taint_info_it =  contextTaintInfo->find(currfArgVal);
++            std::map<Value *, IndexedTaintSet*>::iterator taint_info_it =  contextTaintInfo->find(currfArgVal);
+ 
+             if( taint_info_it != contextTaintInfo->end()){
+-                std::set<TaintFlag*>* taint_set_from_taint = taint_info_it->second;
++                IndexedTaintSet* taint_set_from_taint = taint_info_it->second;
+                 if(!taint_set_from_taint->empty())
+                     taint_set.insert(taint_set_from_taint->begin(),taint_set_from_taint->end());
+             }
+@@ -754,7 +754,7 @@
+             dbgs() << "\n";
+ #endif
+             // create new taint info.
+-            std::set<TaintFlag*>* newTaintInfo = new std::set<TaintFlag*>();
++            IndexedTaintSet* newTaintInfo = new IndexedTaintSet();
+             for(auto currRetTaint:vis->retValTaints) {
+                 TaintFlag *newTaintFlag = new TaintFlag(currRetTaint, &I, &I);
+                 newTaintInfo->insert(newTaintInfo->end(), newTaintFlag);
+@@ -773,7 +773,7 @@
+             if(!getTaintInfo(targetRetVal)){
+                 targetRetVal = targetRetVal->stripPointerCasts();
+             }
+-            std::set<TaintFlag*> *currRetTaintInfo = getTaintInfo(targetRetVal);
++            IndexedTaintSet *currRetTaintInfo = getTaintInfo(targetRetVal);
+ 
+             for(auto a:*currRetTaintInfo) {
+                 if(std::find_if(this->retValTaints.begin(), this->retValTaints.end(), [a](const TaintFlag *n) {
+@@ -800,7 +800,7 @@
+             Value* currOp = I.getOperand(i);
+             allVals.insert(currOp);
+         }
+-        std::set<TaintFlag*> *newTaintInfo = mergeTaintInfo(allVals, &I);
++        IndexedTaintSet *newTaintInfo = mergeTaintInfo(allVals, &I);
+         if(newTaintInfo != nullptr) {
+             updateTaintInfo(&I, newTaintInfo);
+         }
+@@ -809,7 +809,7 @@
+         /*
+          * Dump all the alias analysis result information into provided stream.
+          */
+-        std::map<Value *, std::set< TaintFlag*>*>*  taintMap = this->currState.getTaintInfo(this->currFuncCallSites);
++        std::map<Value *, IndexedTaintSet*>*  taintMap = this->currState.getTaintInfo(this->currFuncCallSites);
+         for(auto ai:*taintMap) {
+             O << "\nValue:";
+             ai.first->print(O);
+--- SoundyAliasAnalysis/src/TaintUtils.cpp
++++ SoundyAliasAnalysis/src/TaintUtils.cpp
+@@ -7,11 +7,11 @@
+ using namespace llvm;
+ 
+ namespace DRCHECKER {
+-    std::set<TaintFlag*>* TaintUtils::getTaintInfo(GlobalState &currState,
++    IndexedTaintSet* TaintUtils::getTaintInfo(GlobalState &currState,
+                                                    std::vector<std::pair<Instruction *,Function*>> *currFuncCallSites,
+                                                    Value *targetVal) {
+         // get total taint information for the context.
+-        std::map<Value *, std::set<TaintFlag*>*> *contextTaintInfo = currState.getTaintInfo(currFuncCallSites);
++        std::map<Value *, IndexedTaintSet*> *contextTaintInfo = currState.getTaintInfo(currFuncCallSites);
+         // check if taint flags exits for the provided value?
+         // if yes fetch it.
+         if(contextTaintInfo->find(targetVal) != contextTaintInfo->end()) {
+@@ -24,13 +24,13 @@
+     void TaintUtils::updateTaintInfo(GlobalState &currState,
+                                      std::vector<std::pair<Instruction *,Function*> > *currFuncCallSites,
+                                      Value *targetVal,
+-                                     std::set<TaintFlag*> *targetTaintInfo) {
++                                     IndexedTaintSet *targetTaintInfo) {
+ 
+-        std::set<TaintFlag*> *existingTaintInfo = TaintUtils::getTaintInfo(currState, currFuncCallSites, targetVal);
++        IndexedTaintSet *existingTaintInfo = TaintUtils::getTaintInfo(currState, currFuncCallSites, targetVal);
+         // if there exists no previous taint info.
+         if(existingTaintInfo == nullptr) {
+             // get total taint information for the context.
+-            std::map<Value *, std::set<TaintFlag*>*> *contextTaintInfo = currState.getTaintInfo(currFuncCallSites);
++            std::map<Value *, IndexedTaintSet*> *contextTaintInfo = currState.getTaintInfo(currFuncCallSites);
+             (*contextTaintInfo)[targetVal] = targetTaintInfo;
+             return;
+         }
+@@ -46,9 +46,9 @@
+ 
+     }
+ 
+-    void TaintUtils::addNewTaintFlag(std::set<TaintFlag*> *newTaintInfo, TaintFlag *newTaintFlag) {
++    void TaintUtils::addNewTaintFlag(IndexedTaintSet *newTaintInfo, TaintFlag *newTaintFlag) {
+         // check if the set already contains same taint?
+-        if(std::find_if(newTaintInfo->begin(), newTaintInfo->end(), [newTaintFlag](const TaintFlag *n) {return  n->isTaintEquals(newTaintFlag);}) == newTaintInfo->end()) {
++        if(!newTaintInfo->containsEquivalent(newTaintFlag)) {
+             // if not insert the new taint flag into the newTaintInfo.
+             newTaintInfo->insert(newTaintInfo->end(), newTaintFlag);
+         } else {
+--- SoundyAliasAnalysis/src/SoundyAliasAnalysis.cpp
++++ SoundyAliasAnalysis/src/SoundyAliasAnalysis.cpp
+@@ -1127,7 +1127,7 @@
+                 if(taintedArgs.find(arg_no) != taintedArgs.end()) {
+                     TaintFlag *currFlag = new TaintFlag(currArgVal, true);
+                     currFlag->addToTrace(currArgVal);
+-                    std::set<TaintFlag*> *currTaintInfo = new std::set<TaintFlag*>();
++                    IndexedTaintSet *currTaintInfo = new IndexedTaintSet();
+                     currTaintInfo->insert(currFlag);
+                     TaintUtils::updateTaintInfo(targetState, callSites, currArgVal, currTaintInfo);
+                 }
+--- SoundyAliasAnalysis/include/TaintUtils.h
++++ SoundyAliasAnalysis/include/TaintUtils.h
+@@ -27,7 +27,7 @@
+          * @param targetVal Value whose taint information need to be fetched.
+          * @return Set of taintflags of the provided value.
+          */
+-        static std::set<TaintFlag*>* getTaintInfo(GlobalState &currState,
++        static IndexedTaintSet* getTaintInfo(GlobalState &currState,
+                                            std::vector<std::pair<Instruction *,Function*> > *currFuncCallSites,
+                                            Value *targetVal);
+ 
+@@ -41,13 +41,13 @@
+         static void updateTaintInfo(GlobalState &currState,
+                                     std::vector<std::pair<Instruction *,Function*> > *currFuncCallSites,
+                                     Value *targetVal,
+-                                    std::set<TaintFlag*> *targetTaintInfo);
++                                    IndexedTaintSet *targetTaintInfo);
+         /*
+          * Add taint flag into the provided set.
+          * @param newTaintInfo Set to which taintflag need to be added.
+          * @param newTaintFlag new taint flag to be added.
+          */
+-        static void addNewTaintFlag(std::set<TaintFlag*> *newTaintInfo, TaintFlag *newTaintFlag);
++        static void addNewTaintFlag(IndexedTaintSet *newTaintInfo, TaintFlag *newTaintFlag);
+ 
+ 
+     };
+--- SoundyAliasAnalysis/include/TaintInfo.h
++++ SoundyAliasAnalysis/include/TaintInfo.h
+@@ -15,6 +15,9 @@
+ 
+ #ifndef PROJECT_TAINTFLAG_H
+ #define PROJECT_TAINTFLAG_H
++#include <unordered_map>
++#include <cstdlib>
++#include <cassert>
+ using namespace llvm;
+ namespace DRCHECKER {
+     //Class that holds the taint flag
+@@ -99,13 +102,53 @@
+         std::vector<Value *> instructionTrace;
+     };
+ 
++
++    // Flags are finalized before insertion. Keep the original pointer-set
++    // iteration order and retain duplicates that callers insert directly.
++    class IndexedTaintSet : public std::set<TaintFlag*> {
++        using Base = std::set<TaintFlag*>;
++        std::unordered_map<size_t, std::vector<TaintFlag*>> contentIndex;
++        static size_t contentHash(TaintFlag *flag) {
++            size_t hash = std::hash<Value*>()(flag->targetInstr);
++            auto mix = [&hash](size_t value) { hash ^= value + (size_t)0x9e3779b9 + (hash << 6) + (hash >> 2); };
++            mix(flag->isTainted());
++            for (Value *value : *flag->getInstructionTrace()) mix(std::hash<Value*>()(value));
++            return hash;
++        }
++    public:
++        std::pair<iterator, bool> insert(TaintFlag *flag) {
++            auto result = Base::insert(flag);
++            if (result.second) contentIndex[contentHash(flag)].push_back(flag);
++            return result;
++        }
++        iterator insert(const_iterator, TaintFlag *flag) { return insert(flag).first; }
++        template<typename Iter> void insert(Iter first, Iter last) {
++            for (; first != last; ++first) insert(*first);
++        }
++        void clear() { Base::clear(); contentIndex.clear(); }
++        bool containsEquivalent(TaintFlag *flag) const {
++            bool found = false;
++            auto bucket = contentIndex.find(contentHash(flag));
++            if (bucket != contentIndex.end())
++                for (TaintFlag *candidate : bucket->second)
++                    if (candidate->isTaintEquals(flag)) { found = true; break; }
++            if (std::getenv("KUBO_VERIFY_TAINT_INDEX")) {
++                bool reference = false;
++                for (TaintFlag *candidate : *this)
++                    if (candidate->isTaintEquals(flag)) { reference = true; break; }
++                if (reference != found) llvm::report_fatal_error("Taint index differs from original equality scan");
++            }
++            return found;
++        }
++    };
++
+     /*
+      * Class that represents taint of an object field.
+      */
+     class FieldTaint {
+     public:
+         long fieldId;
+-        std::set<TaintFlag *> targetTaint;
++        IndexedTaintSet targetTaint;
+ 
+         FieldTaint(long srcField) {
+             this->fieldId = srcField;
+@@ -121,9 +164,7 @@
+ 
+         bool addTaintFlag(TaintFlag *toAdd) {
+             // check if the set already contains same taint?
+-            if(std::find_if(targetTaint.begin(), targetTaint.end(), [toAdd](const TaintFlag *n) {
+-                return  n->isTaintEquals(toAdd);
+-            }) == targetTaint.end()) {
++            if(!targetTaint.containsEquivalent(toAdd)) {
+                 // if not insert the new taint flag into the newTaintInfo.
+                 targetTaint.insert(targetTaint.end(), toAdd);
+                 return true;
+--- SoundyAliasAnalysis/include/TaintAnalysisVisitor.h
++++ SoundyAliasAnalysis/include/TaintAnalysisVisitor.h
+@@ -28,7 +28,7 @@
+         std::vector<std::pair<Instruction *,Function*> > *currFuncCallSites;
+ 
+         // set of taint flags and the possible return values.
+-        std::set<TaintFlag*> retValTaints;
++        IndexedTaintSet retValTaints;
+ 
+         // object which is used to check some functions for taint tracking.
+         static FunctionChecker *functionChecker;
+@@ -101,21 +101,21 @@
+          * @param targetVal Value whose taint flags needs to be fetched.
+          * @return Set of taint flags of the provided value.
+          */
+-        std::set<TaintFlag*>* getTaintInfo(Value *targetVal);
++        IndexedTaintSet* getTaintInfo(Value *targetVal);
+ 
+         /*
+          *
+          * @param targetVal
+          * @param retTaintFlag
+          */
+-        void getPtrTaintInfo(Value *targetVal, std::set<TaintFlag*> &retTaintFlag);
++        void getPtrTaintInfo(Value *targetVal, IndexedTaintSet &retTaintFlag);
+ 
+         /*
+          * Update the taint information of the provided value by the the set of flags.
+          * @param targetVal value whose taint information need to be updated.
+          * @param targetTaintInfo set containing the new taint flags for the provided value.
+          */
+-        void updateTaintInfo(Value *targetVal, std::set<TaintFlag*> *targetTaintInfo);
++        void updateTaintInfo(Value *targetVal, IndexedTaintSet *targetTaintInfo);
+ 
+ 
+         /*
+@@ -124,7 +124,7 @@
+          * @param srcVals values whose taint values need to be merged.
+          * @return Set of new taint flags
+          */
+-        std::set<TaintFlag*> *mergeTaintInfo(std::set<Value *> &srcVals, Value *targetInstr);
++        IndexedTaintSet *mergeTaintInfo(std::set<Value *> &srcVals, Value *targetInstr);
+ 
+ 
+         /*
+@@ -133,7 +133,7 @@
+          * @param newTaintInfo set of taint flag to which the new taint flag should be added.
+          * @param newTaintFlag new taint flag that needs to be added.
+          */
+-        static void addNewTaintFlag(std::set<TaintFlag*> *newTaintInfo, TaintFlag *newTaintFlag);
++        static void addNewTaintFlag(IndexedTaintSet *newTaintInfo, TaintFlag *newTaintFlag);
+ 
+         /*
+          * Propogate taint to the provided arguments according to their index.
+@@ -176,9 +176,9 @@
+          * @param dstTaintInfo [optional] set to which the copied taint info needs to be added
+          * @return pointer to the newly created or provided via dstTaintInfo set of taint info
+          */
+-        std::set<TaintFlag*>* makeTaintInfoCopy(Value *srcOperand, Instruction *targetInstruction,
+-                                                std::set<TaintFlag*>* srcTaintInfo,
+-                                                std::set<TaintFlag*> *dstTaintInfo = nullptr);
++        IndexedTaintSet* makeTaintInfoCopy(Value *srcOperand, Instruction *targetInstruction,
++                                                IndexedTaintSet* srcTaintInfo,
++                                                IndexedTaintSet *dstTaintInfo = nullptr);
+ 
+     };
+ }
+--- SoundyAliasAnalysis/include/AliasObject.h
++++ SoundyAliasAnalysis/include/AliasObject.h
+@@ -400,7 +400,7 @@
+                 newObj->auto_generated = true;
+ 
+                 // get the taint for the field and add that taint to the newly created object
+-                std::set<TaintFlag*> *fieldTaint = getFieldTaintInfo(srcfieldId);
++                IndexedTaintSet *fieldTaint = getFieldTaintInfo(srcfieldId);
+ #ifdef DEBUG_FETCH_POINTS_TO_OBJECTS
+                 dbgs() << "Trying to get taint for field:" << srcfieldId << " for object:" << this << "\n";
+ #endif
+@@ -435,7 +435,7 @@
+          * @param srcfieldId field id for which taint need to be fetched.
+          * @return set of taint flags.
+          */
+-        std::set<TaintFlag*> *getFieldTaintInfo(long srcfieldId) {
++        IndexedTaintSet *getFieldTaintInfo(long srcfieldId) {
+             FieldTaint *targetFieldTaint = this->getFieldTaint(srcfieldId);
+             if(targetFieldTaint != nullptr) {
+                 return &(targetFieldTaint->targetTaint);
+--- SoundyAliasAnalysis/include/ModuleState.h
++++ SoundyAliasAnalysis/include/ModuleState.h
+@@ -107,7 +107,7 @@
+         DataLayout *targetDataLayout;
+ 
+         // Information needed for TaintAnalysis
+-        std::map<AnalysisContext*, std::map<Value *, std::set<TaintFlag*>*>* > taintInformation;
++        std::map<AnalysisContext*, std::map<Value *, IndexedTaintSet*>* > taintInformation;
+ 
+         GlobalState(RangeAnalysis *ra, DataLayout *currDataLayout) {
+             this->range_analysis = ra;
+@@ -497,11 +497,11 @@
+          *
+          * @param callSites list of call sites for the target context.
+          * @param targetInfo Points-To info as std::set<PointerPointsTo*>*>*
+-         * @param targetTaintInfo Taint into as std::map<Value *, std::set<TaintFlag*>*> *
++         * @param targetTaintInfo Taint into as std::map<Value *, IndexedTaintSet*> *
+          *
+          */
+         void getOrCreateContext(std::vector<std::pair<Instruction *,Function*> > *callSites, std::map<Value *,
+-                std::set<PointerPointsTo*>*> *targetInfo = nullptr, std::map<Value *, std::set<TaintFlag*>*> *targetTaintInfo = nullptr) {
++                std::set<PointerPointsTo*>*> *targetInfo = nullptr, std::map<Value *, IndexedTaintSet*> *targetTaintInfo = nullptr) {
+ 
+             AnalysisContext* currContext = getContext(callSites);
+             if(currContext == nullptr) {
+@@ -524,7 +524,7 @@
+                 pointToInformation[newContext] = newInfo;
+ 
+                 // create taint info for the newly created context.
+-                std::map<Value *, std::set<TaintFlag *> *> *newTaintInfo = new std::map<Value *, std::set<TaintFlag *> *>();
++                std::map<Value *, IndexedTaintSet *> *newTaintInfo = new std::map<Value *, IndexedTaintSet *>();
+                 if (targetTaintInfo != nullptr) {
+                     newTaintInfo->insert(targetTaintInfo->begin(), targetTaintInfo->end());
+                 }
+@@ -567,9 +567,9 @@
+         /*
+          * get all taint information at the provided context i.e., list of call sites
+          * @param callSites target context: List of call-sites
+-         * @return Taint information as: std::map<Value *, std::set<TaintFlag*>*>*
+-         */
+-        std::map<Value *, std::set<TaintFlag*>*>* getTaintInfo(std::vector<std::pair<Instruction*,Function*> > *callSites) {
++         * @return Taint information as: std::map<Value *, IndexedTaintSet*>*
++         */
++        std::map<Value *, IndexedTaintSet*>* getTaintInfo(std::vector<std::pair<Instruction*,Function*> > *callSites) {
+             AnalysisContext* currContext = getContext(callSites);
+             if(currContext != nullptr && taintInformation.count(currContext)) {
+                 return taintInformation[currContext];

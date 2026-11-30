@@ -1,0 +1,18 @@
+  tail call void @__ubsan_handle_divrem_overflow(i8* bitcast ({ { [103 x i8]*, i32, i32 }, { i16, i16, [16 x i8] }* }* @1 to i8*), i64 %n, i64 0) #3, !dbg !10, !nosanitize !2
+three-hop-negative.c|divide_leaf|4
+
+; Function Attrs: noinline nounwind uwtable
+define internal fastcc i64 @divide_leaf(i64 %n, i64 %d) unnamed_addr #1 !dbg !7 {
+entry:
+  %0 = icmp eq i64 %d, 0, !dbg !10, !nosanitize !2
+  br i1 %0, label %handler.divrem_overflow, label %cont, !dbg !10, !prof !11, !nosanitize !2, !kubo_edge_san !2
+
+handler.divrem_overflow:                          ; preds = %entry
+  tail call void @__ubsan_handle_divrem_overflow(i8* bitcast ({ { [103 x i8]*, i32, i32 }, { i16, i16, [16 x i8] }* }* @1 to i8*), i64 %n, i64 0) #3, !dbg !10, !nosanitize !2
+  br label %cont, !dbg !10, !nosanitize !2
+
+cont:                                             ; preds = %entry, %handler.divrem_overflow
+  %div = udiv i64 %n, %d, !dbg !10
+  ret i64 %div, !dbg !12
+}
+

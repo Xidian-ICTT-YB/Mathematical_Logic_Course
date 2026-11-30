@@ -1,0 +1,63 @@
+{
+  "scope": "independent 32-bit arithmetic review of source expressions, not device or reachability proof",
+  "z3_version": "4.8.9",
+  "header_sha256": "97e726aaae0557e8f101dfbd8f8ec4a927d5db2419396cc309ab8bbfb1f8c850",
+  "constants": {
+    "SISUSB_PCI_IOPORTBASE": 53248,
+    "SISUSB_PCI_PSEUDO_IOPORTBASE": 53248,
+    "SISUSB_PCI_MEMBASE": 3489660928,
+    "SISUSB_PCI_PSEUDO_MEMBASE": 268435456
+  },
+  "checks": {
+    "io_final_result_differs_from_input": {
+      "result": "unsat",
+      "expected": "unsat",
+      "passed": true,
+      "data3_example": null
+    },
+    "io_intermediate_subtraction_can_wrap": {
+      "result": "sat",
+      "expected": "sat",
+      "passed": true,
+      "data3_example": 53247
+    },
+    "io_guard_excludes_subtraction_wrap": {
+      "result": "unsat",
+      "expected": "unsat",
+      "passed": true,
+      "data3_example": null
+    },
+    "mem_subtraction_can_wrap": {
+      "result": "sat",
+      "expected": "sat",
+      "passed": true,
+      "data3_example": 268435455
+    },
+    "mem_guard_excludes_subtraction_wrap": {
+      "result": "unsat",
+      "expected": "unsat",
+      "passed": true,
+      "data3_example": null
+    },
+    "mem_addition_can_wrap_even_with_lower_guard": {
+      "result": "sat",
+      "expected": "sat",
+      "passed": true,
+      "data3_example": 2147483648
+    }
+  },
+  "passed": true,
+  "conclusions": [
+    "Two I/O arithmetic records have an exactly cancelling pair of constants modulo 2^32.",
+    "Intermediate unsigned wrap does not by itself establish a bad final address or C undefined behavior.",
+    "A lower-bound guard does not validate the full memory-mapping range.",
+    "The experimental patch is not proven complete or appropriate for production."
+  ],
+  "assumptions": [
+    "Model only y->data3 and unsigned 32-bit arithmetic.",
+    "Does not model assignment to signed int port or later narrowing.",
+    "Does not model USB hardware, locks, permissions, copy success or register accesses."
+  ],
+  "kubo_generated": false,
+  "runtime_validated": false
+}

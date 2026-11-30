@@ -1,0 +1,27 @@
+COMMAND: /home/ok/kubo-repro/kubo/llvm/bins-9.0/bin/opt -load /home/ok/kubo-repro/kubo/pass/build/KSym/KSym.so -KSym -cgf /home/ok/kubo-repro/paper/micro/direct-positive/cg.txt -outf /home/ok/kubo-repro/paper/micro/direct-positive/result.txt -taintf /home/ok/kubo-repro/paper/micro/direct-positive/taint.txt -usrinputf /home/ok/kubo-repro/paper/micro/direct-positive/user.txt -entryf /home/ok/kubo-repro/paper/micro/direct-positive/entry.txt -disable-output /home/ok/kubo-repro/paper/micro/direct-positive/module.bc
+parsing callgraph...done in 1.680000e-04s
+parsing __user pointer...done
+parsing taint summary...done
+parsing ioctl/syscall functions...
+done
+parsing sysctl...
+done
+[info]dealing with func:__x64_sys_kubo_direct
+analyzing seeds:  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %numerator, i64 0) #2, !dbg !10, !nosanitize !2
+[info]  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %numerator, i64 0) #2, !dbg !10, !nosanitize !2
+doesn't need to be post-bug analyzed
+total seed num:1
+ true seed num:1
+ unsure seed num:0
+ false seed num:0
+confirmed UB:0,1,0
+  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %numerator, i64 0) #2, !dbg !10, !nosanitize !2
+
+for current function:__x64_sys_kubo_direct:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 0.025036s for __x64_sys_kubo_direct
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0

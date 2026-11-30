@@ -1,0 +1,70 @@
+[info]dealing with func:init_module
+init_module:0 out of 0 aborted
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info] hop 0 takes 7.4e-05s for init_module
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info] hop 1 takes 2.6e-05s for init_module, 1 callers processed for this hop, 0 timed out so far(across different hops) 
+all caller finished, analysis end
+[info] func init_module is finished, 0 timed out, 0 callers in total
+[info]dealing with func:cleanup_module
+cleanup_module:0 out of 0 aborted
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info] hop 0 takes 5e-06s for cleanup_module
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info] hop 1 takes 2.8e-05s for cleanup_module, 1 callers processed for this hop, 0 timed out so far(across different hops) 
+all caller finished, analysis end
+[info] func cleanup_module is finished, 0 timed out, 0 callers in total
+[info]dealing with func:kubo_demo_ioctl
+kubo_demo_ioctl:0 out of 0 aborted
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info] hop 0 takes 6e-06s for kubo_demo_ioctl
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info] hop 1 takes 2e-05s for kubo_demo_ioctl, 1 callers processed for this hop, 0 timed out so far(across different hops) 
+all caller finished, analysis end
+[info] func kubo_demo_ioctl is finished, 0 timed out, 0 callers in total
+[info]dealing with func:average_bytes
+average_bytes:0 out of 1 aborted
+total seed num:1
+ true seed num:0
+ unsure seed num:1
+ false seed num:0
+unsure UB:  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %bytes, i64 0) #5, !dbg !10, !nosanitize !2
+[info] hop 0 takes 0.001674s for average_bytes
+[info]begin to check:average_bytes(0)--->kubo_demo_ioctl(1)
+taint satisfied by current callInst
+Traces to callInst:1|callee traces:1
+number of traces for each callInst * callee traces:
+1|1 
+total seed num:1
+ true seed num:1
+ unsure seed num:0
+ false seed num:0
+confirmed UB:4,1,0
+  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %bytes, i64 0) #5, !dbg !10, !nosanitize !2
+[info] hop 1 takes 0.024381s for average_bytes, 1 callers processed for this hop, 0 timed out so far(across different hops) 
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info] hop 2 takes 1.7e-05s for average_bytes, 1 callers processed for this hop, 0 timed out so far(across different hops) 
+all caller finished, analysis end
+[info] func average_bytes is finished, 0 timed out, 1 callers in total
+totalFunCount:4

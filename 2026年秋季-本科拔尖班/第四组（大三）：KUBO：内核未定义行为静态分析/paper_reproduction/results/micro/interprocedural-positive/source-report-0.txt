@@ -1,0 +1,18 @@
+  tail call void @__ubsan_handle_divrem_overflow(i8* bitcast ({ { [110 x i8]*, i32, i32 }, { i16, i16, [16 x i8] }* }* @1 to i8*), i64 %numerator, i64 0) #3, !dbg !10, !nosanitize !2
+/mnt/c/Users/Lenovo/Desktop/数理逻辑大作业/paper_reproduction/sources/micro/interprocedural-positive.c|kubo_divide_helper|5
+
+; Function Attrs: noinline nounwind uwtable
+define dso_local i64 @kubo_divide_helper(i64 %numerator, i64 %denominator) local_unnamed_addr #0 !dbg !7 {
+entry:
+  %0 = icmp eq i64 %denominator, 0, !dbg !10, !nosanitize !2
+  br i1 %0, label %handler.divrem_overflow, label %cont, !dbg !10, !prof !11, !nosanitize !2, !kubo_edge_san !2
+
+handler.divrem_overflow:                          ; preds = %entry
+  tail call void @__ubsan_handle_divrem_overflow(i8* bitcast ({ { [110 x i8]*, i32, i32 }, { i16, i16, [16 x i8] }* }* @1 to i8*), i64 %numerator, i64 0) #3, !dbg !10, !nosanitize !2
+  br label %cont, !dbg !10, !nosanitize !2
+
+cont:                                             ; preds = %entry, %handler.divrem_overflow
+  %div = udiv i64 %numerator, %denominator, !dbg !10
+  ret i64 %div, !dbg !12
+}
+

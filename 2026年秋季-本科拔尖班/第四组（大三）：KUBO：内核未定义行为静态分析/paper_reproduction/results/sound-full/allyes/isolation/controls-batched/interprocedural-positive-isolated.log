@@ -1,0 +1,54 @@
+parsing callgraph...done in 1.440000e-04s
+parsing __user pointer...done
+parsing taint summary...done
+parsing ioctl/syscall functions...
+done
+parsing sysctl...
+done
+[info]dealing with func:kubo_divide_helper
+analyzing seeds:  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %numerator, i64 0) #3, !dbg !10, !nosanitize !2
+total seed num:1
+ true seed num:0
+ unsure seed num:1
+ false seed num:0
+for current function:kubo_divide_helper:
+inter trace order by dep idx:
+    idx:    0,1,
+    size of traces:1
+inter trace order by seed :
+seed:  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %numerator, i64 0) #3, !dbg !10, !nosanitize !2
+size:1
+[info] hop 0 takes 0.00139s for kubo_divide_helper
+[info]begin to check:kubo_divide_helper(0)--->__x64_sys_kubo_inter(1)
+taint satisfied by current callInst
+[info]  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %numerator, i64 0) #3, !dbg !10, !nosanitize !2
+doesn't need to be post-bug analyzed
+total seed num:1
+ true seed num:1
+ unsure seed num:0
+ false seed num:0
+confirmed UB:0,1,0
+  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %numerator, i64 0) #3, !dbg !10, !nosanitize !2
+
+for current function:__x64_sys_kubo_inter:
+inter trace order by dep idx:
+inter trace order by seed :
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[isolation] kubo_divide_helper exit=0 signal=0
+[info]dealing with func:__x64_sys_kubo_inter
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:__x64_sys_kubo_inter:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 7e-06s for __x64_sys_kubo_inter
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[isolation] __x64_sys_kubo_inter exit=0 signal=0

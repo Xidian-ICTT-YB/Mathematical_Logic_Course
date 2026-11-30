@@ -1,0 +1,156 @@
+diff --git a/pass/KSym/AnalysisDriver.cpp b/pass/KSym/AnalysisDriver.cpp
+index 94e4456..e43b49e 100644
+--- a/pass/KSym/AnalysisDriver.cpp
++++ b/pass/KSym/AnalysisDriver.cpp
+@@ -195,6 +195,32 @@ Instruction* seed2root(CallInst*ci){
+             break;
+         }
+     }
++    // KUBO-REPRO: critical-edge forwarding blocks may separate the
++    // sanitizer call from the annotated conditional checking branch.
++    if (check_brch == nullptr) {
++        for (BasicBlock *pred : predecessors(err_brch)) {
++            BasicBlock *scan = pred;
++            for (unsigned depth = 0; depth < 4; ++depth) {
++                bool pure = true;
++                for (Instruction &inst : *scan)
++                    if (!isa<BranchInst>(&inst) && inst.mayHaveSideEffects())
++                        pure = false;
++                BranchInst *forward = dyn_cast<BranchInst>(scan->getTerminator());
++                if (!pure || !forward || !forward->isUnconditional())
++                    break;
++                BasicBlock *parent = scan->getSinglePredecessor();
++                if (!parent || parent == scan)
++                    break;
++                if (isSanitizerBlock(*parent)) {
++                    check_brch = parent;
++                    break;
++                }
++                scan = parent;
++            }
++            if (check_brch)
++                break;
++        }
++    }
+     if(check_brch == nullptr){
+         errs()<<"err branch label:"<<err_brch->getName().str()<<'\n';
+         errs()<<*(ci)<<'\n';
+diff --git a/pass/KSym/Oracle.cpp b/pass/KSym/Oracle.cpp
+index 4d74437..6ece446 100644
+--- a/pass/KSym/Oracle.cpp
++++ b/pass/KSym/Oracle.cpp
+@@ -100,6 +100,7 @@ bool ModuleOracle::parseUserInputArg(string& path){
+             insert_user_para(func,idx,argName);
+         }
+     }
++    return true;
+ }
+ 
+ set<int> ModuleOracle::getUserSpaceArgs(Function* func)
+@@ -267,13 +268,14 @@ void ModuleOracle::processCalleeUnit_new(vector<string>& calleeUnit){
+ 
+     // process each calleedump_callees
+     string pure_callees = calleeUnit[1].substr(9);//excluding the space
+-    vector<string> callees = splitStr(calleeUnit[1],"::");
+-    assert(callees.size() > 0);
+-    if(callees[0].find("!!EMPTY") == string::npos)
++    trim(pure_callees);
++    if(pure_callees.empty() || pure_callees.find("!!EMPTY") == 0)
+         return;
+-    for(auto calleeIter = callees.begin();calleeIter != callees.end() ; calleeIter++){
+-        //insert
+-        CalleesTxtMap[callsite].insert(stoi(*calleeIter));
++    vector<string> callees = splitStr(pure_callees,"::");
++    for(const auto& callee : callees){
++        // PEX terminates each numeric ID with ::, leaving an empty token.
++        if(!callee.empty())
++            CalleesTxtMap[callsite].insert(stoi(callee));
+     }
+ }
+ 
+@@ -675,6 +677,7 @@ bool ModuleOracle::renderCallGraph(){
+         }
+     }
+     __asm__("nop");
++    return true;
+ }
+ 
+ 
+diff --git a/pass/KSym/Tool.cpp b/pass/KSym/Tool.cpp
+index 13c2880..99d87a5 100644
+--- a/pass/KSym/Tool.cpp
++++ b/pass/KSym/Tool.cpp
+@@ -2,6 +2,8 @@
+ #include <ctime>
+ #include <future>
+ // option setup
++cl::opt<unsigned> REPRO_MAX_HOPS("kubo-max-hops", cl::init(4),
++    cl::desc("Maximum caller hops; original KUBO default is 4"));
+ cl::opt<string> FILTERF("outf", cl::Required,
+                         cl::desc("<filter file> Print BBID of basic blocks"
+                                "containing false sanitizer label"));
+@@ -179,7 +181,7 @@ bool KSym::runOnModule(Module &m) {
+     vector<string> alreadyProcess;
+     parseCheckPoint(FILTERF.getValue(),alreadyProcess);
+     */
+-    int num_of_hops = 4;
++    int num_of_hops = REPRO_MAX_HOPS;
+     vector<Function*> timed_out_func;
+     for(Function &f : m){
+         string funcName = f.getName().str();
+diff --git a/pass/KSym/TraceStatus.cpp b/pass/KSym/TraceStatus.cpp
+index 95917da..31399df 100755
+--- a/pass/KSym/TraceStatus.cpp
++++ b/pass/KSym/TraceStatus.cpp
+@@ -24,6 +24,8 @@ enum UB_types seed2UBType(CallInst *ub_handler) {
+             }
+         }
+     }
++    if (!ubCheckBlock || !isSanitizerBlock(*ubCheckBlock))
++        ubCheckBlock = seed2root(ub_handler)->getParent();
+     assert(ubCheckBlock != nullptr);
+     Instruction * ub_value = nullptr;
+     if(funcName == "__ubsan_handle_add_overflow" || \
+diff --git a/pass/KSym/Util.cpp b/pass/KSym/Util.cpp
+index ce31814..c82c0c7 100755
+--- a/pass/KSym/Util.cpp
++++ b/pass/KSym/Util.cpp
+@@ -118,6 +118,38 @@ CallInst *getSanHandlerAsSeed(BranchInst *bi) {
+     else if (starts_with(bi->getSuccessor(1)->getName(), "handler.")) {
+         succ = 1;
+     }else{
++        // KUBO-REPRO: recover an optimized handler only if exactly one
++        // direct successor contains exactly one sanitizer call.
++        CallInst *candidate = nullptr;
++        unsigned handlerCount = 0;
++        for (unsigned s = 0; s < 2; ++s) {
++            BasicBlock *scan = bi->getSuccessor(s);
++            for (unsigned depth = 0; depth < 4; ++depth) {
++                bool pureForwarder = true;
++                for (Instruction &inst : *scan) {
++                    if (!isa<BranchInst>(&inst) && inst.mayHaveSideEffects())
++                        pureForwarder = false;
++                if (CallInst *call = dyn_cast<CallInst>(&inst)) {
++                    Function *callee = call->getCalledFunction();
++                    if (callee && (starts_with(callee->getName().str(), "__ubsan_handle") ||
++                                   starts_with(callee->getName().str(), "handle_") ||
++                                   starts_with(callee->getName().str(), "ubsan_"))) {
++                        candidate = call;
++                        ++handlerCount;
++                    }
++                }
++                }
++                BranchInst *forward = dyn_cast<BranchInst>(scan->getTerminator());
++                if (!pureForwarder || !forward || !forward->isUnconditional())
++                    break;
++                BasicBlock *next = forward->getSuccessor(0);
++                if (next == scan || next == bi->getParent())
++                    break;
++                scan = next;
++            }
++        }
++        if (handlerCount == 1)
++            return candidate;
+         errs() << "WARN: can not find sanitizer branch\n";
+         return ret;
+     }

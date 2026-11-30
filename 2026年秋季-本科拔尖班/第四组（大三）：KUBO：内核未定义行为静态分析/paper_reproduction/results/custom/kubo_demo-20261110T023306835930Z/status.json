@@ -1,0 +1,56 @@
+{
+  "status": "complete",
+  "source": "/home/ok/kubo-repro/paper/kernel-demo/fixed/kubo_demo.c",
+  "source_sha256": "b5719b933ce60c1af2315da54cf269ed76f7cf699bc7e89699d96aafabde8ba8",
+  "work": "/home/ok/kubo-repro/paper/custom/kubo_demo-20261110T023306835930Z",
+  "output": "/mnt/c/Users/Lenovo/Desktop/\u6570\u7406\u903b\u8f91\u5927\u4f5c\u4e1a/paper_reproduction/results/custom/kubo_demo-20261110T023306835930Z",
+  "scope": "one C translation unit; integer division sanitizer; static only",
+  "explicit_user_argument_assumptions": [],
+  "steps": {
+    "compile": {
+      "exit_code": 0,
+      "seconds": 0.575
+    },
+    "verify": {
+      "exit_code": 0,
+      "seconds": 0.016
+    },
+    "disassemble": {
+      "exit_code": 0,
+      "seconds": 0.01
+    },
+    "entry": {
+      "exit_code": 0,
+      "seconds": 0.009
+    },
+    "callgraph": {
+      "exit_code": 0,
+      "seconds": 0.053
+    },
+    "taint": {
+      "exit_code": 0,
+      "seconds": 0.038
+    },
+    "kubo": {
+      "exit_code": 0,
+      "seconds": 0.12
+    }
+  },
+  "analyzer_sha256": "97e2faba35e646b9aab805109d6aed7e0dad12be8530a646132853f65e78ec79",
+  "recognized_entry_text": "IOCTL:kubo_demo_ioctl",
+  "confirmed_records": 0,
+  "reports": [],
+  "false_records": 1,
+  "unsure_records": 1,
+  "handler_sites": 1,
+  "caller_propagation_observed": true,
+  "artifacts": {
+    "module.bc": "99eb47974fcca1f8e5074774f75eeacf5f35fdd704e37990ebfb74d107d9f9b1",
+    "module.ll": "c4b4880925f88d307ded993882c60d24f3b9ff48ac21580cdf6f634249726d39",
+    "entry.txt": "809c4e8f0a50f40d745e093b3ba734ba8977b8ae5461559c9bc0ff61fed9a449",
+    "cg.txt": "8af18048a9d0df0c33ff677dfc3da6261f61752b0d9d691af0894b2185af2693",
+    "taint.txt": "13df3595b89ffa3c2540a52bae04ab14a96c3af080153cc5e7a0e0d36fed34fd",
+    "user.txt": "57244cad9fb4d68e63eb17841008606a6555cbbcd2f4b6a009a7493617c384f3",
+    "result.txt": "45074234ec6eb523076231093935c4bb6bc6b2d5cc06b15ba0c3a05c37e4925d"
+  }
+}

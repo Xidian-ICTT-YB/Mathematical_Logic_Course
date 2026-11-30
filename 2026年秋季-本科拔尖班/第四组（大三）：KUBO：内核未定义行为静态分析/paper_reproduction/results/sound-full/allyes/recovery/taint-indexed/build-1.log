@@ -1,0 +1,33 @@
+[  9%] Building CXX object RangeAnalysis/CMakeFiles/RangeAnalysis.dir/src/RangeAnalysis.cpp.o
+[  9%] Building CXX object Utils/CMakeFiles/Utils.dir/src/CFGUtils.cpp.o
+[ 14%] Building CXX object Utils/CMakeFiles/Utils.dir/src/InstructionUtils.cpp.o
+/home/ok/kubo-repro/paper/sound-case/sound-indexed-taint/Utils/src/InstructionUtils.cpp: In static member function ‘static std::string DRCHECKER::InstructionUtils::escapeJsonString(const string&)’:
+/home/ok/kubo-repro/paper/sound-case/sound-indexed-taint/Utils/src/InstructionUtils.cpp:94:5: warning: control reaches end of non-void function [-Wreturn-type]
+   94 |     }
+      |     ^
+[ 19%] Linking CXX static library libUtils.a
+[ 19%] Built target Utils
+[ 23%] Building CXX object Customizations/CMakeFiles/Customizations.dir/src/FunctionChecker.cpp.o
+[ 28%] Linking CXX static library libCustomizations.a
+[ 28%] Built target Customizations
+[ 33%] Building CXX object LinuxKernelCustomizations/CMakeFiles/LinuxKernelCustomizations.dir/src/KernelFunctionChecker.cpp.o
+[ 38%] Building CXX object RangeAnalysis/CMakeFiles/RangeAnalysis.dir/src/vSSA.cpp.o
+[ 42%] Linking CXX static library libLinuxKernelCustomizations.a
+[ 42%] Built target LinuxKernelCustomizations
+[ 47%] Linking CXX static library libRangeAnalysis.a
+[ 47%] Built target RangeAnalysis
+[ 52%] Building CXX object SoundyAliasAnalysis/CMakeFiles/SoundyAliasAnalysis.dir/src/AliasFuncHandlerCallback.cpp.o
+[ 57%] Building CXX object SoundyAliasAnalysis/CMakeFiles/SoundyAliasAnalysis.dir/src/AliasAnalysisVisitor.cpp.o
+[ 61%] Building CXX object SoundyAliasAnalysis/CMakeFiles/SoundyAliasAnalysis.dir/src/GlobalVisitor.cpp.o
+[ 66%] Building CXX object SoundyAliasAnalysis/CMakeFiles/SoundyAliasAnalysis.dir/src/PointsToUtils.cpp.o
+[ 71%] Building C object SoundyAliasAnalysis/CMakeFiles/SoundyAliasAnalysis.dir/src/SCC/SCC.c.o
+cc1: warning: command-line option ‘-fno-rtti’ is valid for C++/D/ObjC++ but not for C
+[ 76%] Building C object SoundyAliasAnalysis/CMakeFiles/SoundyAliasAnalysis.dir/src/SCC/hopscotch.c.o
+cc1: warning: command-line option ‘-fno-rtti’ is valid for C++/D/ObjC++ but not for C
+[ 80%] Building C object SoundyAliasAnalysis/CMakeFiles/SoundyAliasAnalysis.dir/src/SCC/symtab.c.o
+cc1: warning: command-line option ‘-fno-rtti’ is valid for C++/D/ObjC++ but not for C
+[ 85%] Building CXX object SoundyAliasAnalysis/CMakeFiles/SoundyAliasAnalysis.dir/src/SoundyAliasAnalysis.cpp.o
+[ 90%] Building CXX object SoundyAliasAnalysis/CMakeFiles/SoundyAliasAnalysis.dir/src/TaintAnalysisVisitor.cpp.o
+[ 95%] Building CXX object SoundyAliasAnalysis/CMakeFiles/SoundyAliasAnalysis.dir/src/TaintUtils.cpp.o
+[100%] Linking CXX shared module libSoundyAliasAnalysis.so
+[100%] Built target SoundyAliasAnalysis

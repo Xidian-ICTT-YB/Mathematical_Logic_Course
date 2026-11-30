@@ -1,0 +1,53 @@
+COMMAND: /home/ok/kubo-repro/kubo/llvm/bins-9.0/bin/opt -load /home/ok/kubo-repro/kubo/pass/build/KSym/KSym.so -KSym -cgf /home/ok/kubo-repro/paper/custom/buggy-20261110T015658399552Z/cg.txt -outf /home/ok/kubo-repro/paper/custom/buggy-20261110T015658399552Z/result.txt -taintf /home/ok/kubo-repro/paper/custom/buggy-20261110T015658399552Z/taint.txt -usrinputf /home/ok/kubo-repro/paper/custom/buggy-20261110T015658399552Z/user.txt -entryf /home/ok/kubo-repro/paper/custom/buggy-20261110T015658399552Z/entry.txt -disable-output /home/ok/kubo-repro/paper/custom/buggy-20261110T015658399552Z/module.bc
+parsing callgraph...done in 2.360000e-04s
+parsing __user pointer...done
+parsing taint summary...done
+parsing ioctl/syscall functions...
+done
+parsing sysctl...
+done
+[info]dealing with func:average_bytes
+analyzing seeds:  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %bytes, i64 0) #3, !dbg !10, !nosanitize !2
+total seed num:1
+ true seed num:0
+ unsure seed num:1
+ false seed num:0
+for current function:average_bytes:
+inter trace order by dep idx:
+    idx:    0,1,
+    size of traces:1
+inter trace order by seed :
+seed:  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %bytes, i64 0) #3, !dbg !10, !nosanitize !2
+size:1
+[info] hop 0 takes 0.002246s for average_bytes
+[info]begin to check:average_bytes(0)--->__x64_sys_demo_average(1)
+taint satisfied by current callInst
+[info]  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %bytes, i64 0) #3, !dbg !10, !nosanitize !2
+doesn't need to be post-bug analyzed
+total seed num:1
+ true seed num:1
+ unsure seed num:0
+ false seed num:0
+confirmed UB:0,1,0
+  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %bytes, i64 0) #3, !dbg !10, !nosanitize !2
+
+for current function:__x64_sys_demo_average:
+inter trace order by dep idx:
+inter trace order by seed :
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info]dealing with func:__x64_sys_demo_average
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+for current function:__x64_sys_demo_average:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 1.2e-05s for __x64_sys_demo_average
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0

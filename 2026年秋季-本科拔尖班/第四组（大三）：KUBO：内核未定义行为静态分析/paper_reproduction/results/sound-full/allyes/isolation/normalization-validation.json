@@ -1,0 +1,66 @@
+{
+  "started_utc": "2026-11-11T14:22:29.824673+00:00",
+  "steps": {
+    "input-verify": {
+      "exit_code": 0,
+      "command": [
+        "/home/ok/kubo-repro/paper/sound-case/kubo/llvm/kubo-bins-9.0/build/bin/opt",
+        "-verify",
+        "-disable-output",
+        "/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/module.bc"
+      ]
+    },
+    "normalized-verify": {
+      "exit_code": 0,
+      "command": [
+        "/home/ok/kubo-repro/paper/sound-case/kubo/llvm/bins-9.0/bin/opt",
+        "-load",
+        "/home/ok/kubo-repro/paper/sound-case/sound-batched-build/KSym/KSym.so",
+        "-KSym",
+        "-cgf",
+        "/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/cg.txt",
+        "-outf",
+        "/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/normalization-fixed-result",
+        "-taintf",
+        "/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/taint.txt",
+        "-usrinputf",
+        "/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/user.txt",
+        "-entryf",
+        "/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/entry.txt",
+        "-disable-output",
+        "/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/module.bc",
+        "-kubo-verify-normalized-only"
+      ]
+    },
+    "affected-root": {
+      "exit_code": 0,
+      "command": [
+        "/home/ok/kubo-repro/paper/sound-case/kubo/llvm/bins-9.0/bin/opt",
+        "-load",
+        "/home/ok/kubo-repro/paper/sound-case/sound-batched-build/KSym/KSym.so",
+        "-KSym",
+        "-cgf",
+        "/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/cg.txt",
+        "-outf",
+        "/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/normalization-fixed-result",
+        "-taintf",
+        "/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/taint.txt",
+        "-usrinputf",
+        "/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/user.txt",
+        "-entryf",
+        "/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/entry.txt",
+        "-disable-output",
+        "/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/module.bc",
+        "-kubo-isolate-functions",
+        "-kubo-only-functions=/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/normalization-functions.txt"
+      ]
+    }
+  },
+  "input_sha256": "1f515bb4aa65bfd1669e07b64091b6f04df23d1f2dcd84dbd2ff365de6c3664d",
+  "fixed_analyzer_sha256": "97d743b13939bc37ac8b5b3517a22ab7c41af1b497654ab4dd306e57a00d5f79",
+  "affected_functions": [
+    "snd_ctl_elem_add"
+  ],
+  "status": "passed",
+  "completed_utc": "2026-11-11T14:22:56.758890+00:00"
+}

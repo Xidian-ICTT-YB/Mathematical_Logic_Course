@@ -1,0 +1,228 @@
+COMMAND: /home/ok/kubo-repro/venv/bin/python '/mnt/c/Users/Lenovo/Desktop/数理逻辑大作业/paper_reproduction/scripts/summarize_results.py'
+{
+  "scope": "Linux 5.2 floppy translation unit; division sanitizer only",
+  "variants": {
+    "old": {
+      "steps_passed": 8,
+      "functions_analyzed": 79,
+      "division_handler_sites": [
+        {
+          "function": "redo_fd_request",
+          "line": 2547
+        },
+        {
+          "function": "redo_fd_request",
+          "line": 2548
+        },
+        {
+          "function": "redo_fd_request",
+          "line": 2556
+        },
+        {
+          "function": "redo_fd_request",
+          "line": 2588
+        },
+        {
+          "function": "redo_fd_request",
+          "line": 2597
+        },
+        {
+          "function": "redo_fd_request",
+          "line": 2601
+        },
+        {
+          "function": "redo_fd_request",
+          "line": 2618
+        },
+        {
+          "function": "redo_fd_request",
+          "line": 2618
+        },
+        {
+          "function": "redo_fd_request",
+          "line": 2391
+        },
+        {
+          "function": "redo_fd_request",
+          "line": 2391
+        },
+        {
+          "function": "redo_fd_request",
+          "line": 2391
+        },
+        {
+          "function": "redo_fd_request",
+          "line": 2391
+        },
+        {
+          "function": "redo_fd_request",
+          "line": 2391
+        },
+        {
+          "function": "redo_fd_request",
+          "line": 2391
+        },
+        {
+          "function": "redo_fd_request",
+          "line": 2737
+        },
+        {
+          "function": "rw_interrupt",
+          "line": 2305
+        },
+        {
+          "function": "rw_interrupt",
+          "line": 2306
+        },
+        {
+          "function": "copy_buffer",
+          "line": 2391
+        },
+        {
+          "function": "copy_buffer",
+          "line": 2391
+        },
+        {
+          "function": "redo_format",
+          "line": 2131
+        },
+        {
+          "function": "redo_format",
+          "line": 2148
+        }
+      ],
+      "classified_ub_records_by_function": {
+        "rw_interrupt": {
+          "true": 0,
+          "unsure": 0,
+          "false": 2
+        },
+        "copy_buffer": {
+          "true": 0,
+          "unsure": 2,
+          "false": 0
+        },
+        "redo_format": {
+          "true": 0,
+          "unsure": 0,
+          "false": 2
+        }
+      },
+      "pex_indirect_call_sites": 34,
+      "pex_candidate_edges": 164,
+      "confirmed_ub_records": 0,
+      "kubo_seconds": 3.95
+    },
+    "fixed": {
+      "steps_passed": 8,
+      "functions_analyzed": 79,
+      "division_handler_sites": [
+        {
+          "function": "redo_fd_request",
+          "line": 2550
+        },
+        {
+          "function": "redo_fd_request",
+          "line": 2551
+        },
+        {
+          "function": "redo_fd_request",
+          "line": 2559
+        },
+        {
+          "function": "redo_fd_request",
+          "line": 2591
+        },
+        {
+          "function": "redo_fd_request",
+          "line": 2600
+        },
+        {
+          "function": "redo_fd_request",
+          "line": 2604
+        },
+        {
+          "function": "redo_fd_request",
+          "line": 2621
+        },
+        {
+          "function": "redo_fd_request",
+          "line": 2621
+        },
+        {
+          "function": "redo_fd_request",
+          "line": 2394
+        },
+        {
+          "function": "redo_fd_request",
+          "line": 2394
+        },
+        {
+          "function": "redo_fd_request",
+          "line": 2394
+        },
+        {
+          "function": "redo_fd_request",
+          "line": 2394
+        },
+        {
+          "function": "redo_fd_request",
+          "line": 2394
+        },
+        {
+          "function": "redo_fd_request",
+          "line": 2394
+        },
+        {
+          "function": "redo_fd_request",
+          "line": 2740
+        },
+        {
+          "function": "rw_interrupt",
+          "line": 2308
+        },
+        {
+          "function": "rw_interrupt",
+          "line": 2309
+        },
+        {
+          "function": "copy_buffer",
+          "line": 2394
+        },
+        {
+          "function": "copy_buffer",
+          "line": 2394
+        },
+        {
+          "function": "redo_format",
+          "line": 2151
+        }
+      ],
+      "classified_ub_records_by_function": {
+        "rw_interrupt": {
+          "true": 0,
+          "unsure": 0,
+          "false": 2
+        },
+        "copy_buffer": {
+          "true": 0,
+          "unsure": 2,
+          "false": 0
+        },
+        "redo_format": {
+          "true": 0,
+          "unsure": 0,
+          "false": 1
+        }
+      },
+      "pex_indirect_call_sites": 34,
+      "pex_candidate_edges": 164,
+      "confirmed_ub_records": 0,
+      "kubo_seconds": 3.86
+    }
+  },
+  "smt_checks_passed": 8,
+  "same_analyzer_and_runner": true,
+  "automatic_target_detection_reproduced": false,
+  "interpretation": "Both pipelines complete. KUBO labels redo_format seeds false in this setup; no confirmed UB. Independent SMT is separate evidence, not a KUBO witness."
+}

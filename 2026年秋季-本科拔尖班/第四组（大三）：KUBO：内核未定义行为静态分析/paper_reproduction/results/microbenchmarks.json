@@ -1,0 +1,274 @@
+{
+  "kind": "synthetic functional validation, not real kernel CVE detection",
+  "started_utc": "2026-11-10T03:14:03.213352+00:00",
+  "status": "complete",
+  "execution": "compile and static analysis only; fixtures never executed",
+  "analyzer_sha256": "9bbb0cf645d642ccee38ae59b2a91c6d46da48dd3d58edc11110afbdfc31c02e",
+  "cases": {
+    "direct-positive": {
+      "expected_confirmed": true,
+      "source_sha256": "fde565959b56eaabb128e346f3787448637dcc544fb9df7a01fde0f31a30aa4a",
+      "steps": {
+        "compile": {
+          "exit_code": 0,
+          "seconds": 0.174
+        },
+        "verify": {
+          "exit_code": 0,
+          "seconds": 0.021
+        },
+        "disassemble": {
+          "exit_code": 0,
+          "seconds": 0.008
+        },
+        "entry": {
+          "exit_code": 0,
+          "seconds": 0.008
+        },
+        "callgraph": {
+          "exit_code": 0,
+          "seconds": 0.021
+        },
+        "taint": {
+          "exit_code": 0,
+          "seconds": 0.022
+        },
+        "kubo": {
+          "exit_code": 0,
+          "seconds": 0.069
+        },
+        "source-map-0": {
+          "exit_code": 0,
+          "seconds": 0.009
+        }
+      },
+      "confirmed_records": 1,
+      "handler_sites": 1,
+      "caller_propagation_observed": false,
+      "false_records": 0,
+      "passed": true,
+      "reports": [
+        {
+          "function": "__x64_sys_kubo_direct",
+          "line": 4,
+          "source": "/mnt/c/Users/Lenovo/Desktop/\u6570\u7406\u903b\u8f91\u5927\u4f5c\u4e1a/paper_reproduction/sources/micro/direct-positive.c",
+          "artifact": "source-report-0.txt"
+        }
+      ],
+      "artifacts": {
+        "module.ll": "b700aca1b917c79e097bb49586a51ac0cda005f9a11d6d7512e6b022795be106",
+        "entry.txt": "5465e4ff7b0b51fd1cfb7f85b5c34f09ddfa949ebe6fd3a68dad25f6d5048449",
+        "cg.txt": "940244e9c3f57cfe37b56ccf38dff35e7d4c6b9dfada25d357a13f2c3944e6f5",
+        "taint.txt": "3a0f17548c6621adc893434b6cf91cecae76a05b9052880fa345774770392247",
+        "user.txt": "768971dc7f1a64bed0e4ea7cf342087a4e590af3b5041b018d711c349fea6030",
+        "result.txt": "d9407876d15f70805320c41bbdeb4b60604937565f6868b895dfe4a23e09b94f",
+        "source-report-0.txt": "a9a929358731c24b8015f041652b334d3b4fd198df3633365eab73e0c551e37c"
+      }
+    },
+    "guarded-negative": {
+      "expected_confirmed": false,
+      "source_sha256": "33b361d2647b4ee143c9d49ae61a30325e48d9dacb68eff1b3c871661922ae3f",
+      "steps": {
+        "compile": {
+          "exit_code": 0,
+          "seconds": 0.173
+        },
+        "verify": {
+          "exit_code": 0,
+          "seconds": 0.021
+        },
+        "disassemble": {
+          "exit_code": 0,
+          "seconds": 0.009
+        },
+        "entry": {
+          "exit_code": 0,
+          "seconds": 0.008
+        },
+        "callgraph": {
+          "exit_code": 0,
+          "seconds": 0.021
+        },
+        "taint": {
+          "exit_code": 0,
+          "seconds": 0.021
+        },
+        "kubo": {
+          "exit_code": 0,
+          "seconds": 0.023
+        }
+      },
+      "confirmed_records": 0,
+      "handler_sites": 0,
+      "caller_propagation_observed": false,
+      "false_records": 0,
+      "passed": true,
+      "reports": [],
+      "artifacts": {
+        "module.ll": "d56cace3fafce332a87be8bd14304ab0b174b9db8bc0b2734afb3f984d213b70",
+        "entry.txt": "4768b8c8977c8ceec2e2c665afe050bbc16955d41494aa5effb2be75a0aa1427",
+        "cg.txt": "199bcbc6fbfbe371a1cef64b68f1ecc3251a57c36cccf3cf3a9bd5b22b0ed25b",
+        "taint.txt": "3a0f17548c6621adc893434b6cf91cecae76a05b9052880fa345774770392247",
+        "user.txt": "768971dc7f1a64bed0e4ea7cf342087a4e590af3b5041b018d711c349fea6030",
+        "result.txt": "47ecccacbbf06634cfe0afc8047e763ba332ef49249e0b1ba601ea6b60f8b9bc"
+      }
+    },
+    "interprocedural-positive": {
+      "expected_confirmed": true,
+      "source_sha256": "ed8892ff1f1dc0bbf1c91b6f6483f01c190ba2aed84b69b6c557398eb426bdb5",
+      "steps": {
+        "compile": {
+          "exit_code": 0,
+          "seconds": 0.17
+        },
+        "verify": {
+          "exit_code": 0,
+          "seconds": 0.022
+        },
+        "disassemble": {
+          "exit_code": 0,
+          "seconds": 0.009
+        },
+        "entry": {
+          "exit_code": 0,
+          "seconds": 0.013
+        },
+        "callgraph": {
+          "exit_code": 0,
+          "seconds": 0.022
+        },
+        "taint": {
+          "exit_code": 0,
+          "seconds": 0.038
+        },
+        "kubo": {
+          "exit_code": 0,
+          "seconds": 0.121
+        },
+        "source-map-0": {
+          "exit_code": 0,
+          "seconds": 0.014
+        }
+      },
+      "confirmed_records": 1,
+      "handler_sites": 1,
+      "caller_propagation_observed": true,
+      "false_records": 0,
+      "passed": true,
+      "reports": [
+        {
+          "function": "kubo_divide_helper",
+          "line": 5,
+          "source": "/mnt/c/Users/Lenovo/Desktop/\u6570\u7406\u903b\u8f91\u5927\u4f5c\u4e1a/paper_reproduction/sources/micro/interprocedural-positive.c",
+          "artifact": "source-report-0.txt"
+        }
+      ],
+      "artifacts": {
+        "module.ll": "4b08df73d8739cb6c062c591956a44a37049a3ff408835c6b511296c92bd8462",
+        "entry.txt": "cee27eecae51059cf2b50a5c82883d4fa2a8b8b1dd174ea5207adc60f7c2dd06",
+        "cg.txt": "f7f5afc40bd87f4a69e94c12ebaf7bc4f4f461b0fe5d3490b5ce285e88c49629",
+        "taint.txt": "bf4efe5cdfd01efb092755d2584de4be0d0c5e5f1712adda3411276bafaff1ad",
+        "user.txt": "768971dc7f1a64bed0e4ea7cf342087a4e590af3b5041b018d711c349fea6030",
+        "result.txt": "21ea09b0b7e9899217b9a890fe1aeeac0c60f04820f15b92cb39822c4b8e4bc9",
+        "source-report-0.txt": "4b884579c7f715108b2a90bafab8317080fd97d96177d36613ffefcae53c09c7"
+      }
+    },
+    "constant-negative": {
+      "expected_confirmed": false,
+      "source_sha256": "06bd1959c90868d441cc9b8a5d6d332d1e8bca65bdd35c9259af26763c95f91d",
+      "steps": {
+        "compile": {
+          "exit_code": 0,
+          "seconds": 0.171
+        },
+        "verify": {
+          "exit_code": 0,
+          "seconds": 0.021
+        },
+        "disassemble": {
+          "exit_code": 0,
+          "seconds": 0.009
+        },
+        "entry": {
+          "exit_code": 0,
+          "seconds": 0.009
+        },
+        "callgraph": {
+          "exit_code": 0,
+          "seconds": 0.021
+        },
+        "taint": {
+          "exit_code": 0,
+          "seconds": 0.022
+        },
+        "kubo": {
+          "exit_code": 0,
+          "seconds": 0.022
+        }
+      },
+      "confirmed_records": 0,
+      "handler_sites": 0,
+      "caller_propagation_observed": false,
+      "false_records": 0,
+      "passed": true,
+      "reports": [],
+      "artifacts": {
+        "module.ll": "023eed754ec62e424b01ecb0d3a7a0bc9a93640cab9cbf2fb54186f754345963",
+        "entry.txt": "68d03934f01b0b24299f3bf7de9a5a8b12a370e19ae3cb8b4031029e5d84557b",
+        "cg.txt": "3d747675e3a120715c9d6b5ca58d04c8e1a08b7f5067cca2fee8d632aafd9d4e",
+        "taint.txt": "3a0f17548c6621adc893434b6cf91cecae76a05b9052880fa345774770392247",
+        "user.txt": "768971dc7f1a64bed0e4ea7cf342087a4e590af3b5041b018d711c349fea6030",
+        "result.txt": "49bcaec14f3f0a7136751363ee00f2aa841b679637403b1915575b594a5c11c0"
+      }
+    },
+    "interprocedural-negative": {
+      "expected_confirmed": false,
+      "source_sha256": "108da511b9efd786416bd07506a0139bf4e8d05b71c17c9393ead3139a1bfb2e",
+      "steps": {
+        "compile": {
+          "exit_code": 0,
+          "seconds": 0.171
+        },
+        "verify": {
+          "exit_code": 0,
+          "seconds": 0.022
+        },
+        "disassemble": {
+          "exit_code": 0,
+          "seconds": 0.014
+        },
+        "entry": {
+          "exit_code": 0,
+          "seconds": 0.009
+        },
+        "callgraph": {
+          "exit_code": 0,
+          "seconds": 0.021
+        },
+        "taint": {
+          "exit_code": 0,
+          "seconds": 0.022
+        },
+        "kubo": {
+          "exit_code": 0,
+          "seconds": 0.121
+        }
+      },
+      "confirmed_records": 0,
+      "handler_sites": 1,
+      "caller_propagation_observed": true,
+      "false_records": 1,
+      "passed": true,
+      "reports": [],
+      "artifacts": {
+        "module.ll": "44055a54cf80739f90a01c4515a3de3144fdcb0d0f9d72c9cb76a57f4e66fbf0",
+        "entry.txt": "f9fca17625a0ed43b09a89011ce0d973accd982cc4db61266b5dc9dc6481963d",
+        "cg.txt": "7966e98fce4cf5d5090df10b3b47b3b4f5c3b5ffea090166c8832078a9957130",
+        "taint.txt": "6258a51e462e08abd8f6641adcf335e6179b823ee5b51467c3db826b0f6947d2",
+        "user.txt": "768971dc7f1a64bed0e4ea7cf342087a4e590af3b5041b018d711c349fea6030",
+        "result.txt": "814c65e928d281c162642a170308786e6c299db8f63d4a81ee6b355736bafcb8"
+      }
+    }
+  },
+  "passed": true
+}

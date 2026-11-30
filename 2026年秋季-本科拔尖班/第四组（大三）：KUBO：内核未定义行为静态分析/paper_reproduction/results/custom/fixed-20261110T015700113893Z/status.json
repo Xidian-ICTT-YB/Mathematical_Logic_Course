@@ -1,0 +1,56 @@
+{
+  "status": "complete",
+  "source": "/mnt/c/Users/Lenovo/Desktop/\u6570\u7406\u903b\u8f91\u5927\u4f5c\u4e1a/paper_reproduction/sources/demo/fixed.c",
+  "source_sha256": "3e8be7c414ff1410aa2a6e2a644b0e12b6ef5794ec46924448fe3a58093bd0fa",
+  "work": "/home/ok/kubo-repro/paper/custom/fixed-20261110T015700113893Z",
+  "output": "/mnt/c/Users/Lenovo/Desktop/\u6570\u7406\u903b\u8f91\u5927\u4f5c\u4e1a/paper_reproduction/results/custom/fixed-20261110T015700113893Z",
+  "scope": "one C translation unit; integer division sanitizer; static only",
+  "explicit_user_argument_assumptions": [],
+  "steps": {
+    "compile": {
+      "exit_code": 0,
+      "seconds": 0.223
+    },
+    "verify": {
+      "exit_code": 0,
+      "seconds": 0.024
+    },
+    "disassemble": {
+      "exit_code": 0,
+      "seconds": 0.016
+    },
+    "entry": {
+      "exit_code": 0,
+      "seconds": 0.017
+    },
+    "callgraph": {
+      "exit_code": 0,
+      "seconds": 0.072
+    },
+    "taint": {
+      "exit_code": 0,
+      "seconds": 0.039
+    },
+    "kubo": {
+      "exit_code": 0,
+      "seconds": 0.124
+    }
+  },
+  "analyzer_sha256": "97e2faba35e646b9aab805109d6aed7e0dad12be8530a646132853f65e78ec79",
+  "recognized_entry_text": "is syscall:__x64_sys_demo_average",
+  "confirmed_records": 0,
+  "reports": [],
+  "false_records": 1,
+  "unsure_records": 1,
+  "handler_sites": 1,
+  "caller_propagation_observed": true,
+  "artifacts": {
+    "module.bc": "72736c2d4c02d3e350228451773c24786557d6dca6469d2a13b0c26772182b71",
+    "module.ll": "b1b8a17e863b7f67678e58de4625e8d042b7d41dc1411e7b7fbf8481908b6a45",
+    "entry.txt": "0c41bb8731eb63b2a62ddce79236b65ba5cd2e826049e8730ddbd779de5b0db4",
+    "cg.txt": "b507d37c4d2d3768e6781b24e5bf38d1308bb92f187e44de93555a4b41eed0f1",
+    "taint.txt": "279ee25f58dc0caed711775569e9432428b167e8922eac046b1e3b896b2b2c10",
+    "user.txt": "1cc23752ea752b7f9b75290ae4900c716a28675d0cd662b9e32115c6b2f274bd",
+    "result.txt": "b647a8eabf352714410c92d1e3fc826700b8f3287fe07b554cebcb94584088e2"
+  }
+}

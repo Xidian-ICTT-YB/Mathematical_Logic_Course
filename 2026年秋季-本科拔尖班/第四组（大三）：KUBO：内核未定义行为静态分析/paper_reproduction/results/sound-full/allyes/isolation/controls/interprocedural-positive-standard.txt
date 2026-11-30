@@ -1,0 +1,42 @@
+[info]dealing with func:kubo_divide_helper
+kubo_divide_helper:0 out of 1 aborted
+total seed num:1
+ true seed num:0
+ unsure seed num:1
+ false seed num:0
+unsure UB:  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %numerator, i64 0) #3, !dbg !10, !nosanitize !2
+[info] hop 0 takes 0.001278s for kubo_divide_helper
+[info]begin to check:kubo_divide_helper(0)--->__x64_sys_kubo_inter(1)
+taint satisfied by current callInst
+Traces to callInst:1|callee traces:1
+number of traces for each callInst * callee traces:
+1|1 
+total seed num:1
+ true seed num:1
+ unsure seed num:0
+ false seed num:0
+confirmed UB:0,1,0
+  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %numerator, i64 0) #3, !dbg !10, !nosanitize !2
+[info] hop 1 takes 0.016873s for kubo_divide_helper, 1 callers processed for this hop, 0 timed out so far(across different hops) 
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info] hop 2 takes 1.8e-05s for kubo_divide_helper, 1 callers processed for this hop, 0 timed out so far(across different hops) 
+all caller finished, analysis end
+[info] func kubo_divide_helper is finished, 0 timed out, 1 callers in total
+[info]dealing with func:__x64_sys_kubo_inter
+__x64_sys_kubo_inter:0 out of 0 aborted
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info] hop 0 takes 6e-06s for __x64_sys_kubo_inter
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info] hop 1 takes 2.1e-05s for __x64_sys_kubo_inter, 1 callers processed for this hop, 0 timed out so far(across different hops) 
+all caller finished, analysis end
+[info] func __x64_sys_kubo_inter is finished, 0 timed out, 0 callers in total
+totalFunCount:2

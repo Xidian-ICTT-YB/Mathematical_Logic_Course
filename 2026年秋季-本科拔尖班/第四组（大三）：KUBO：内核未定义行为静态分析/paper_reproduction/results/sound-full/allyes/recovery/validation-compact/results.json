@@ -1,0 +1,168 @@
+{
+  "status": "passed",
+  "comparisons": [
+    {
+      "case": "direct-positive",
+      "passed": true,
+      "outputs": {
+        "original": {
+          "exit_code": 0,
+          "summaries": {
+            "0": [
+              "end of summary"
+            ]
+          }
+        },
+        "indexed": {
+          "exit_code": 0,
+          "summaries": {
+            "0": [
+              "end of summary"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case": "guarded-negative",
+      "passed": true,
+      "outputs": {
+        "original": {
+          "exit_code": 0,
+          "summaries": {
+            "0": [
+              "end of summary"
+            ]
+          }
+        },
+        "indexed": {
+          "exit_code": 0,
+          "summaries": {
+            "0": [
+              "end of summary"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case": "interprocedural-positive",
+      "passed": true,
+      "outputs": {
+        "original": {
+          "exit_code": 0,
+          "summaries": {
+            "0": [
+              "end of summary"
+            ],
+            "2": [
+              "0:i64 %numerator",
+              "1:i64 %denominator",
+              "CallInst:(0,0)",
+              "callee idx:0",
+              "callee idx:1",
+              "end of summary",
+              "sources:",
+              "sources:"
+            ]
+          }
+        },
+        "indexed": {
+          "exit_code": 0,
+          "summaries": {
+            "0": [
+              "end of summary"
+            ],
+            "2": [
+              "0:i64 %numerator",
+              "1:i64 %denominator",
+              "CallInst:(0,0)",
+              "callee idx:0",
+              "callee idx:1",
+              "end of summary",
+              "sources:",
+              "sources:"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case": "constant-negative",
+      "passed": true,
+      "outputs": {
+        "original": {
+          "exit_code": 0,
+          "summaries": {
+            "0": [
+              "end of summary"
+            ]
+          }
+        },
+        "indexed": {
+          "exit_code": 0,
+          "summaries": {
+            "0": [
+              "end of summary"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case": "interprocedural-negative",
+      "passed": true,
+      "outputs": {
+        "original": {
+          "exit_code": 0,
+          "summaries": {
+            "0": [
+              "end of summary"
+            ],
+            "2": [
+              "0:i64 %numerator",
+              "1:i64 %denominator",
+              "CallInst:(1,0)",
+              "callee idx:0",
+              "callee idx:1",
+              "end of summary",
+              "sources:",
+              "sources:"
+            ]
+          }
+        },
+        "indexed": {
+          "exit_code": 0,
+          "summaries": {
+            "0": [
+              "end of summary"
+            ],
+            "2": [
+              "0:i64 %numerator",
+              "1:i64 %denominator",
+              "CallInst:(1,0)",
+              "callee idx:0",
+              "callee idx:1",
+              "end of summary",
+              "sources:",
+              "sources:"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case": "large-root-first-seed",
+      "passed": true,
+      "original_report_lines": [
+        "unsure UB:  tail call void @__ubsan_handle_add_overflow(i8* %1987, i64 %1986, i64 1) #10, !dbg !4758, !nosanitize !2",
+        "unsure UB:  tail call void @__ubsan_handle_add_overflow(i8* %1987, i64 %1986, i64 1) #10, !dbg !4758, !nosanitize !2"
+      ],
+      "indexed_report_lines": [
+        "unsure UB:  tail call void @__ubsan_handle_add_overflow(i8* %1987, i64 %1986, i64 1) #10, !dbg !4758, !nosanitize !2",
+        "unsure UB:  tail call void @__ubsan_handle_add_overflow(i8* %1987, i64 %1986, i64 1) #10, !dbg !4758, !nosanitize !2"
+      ]
+    }
+  ],
+  "scope": "Taint equality queries checked against original linear scan; graph lookup controls use original-scan comparison. No UB predicate or analysis bound changed."
+}

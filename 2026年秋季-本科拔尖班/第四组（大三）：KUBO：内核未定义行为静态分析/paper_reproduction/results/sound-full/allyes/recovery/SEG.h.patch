@@ -1,0 +1,45 @@
+--- sound-batched-pass/KSym/SEG.h
++++ sound-recovery-pass/KSym/SEG.h
+@@ -837,6 +837,7 @@
+           each_node->second = nullptr;
+       }
+       nodes.clear();
++        ++probeRevision;
+       nodes_back.clear();
+ 
+       trace_back.clear();
+@@ -858,6 +859,7 @@
+         assert(nodes.find(key) == nodes.end());
+         node->setId(count++);
+         nodes.insert(make_pair(key, node));
++        ++probeRevision;
+     }
+     void copy(map<int,SENode*>&newTrace,SEGraph* copy_to);
+     void deleteNode(SENode* todel){
+@@ -870,6 +872,7 @@
+             (*ui)->delDep(todel);
+         }
+         nodes.erase(make_pair(todel->getSeq(), todel->getVal()));
++        ++probeRevision;
+         //delete it from conds
+         if(conds.find(todel) != conds.end()){
+             conds.erase(todel);
+@@ -1001,6 +1004,8 @@
+ 
+ 
+     // trace
++    size_t traceIndexSize = (size_t)-1;
++    map<Value *, vector<int>> tracePositions;
+     iseq trace;
+     iseq trace_back;
+     // basics
+@@ -1009,6 +1014,9 @@
+     int highest_seq = -1;
+ 
+     // graph
++    size_t probeRevision = 0;
++    size_t probeCacheRevision = (size_t)-1;
++    map<Value *, map<int, SENode *>> probeIndex;
+     map<pair<int, Value *>, SENode *> nodes;
+     map<pair<int, Value *>, SENode *> nodes_back;
+ 
