@@ -1,0 +1,21 @@
+{
+  "cpachecker_version": "1.6.1-svn 23022 (from VSTTE 2016 supplements-vstte.tar.bz2)",
+  "smt_solver": "MathSAT5 5.3.12 (BV + Float + UF)",
+  "counterexample_checker": "CBMC 5.3",
+  "java_runtime": "Eclipse Temurin OpenJDK 1.8.0_514 (64-bit Linux)",
+  "resource_limits": {
+    "cpus": 2,
+    "memory_gb": 4.5,
+    "java_heap_mb": 3000,
+    "cpu_timelimit_s": 180,
+    "ablation_cpu_timelimit_s": 120
+  },
+  "configurations": {
+    "BMC": "-64 -bmc -setprop solver.solver=MATHSAT5 -setprop cpa.predicate.encodeBitvectorAs=BITVECTOR -setprop cpa.predicate.encodeFloatAs=FLOAT -setprop analysis.checkCounterexamples=true -setprop counterexample.checker=CBMC -setprop cpa.bounds.maxLoopIterationsUpperBound=0 -setprop cpa.bounds.maxLoopIterations=1 -setprop cpa.bounds.maxLoopIterationAdjusterFactory=INCREMENT",
+    "k-Induction": "-64 -sv-comp16--k-induction",
+    "PredAbs": "-64 -predicateAnalysis-PredAbsRefiner-ABEl-bitprecise -setprop cpa.predicate.encodeFloatAs=FLOAT -setprop analysis.checkCounterexamples=true -setprop counterexample.checker=CBMC",
+    "IMPACT": "-64 -predicateAnalysis-ImpactRefiner-ABEl-bitprecise -setprop cpa.predicate.encodeFloatAs=FLOAT -setprop analysis.checkCounterexamples=true -setprop counterexample.checker=CBMC -setprop cpa.forcedCovering=cpa.predicate.PredicateForcedCovering",
+    "k-Induction-noAI (ablation)": "-64 -config config/induction-noAI/sv-comp16--k-induction-noAI.properties",
+    "IMPACT-noFC (ablation)": "-64 -predicateAnalysis-ImpactRefiner-ABEl-bitprecise -setprop cpa.predicate.encodeFloatAs=FLOAT -setprop analysis.checkCounterexamples=true -setprop counterexample.checker=CBMC"
+  }
+}
