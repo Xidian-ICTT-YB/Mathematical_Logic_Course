@@ -1,0 +1,13 @@
+fail in Inv entail
+exists __t,
+  !(t == 0) && !(x == 0) &&
+  data_at(field_addr(__t, tail), t) * lseg(x, __t) *
+  listrep(y) * data_at(field_addr(t, tail), u) *
+  listrep(u)
+
+try entail
+
+!(x == 0) &&
+data_at(field_addr(t, tail), u) * lseg(x, t) * listrep(y) *
+listrep(u)
+-------------------------

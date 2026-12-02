@@ -1,0 +1,37 @@
+Success entail
+exists __44,
+  w == 0 && v == p && t == __44 && dlistrep(p, 0)
+
+try entail
+
+exists __34 __36,
+  p == __34 && t == __36 &&
+  dlistrep(w, v) * dlistrep(v, w)
+
+Res
+
+exists __42 __44,
+  w == 0 && p == __42 && v == __42 && t == __44 && emp
+-------------------------
+
+==========================
+Fail to entail
+exists __48 __50 __52,
+  w == __48 && t == __50 && v == __52 && dlistrep(p, 0)
+
+try entail
+
+exists __34 __36,
+  p == __34 && t == __36 &&
+  dlistrep(w, v) * dlistrep(v, w)
+
+Res
+
+exists __48 __50 __52,
+  w == __48 && t == __50 && v == __52 && dlistrep(p, 0)
+-------------------------
+
+==========================
+
+End solver
+execution finished 

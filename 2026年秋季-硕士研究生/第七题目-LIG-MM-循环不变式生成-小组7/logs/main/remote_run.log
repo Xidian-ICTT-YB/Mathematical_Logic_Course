@@ -1,0 +1,311 @@
+=== Phase C 远端求解器 2026-11-12 23:14:50 ===
+=== [0] 远端目录 ===
+Warning: Permanently added '10.195.32.64' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+DIRS_OK
+=== [1] scp 上传官方二进制 + 配置 + 官方示例 ===
+Warning: Permanently added '10.195.32.64' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+SCP_SOLVER_RC=0
+Warning: Permanently added '10.195.32.64' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+SCP_SYMBOLIC_RC=0
+Warning: Permanently added '10.195.32.64' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+SCP_ITER_INPUT_RC=0
+Warning: Permanently added '10.195.32.64' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+SCP_CASE_RC=0
+Warning: Permanently added '10.195.32.64' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+SCP_SCRIPTS_RC=0
+=== [2] 远端文件清单 ===
+Warning: Permanently added '10.195.32.64' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+/home/zzf/cjw/LIG-MM:
+total 40
+drwxrwxr-x  7 zzf zzf 4096 Nov 12 23:14 .
+drwxrwxr-x 16 zzf zzf 4096 Nov 12 23:10 ..
+drwxrwxr-x  3 zzf zzf 4096 Nov 12 23:10 cases
+-rw-r--r--  1 zzf zzf  302 Nov 12 23:14 compcert.nom32.ini
+drwxrwxr-x  3 zzf zzf 4096 Nov 12 23:11 envs
+drwxrwxr-x  2 zzf zzf 4096 Nov 12 23:11 logs
+-rwxr-xr-x  1 zzf zzf 4062 Nov 12 23:14 run_remote.sh
+-rwxr-xr-x  1 zzf zzf 3115 Nov 12 23:10 setup_conda_env.sh
+drwxrwxr-x  2 zzf zzf 4096 Nov 12 23:14 solver
+drwxrwxr-x  2 zzf zzf 4096 Nov 12 23:14 symbolic
+
+/home/zzf/cjw/LIG-MM/cases/iterator:
+total 16
+drwxrwxr-x 2 zzf zzf 4096 Nov 12 23:14 .
+drwxrwxr-x 3 zzf zzf 4096 Nov 12 23:10 ..
+-rw-r--r-- 1 zzf zzf  139 Nov 12 23:14 assertions.txt
+-rw-r--r-- 1 zzf zzf  779 Nov 12 23:14 sol_input.txt
+
+/home/zzf/cjw/LIG-MM/solver:
+total 17596
+drwxrwxr-x 2 zzf zzf    4096 Nov 12 23:14 .
+drwxrwxr-x 7 zzf zzf    4096 Nov 12 23:14 ..
+-rw-r--r-- 1 zzf zzf     333 Nov 12 23:14 compcert.ini
+-rw-r--r-- 1 zzf zzf 8995000 Nov 12 23:14 full_solver
+-rw-r--r-- 1 zzf zzf 8995000 Nov 12 23:14 key_solver
+-rw-r--r-- 1 zzf zzf     885 Nov 12 23:14 sol_input.txt
+-rw-r--r-- 1 zzf zzf     938 Nov 12 23:14 sol_input_iterator.txt
+
+/home/zzf/cjw/LIG-MM/symbolic:
+total 8824
+drwxrwxr-x 2 zzf zzf    4096 Nov 12 23:14 .
+drwxrwxr-x 7 zzf zzf    4096 Nov 12 23:14 ..
+-rw-r--r-- 1 zzf zzf 9006480 Nov 12 23:14 asymexe
+-rw-r--r-- 1 zzf zzf     333 Nov 12 23:14 compcert.ini
+-rw-r--r-- 1 zzf zzf    6392 Nov 12 23:14 partialstmt.py
+-rw-r--r-- 1 zzf zzf     573 Nov 12 23:14 split.py
+-rw-r--r-- 1 zzf zzf     698 Nov 12 23:14 sym_input.txt
+=== [3] 远端环境探测 ===
+Warning: Permanently added '10.195.32.64' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+Linux zzf-PC 5.4.0-84-generic #94~18.04.1-Ubuntu SMP Thu Aug 26 23:17:46 UTC 2021 x86_64 x86_64 x86_64 GNU/Linux
+gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0
+M32_FAIL
+ls: cannot access '/usr/local/lib/compcert': No such file or directory
+/dev/sdb8       2.3T  2.2T  8.7G 100% /home
+=== [4] 在独立 conda 环境里跑一次官方 split.py（证明环境可用）===
+Warning: Permanently added '10.195.32.64' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+REMOTE_SPLIT_RC=0
+--- stdout ---
+struct LOS_DL_LIST {
+    struct LOS_DL_LIST *pstPrev;
+    struct LOS_DL_LIST *pstNext;
+};
+
+$
+
+/*@ Let dlistrep(l, p) = l == 0 && emp ||
+      exists t, data_at(field_addr(l, pstNext), t) *
+                data_at(field_addr(l, pstPrev), p) *
+                dlistrep(t, l)
+ */
+
+$
+
+/*@ Let dlseg(x, xp, yp, y) = x == y && xp == yp && emp ||
+      exists z, data_at(field_addr(x, pstNext), z) *
+                data_at(field_addr(x, pstPrev), xp) *
+                dlseg(z, x, yp, y)
+ */
+
+$
+
+struct LOS_DL_LIST * Invgen(struct LOS_DL_LIST *,struct LOS_DL_LIST *);
+
+$
+
+struct LOS_DL_LIST * l;
+
+$
+
+struct LOS_DL_LIST * p;
+
+$
+
+struct LOS_DL_LIST * __return;
+
+$
+
+/*@ With pstPrev
+ Require emp 
+ Ensure emp 
+ */
+
+$
+
+{
+
+$
+
+/*@ exists p_prev, dlseg(l, pstPrev, p_prev, p) * dlistrep(p, p_prev) */
+
+$
+
+/*@ l == p && dlistrep(p, pstPrev) */
+
+$
+
+/*@ dlistrep(l, pstPrev) */
+
+$
+
+}
+
+$
+
+--- stderr ---
+=== [5] 真实执行 run_remote.sh（官方 full_solver / asymexe）===
+Warning: Permanently added '10.195.32.64' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+=== 运行环境 2026-11-12 23:14:59 ===
+Linux zzf-PC 5.4.0-84-generic #94~18.04.1-Ubuntu SMP Thu Aug 26 23:17:46 UTC 2021 x86_64 x86_64 x86_64 GNU/Linux
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           Advanced Micro Devices X86-64
+  Version:                           0x1
+  Entry point address:               0x1cadf0
+  Start of program headers:          64 (bytes into file)
+--- ldd full_solver ---
+./solver/full_solver: /lib/x86_64-linux-gnu/libm.so.6: version `GLIBC_2.29' not found (required by ./solver/full_solver)
+./solver/full_solver: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.28' not found (required by ./solver/full_solver)
+	linux-vdso.so.1 (0x00007ffd27531000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fe6609bc000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007fe6607b8000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007fe660599000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fe6601a8000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007fe6612ff000)
+--- ldd asymexe ---
+./symbolic/asymexe: /lib/x86_64-linux-gnu/libm.so.6: version `GLIBC_2.29' not found (required by ./symbolic/asymexe)
+./symbolic/asymexe: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.28' not found (required by ./symbolic/asymexe)
+	linux-vdso.so.1 (0x00007fff60bf8000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f1aa2f77000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007f1aa2d73000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f1aa2b54000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f1aa2763000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f1aa38bd000)
+--- gcc -m32 预处理探测 ---
+M32_FAIL
+--- compcert stdlib ---
+ls: cannot access '/usr/local/lib/compcert': No such file or directory
+--- 独立 conda 环境 ---
+/home/zzf/cjw/LIG-MM/envs/ligmm/lib/python3.9/site-packages/z3/z3core.py:5: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+env python 3.9.23
+env z3 4.12.2
+
+=== [1] 官方自带示例 solver/sol_input.txt → full_solver（已知良好对照）===
+FULL_SOLVER_OFFICIAL_RC=1
+--- stdout ---
+--- stderr ---
+./full_solver: /lib/x86_64-linux-gnu/libm.so.6: version `GLIBC_2.29' not found (required by ./full_solver)
+./full_solver: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.28' not found (required by ./full_solver)
+
+=== [2] 我们主案例（固定候选 + 官方 split.py 分段结果）→ full_solver ===
+FULL_SOLVER_ITERATOR_RC=1
+--- stdout ---
+--- stderr ---
+./full_solver: /lib/x86_64-linux-gnu/libm.so.6: version `GLIBC_2.29' not found (required by ./full_solver)
+./full_solver: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.28' not found (required by ./full_solver)
+
+=== [3] 官方符号执行示例 symbolic/sym_input.txt → asymexe ===
+ASYMEXE_OFFICIAL_RC=1
+--- stdout ---
+--- stderr ---
+./asymexe: /lib/x86_64-linux-gnu/libm.so.6: version `GLIBC_2.29' not found (required by ./asymexe)
+./asymexe: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.28' not found (required by ./asymexe)
+
+=== [4] 失败时的可选降级：去掉 -m32 的 compcert.ini【标注改动 · 非官方行为】===
+[标注改动] 官方 compcert.ini 含 -m32 且服务器缺 32 位头文件；仅去掉 -m32 重跑一次，非官方原始配置
+--- 使用的 compcert.ini（改动版）---
+stdlib_path=/usr/local/lib/compcert
+prepro=gcc
+linker=gcc
+asm=gcc
+prepro_options=-std=c99 -U__GNUC__ -E
+asm_options=-c
+linker_options=-no-pie
+arch=x86
+model=32sse2
+abi=standard
+endianness=little
+system=linux
+has_runtime_lib=false
+has_standard_headers=true
+asm_supports_cfi=true
+response_file_style=gnu
+FULL_SOLVER_ITERATOR_NOM32_RC=1
+--- stdout ---
+--- stderr ---
+./full_solver: /lib/x86_64-linux-gnu/libm.so.6: version `GLIBC_2.29' not found (required by ./full_solver)
+./full_solver: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.28' not found (required by ./full_solver)
+FULL_SOLVER_OFFICIAL_NOM32_RC=1
+--- stdout ---
+--- stderr ---
+./full_solver: /lib/x86_64-linux-gnu/libm.so.6: version `GLIBC_2.29' not found (required by ./full_solver)
+./full_solver: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.28' not found (required by ./full_solver)
+[标注改动] 已恢复官方 compcert.ini
+
+=== 远端日志清单 ===
+total 116
+drwxrwxr-x 2 zzf zzf  4096 Nov 12 23:14 .
+drwxrwxr-x 7 zzf zzf  4096 Nov 12 23:14 ..
+-rw-rw-r-- 1 zzf zzf   198 Nov 12 23:14 asymexe_official.stderr.txt
+-rw-rw-r-- 1 zzf zzf     0 Nov 12 23:14 asymexe_official.stdout.txt
+-rw-rw-r-- 1 zzf zzf 29358 Nov 12 23:11 conda_base.after.txt
+-rw-rw-r-- 1 zzf zzf 29358 Nov 12 23:10 conda_base.before.txt
+-rw-rw-r-- 1 zzf zzf  7648 Nov 12 23:11 conda_create.log
+-rw-rw-r-- 1 zzf zzf  2514 Nov 12 23:11 conda_env_list.after.txt
+-rw-rw-r-- 1 zzf zzf  2457 Nov 12 23:10 conda_env_list.before.txt
+-rw-rw-r-- 1 zzf zzf   214 Nov 12 23:14 full_solver_iterator.stderr.txt
+-rw-rw-r-- 1 zzf zzf     0 Nov 12 23:14 full_solver_iterator.stdout.txt
+-rw-rw-r-- 1 zzf zzf   214 Nov 12 23:14 full_solver_iterator_nom32.stderr.txt
+-rw-rw-r-- 1 zzf zzf     0 Nov 12 23:14 full_solver_iterator_nom32.stdout.txt
+-rw-rw-r-- 1 zzf zzf   214 Nov 12 23:14 full_solver_official.stderr.txt
+-rw-rw-r-- 1 zzf zzf     0 Nov 12 23:14 full_solver_official.stdout.txt
+-rw-rw-r-- 1 zzf zzf   214 Nov 12 23:14 full_solver_official_nom32.stderr.txt
+-rw-rw-r-- 1 zzf zzf     0 Nov 12 23:14 full_solver_official_nom32.stdout.txt
+-rw-rw-r-- 1 zzf zzf   523 Nov 12 23:11 pip_z3.log
+-rw-rw-r-- 1 zzf zzf     0 Nov 12 23:14 remote_split_in_env.stderr.txt
+-rw-rw-r-- 1 zzf zzf   872 Nov 12 23:14 remote_split_in_env.stdout.txt
+RUN_REMOTE_RC=0
+=== [6] 回传远端全部日志到本机 ===
+Warning: Permanently added '10.195.32.64' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+SCP_BACK_RC=0
+=== [7] 本机回传日志清单 ===
+total 98
+drwxr-xr-x 1 0gaowei 197609     0 Nov 12 23:15 .
+drwxr-xr-x 1 0gaowei 197609     0 Nov 12 23:14 ..
+-rw-r--r-- 1 0gaowei 197609   198 Nov 12 23:15 asymexe_official.stderr.txt
+-rw-r--r-- 1 0gaowei 197609     0 Nov 12 23:15 asymexe_official.stdout.txt
+-rw-r--r-- 1 0gaowei 197609 29358 Nov 12 23:15 conda_base.after.txt
+-rw-r--r-- 1 0gaowei 197609 29358 Nov 12 23:15 conda_base.before.txt
+-rw-r--r-- 1 0gaowei 197609  7648 Nov 12 23:15 conda_create.log
+-rw-r--r-- 1 0gaowei 197609  2514 Nov 12 23:15 conda_env_list.after.txt
+-rw-r--r-- 1 0gaowei 197609  2457 Nov 12 23:15 conda_env_list.before.txt
+-rw-r--r-- 1 0gaowei 197609   214 Nov 12 23:15 full_solver_iterator.stderr.txt
+-rw-r--r-- 1 0gaowei 197609     0 Nov 12 23:15 full_solver_iterator.stdout.txt
+-rw-r--r-- 1 0gaowei 197609   214 Nov 12 23:15 full_solver_iterator_nom32.stderr.txt
+-rw-r--r-- 1 0gaowei 197609     0 Nov 12 23:15 full_solver_iterator_nom32.stdout.txt
+-rw-r--r-- 1 0gaowei 197609   214 Nov 12 23:15 full_solver_official.stderr.txt
+-rw-r--r-- 1 0gaowei 197609     0 Nov 12 23:15 full_solver_official.stdout.txt
+-rw-r--r-- 1 0gaowei 197609   214 Nov 12 23:15 full_solver_official_nom32.stderr.txt
+-rw-r--r-- 1 0gaowei 197609     0 Nov 12 23:15 full_solver_official_nom32.stdout.txt
+-rw-r--r-- 1 0gaowei 197609   523 Nov 12 23:15 pip_z3.log
+-rw-r--r-- 1 0gaowei 197609     0 Nov 12 23:15 remote_split_in_env.stderr.txt
+-rw-r--r-- 1 0gaowei 197609   872 Nov 12 23:15 remote_split_in_env.stdout.txt

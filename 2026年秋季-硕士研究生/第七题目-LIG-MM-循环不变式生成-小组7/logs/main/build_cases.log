@@ -1,0 +1,20 @@
+Solver input file generate successfully!
+[OK] iterator: sol_input.txt + sol_input_iterator.txt (872 bytes)
+[固定候选演示] cases/append/assertions.txt 三行来自 app.c 注释 / I0.txt / Require
+Solver input file generate successfully!
+[OK] append: sol_input.txt + sol_input_append.txt (1060 bytes)
+[固定候选演示] cases/reverse/assertions.txt 三行来自 rev.c 注释 / I0.txt / Require
+Solver input file generate successfully!
+[OK] reverse: sol_input.txt + sol_input_reverse.txt (921 bytes)
+
+[真实关系探针] 候选数 = 3（来自 cases/iterator/assertions.txt）
+  A0: /*@ exists p_prev, dlseg(l, pstPrev, p_prev, p) * dlistrep(p, p_prev) */
+  A1: /*@ l == p && dlistrep(p, pstPrev) */
+  A2: /*@ dlistrep(l, pstPrev) */
+Solver input file generate successfully!
+[OK] rel_0: sol_input.txt + sol_input_rel_0.txt (949 bytes)
+Solver input file generate successfully!
+[OK] rel_1: sol_input.txt + sol_input_rel_1.txt (914 bytes)
+Solver input file generate successfully!
+[OK] rel_2: sol_input.txt + sol_input_rel_2.txt (904 bytes)
+[说明] 关系来自 full_solver 的 Success entail / Fail to entail，非人工指定

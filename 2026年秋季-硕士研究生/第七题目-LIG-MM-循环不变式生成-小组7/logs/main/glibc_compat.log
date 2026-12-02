@@ -1,0 +1,83 @@
+=== glibc 兼容尝试（标注改动 · 非官方行为）2026-11-12 23:21:39 ===
+Warning: Permanently added '10.195.32.64' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+SCP_RC=0
+Warning: Permanently added '10.195.32.64' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+=== 下载 https://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/main/g/glibc/libc6_2.31-0ubuntu9.18_amd64.deb ===
+DEB_SIZE=2720364 bytes
+=== 解包（不安装到系统）===
+DPKG_DEB_RC=0
+=== 解包出的运行库 ===
+lrwxrwxrwx 1 zzf zzf 10 May 26  2025 /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 -> ld-2.31.so
+lrwxrwxrwx 1 zzf zzf 12 May 26  2025 /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libc.so.6 -> libc-2.31.so
+lrwxrwxrwx 1 zzf zzf 13 May 26  2025 /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libdl.so.2 -> libdl-2.31.so
+lrwxrwxrwx 1 zzf zzf 12 May 26  2025 /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libm.so.6 -> libm-2.31.so
+lrwxrwxrwx 1 zzf zzf 18 May 26  2025 /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libpthread.so.0 -> libpthread-2.31.so
+
+=== [标注改动] 仅对副本做 patchelf；官方原二进制不动 ===
+[full_solver.glibc231] interpreter: /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+[full_solver.glibc231] rpath:       /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu
+[full_solver.glibc231] ldd:
+	linux-vdso.so.1 (0x00007ffe5f3fd000)
+	libm.so.6 => /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libm.so.6 (0x00007f990cccd000)
+	libdl.so.2 => /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libdl.so.2 (0x00007f990ccc7000)
+	libpthread.so.0 => /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f990cca4000)
+	libc.so.6 => /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libc.so.6 (0x00007f990c10b000)
+	/home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 => /lib64/ld-linux-x86-64.so.2 (0x00007f990cbf5000)
+[full_solver.glibc231] 官方原文件 sha256（应与副本不同）: ca5f5bd24b926daa59e66caa333af0e5f31f57462a4022a48a6b50a96711716a
+[key_solver.glibc231] interpreter: /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+[key_solver.glibc231] rpath:       /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu
+[key_solver.glibc231] ldd:
+	linux-vdso.so.1 (0x00007ffda2552000)
+	libm.so.6 => /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libm.so.6 (0x00007f5ee238f000)
+	libdl.so.2 => /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libdl.so.2 (0x00007f5ee2389000)
+	libpthread.so.0 => /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f5ee2366000)
+	libc.so.6 => /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libc.so.6 (0x00007f5ee17cd000)
+	/home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 => /lib64/ld-linux-x86-64.so.2 (0x00007f5ee22b7000)
+[key_solver.glibc231] 官方原文件 sha256（应与副本不同）: 5c628a5d64d9cf5a5a8fe6c224125c505850142b48db6f5f07766be203e882ae
+[asymexe.glibc231] interpreter: /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+[asymexe.glibc231] ldd:
+	linux-vdso.so.1 (0x00007ffea2f67000)
+	libm.so.6 => /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libm.so.6 (0x00007f9432790000)
+	libdl.so.2 => /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libdl.so.2 (0x00007f943278a000)
+	libpthread.so.0 => /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f9432767000)
+	libc.so.6 => /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libc.so.6 (0x00007f9431bcc000)
+	/home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 => /lib64/ld-linux-x86-64.so.2 (0x00007f94326b8000)
+
+=== [1] 兼容副本 + 官方自带示例 sol_input.txt → full_solver ===
+GLIBC_FULL_SOLVER_OFFICIAL_RC=127
+--- stdout ---
+--- stderr ---
+timeout: relocation error: timeout: symbol waitpid version GLIBC_2.2.5 not defined in file libpthread.so.0 with link time reference
+
+=== [2] 兼容副本 + 主案例（固定候选 + 官方 split.py 分段结果）→ full_solver ===
+GLIBC_FULL_SOLVER_ITERATOR_RC=127
+--- stdout ---
+--- stderr ---
+timeout: relocation error: timeout: symbol waitpid version GLIBC_2.2.5 not defined in file libpthread.so.0 with link time reference
+
+=== [3] 兼容副本 + 官方符号执行示例 sym_input.txt → asymexe ===
+GLIBC_ASYMEXE_OFFICIAL_RC=127
+--- stdout ---
+--- stderr ---
+timeout: relocation error: timeout: symbol waitpid version GLIBC_2.2.5 not defined in file libpthread.so.0 with link time reference
+
+=== 新增日志清单 ===
+-rw-rw-r-- 1 zzf zzf   132 Nov 12 23:21 glibc_asymexe_official.stderr.txt
+-rw-rw-r-- 1 zzf zzf     0 Nov 12 23:21 glibc_asymexe_official.stdout.txt
+-rw-rw-r-- 1 zzf zzf   132 Nov 12 23:21 glibc_full_solver_iterator.stderr.txt
+-rw-rw-r-- 1 zzf zzf     0 Nov 12 23:21 glibc_full_solver_iterator.stdout.txt
+-rw-rw-r-- 1 zzf zzf   132 Nov 12 23:21 glibc_full_solver_official.stderr.txt
+-rw-rw-r-- 1 zzf zzf     0 Nov 12 23:21 glibc_full_solver_official.stdout.txt
+GLIBC_COMPAT_RC=0
+=== 回传新增日志 ===
+Warning: Permanently added '10.195.32.64' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+SCP_BACK_RC=0

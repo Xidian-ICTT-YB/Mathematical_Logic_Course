@@ -1,0 +1,40 @@
+Success entail
+!(t == 0) && x == t &&
+data_at(field_addr(t, tail), u) * listrep(u) * listrep(y)
+
+try entail
+
+!(x == 0) &&
+data_at(field_addr(t, tail), u) * lseg(x, t) * listrep(y) *
+listrep(u)
+
+Res
+
+exists __39 __41,
+  !(t == 0) && x == t && u == __39 && y == __41 && emp
+-------------------------
+
+==========================
+Success entail
+exists __t0,
+  !(x == 0) && !(t == 0) &&
+  data_at(field_addr(__t0, tail), t) * lseg(x, __t0) *
+  listrep(y) * data_at(field_addr(t, tail), u) *
+  listrep(u)
+
+try entail
+
+!(x == 0) &&
+data_at(field_addr(t, tail), u) * lseg(x, t) * listrep(y) *
+listrep(u)
+
+Res
+
+exists __48 __50,
+  !(x == 0) && !(t == 0) && y == __48 && u == __50 && emp
+-------------------------
+
+==========================
+
+End solver
+execution finished 

@@ -1,0 +1,21 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+FULL_SOLVER_iterator_RC=0 SUCCESS=1 FAIL=1 BYTES=499
+FULL_SOLVER_append_RC=0 SUCCESS=0 FAIL=2 BYTES=807
+FULL_SOLVER_rel_0_RC=0 SUCCESS=2 FAIL=1 BYTES=765
+FULL_SOLVER_rel_1_RC=0 SUCCESS=1 FAIL=2 BYTES=673
+FULL_SOLVER_rel_2_RC=0 SUCCESS=3 FAIL=0 BYTES=721
+--- 每个探针的判定顺序（供 SAT 脚本解析）---
+### rel_0
+1:Success entail
+16:Success entail
+30:Fail to entail
+### rel_1
+1:Fail to entail
+15:Success entail
+28:Fail to entail
+### rel_2
+1:Success entail
+15:Success entail
+28:Success entail
