@@ -1,0 +1,39 @@
+{
+  "repository": "https://github.com/seclab-ucr/UBITect",
+  "commit": "6974ffe9cebea7d20e38a6426aea8ccb7f884c43",
+  "tutorialUrl": "https://github.com/seclab-ucr/UBITect/blob/6974ffe9cebea7d20e38a6426aea8ccb7f884c43/README.md#step-by-step-tutorial",
+  "files": [
+    {
+      "upstreamPath": "README.md",
+      "sha256": "e2f995722174fefaf9a96815112ce70d25a20ed05f4d7e558a6962b636a6e13c"
+    },
+    {
+      "upstreamPath": "getbclist.py",
+      "sha256": "89583b657afcf170e4994cceff2cb96d5e21ac438d75154a79de2204fec2b58d",
+      "runtimeChange": "None; byte-for-byte upstream file.",
+      "runtimeSha256": "89583b657afcf170e4994cceff2cb96d5e21ac438d75154a79de2204fec2b58d"
+    },
+    {
+      "upstreamPath": "path_verify.py",
+      "sha256": "7198227c3040810ad7da89b5b3dc6089b844d966d0886071662a303994905f08",
+      "runtimeChange": "Only home_path, configured as instructed by the upstream README Step 3.",
+      "runtimeSha256": "1e5c07157837a2248124002aa575441e0da3772882e4b60c5bff697f506a196c"
+    },
+    {
+      "upstreamPath": "example/backlog.c",
+      "sha256": "11193360a3759c7c3089d1e99dc0ee710d9c79c50458af949b651083a99169d4",
+      "runtimeChange": "None; byte-for-byte upstream file.",
+      "runtimeSha256": "11193360a3759c7c3089d1e99dc0ee710d9c79c50458af949b651083a99169d4"
+    }
+  ],
+  "python": "Python 2.7.18 in the existing linux/amd64 image; python points to python2.",
+  "dependency": {
+    "name": "psutil",
+    "version": "5.9.8",
+    "wheel": "psutil-5.9.8-cp27-cp27mu-manylinux2010_x86_64.whl",
+    "url": "https://files.pythonhosted.org/packages/e4/c3/357a292dee683282f7a46b752a76c5d56c78bf8f5d9def0ca0d39073344a/psutil-5.9.8-cp27-cp27mu-manylinux2010_x86_64.whl",
+    "sha256": "02615ed8c5ea222323408ceba16c60e99c3f91639b07da6373fb7e6539abc56d"
+  },
+  "output": "New local executions using upstream scripts. Not historical logs from the paper authors.",
+  "buildCompatibility": "Reuses ubitect:local with the previously documented build fixes. Does not replace the analyzer or KLEE implementation."
+}

@@ -1,0 +1,113 @@
+diff --git a/KLEE/klee/cmake/find_llvm.cmake b/KLEE/klee/cmake/find_llvm.cmake
+index 8ceed19f7..718e9fa1f 100644
+--- a/KLEE/klee/cmake/find_llvm.cmake
++++ b/KLEE/klee/cmake/find_llvm.cmake
+@@ -160,7 +160,7 @@ else()
+       _run_llvm_config(_system_libs "--ldflags")
+       # TODO: Filter out `-L<path>` flag.
+     else()
+-      _run_llvm_config(_system_libs "--system-libs")
++      _run_llvm_config(_system_libs "--system-libs" ${ARGN})
+     endif()
+     string_to_list("${_system_libs}" _system_libs_list)
+ 
+diff --git a/Makefile b/Makefile
+index fa76d46b9..58b46214b 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1,3 +1,4 @@
++NPROC ?= 2
+ CUR_DIR = $(shell pwd)
+ LLVM_SRC := ${CUR_DIR}/llvm/llvm.src
+ LLVM_BUILD := ${CUR_DIR}/llvm/build
+diff --git a/getbclist.py b/getbclist.py
+old mode 100644
+new mode 100755
+index 34454da4c..93f7aa347
+--- a/getbclist.py
++++ b/getbclist.py
+@@ -1,30 +1,50 @@
+-import sys
+-import os.path
++#!/usr/bin/env python3
++"""Tag LLVM basic blocks and collect bitcode files for UBITect."""
++
+ import os
+-cur_dir=os.getcwd()
++from pathlib import Path
++import subprocess
++import sys
+ 
+-def renameBB(argv):
+-    llvm_dir = argv[1]
++
++cur_dir = Path.cwd()
++
++
++def walk_files():
+     for dirpath, dirnames, filenames in os.walk(cur_dir):
+-        for filename in filenames:
+-            if os.path.splitext(filename)[1] == ".llbc":
+-	        newfile = os.path.splitext(filename)[0] +".bc"
+-	        current = os.path.join(dirpath, filename)
+-                module = os.path.join(dirpath, newfile)
+-	        cmd = llvm_dir + "/build/bin/opt -load " + llvm_dir + "/build/lib/bbTaglib.so -bbtag "+ current+" >>"+ module
+-                os.system(cmd)
++        dirnames.sort()
++        for filename in sorted(filenames):
++            yield Path(dirpath) / filename
++
++
++def renameBB(argv):
++    llvm_dir = Path(argv[1]).resolve()
++    for current in walk_files():
++        if current.suffix == ".llbc":
++            module = current.with_suffix(".bc")
++            subprocess.run(
++                [
++                    str(llvm_dir / "build/bin/opt"),
++                    "-load",
++                    str(llvm_dir / "build/lib/bbTaglib.so"),
++                    "-bbtag",
++                    str(current),
++                    "-o",
++                    str(module),
++                ],
++                check=True,
++            )
++
++
+ def getBC():
+-    file_abs = cur_dir + "/bitcode.list"
+-    infile = open(file_abs, "w")
+-    for dirpath, dirnames, filenames in os.walk(cur_dir):
+-        for filename in filenames:
+-            if os.path.splitext(filename)[1] == ".bc":
+-                module = os.path.join(dirpath, filename)
+-                if "timeconst.bc" in module:
+-                    continue
+-		infile.write(module)
+-		infile.write("\n")
+-    infile.close()
++    with (cur_dir / "bitcode.list").open("w", encoding="utf-8") as infile:
++        for module in walk_files():
++            if module.suffix == ".bc" and "timeconst.bc" not in str(module):
++                infile.write(str(module) + "\n")
++
++
+ if __name__ == "__main__":
++    if len(sys.argv) != 2:
++        sys.exit("Usage: getbclist.py /absolute/path/to/llvm")
+     renameBB(sys.argv)
+     getBC()
+diff --git a/llvm/llvm.src/projects/BBTag/CMakeLists.txt b/llvm/llvm.src/projects/BBTag/CMakeLists.txt
+index 5c1379da4..b4ce4ab95 100644
+--- a/llvm/llvm.src/projects/BBTag/CMakeLists.txt
++++ b/llvm/llvm.src/projects/BBTag/CMakeLists.txt
+@@ -1,3 +1,6 @@
++cmake_minimum_required(VERSION 3.4.3)
++project(BBTag C CXX)
++
+ find_package(LLVM REQUIRED CONFIG)
+ 
+ list(APPEND CMAKE_MODULE_PATH "${LLVM_CMAKE_DIR}")
