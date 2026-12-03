@@ -1,0 +1,18 @@
+COMMAND: /home/ok/kubo-repro/venv/bin/python '/mnt/c/Users/Lenovo/Desktop/数理逻辑大作业/paper_reproduction/scripts/analyze_c_file.py' '/mnt/c/Users/Lenovo/Desktop/数理逻辑大作业/paper_reproduction/sources/hops/three-hop-negative.c'
+SOURCE: /mnt/c/Users/Lenovo/Desktop/数理逻辑大作业/paper_reproduction/sources/hops/three-hop-negative.c
+OUTPUT: /mnt/c/Users/Lenovo/Desktop/数理逻辑大作业/paper_reproduction/results/custom/three-hop-negative-20261110T030701700628Z
+START compile
+START verify
+START disassemble
+START entry
+AUTO ENTRIES: is syscall:__x64_sys_three_hop_guarded
+EXPLICIT USER ARGUMENTS: (none)
+START callgraph
+START taint
+START kubo
+START source-map-0
+
+COMPLETE | CHECKPOINTS=1 | CONFIRMED=1 | FALSE_RECORDS=0
+CONFIRMED: three-hop-negative.c:4 (divide_leaf)
+RESULT: /mnt/c/Users/Lenovo/Desktop/数理逻辑大作业/paper_reproduction/results/custom/three-hop-negative-20261110T030701700628Z/result.txt
+NOTE: zero confirmed records do not establish that the entire program is safe.

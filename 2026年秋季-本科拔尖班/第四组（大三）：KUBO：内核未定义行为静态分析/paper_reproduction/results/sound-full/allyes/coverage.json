@@ -1,0 +1,420 @@
+{
+  "translation_units": 1125,
+  "included_c_files": [
+    "sound/core/control_compat.c",
+    "sound/core/hwdep_compat.c",
+    "sound/core/pcm_compat.c",
+    "sound/core/rawmidi_compat.c",
+    "sound/core/seq/seq_compat.c",
+    "sound/core/timer_compat.c",
+    "sound/isa/galaxy/galaxy.c",
+    "sound/pci/ac97/ac97_patch.c",
+    "sound/pci/au88x0/au88x0.c",
+    "sound/pci/au88x0/au88x0_a3d.c",
+    "sound/pci/au88x0/au88x0_a3ddata.c",
+    "sound/pci/au88x0/au88x0_core.c",
+    "sound/pci/au88x0/au88x0_eq.c",
+    "sound/pci/au88x0/au88x0_eqdata.c",
+    "sound/pci/au88x0/au88x0_game.c",
+    "sound/pci/au88x0/au88x0_mixer.c",
+    "sound/pci/au88x0/au88x0_mpu401.c",
+    "sound/pci/au88x0/au88x0_pcm.c",
+    "sound/pci/au88x0/au88x0_synth.c",
+    "sound/pci/au88x0/au88x0_xtalk.c",
+    "sound/pci/aw2/aw2-tsl.c",
+    "sound/pci/echoaudio/darla20_dsp.c",
+    "sound/pci/echoaudio/darla24_dsp.c",
+    "sound/pci/echoaudio/echo3g_dsp.c",
+    "sound/pci/echoaudio/echoaudio.c",
+    "sound/pci/echoaudio/echoaudio_3g.c",
+    "sound/pci/echoaudio/echoaudio_dsp.c",
+    "sound/pci/echoaudio/echoaudio_gml.c",
+    "sound/pci/echoaudio/gina20_dsp.c",
+    "sound/pci/echoaudio/gina24_dsp.c",
+    "sound/pci/echoaudio/indigo_dsp.c",
+    "sound/pci/echoaudio/indigo_express_dsp.c",
+    "sound/pci/echoaudio/indigodj_dsp.c",
+    "sound/pci/echoaudio/indigodjx_dsp.c",
+    "sound/pci/echoaudio/indigoio_dsp.c",
+    "sound/pci/echoaudio/indigoiox_dsp.c",
+    "sound/pci/echoaudio/layla20_dsp.c",
+    "sound/pci/echoaudio/layla24_dsp.c",
+    "sound/pci/echoaudio/mia_dsp.c",
+    "sound/pci/echoaudio/midi.c",
+    "sound/pci/echoaudio/mona_dsp.c",
+    "sound/pci/hda/hp_x360_helper.c",
+    "sound/pci/hda/thinkpad_helper.c",
+    "sound/pci/nm256/nm256_coef.c",
+    "sound/usb/mixer_maps.c",
+    "sound/usb/usx2y/usb_stream.c",
+    "sound/usb/usx2y/usbusx2yaudio.c"
+  ],
+  "covered_c_sources": 1172,
+  "total_c_sources": 1341,
+  "not_selected": [
+    "sound/ac97/bus.c",
+    "sound/ac97/codec.c",
+    "sound/ac97/snd_ac97_compat.c",
+    "sound/aoa/codecs/onyx.c",
+    "sound/aoa/codecs/tas.c",
+    "sound/aoa/codecs/toonie.c",
+    "sound/aoa/core/alsa.c",
+    "sound/aoa/core/core.c",
+    "sound/aoa/core/gpio-feature.c",
+    "sound/aoa/core/gpio-pmf.c",
+    "sound/aoa/fabrics/layout.c",
+    "sound/aoa/soundbus/core.c",
+    "sound/aoa/soundbus/i2sbus/control.c",
+    "sound/aoa/soundbus/i2sbus/core.c",
+    "sound/aoa/soundbus/i2sbus/pcm.c",
+    "sound/aoa/soundbus/sysfs.c",
+    "sound/arm/aaci.c",
+    "sound/arm/pxa2xx-ac97-lib.c",
+    "sound/arm/pxa2xx-ac97.c",
+    "sound/atmel/ac97c.c",
+    "sound/drivers/ml403-ac97cr.c",
+    "sound/drivers/pcm-indirect2.c",
+    "sound/mips/ad1843.c",
+    "sound/mips/hal2.c",
+    "sound/mips/sgio2audio.c",
+    "sound/oss/dmasound/dmasound_atari.c",
+    "sound/oss/dmasound/dmasound_core.c",
+    "sound/oss/dmasound/dmasound_paula.c",
+    "sound/oss/dmasound/dmasound_q40.c",
+    "sound/parisc/harmony.c",
+    "sound/pci/cs5535audio/cs5535audio_olpc.c",
+    "sound/pci/hda/hda_tegra.c",
+    "sound/pci/oxygen/se6x.c",
+    "sound/pci/sis7019.c",
+    "sound/ppc/awacs.c",
+    "sound/ppc/beep.c",
+    "sound/ppc/burgundy.c",
+    "sound/ppc/daca.c",
+    "sound/ppc/keywest.c",
+    "sound/ppc/pmac.c",
+    "sound/ppc/powermac.c",
+    "sound/ppc/snd_ps3.c",
+    "sound/ppc/tumbler.c",
+    "sound/sh/aica.c",
+    "sound/sh/sh_dac_audio.c",
+    "sound/soc/atmel/tse850-pcm5142.c",
+    "sound/soc/au1x/ac97c.c",
+    "sound/soc/au1x/db1000.c",
+    "sound/soc/au1x/db1200.c",
+    "sound/soc/au1x/dbdma2.c",
+    "sound/soc/au1x/dma.c",
+    "sound/soc/au1x/i2sc.c",
+    "sound/soc/au1x/psc-ac97.c",
+    "sound/soc/au1x/psc-i2s.c",
+    "sound/soc/cirrus/edb93xx.c",
+    "sound/soc/cirrus/ep93xx-ac97.c",
+    "sound/soc/cirrus/ep93xx-i2s.c",
+    "sound/soc/cirrus/simone.c",
+    "sound/soc/cirrus/snappercl15.c",
+    "sound/soc/fsl/efika-audio-fabric.c",
+    "sound/soc/fsl/eukrea-tlv320.c",
+    "sound/soc/fsl/fsl_dma.c",
+    "sound/soc/fsl/fsl_utils.c",
+    "sound/soc/fsl/imx-mc13783.c",
+    "sound/soc/fsl/imx-pcm-fiq.c",
+    "sound/soc/fsl/imx-ssi.c",
+    "sound/soc/fsl/mpc5200_dma.c",
+    "sound/soc/fsl/mpc5200_psc_ac97.c",
+    "sound/soc/fsl/mpc5200_psc_i2s.c",
+    "sound/soc/fsl/mpc8610_hpcd.c",
+    "sound/soc/fsl/mx27vis-aic32x4.c",
+    "sound/soc/fsl/p1022_ds.c",
+    "sound/soc/fsl/p1022_rdk.c",
+    "sound/soc/fsl/pcm030-audio-fabric.c",
+    "sound/soc/fsl/phycore-ac97.c",
+    "sound/soc/fsl/wm1133-ev1.c",
+    "sound/soc/intel/baytrail/sst-baytrail-dsp.c",
+    "sound/soc/intel/baytrail/sst-baytrail-ipc.c",
+    "sound/soc/intel/baytrail/sst-baytrail-pcm.c",
+    "sound/soc/intel/boards/byt-max98090.c",
+    "sound/soc/intel/boards/byt-rt5640.c",
+    "sound/soc/mediatek/common/mtk-afe-fe-dai.c",
+    "sound/soc/mediatek/common/mtk-afe-platform-driver.c",
+    "sound/soc/mediatek/common/mtk-btcvsd.c",
+    "sound/soc/mediatek/mt2701/mt2701-afe-clock-ctrl.c",
+    "sound/soc/mediatek/mt2701/mt2701-afe-pcm.c",
+    "sound/soc/mediatek/mt2701/mt2701-cs42448.c",
+    "sound/soc/mediatek/mt2701/mt2701-wm8960.c",
+    "sound/soc/mediatek/mt6797/mt6797-afe-clk.c",
+    "sound/soc/mediatek/mt6797/mt6797-afe-pcm.c",
+    "sound/soc/mediatek/mt6797/mt6797-dai-adda.c",
+    "sound/soc/mediatek/mt6797/mt6797-dai-hostless.c",
+    "sound/soc/mediatek/mt6797/mt6797-dai-pcm.c",
+    "sound/soc/mediatek/mt6797/mt6797-mt6351.c",
+    "sound/soc/mediatek/mt8173/mt8173-afe-pcm.c",
+    "sound/soc/mediatek/mt8173/mt8173-max98090.c",
+    "sound/soc/mediatek/mt8173/mt8173-rt5650-rt5514.c",
+    "sound/soc/mediatek/mt8173/mt8173-rt5650-rt5676.c",
+    "sound/soc/mediatek/mt8173/mt8173-rt5650.c",
+    "sound/soc/mediatek/mt8183/mt8183-afe-clk.c",
+    "sound/soc/mediatek/mt8183/mt8183-afe-pcm.c",
+    "sound/soc/mediatek/mt8183/mt8183-da7219-max98357.c",
+    "sound/soc/mediatek/mt8183/mt8183-dai-adda.c",
+    "sound/soc/mediatek/mt8183/mt8183-dai-hostless.c",
+    "sound/soc/mediatek/mt8183/mt8183-dai-i2s.c",
+    "sound/soc/mediatek/mt8183/mt8183-dai-pcm.c",
+    "sound/soc/mediatek/mt8183/mt8183-dai-tdm.c",
+    "sound/soc/mediatek/mt8183/mt8183-mt6358-ts3a227-max98357.c",
+    "sound/soc/pxa/brownstone.c",
+    "sound/soc/pxa/corgi.c",
+    "sound/soc/pxa/e740_wm9705.c",
+    "sound/soc/pxa/e750_wm9705.c",
+    "sound/soc/pxa/e800_wm9712.c",
+    "sound/soc/pxa/em-x270.c",
+    "sound/soc/pxa/hx4700.c",
+    "sound/soc/pxa/imote2.c",
+    "sound/soc/pxa/magician.c",
+    "sound/soc/pxa/mioa701_wm9713.c",
+    "sound/soc/pxa/mmp-pcm.c",
+    "sound/soc/pxa/mmp-sspa.c",
+    "sound/soc/pxa/palm27x.c",
+    "sound/soc/pxa/poodle.c",
+    "sound/soc/pxa/pxa-ssp.c",
+    "sound/soc/pxa/pxa2xx-ac97.c",
+    "sound/soc/pxa/pxa2xx-i2s.c",
+    "sound/soc/pxa/spitz.c",
+    "sound/soc/pxa/tosa.c",
+    "sound/soc/pxa/ttc-dkb.c",
+    "sound/soc/pxa/z2.c",
+    "sound/soc/pxa/zylonite.c",
+    "sound/soc/samsung/h1940_uda1380.c",
+    "sound/soc/samsung/jive_wm8750.c",
+    "sound/soc/samsung/neo1973_wm8753.c",
+    "sound/soc/samsung/rx1950_uda1380.c",
+    "sound/soc/samsung/s3c-i2s-v2.c",
+    "sound/soc/samsung/s3c2412-i2s.c",
+    "sound/soc/samsung/s3c24xx-i2s.c",
+    "sound/soc/samsung/s3c24xx_simtec.c",
+    "sound/soc/samsung/s3c24xx_simtec_hermes.c",
+    "sound/soc/samsung/s3c24xx_simtec_tlv320aic23.c",
+    "sound/soc/samsung/s3c24xx_uda134x.c",
+    "sound/soc/sh/dma-sh7760.c",
+    "sound/soc/sh/hac.c",
+    "sound/soc/sh/migor.c",
+    "sound/soc/sh/sh7760-ac97.c",
+    "sound/soc/sh/siu_dai.c",
+    "sound/soc/sh/siu_pcm.c",
+    "sound/soc/sh/ssi.c",
+    "sound/soc/sof/intel/hda-codec.c",
+    "sound/soc/spear/spdif_in.c",
+    "sound/soc/spear/spdif_out.c",
+    "sound/soc/spear/spear_pcm.c",
+    "sound/soc/ti/ams-delta.c",
+    "sound/soc/ti/davinci-evm.c",
+    "sound/soc/ti/n810.c",
+    "sound/soc/ti/omap3pandora.c",
+    "sound/soc/ti/osk5912.c",
+    "sound/soc/ti/rx51.c",
+    "sound/soc/txx9/txx9aclc-ac97.c",
+    "sound/soc/txx9/txx9aclc-generic.c",
+    "sound/soc/txx9/txx9aclc.c",
+    "sound/soc/ux500/mop500.c",
+    "sound/soc/ux500/mop500_ab8500.c",
+    "sound/soc/ux500/ux500_msp_dai.c",
+    "sound/soc/ux500/ux500_msp_i2s.c",
+    "sound/soc/ux500/ux500_pcm.c",
+    "sound/sparc/amd7930.c",
+    "sound/sparc/cs4231.c",
+    "sound/sparc/dbri.c"
+  ],
+  "included_dependency_files": {
+    "sound/pci/hda/thinkpad_helper.c": [
+      "sound/pci/hda/.patch_realtek.o.cmd",
+      "sound/pci/hda/.patch_conexant.o.cmd"
+    ],
+    "sound/pci/hda/hp_x360_helper.c": [
+      "sound/pci/hda/.patch_realtek.o.cmd"
+    ],
+    "sound/pci/ac97/ac97_patch.c": [
+      "sound/pci/ac97/.ac97_codec.o.cmd"
+    ],
+    "sound/pci/au88x0/au88x0_core.c": [
+      "sound/pci/au88x0/.au8810.o.cmd",
+      "sound/pci/au88x0/.au8830.o.cmd",
+      "sound/pci/au88x0/.au8820.o.cmd"
+    ],
+    "sound/pci/au88x0/au88x0_pcm.c": [
+      "sound/pci/au88x0/.au8810.o.cmd",
+      "sound/pci/au88x0/.au8830.o.cmd",
+      "sound/pci/au88x0/.au8820.o.cmd"
+    ],
+    "sound/pci/au88x0/au88x0_mixer.c": [
+      "sound/pci/au88x0/.au8810.o.cmd",
+      "sound/pci/au88x0/.au8830.o.cmd",
+      "sound/pci/au88x0/.au8820.o.cmd"
+    ],
+    "sound/pci/au88x0/au88x0_mpu401.c": [
+      "sound/pci/au88x0/.au8810.o.cmd",
+      "sound/pci/au88x0/.au8830.o.cmd",
+      "sound/pci/au88x0/.au8820.o.cmd"
+    ],
+    "sound/pci/au88x0/au88x0_game.c": [
+      "sound/pci/au88x0/.au8810.o.cmd",
+      "sound/pci/au88x0/.au8830.o.cmd",
+      "sound/pci/au88x0/.au8820.o.cmd"
+    ],
+    "sound/pci/au88x0/au88x0_eq.c": [
+      "sound/pci/au88x0/.au8810.o.cmd",
+      "sound/pci/au88x0/.au8830.o.cmd"
+    ],
+    "sound/pci/au88x0/au88x0_eqdata.c": [
+      "sound/pci/au88x0/.au8810.o.cmd",
+      "sound/pci/au88x0/.au8830.o.cmd"
+    ],
+    "sound/pci/au88x0/au88x0_a3d.c": [
+      "sound/pci/au88x0/.au8810.o.cmd",
+      "sound/pci/au88x0/.au8830.o.cmd"
+    ],
+    "sound/pci/au88x0/au88x0_a3ddata.c": [
+      "sound/pci/au88x0/.au8810.o.cmd",
+      "sound/pci/au88x0/.au8830.o.cmd"
+    ],
+    "sound/pci/au88x0/au88x0_xtalk.c": [
+      "sound/pci/au88x0/.au8810.o.cmd",
+      "sound/pci/au88x0/.au8830.o.cmd"
+    ],
+    "sound/pci/au88x0/au88x0.c": [
+      "sound/pci/au88x0/.au8810.o.cmd",
+      "sound/pci/au88x0/.au8830.o.cmd",
+      "sound/pci/au88x0/.au8820.o.cmd"
+    ],
+    "sound/pci/au88x0/au88x0_synth.c": [
+      "sound/pci/au88x0/.au8830.o.cmd",
+      "sound/pci/au88x0/.au8820.o.cmd"
+    ],
+    "sound/pci/echoaudio/indigoiox_dsp.c": [
+      "sound/pci/echoaudio/.indigoiox.o.cmd"
+    ],
+    "sound/pci/echoaudio/indigo_express_dsp.c": [
+      "sound/pci/echoaudio/.indigoiox.o.cmd",
+      "sound/pci/echoaudio/.indigodjx.o.cmd"
+    ],
+    "sound/pci/echoaudio/echoaudio_dsp.c": [
+      "sound/pci/echoaudio/.indigoiox.o.cmd",
+      "sound/pci/echoaudio/.layla20.o.cmd",
+      "sound/pci/echoaudio/.darla20.o.cmd",
+      "sound/pci/echoaudio/.mia.o.cmd",
+      "sound/pci/echoaudio/.mona.o.cmd",
+      "sound/pci/echoaudio/.gina24.o.cmd",
+      "sound/pci/echoaudio/.echo3g.o.cmd",
+      "sound/pci/echoaudio/.indigo.o.cmd",
+      "sound/pci/echoaudio/.indigodjx.o.cmd",
+      "sound/pci/echoaudio/.darla24.o.cmd",
+      "sound/pci/echoaudio/.indigodj.o.cmd",
+      "sound/pci/echoaudio/.gina20.o.cmd",
+      "sound/pci/echoaudio/.indigoio.o.cmd",
+      "sound/pci/echoaudio/.layla24.o.cmd"
+    ],
+    "sound/pci/echoaudio/echoaudio.c": [
+      "sound/pci/echoaudio/.indigoiox.o.cmd",
+      "sound/pci/echoaudio/.layla20.o.cmd",
+      "sound/pci/echoaudio/.darla20.o.cmd",
+      "sound/pci/echoaudio/.mia.o.cmd",
+      "sound/pci/echoaudio/.mona.o.cmd",
+      "sound/pci/echoaudio/.gina24.o.cmd",
+      "sound/pci/echoaudio/.echo3g.o.cmd",
+      "sound/pci/echoaudio/.indigo.o.cmd",
+      "sound/pci/echoaudio/.indigodjx.o.cmd",
+      "sound/pci/echoaudio/.darla24.o.cmd",
+      "sound/pci/echoaudio/.indigodj.o.cmd",
+      "sound/pci/echoaudio/.gina20.o.cmd",
+      "sound/pci/echoaudio/.indigoio.o.cmd",
+      "sound/pci/echoaudio/.layla24.o.cmd"
+    ],
+    "sound/pci/echoaudio/layla20_dsp.c": [
+      "sound/pci/echoaudio/.layla20.o.cmd"
+    ],
+    "sound/pci/echoaudio/midi.c": [
+      "sound/pci/echoaudio/.layla20.o.cmd",
+      "sound/pci/echoaudio/.mia.o.cmd",
+      "sound/pci/echoaudio/.echo3g.o.cmd",
+      "sound/pci/echoaudio/.layla24.o.cmd"
+    ],
+    "sound/pci/echoaudio/darla20_dsp.c": [
+      "sound/pci/echoaudio/.darla20.o.cmd"
+    ],
+    "sound/pci/echoaudio/mia_dsp.c": [
+      "sound/pci/echoaudio/.mia.o.cmd"
+    ],
+    "sound/pci/echoaudio/mona_dsp.c": [
+      "sound/pci/echoaudio/.mona.o.cmd"
+    ],
+    "sound/pci/echoaudio/echoaudio_gml.c": [
+      "sound/pci/echoaudio/.mona.o.cmd",
+      "sound/pci/echoaudio/.gina24.o.cmd",
+      "sound/pci/echoaudio/.layla24.o.cmd"
+    ],
+    "sound/pci/echoaudio/gina24_dsp.c": [
+      "sound/pci/echoaudio/.gina24.o.cmd"
+    ],
+    "sound/pci/echoaudio/echo3g_dsp.c": [
+      "sound/pci/echoaudio/.echo3g.o.cmd"
+    ],
+    "sound/pci/echoaudio/echoaudio_3g.c": [
+      "sound/pci/echoaudio/.echo3g.o.cmd"
+    ],
+    "sound/pci/echoaudio/indigo_dsp.c": [
+      "sound/pci/echoaudio/.indigo.o.cmd"
+    ],
+    "sound/pci/echoaudio/indigodjx_dsp.c": [
+      "sound/pci/echoaudio/.indigodjx.o.cmd"
+    ],
+    "sound/pci/echoaudio/darla24_dsp.c": [
+      "sound/pci/echoaudio/.darla24.o.cmd"
+    ],
+    "sound/pci/echoaudio/indigodj_dsp.c": [
+      "sound/pci/echoaudio/.indigodj.o.cmd"
+    ],
+    "sound/pci/echoaudio/gina20_dsp.c": [
+      "sound/pci/echoaudio/.gina20.o.cmd"
+    ],
+    "sound/pci/echoaudio/indigoio_dsp.c": [
+      "sound/pci/echoaudio/.indigoio.o.cmd"
+    ],
+    "sound/pci/echoaudio/layla24_dsp.c": [
+      "sound/pci/echoaudio/.layla24.o.cmd"
+    ],
+    "sound/pci/nm256/nm256_coef.c": [
+      "sound/pci/nm256/.nm256.o.cmd"
+    ],
+    "sound/pci/aw2/aw2-tsl.c": [
+      "sound/pci/aw2/.aw2-saa7146.o.cmd"
+    ],
+    "sound/usb/mixer_maps.c": [
+      "sound/usb/.mixer.o.cmd"
+    ],
+    "sound/usb/usx2y/usb_stream.c": [
+      "sound/usb/usx2y/.us122l.o.cmd"
+    ],
+    "sound/usb/usx2y/usbusx2yaudio.c": [
+      "sound/usb/usx2y/.usx2yhwdeppcm.o.cmd"
+    ],
+    "sound/isa/galaxy/galaxy.c": [
+      "sound/isa/galaxy/.azt1605.o.cmd",
+      "sound/isa/galaxy/.azt2316.o.cmd"
+    ],
+    "sound/core/control_compat.c": [
+      "sound/core/.control.o.cmd"
+    ],
+    "sound/core/timer_compat.c": [
+      "sound/core/.timer.o.cmd"
+    ],
+    "sound/core/pcm_compat.c": [
+      "sound/core/.pcm_native.o.cmd"
+    ],
+    "sound/core/rawmidi_compat.c": [
+      "sound/core/.rawmidi.o.cmd"
+    ],
+    "sound/core/hwdep_compat.c": [
+      "sound/core/.hwdep.o.cmd"
+    ],
+    "sound/core/seq/seq_compat.c": [
+      "sound/core/seq/.seq_clientmgr.o.cmd"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+[info]dealing with func:snd_wavefront_synth_ioctl
+snd_wavefront_synth_ioctl:0 out of 15 aborted
+total seed num:15
+ true seed num:2
+ unsure seed num:12
+ false seed num:1
+unsure UB:  call void @__ubsan_handle_sub_overflow(i8* %169, i64 %idx.ext.i.i, i64 %indvars.iv100.i.i) #10, !dbg !2480, !nosanitize !2
+unsure UB:  call void @__ubsan_handle_sub_overflow(i8* %170, i64 %idx.ext.i.i, i64 %indvars.iv100.i.i) #10, !dbg !2484, !nosanitize !2
+unsure UB:  call void @__ubsan_handle_add_overflow(i8* %186, i64 %177, i64 4) #10, !dbg !2509, !nosanitize !2
+unsure UB:  call void @__ubsan_handle_add_overflow(i8* %197, i64 %177, i64 6) #10, !dbg !2517, !nosanitize !2
+unsure UB:  call void @__ubsan_handle_out_of_bounds(i8* %208, i64 %206) #10, !dbg !2532, !nosanitize !2
+unsure UB:  tail call void @__ubsan_handle_out_of_bounds(i8* %227, i64 %indvars.iv.i109.i) #10, !dbg !2561, !nosanitize !2
+unsure UB:  tail call void @__ubsan_handle_out_of_bounds(i8* %233, i64 %indvars.iv.i109.i) #10, !dbg !2562, !nosanitize !2
+confirmed UB:3775,101,0
+  tail call void @__ubsan_handle_out_of_bounds(i8* %250, i64 %248) #10, !dbg !2581, !nosanitize !2
+confirmed UB:3775,116,0
+  tail call void @__ubsan_handle_out_of_bounds(i8* %339, i64 %337) #10, !dbg !2645, !nosanitize !2
+false UB:  tail call void @__ubsan_handle_out_of_bounds(i8* %424, i64 %422) #10, !dbg !2731, !nosanitize !2
+unsure UB:  tail call void @__ubsan_handle_add_overflow(i8* %549, i64 %540, i64 3) #10, !dbg !2778, !nosanitize !2
+unsure UB:  tail call void @__ubsan_handle_add_overflow(i8* %565, i64 %556, i64 3) #10, !dbg !2789, !nosanitize !2
+unsure UB:  call void @__ubsan_handle_shift_out_of_bounds(i8* %625, i64 1, i64 %624) #10, !dbg !2852, !nosanitize !2
+unsure UB:  call void @__ubsan_handle_out_of_bounds(i8* %644, i64 %indvars.iv.i.i120) #10, !dbg !2866, !nosanitize !2
+unsure UB:  call void @__ubsan_handle_out_of_bounds(i8* %647, i64 %indvars.iv.i.i120) #10, !dbg !2867, !nosanitize !2
+[info] hop 0 takes 7.688901s for snd_wavefront_synth_ioctl
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[info] hop 1 takes 0.260584s for snd_wavefront_synth_ioctl, 1 callers processed for this hop, 0 timed out so far(across different hops) 
+all caller finished, analysis end
+[info] func snd_wavefront_synth_ioctl is finished, 0 timed out, 0 callers in total

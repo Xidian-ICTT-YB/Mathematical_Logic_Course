@@ -1,0 +1,52 @@
+[36m--- PROCESS FUNCTIONS ---[0m
+Load supplimental files...
+Pre-processing...
+STOP WATCH[0]: 0.017000 ms
+Found 0 syscalls
+Process Gating Functions
+Gating Function Type: capability
+STOP WATCH[0]: 0.015000 ms
+[48;5;021m[38;5;255m=chk functions and wrappers (total:0)=[0m
+=o=
+Collect Checkpoints
+STOP WATCH[0]: 0.006000 ms
+Identify interesting struct
+STOP WATCH[0]: 0.006000 ms
+Collecting Initialization Closure.
+Finding Kernel Entry Point and all __initcall_
+[31mkstart function not found, may affect precission, continue anyway
+[0mSTOP WATCH[1]: 0.008000 ms
+Initial Kernel Init Function Count:0
+Over Approximate Kernel Init Functions
+STOP WATCH[1]: 0.000000 ms
+Refine Result
+ Refine result : count=0
+STOP WATCH[1]: 0.003000 ms
+[48;5;021m[38;5;255m=Kernel Init Functions=[0m
+=o=
+STOP WATCH[0]: 0.033000 ms
+Identify Kernel Modules Interface
+STOP WATCH[0]: 0.012000 ms
+dynamic KMI
+#dyn kmi resolved:0
+STOP WATCH[0]: 0.011000 ms
+Populate indirect callsite using kernel module interface
+[48;5;255m[38;5;160m------ KMI STATISTICS ------[0m
+# of indirect call sites: 0
+# resolved by KMI:0 0%
+#     - KMI:0 0%
+#     - DKMI:0 0%
+# (total target) of callee:0
+# undefined-found-m : 0 0%
+# undefined-udf-m : 0 0%
+# fpara(KMI can not handle, try SVF?): 0 0%
+# global fptr(try SVF?): 0 0%
+# cast fptr(try SVF?): 0 0%
+# call use container_of(), high level type info stripped: 0 0%
+# unknown pattern:0 0%
+STOP WATCH[0]: 0.068000 ms
+
+[dumpCallees]
+Num of Callees: 0
+
+[End of dumpCallees]

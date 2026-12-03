@@ -1,0 +1,1568 @@
+  call void @__ubsan_handle_add_overflow(i8* bitcast ({ { [68 x i8]*, i32, i32 }, { i16, i16, [6 x i8] }* }* @2297 to i8*), i64 %23, i64 1) #10, !dbg !2374, !nosanitize !2
+linux-5.4.1/sound/core/timer.c|snd_timer_user_next_device|1525
+
+; Function Attrs: nounwind uwtable
+define internal fastcc i64 @__snd_timer_user_ioctl(%struct.file* nocapture readonly %file, i32 %cmd, i64 %arg) unnamed_addr #3 !dbg !2256 {
+entry:
+  %params.i = alloca %struct.snd_timer_params, align 4
+  %tread185.i = alloca %struct.snd_timer_tread, align 8
+  %card_dev_to_put.i.i = alloca %struct.device*, align 8
+  %tselect.i = alloca %struct.snd_timer_select, align 4
+  %str.i = alloca [32 x i8], align 16
+  %gstatus.i = alloca %struct.snd_timer_gstatus, align 16
+  %gparams.i = alloca %struct.snd_timer_gparams, align 8
+  %id.i = alloca %struct.snd_compr_tstamp, align 16
+  %0 = inttoptr i64 %arg to i32*, !dbg !2259
+  %private_data = getelementptr inbounds %struct.file, %struct.file* %file, i64 0, i32 16, !dbg !2260
+  %1 = bitcast i8** %private_data to %struct.snd_timer_user**, !dbg !2260
+  %2 = load %struct.snd_timer_user*, %struct.snd_timer_user** %1, align 8, !dbg !2260, !tbaa !2261
+  switch i32 %cmd, label %cleanup65 [
+    i32 -2147200000, label %sw.bb
+    i32 -1072409599, label %sw.bb7
+    i32 1074025474, label %sw.bb9
+    i32 -1057467389, label %sw.bb32
+    i32 1078481924, label %sw.bb35
+    i32 -1068477435, label %sw.bb38
+    i32 1077171216, label %sw.bb41
+    i32 -2132257775, label %sw.bb44
+    i32 1079006226, label %sw.bb47
+    i32 -2141170668, label %sw.bb50
+    i32 21664, label %sw.bb53
+    i32 21536, label %sw.bb53
+    i32 21665, label %sw.bb56
+    i32 21537, label %sw.bb56
+    i32 21666, label %sw.bb59
+    i32 21538, label %sw.bb59
+    i32 21667, label %sw.bb62
+    i32 21539, label %sw.bb62
+  ], !dbg !2282
+
+sw.bb:                                            ; preds = %entry
+  tail call void @__might_fault(i8* getelementptr inbounds ([68 x i8], [68 x i8]* @.src.1451, i64 0, i64 0), i32 1976) #10, !dbg !2283
+  %3 = tail call i32 asm sideeffect "call __put_user_4", "={ax},0,{cx},~{ebx},~{dirflag},~{fpsr},~{flags}"(i32 131078, i32* %0) #10, !dbg !2283, !srcloc !2284
+  %tobool = icmp eq i32 %3, 0, !dbg !2283
+  %cond = select i1 %tobool, i64 0, i64 -14, !dbg !2283
+  br label %cleanup65, !dbg !2285
+
+sw.bb7:                                           ; preds = %entry
+  %4 = bitcast %struct.snd_compr_tstamp* %id.i to i8*, !dbg !2286
+  call void @llvm.lifetime.start.p0i8(i64 20, i8* nonnull %4) #10, !dbg !2286
+  %5 = inttoptr i64 %arg to i8*, !dbg !2289
+  %call2.i.i = call i64 @_copy_from_user(i8* nonnull %4, i8* %5, i64 20) #10, !dbg !2290
+  %tobool.i = icmp eq i64 %call2.i.i, 0, !dbg !2294
+  br i1 %tobool.i, label %cont.i, label %snd_timer_user_next_device.exit, !dbg !2294
+
+cont.i:                                           ; preds = %sw.bb7
+  call void @mutex_lock_nested(%struct.mutex* nonnull @register_mutex.1447, i32 0) #10, !dbg !2295
+  %dev_class.i = getelementptr inbounds %struct.snd_compr_tstamp, %struct.snd_compr_tstamp* %id.i, i64 0, i32 0, !dbg !2296
+  %6 = load i32, i32* %dev_class.i, align 16, !dbg !2296, !tbaa !2297
+  %cmp.i = icmp slt i32 %6, 0, !dbg !2299
+  br i1 %cmp.i, label %if.then1.i, label %if.else6.i, !dbg !2300
+
+if.then1.i:                                       ; preds = %cont.i
+  %7 = load volatile i64, i64* bitcast (%struct.list_head* @snd_timer_list to i64*), align 8, !dbg !2301, !tbaa !2308
+  %8 = inttoptr i64 %7 to %struct.list_head*, !dbg !2309
+  %cmp.i.i = icmp eq %struct.list_head* %8, @snd_timer_list, !dbg !2310
+  %9 = inttoptr i64 %7 to i8*, !dbg !2311
+  br i1 %cmp.i.i, label %if.then4.i, label %if.else.i, !dbg !2311
+
+if.then4.i:                                       ; preds = %if.then1.i
+  %10 = bitcast %struct.snd_compr_tstamp* %id.i to <4 x i32>*, !dbg !2312
+  store <4 x i32> <i32 -1, i32 0, i32 -1, i32 -1>, <4 x i32>* %10, align 16, !dbg !2312, !tbaa !2315
+  %subdevice.i.i = getelementptr inbounds %struct.snd_compr_tstamp, %struct.snd_compr_tstamp* %id.i, i64 0, i32 4, !dbg !2316
+  store i32 -1, i32* %subdevice.i.i, align 16, !dbg !2317, !tbaa !2318
+  br label %if.end109.i, !dbg !2319
+
+if.else.i:                                        ; preds = %if.then1.i
+  %add.ptr.i = getelementptr i8, i8* %9, i64 -376, !dbg !2320
+  %tmr_class.i256.i = bitcast i8* %add.ptr.i to i32*, !dbg !2321
+  %11 = load i32, i32* %tmr_class.i256.i, align 8, !dbg !2321, !tbaa !2324
+  store i32 %11, i32* %dev_class.i, align 16, !dbg !2328, !tbaa !2297
+  %dev_sclass.i258.i = getelementptr inbounds %struct.snd_compr_tstamp, %struct.snd_compr_tstamp* %id.i, i64 0, i32 1, !dbg !2329
+  store i32 0, i32* %dev_sclass.i258.i, align 4, !dbg !2330, !tbaa !2331
+  %card.i259.i = getelementptr inbounds i8, i8* %9, i64 -368, !dbg !2332
+  %12 = bitcast i8* %card.i259.i to %struct.snd_card**, !dbg !2332
+  %13 = load %struct.snd_card*, %struct.snd_card** %12, align 8, !dbg !2332, !tbaa !2333
+  %tobool.i260.i = icmp eq %struct.snd_card* %13, null, !dbg !2334
+  br i1 %tobool.i260.i, label %snd_timer_user_copy_id.exit269.i, label %cond.true.i262.i, !dbg !2334
+
+cond.true.i262.i:                                 ; preds = %if.else.i
+  %number.i261.i = getelementptr inbounds %struct.snd_card, %struct.snd_card* %13, i64 0, i32 0, !dbg !2335
+  %14 = load i32, i32* %number.i261.i, align 8, !dbg !2335, !tbaa !2336
+  br label %snd_timer_user_copy_id.exit269.i, !dbg !2334
+
+snd_timer_user_copy_id.exit269.i:                 ; preds = %cond.true.i262.i, %if.else.i
+  %cond.i263.i = phi i32 [ %14, %cond.true.i262.i ], [ -1, %if.else.i ], !dbg !2334
+  %card2.i264.i = getelementptr inbounds %struct.snd_compr_tstamp, %struct.snd_compr_tstamp* %id.i, i64 0, i32 2, !dbg !2358
+  store i32 %cond.i263.i, i32* %card2.i264.i, align 8, !dbg !2359, !tbaa !2360
+  %tmr_device.i265.i = getelementptr inbounds i8, i8* %9, i64 -352, !dbg !2361
+  %15 = bitcast i8* %tmr_device.i265.i to i32*, !dbg !2361
+  %16 = load i32, i32* %15, align 8, !dbg !2361, !tbaa !2362
+  %device.i266.i = getelementptr inbounds %struct.snd_compr_tstamp, %struct.snd_compr_tstamp* %id.i, i64 0, i32 3, !dbg !2363
+  store i32 %16, i32* %device.i266.i, align 4, !dbg !2364, !tbaa !2365
+  %tmr_subdevice.i267.i = getelementptr inbounds i8, i8* %9, i64 -348, !dbg !2366
+  %17 = bitcast i8* %tmr_subdevice.i267.i to i32*, !dbg !2366
+  %18 = load i32, i32* %17, align 4, !dbg !2366, !tbaa !2367
+  %subdevice.i268.i = getelementptr inbounds %struct.snd_compr_tstamp, %struct.snd_compr_tstamp* %id.i, i64 0, i32 4, !dbg !2368
+  store i32 %18, i32* %subdevice.i268.i, align 16, !dbg !2369, !tbaa !2318
+  br label %if.end109.i
+
+if.else6.i:                                       ; preds = %cont.i
+  switch i32 %6, label %sw.default.i [
+    i32 1, label %sw.bb.i
+    i32 2, label %sw.bb29.i
+    i32 3, label %sw.bb29.i
+  ], !dbg !2370
+
+sw.bb.i:                                          ; preds = %if.else6.i
+  %device.i = getelementptr inbounds %struct.snd_compr_tstamp, %struct.snd_compr_tstamp* %id.i, i64 0, i32 3, !dbg !2371
+  %19 = load i32, i32* %device.i, align 4, !dbg !2371, !tbaa !2365
+  %cmp8.i = icmp slt i32 %19, 0, !dbg !2372
+  br i1 %cmp8.i, label %cond.end.i, label %cond.false.i, !dbg !2373
+
+cond.false.i:                                     ; preds = %sw.bb.i
+  %20 = call { i32, i1 } @llvm.sadd.with.overflow.i32(i32 %19, i32 1) #10, !dbg !2374, !nosanitize !2
+  %21 = extractvalue { i32, i1 } %20, 0, !dbg !2374, !nosanitize !2
+  %22 = extractvalue { i32, i1 } %20, 1, !dbg !2374, !nosanitize !2
+  br i1 %22, label %handler.add_overflow.i, label %cond.end.i, !dbg !2374, !prof !2375, !nosanitize !2, !kubo_edge_san !2
+
+handler.add_overflow.i:                           ; preds = %cond.false.i
+  %23 = zext i32 %19 to i64, !dbg !2374, !nosanitize !2
+  call void @__ubsan_handle_add_overflow(i8* bitcast ({ { [68 x i8]*, i32, i32 }, { i16, i16, [6 x i8] }* }* @2297 to i8*), i64 %23, i64 1) #10, !dbg !2374, !nosanitize !2
+  br label %cond.end.i, !dbg !2374, !nosanitize !2
+
+cond.end.i:                                       ; preds = %handler.add_overflow.i, %cond.false.i, %sw.bb.i
+  %cond.i = phi i32 [ 0, %sw.bb.i ], [ %21, %handler.add_overflow.i ], [ %21, %cond.false.i ], !dbg !2373
+  store i32 %cond.i, i32* %device.i, align 4, !dbg !2376, !tbaa !2365
+  %p.0286.i = load %struct.list_head*, %struct.list_head** getelementptr inbounds (%struct.list_head, %struct.list_head* @snd_timer_list, i64 0, i32 0), align 8, !dbg !2377, !tbaa !2378
+  %cmp12287.i = icmp eq %struct.list_head* %p.0286.i, @snd_timer_list, !dbg !2377
+  br i1 %cmp12287.i, label %if.then27.i, label %for.body.i, !dbg !2377
+
+for.cond.i:                                       ; preds = %if.end21.i
+  %next.i = getelementptr inbounds %struct.list_head, %struct.list_head* %p.0288.i, i64 0, i32 0, !dbg !2377
+  %p.0.i = load %struct.list_head*, %struct.list_head** %next.i, align 8, !dbg !2377, !tbaa !2378
+  %cmp12.i = icmp eq %struct.list_head* %p.0.i, @snd_timer_list, !dbg !2377
+  br i1 %cmp12.i, label %if.then27.i, label %for.body.i, !dbg !2377, !llvm.loop !2379
+
+for.body.i:                                       ; preds = %cond.end.i, %for.cond.i
+  %p.0288.i = phi %struct.list_head* [ %p.0.i, %for.cond.i ], [ %p.0286.i, %cond.end.i ]
+  %add.ptr18.i = getelementptr %struct.list_head, %struct.list_head* %p.0288.i, i64 -24, i32 1, !dbg !2381
+  %tmr_class.i = bitcast %struct.list_head** %add.ptr18.i to i32*, !dbg !2382
+  %24 = load i32, i32* %tmr_class.i, align 8, !dbg !2382, !tbaa !2324
+  %cmp19.i = icmp sgt i32 %24, 1, !dbg !2383
+  br i1 %cmp19.i, label %if.then20.i, label %if.end21.i, !dbg !2384
+
+if.then20.i:                                      ; preds = %for.body.i
+  %25 = bitcast %struct.list_head** %add.ptr18.i to %struct.snd_timer*, !dbg !2381
+  store i32 %24, i32* %dev_class.i, align 16, !dbg !2385, !tbaa !2297
+  %dev_sclass.i244.i = getelementptr inbounds %struct.snd_compr_tstamp, %struct.snd_compr_tstamp* %id.i, i64 0, i32 1, !dbg !2387
+  store i32 0, i32* %dev_sclass.i244.i, align 4, !dbg !2388, !tbaa !2331
+  %card.i245.i = getelementptr inbounds %struct.list_head*, %struct.list_head** %add.ptr18.i, i64 1, !dbg !2389
+  %26 = bitcast %struct.list_head** %card.i245.i to %struct.snd_card**, !dbg !2389
+  %27 = load %struct.snd_card*, %struct.snd_card** %26, align 8, !dbg !2389, !tbaa !2333
+  %tobool.i246.i = icmp eq %struct.snd_card* %27, null, !dbg !2390
+  br i1 %tobool.i246.i, label %snd_timer_user_copy_id.exit255.i, label %cond.true.i248.i, !dbg !2390
+
+cond.true.i248.i:                                 ; preds = %if.then20.i
+  %number.i247.i = getelementptr inbounds %struct.snd_card, %struct.snd_card* %27, i64 0, i32 0, !dbg !2391
+  %28 = load i32, i32* %number.i247.i, align 8, !dbg !2391, !tbaa !2336
+  br label %snd_timer_user_copy_id.exit255.i, !dbg !2390
+
+snd_timer_user_copy_id.exit255.i:                 ; preds = %cond.true.i248.i, %if.then20.i
+  %cond.i249.i = phi i32 [ %28, %cond.true.i248.i ], [ -1, %if.then20.i ], !dbg !2390
+  %card2.i250.i = getelementptr inbounds %struct.snd_compr_tstamp, %struct.snd_compr_tstamp* %id.i, i64 0, i32 2, !dbg !2392
+  store i32 %cond.i249.i, i32* %card2.i250.i, align 8, !dbg !2393, !tbaa !2360
+  %tmr_device.i251.i = getelementptr inbounds %struct.list_head*, %struct.list_head** %add.ptr18.i, i64 3, !dbg !2394
+  %29 = bitcast %struct.list_head** %tmr_device.i251.i to i32*, !dbg !2394
+  %30 = load i32, i32* %29, align 8, !dbg !2394, !tbaa !2362
+  store i32 %30, i32* %device.i, align 4, !dbg !2395, !tbaa !2365
+  %tmr_subdevice.i253.i = getelementptr inbounds %struct.snd_timer, %struct.snd_timer* %25, i64 0, i32 4, !dbg !2396
+  %31 = load i32, i32* %tmr_subdevice.i253.i, align 4, !dbg !2396, !tbaa !2367
+  %subdevice.i254.i = getelementptr inbounds %struct.snd_compr_tstamp, %struct.snd_compr_tstamp* %id.i, i64 0, i32 4, !dbg !2397
+  store i32 %31, i32* %subdevice.i254.i, align 16, !dbg !2398, !tbaa !2318
+  br label %if.end109.i, !dbg !2399
+
+if.end21.i:                                       ; preds = %for.body.i
+  %tmr_device.i = getelementptr inbounds %struct.list_head*, %struct.list_head** %add.ptr18.i, i64 3, !dbg !2400
+  %32 = bitcast %struct.list_head** %tmr_device.i to i32*, !dbg !2400
+  %33 = load i32, i32* %32, align 8, !dbg !2400, !tbaa !2362
+  %cmp23.i = icmp slt i32 %33, %cond.i, !dbg !2401
+  br i1 %cmp23.i, label %for.cond.i, label %if.then24.i, !dbg !2402
+
+if.then24.i:                                      ; preds = %if.end21.i
+  %34 = bitcast %struct.list_head** %add.ptr18.i to %struct.snd_timer*, !dbg !2381
+  store i32 %24, i32* %dev_class.i, align 16, !dbg !2403, !tbaa !2297
+  %dev_sclass.i230.i = getelementptr inbounds %struct.snd_compr_tstamp, %struct.snd_compr_tstamp* %id.i, i64 0, i32 1, !dbg !2405
+  store i32 0, i32* %dev_sclass.i230.i, align 4, !dbg !2406, !tbaa !2331
+  %card.i231.i = getelementptr inbounds %struct.list_head*, %struct.list_head** %add.ptr18.i, i64 1, !dbg !2407
+  %35 = bitcast %struct.list_head** %card.i231.i to %struct.snd_card**, !dbg !2407
+  %36 = load %struct.snd_card*, %struct.snd_card** %35, align 8, !dbg !2407, !tbaa !2333
+  %tobool.i232.i = icmp eq %struct.snd_card* %36, null, !dbg !2408
+  br i1 %tobool.i232.i, label %snd_timer_user_copy_id.exit241.i, label %cond.true.i234.i, !dbg !2408
+
+cond.true.i234.i:                                 ; preds = %if.then24.i
+  %number.i233.i = getelementptr inbounds %struct.snd_card, %struct.snd_card* %36, i64 0, i32 0, !dbg !2409
+  %37 = load i32, i32* %number.i233.i, align 8, !dbg !2409, !tbaa !2336
+  br label %snd_timer_user_copy_id.exit241.i, !dbg !2408
+
+snd_timer_user_copy_id.exit241.i:                 ; preds = %cond.true.i234.i, %if.then24.i
+  %cond.i235.i = phi i32 [ %37, %cond.true.i234.i ], [ -1, %if.then24.i ], !dbg !2408
+  %card2.i236.i = getelementptr inbounds %struct.snd_compr_tstamp, %struct.snd_compr_tstamp* %id.i, i64 0, i32 2, !dbg !2410
+  store i32 %cond.i235.i, i32* %card2.i236.i, align 8, !dbg !2411, !tbaa !2360
+  store i32 %33, i32* %device.i, align 4, !dbg !2412, !tbaa !2365
+  %tmr_subdevice.i239.i = getelementptr inbounds %struct.snd_timer, %struct.snd_timer* %34, i64 0, i32 4, !dbg !2413
+  %38 = load i32, i32* %tmr_subdevice.i239.i, align 4, !dbg !2413, !tbaa !2367
+  %subdevice.i240.i = getelementptr inbounds %struct.snd_compr_tstamp, %struct.snd_compr_tstamp* %id.i, i64 0, i32 4, !dbg !2414
+  store i32 %38, i32* %subdevice.i240.i, align 16, !dbg !2415, !tbaa !2318
+  br label %if.end109.i, !dbg !2416
+
+if.then27.i:                                      ; preds = %for.cond.i, %cond.end.i
+  %39 = bitcast %struct.snd_compr_tstamp* %id.i to <4 x i32>*, !dbg !2417
+  store <4 x i32> <i32 -1, i32 0, i32 -1, i32 -1>, <4 x i32>* %39, align 16, !dbg !2417, !tbaa !2315
+  %subdevice.i227.i = getelementptr inbounds %struct.snd_compr_tstamp, %struct.snd_compr_tstamp* %id.i, i64 0, i32 4, !dbg !2419
+  store i32 -1, i32* %subdevice.i227.i, align 16, !dbg !2420, !tbaa !2318
+  br label %if.end109.i, !dbg !2421
+
+sw.bb29.i:                                        ; preds = %if.else6.i, %if.else6.i
+  %card.i = getelementptr inbounds %struct.snd_compr_tstamp, %struct.snd_compr_tstamp* %id.i, i64 0, i32 2, !dbg !2422
+  %40 = load i32, i32* %card.i, align 8, !dbg !2422, !tbaa !2360
+  %cmp30.i = icmp slt i32 %40, 0, !dbg !2423
+  br i1 %cmp30.i, label %if.then31.i, label %if.else33.i, !dbg !2424
+
+if.then31.i:                                      ; preds = %sw.bb29.i
+  store i32 0, i32* %card.i, align 8, !dbg !2425, !tbaa !2360
+  br label %if.end53.i, !dbg !2426
+
+if.else33.i:                                      ; preds = %sw.bb29.i
+  %device34.i = getelementptr inbounds %struct.snd_compr_tstamp, %struct.snd_compr_tstamp* %id.i, i64 0, i32 3, !dbg !2427
+  %41 = load i32, i32* %device34.i, align 4, !dbg !2427, !tbaa !2365
+  %cmp35.i = icmp slt i32 %41, 0, !dbg !2428
+  br i1 %cmp35.i, label %if.then36.i, label %if.else38.i, !dbg !2429
+
+if.then36.i:                                      ; preds = %if.else33.i
+  store i32 0, i32* %device34.i, align 4, !dbg !2430, !tbaa !2365
+  br label %if.end53.i, !dbg !2431
+
+if.else38.i:                                      ; preds = %if.else33.i
+  %subdevice.i = getelementptr inbounds %struct.snd_compr_tstamp, %struct.snd_compr_tstamp* %id.i, i64 0, i32 4, !dbg !2432
+  %42 = load i32, i32* %subdevice.i, align 16, !dbg !2432, !tbaa !2318
+  %cmp39.i = icmp slt i32 %42, 0, !dbg !2433
+  br i1 %cmp39.i, label %if.then40.i, label %if.else42.i, !dbg !2434
+
+if.then40.i:                                      ; preds = %if.else38.i
+  store i32 0, i32* %subdevice.i, align 16, !dbg !2435, !tbaa !2318
+  br label %if.end53.i, !dbg !2436
+
+if.else42.i:                                      ; preds = %if.else38.i
+  %cmp45.i = icmp eq i32 %42, 2147483647, !dbg !2437
+  br i1 %cmp45.i, label %if.end53.i, label %if.then46.i, !dbg !2438
+
+if.then46.i:                                      ; preds = %if.else42.i
+  %43 = add nuw nsw i32 %42, 1, !dbg !2439
+  store i32 %43, i32* %subdevice.i, align 16, !dbg !2439, !tbaa !2318
+  br label %if.end53.i, !dbg !2440
+
+if.end53.i:                                       ; preds = %if.then46.i, %if.else42.i, %if.then40.i, %if.then36.i, %if.then31.i
+  %44 = phi i32 [ %40, %if.else42.i ], [ %40, %if.then36.i ], [ %40, %if.then46.i ], [ %40, %if.then40.i ], [ 0, %if.then31.i ]
+  %p.1291.i = load %struct.list_head*, %struct.list_head** getelementptr inbounds (%struct.list_head, %struct.list_head* @snd_timer_list, i64 0, i32 0), align 8, !dbg !2441, !tbaa !2378
+  %cmp55292.i = icmp eq %struct.list_head* %p.1291.i, @snd_timer_list, !dbg !2441
+  br i1 %cmp55292.i, label %if.then107.i, label %for.body56.lr.ph.i, !dbg !2441
+
+for.body56.lr.ph.i:                               ; preds = %if.end53.i
+  %device85.i = getelementptr inbounds %struct.snd_compr_tstamp, %struct.snd_compr_tstamp* %id.i, i64 0, i32 3, !dbg !2442
+  %45 = load i32, i32* %device85.i, align 4, !dbg !2442
+  %subdevice94.i = getelementptr inbounds %struct.snd_compr_tstamp, %struct.snd_compr_tstamp* %id.i, i64 0, i32 4, !dbg !2442
+  %46 = load i32, i32* %subdevice94.i, align 16, !dbg !2442
+  br label %for.body56.i, !dbg !2441
+
+for.body56.i:                                     ; preds = %for.inc103.i, %for.body56.lr.ph.i
+  %p.1293.i = phi %struct.list_head* [ %p.1291.i, %for.body56.lr.ph.i ], [ %p.1.i, %for.inc103.i ]
+  %add.ptr62.i = getelementptr %struct.list_head, %struct.list_head* %p.1293.i, i64 -24, i32 1, !dbg !2443
+  %47 = bitcast %struct.list_head** %add.ptr62.i to %struct.snd_timer*, !dbg !2443
+  %tmr_class63.i = bitcast %struct.list_head** %add.ptr62.i to i32*, !dbg !2444
+  %48 = load i32, i32* %tmr_class63.i, align 8, !dbg !2444, !tbaa !2324
+  %cmp65.i = icmp sgt i32 %48, %6, !dbg !2445
+  br i1 %cmp65.i, label %if.then66.i, label %if.end67.i, !dbg !2446
+
+if.then66.i:                                      ; preds = %for.body56.i
+  %49 = bitcast %struct.list_head** %add.ptr62.i to %struct.snd_timer*, !dbg !2443
+  store i32 %48, i32* %dev_class.i, align 16, !dbg !2447, !tbaa !2297
+  %dev_sclass.i211.i = getelementptr inbounds %struct.snd_compr_tstamp, %struct.snd_compr_tstamp* %id.i, i64 0, i32 1, !dbg !2449
+  store i32 0, i32* %dev_sclass.i211.i, align 4, !dbg !2450, !tbaa !2331
+  %card.i212.i = getelementptr inbounds %struct.list_head*, %struct.list_head** %add.ptr62.i, i64 1, !dbg !2451
+  %50 = bitcast %struct.list_head** %card.i212.i to %struct.snd_card**, !dbg !2451
+  %51 = load %struct.snd_card*, %struct.snd_card** %50, align 8, !dbg !2451, !tbaa !2333
+  %tobool.i213.i = icmp eq %struct.snd_card* %51, null, !dbg !2452
+  br i1 %tobool.i213.i, label %snd_timer_user_copy_id.exit222.i, label %cond.true.i215.i, !dbg !2452
+
+cond.true.i215.i:                                 ; preds = %if.then66.i
+  %number.i214.i = getelementptr inbounds %struct.snd_card, %struct.snd_card* %51, i64 0, i32 0, !dbg !2453
+  %52 = load i32, i32* %number.i214.i, align 8, !dbg !2453, !tbaa !2336
+  br label %snd_timer_user_copy_id.exit222.i, !dbg !2452
+
+snd_timer_user_copy_id.exit222.i:                 ; preds = %cond.true.i215.i, %if.then66.i
+  %cond.i216.i = phi i32 [ %52, %cond.true.i215.i ], [ -1, %if.then66.i ], !dbg !2452
+  store i32 %cond.i216.i, i32* %card.i, align 8, !dbg !2454, !tbaa !2360
+  %tmr_device.i218.i = getelementptr inbounds %struct.list_head*, %struct.list_head** %add.ptr62.i, i64 3, !dbg !2455
+  %53 = bitcast %struct.list_head** %tmr_device.i218.i to i32*, !dbg !2455
+  %54 = load i32, i32* %53, align 8, !dbg !2455, !tbaa !2362
+  store i32 %54, i32* %device85.i, align 4, !dbg !2456, !tbaa !2365
+  %tmr_subdevice.i220.i = getelementptr inbounds %struct.snd_timer, %struct.snd_timer* %49, i64 0, i32 4, !dbg !2457
+  %55 = load i32, i32* %tmr_subdevice.i220.i, align 4, !dbg !2457, !tbaa !2367
+  store i32 %55, i32* %subdevice94.i, align 16, !dbg !2458, !tbaa !2318
+  br label %if.end109.i, !dbg !2459
+
+if.end67.i:                                       ; preds = %for.body56.i
+  %cmp70.i = icmp slt i32 %48, %6, !dbg !2460
+  br i1 %cmp70.i, label %for.inc103.i, label %if.end72.i, !dbg !2461
+
+if.end72.i:                                       ; preds = %if.end67.i
+  %card73.i = getelementptr inbounds %struct.list_head*, %struct.list_head** %add.ptr62.i, i64 1, !dbg !2462
+  %56 = bitcast %struct.list_head** %card73.i to %struct.snd_card**, !dbg !2462
+  %57 = load %struct.snd_card*, %struct.snd_card** %56, align 8, !dbg !2462, !tbaa !2333
+  %number.i = getelementptr inbounds %struct.snd_card, %struct.snd_card* %57, i64 0, i32 0, !dbg !2463
+  %58 = load i32, i32* %number.i, align 8, !dbg !2463, !tbaa !2336
+  %cmp75.i = icmp sgt i32 %58, %44, !dbg !2464
+  br i1 %cmp75.i, label %if.then76.i, label %if.end77.i, !dbg !2465
+
+if.then76.i:                                      ; preds = %if.end72.i
+  %59 = bitcast %struct.list_head** %add.ptr62.i to %struct.snd_timer*, !dbg !2443
+  store i32 %48, i32* %dev_class.i, align 16, !dbg !2466, !tbaa !2297
+  %dev_sclass.i197.i = getelementptr inbounds %struct.snd_compr_tstamp, %struct.snd_compr_tstamp* %id.i, i64 0, i32 1, !dbg !2468
+  store i32 0, i32* %dev_sclass.i197.i, align 4, !dbg !2469, !tbaa !2331
+  %tobool.i199.i = icmp eq %struct.snd_card* %57, null, !dbg !2470
+  %spec.select.i = select i1 %tobool.i199.i, i32 -1, i32 %58, !dbg !2470
+  store i32 %spec.select.i, i32* %card.i, align 8, !dbg !2471, !tbaa !2360
+  %tmr_device.i204.i = getelementptr inbounds %struct.list_head*, %struct.list_head** %add.ptr62.i, i64 3, !dbg !2472
+  %60 = bitcast %struct.list_head** %tmr_device.i204.i to i32*, !dbg !2472
+  %61 = load i32, i32* %60, align 8, !dbg !2472, !tbaa !2362
+  store i32 %61, i32* %device85.i, align 4, !dbg !2473, !tbaa !2365
+  %tmr_subdevice.i206.i = getelementptr inbounds %struct.snd_timer, %struct.snd_timer* %59, i64 0, i32 4, !dbg !2474
+  %62 = load i32, i32* %tmr_subdevice.i206.i, align 4, !dbg !2474, !tbaa !2367
+  store i32 %62, i32* %subdevice94.i, align 16, !dbg !2475, !tbaa !2318
+  br label %if.end109.i, !dbg !2476
+
+if.end77.i:                                       ; preds = %if.end72.i
+  %cmp81.i = icmp slt i32 %58, %44, !dbg !2477
+  br i1 %cmp81.i, label %for.inc103.i, label %if.end83.i, !dbg !2478
+
+if.end83.i:                                       ; preds = %if.end77.i
+  %tmr_device84.i = getelementptr inbounds %struct.list_head*, %struct.list_head** %add.ptr62.i, i64 3, !dbg !2479
+  %63 = bitcast %struct.list_head** %tmr_device84.i to i32*, !dbg !2479
+  %64 = load i32, i32* %63, align 8, !dbg !2479, !tbaa !2362
+  %cmp86.i = icmp sgt i32 %64, %45, !dbg !2480
+  br i1 %cmp86.i, label %if.then87.i, label %if.end88.i, !dbg !2481
+
+if.then87.i:                                      ; preds = %if.end83.i
+  %65 = bitcast %struct.list_head** %add.ptr62.i to %struct.snd_timer*, !dbg !2443
+  store i32 %48, i32* %dev_class.i, align 16, !dbg !2482, !tbaa !2297
+  %dev_sclass.i183.i = getelementptr inbounds %struct.snd_compr_tstamp, %struct.snd_compr_tstamp* %id.i, i64 0, i32 1, !dbg !2484
+  store i32 0, i32* %dev_sclass.i183.i, align 4, !dbg !2485, !tbaa !2331
+  %tobool.i185.i = icmp eq %struct.snd_card* %57, null, !dbg !2486
+  %spec.select347.i = select i1 %tobool.i185.i, i32 -1, i32 %58, !dbg !2486
+  store i32 %spec.select347.i, i32* %card.i, align 8, !dbg !2487, !tbaa !2360
+  store i32 %64, i32* %device85.i, align 4, !dbg !2488, !tbaa !2365
+  %tmr_subdevice.i192.i = getelementptr inbounds %struct.snd_timer, %struct.snd_timer* %65, i64 0, i32 4, !dbg !2489
+  %66 = load i32, i32* %tmr_subdevice.i192.i, align 4, !dbg !2489, !tbaa !2367
+  store i32 %66, i32* %subdevice94.i, align 16, !dbg !2490, !tbaa !2318
+  br label %if.end109.i, !dbg !2491
+
+if.end88.i:                                       ; preds = %if.end83.i
+  %cmp91.i = icmp slt i32 %64, %45, !dbg !2492
+  br i1 %cmp91.i, label %for.inc103.i, label %if.end93.i, !dbg !2493
+
+if.end93.i:                                       ; preds = %if.end88.i
+  %tmr_subdevice.i = getelementptr inbounds %struct.snd_timer, %struct.snd_timer* %47, i64 0, i32 4, !dbg !2494
+  %67 = load i32, i32* %tmr_subdevice.i, align 4, !dbg !2494, !tbaa !2367
+  %cmp95.i = icmp sgt i32 %67, %46, !dbg !2495
+  br i1 %cmp95.i, label %if.then96.i, label %if.end97.i, !dbg !2496
+
+if.then96.i:                                      ; preds = %if.end93.i
+  store i32 %48, i32* %dev_class.i, align 16, !dbg !2497, !tbaa !2297
+  %dev_sclass.i169.i = getelementptr inbounds %struct.snd_compr_tstamp, %struct.snd_compr_tstamp* %id.i, i64 0, i32 1, !dbg !2499
+  store i32 0, i32* %dev_sclass.i169.i, align 4, !dbg !2500, !tbaa !2331
+  %tobool.i171.i = icmp eq %struct.snd_card* %57, null, !dbg !2501
+  %spec.select348.i = select i1 %tobool.i171.i, i32 -1, i32 %58, !dbg !2501
+  store i32 %spec.select348.i, i32* %card.i, align 8, !dbg !2502, !tbaa !2360
+  store i32 %64, i32* %device85.i, align 4, !dbg !2503, !tbaa !2365
+  store i32 %67, i32* %subdevice94.i, align 16, !dbg !2504, !tbaa !2318
+  br label %if.end109.i, !dbg !2505
+
+if.end97.i:                                       ; preds = %if.end93.i
+  %cmp100.i = icmp slt i32 %67, %46, !dbg !2506
+  br i1 %cmp100.i, label %for.inc103.i, label %if.end102.i, !dbg !2507
+
+if.end102.i:                                      ; preds = %if.end97.i
+  store i32 %48, i32* %dev_class.i, align 16, !dbg !2508, !tbaa !2297
+  %dev_sclass.i163.i = getelementptr inbounds %struct.snd_compr_tstamp, %struct.snd_compr_tstamp* %id.i, i64 0, i32 1, !dbg !2510
+  store i32 0, i32* %dev_sclass.i163.i, align 4, !dbg !2511, !tbaa !2331
+  %tobool.i.i = icmp eq %struct.snd_card* %57, null, !dbg !2512
+  %spec.select349.i = select i1 %tobool.i.i, i32 -1, i32 %58, !dbg !2512
+  store i32 %spec.select349.i, i32* %card.i, align 8, !dbg !2513, !tbaa !2360
+  store i32 %64, i32* %device85.i, align 4, !dbg !2514, !tbaa !2365
+  store i32 %67, i32* %subdevice94.i, align 16, !dbg !2515, !tbaa !2318
+  br label %if.end109.i, !dbg !2516
+
+for.inc103.i:                                     ; preds = %if.end97.i, %if.end88.i, %if.end77.i, %if.end67.i
+  %next104.i = getelementptr inbounds %struct.list_head, %struct.list_head* %p.1293.i, i64 0, i32 0, !dbg !2441
+  %p.1.i = load %struct.list_head*, %struct.list_head** %next104.i, align 8, !dbg !2441, !tbaa !2378
+  %cmp55.i = icmp eq %struct.list_head* %p.1.i, @snd_timer_list, !dbg !2441
+  br i1 %cmp55.i, label %if.then107.i, label %for.body56.i, !dbg !2441, !llvm.loop !2517
+
+if.then107.i:                                     ; preds = %for.inc103.i, %if.end53.i
+  %68 = bitcast %struct.snd_compr_tstamp* %id.i to <4 x i32>*, !dbg !2519
+  store <4 x i32> <i32 -1, i32 0, i32 -1, i32 -1>, <4 x i32>* %68, align 16, !dbg !2519, !tbaa !2315
+  %subdevice.i161.i = getelementptr inbounds %struct.snd_compr_tstamp, %struct.snd_compr_tstamp* %id.i, i64 0, i32 4, !dbg !2521
+  store i32 -1, i32* %subdevice.i161.i, align 16, !dbg !2522, !tbaa !2318
+  br label %if.end109.i, !dbg !2523
+
+sw.default.i:                                     ; preds = %if.else6.i
+  %69 = bitcast %struct.snd_compr_tstamp* %id.i to <4 x i32>*, !dbg !2524
+  store <4 x i32> <i32 -1, i32 0, i32 -1, i32 -1>, <4 x i32>* %69, align 16, !dbg !2524, !tbaa !2315
+  %subdevice.i156.i = getelementptr inbounds %struct.snd_compr_tstamp, %struct.snd_compr_tstamp* %id.i, i64 0, i32 4, !dbg !2526
+  store i32 -1, i32* %subdevice.i156.i, align 16, !dbg !2527, !tbaa !2318
+  br label %if.end109.i, !dbg !2528
+
+if.end109.i:                                      ; preds = %sw.default.i, %if.then107.i, %if.end102.i, %if.then96.i, %if.then87.i, %if.then76.i, %snd_timer_user_copy_id.exit222.i, %if.then27.i, %snd_timer_user_copy_id.exit241.i, %snd_timer_user_copy_id.exit255.i, %snd_timer_user_copy_id.exit269.i, %if.then4.i
+  call void @mutex_unlock(%struct.mutex* nonnull @register_mutex.1447) #10, !dbg !2529
+  %call2.i151.i = call i64 @_copy_to_user(i8* %5, i8* nonnull %4, i64 20) #10, !dbg !2530
+  %tobool111.i = icmp eq i64 %call2.i151.i, 0, !dbg !2533
+  %phitmp333 = select i1 %tobool111.i, i64 0, i64 -14, !dbg !2442
+  br label %snd_timer_user_next_device.exit, !dbg !2442
+
+snd_timer_user_next_device.exit:                  ; preds = %sw.bb7, %if.end109.i
+  %retval.0.i = phi i64 [ -14, %sw.bb7 ], [ %phitmp333, %if.end109.i ]
+  call void @llvm.lifetime.end.p0i8(i64 20, i8* nonnull %4) #10, !dbg !2534
+  br label %cleanup65, !dbg !2535
+
+sw.bb9:                                           ; preds = %entry
+  %timeri = getelementptr inbounds %struct.snd_timer_user, %struct.snd_timer_user* %2, i64 0, i32 0, !dbg !2536
+  %70 = load %struct.snd_timer_instance*, %struct.snd_timer_instance** %timeri, align 8, !dbg !2536, !tbaa !2537
+  %tobool10 = icmp eq %struct.snd_timer_instance* %70, null, !dbg !2540
+  br i1 %tobool10, label %if.end, label %cleanup65, !dbg !2540
+
+if.end:                                           ; preds = %sw.bb9
+  tail call void @__might_fault(i8* getelementptr inbounds ([68 x i8], [68 x i8]* @.src.1451, i64 0, i64 0), i32 1985) #10, !dbg !2541
+  %71 = tail call i64 @llvm.read_register.i64(metadata !2255), !dbg !2541
+  %72 = tail call { i32*, i64, i64 } asm sideeffect "call __get_user_${4:P}", "={ax},={rdx},={rsp},0,i,2,~{dirflag},~{fpsr},~{flags}"(i32* %0, i64 4, i64 %71) #10, !dbg !2541, !srcloc !2542
+  %asmresult = extractvalue { i32*, i64, i64 } %72, 0, !dbg !2541
+  %asmresult12 = extractvalue { i32*, i64, i64 } %72, 2, !dbg !2541
+  %73 = ptrtoint i32* %asmresult to i64, !dbg !2541
+  tail call void @llvm.write_register.i64(metadata !2255, i64 %asmresult12), !dbg !2541
+  %sext.mask = and i64 %73, 4294967295, !dbg !2541
+  %tobool17 = icmp eq i64 %sext.mask, 0, !dbg !2541
+  br i1 %tobool17, label %if.end19, label %cleanup65, !dbg !2541, !prof !2543
+
+if.end19:                                         ; preds = %if.end
+  %asmresult11 = extractvalue { i32*, i64, i64 } %72, 1, !dbg !2541
+  %conv13 = trunc i64 %asmresult11 to i32, !dbg !2541
+  %tread = getelementptr inbounds %struct.snd_timer_user, %struct.snd_timer_user* %2, i64 0, i32 1, !dbg !2544
+  %74 = load i32, i32* %tread, align 8, !dbg !2544, !tbaa !2545
+  %tobool20 = icmp ne i32 %conv13, 0, !dbg !2546
+  %cond21 = zext i1 %tobool20 to i32, !dbg !2546
+  store i32 %cond21, i32* %tread, align 8, !dbg !2547, !tbaa !2545
+  %cmp = icmp eq i32 %74, %cond21, !dbg !2548
+  br i1 %cmp, label %cleanup65, label %land.lhs.true, !dbg !2549
+
+land.lhs.true:                                    ; preds = %if.end19
+  %queue_size = getelementptr inbounds %struct.snd_timer_user, %struct.snd_timer_user* %2, i64 0, i32 7, !dbg !2550
+  %75 = load i32, i32* %queue_size, align 4, !dbg !2550, !tbaa !2551
+  %call25 = tail call fastcc i32 @realloc_user_queue(%struct.snd_timer_user* nonnull %2, i32 %75), !dbg !2552
+  %cmp26 = icmp slt i32 %call25, 0, !dbg !2553
+  br i1 %cmp26, label %if.then28, label %cleanup65, !dbg !2554
+
+if.then28:                                        ; preds = %land.lhs.true
+  store i32 %74, i32* %tread, align 8, !dbg !2555, !tbaa !2545
+  br label %cleanup65, !dbg !2556
+
+sw.bb32:                                          ; preds = %entry
+  %76 = inttoptr i64 %arg to i8*, !dbg !2557
+  %call.i = tail call i8* @memdup_user(i8* %76, i64 248) #10, !dbg !2560
+  %cmp.i.i104 = icmp ugt i8* %call.i, inttoptr (i64 -4096 to i8*), !dbg !2561
+  br i1 %cmp.i.i104, label %if.then.i, label %if.end.i, !dbg !2565
+
+if.then.i:                                        ; preds = %sw.bb32
+  %77 = ptrtoint i8* %call.i to i64, !dbg !2566
+  %78 = add i64 %77, 2147483648, !dbg !2569
+  %79 = icmp ult i64 %78, 4294967296, !dbg !2569
+  br i1 %79, label %snd_timer_user_ginfo.exit, label %handler.implicit_conversion.i, !dbg !2569, !prof !2570, !nosanitize !2
+
+handler.implicit_conversion.i:                    ; preds = %if.then.i
+  %80 = and i64 %77, 4294967295, !dbg !2569
+  tail call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [68 x i8]*, i32, i32 }, { i16, i16, [7 x i8] }*, { i16, i16, [6 x i8] }*, i8 }* @2298 to i8*), i64 %77, i64 %80) #10, !dbg !2569, !nosanitize !2
+  br label %snd_timer_user_ginfo.exit, !dbg !2569, !nosanitize !2
+
+if.end.i:                                         ; preds = %sw.bb32
+  %81 = bitcast i8* %call.i to <4 x i32>*, !dbg !2571
+  %82 = load <4 x i32>, <4 x i32>* %81, align 8, !dbg !2571
+  %tid.sroa.7.0.call.sroa_idx.i = getelementptr inbounds i8, i8* %call.i, i64 16, !dbg !2571
+  %tid.sroa.7.0.call.sroa_cast.i = bitcast i8* %tid.sroa.7.0.call.sroa_idx.i to i32*, !dbg !2571
+  %tid.sroa.7.0.copyload.i = load i32, i32* %tid.sroa.7.0.call.sroa_cast.i, align 8, !dbg !2571
+  tail call void @llvm.memset.p0i8.i64(i8* align 8 %call.i, i8 0, i64 248, i1 false) #10, !dbg !2572
+  %83 = bitcast i8* %call.i to <4 x i32>*, !dbg !2573
+  store <4 x i32> %82, <4 x i32>* %83, align 8, !dbg !2573
+  store i32 %tid.sroa.7.0.copyload.i, i32* %tid.sroa.7.0.call.sroa_cast.i, align 8, !dbg !2573
+  tail call void @mutex_lock_nested(%struct.mutex* nonnull @register_mutex.1447, i32 0) #10, !dbg !2574
+  %.pn42.i.i = load i8*, i8** bitcast (%struct.list_head* @snd_timer_list to i8**), align 8, !dbg !2575, !tbaa !2378
+  %cmp45.i.i = icmp eq i8* %.pn42.i.i, bitcast (%struct.list_head* @snd_timer_list to i8*), !dbg !2575
+  br i1 %cmp45.i.i, label %if.end48.thread.i, label %for.body.lr.ph.i.i, !dbg !2575
+
+for.body.lr.ph.i.i:                               ; preds = %if.end.i
+  %84 = extractelement <4 x i32> %82, i32 0, !dbg !2578
+  %85 = and i32 %84, -2, !dbg !2578
+  %switch.i.i = icmp eq i32 %85, 2, !dbg !2578
+  %86 = extractelement <4 x i32> %82, i32 2, !dbg !2578
+  %87 = extractelement <4 x i32> %82, i32 3, !dbg !2578
+  br label %for.body.i.i, !dbg !2575
+
+for.body.i.i:                                     ; preds = %for.inc.i.i, %for.body.lr.ph.i.i
+  %.pn42.pn.i.i = phi i8* [ %.pn42.i.i, %for.body.lr.ph.i.i ], [ %.pn.i.i, %for.inc.i.i ]
+  %timer.048.in.i.i = getelementptr i8, i8* %.pn42.pn.i.i, i64 -376, !dbg !2575
+  %tmr_class.i.i = bitcast i8* %timer.048.in.i.i to i32*, !dbg !2579
+  %88 = load i32, i32* %tmr_class.i.i, align 8, !dbg !2579, !tbaa !2324
+  %cmp1.i.i = icmp eq i32 %88, %84, !dbg !2580
+  br i1 %cmp1.i.i, label %if.end.i.i, label %for.inc.i.i, !dbg !2581
+
+if.end.i.i:                                       ; preds = %for.body.i.i
+  br i1 %switch.i.i, label %land.lhs.true.i.i, label %if.end12.i.i, !dbg !2582
+
+land.lhs.true.i.i:                                ; preds = %if.end.i.i
+  %card.i.i105 = getelementptr inbounds i8, i8* %.pn42.pn.i.i, i64 -368, !dbg !2583
+  %89 = bitcast i8* %card.i.i105 to %struct.snd_card**, !dbg !2583
+  %90 = load %struct.snd_card*, %struct.snd_card** %89, align 8, !dbg !2583, !tbaa !2333
+  %cmp6.i.i = icmp eq %struct.snd_card* %90, null, !dbg !2584
+  br i1 %cmp6.i.i, label %for.inc.i.i, label %lor.lhs.false7.i.i, !dbg !2585
+
+lor.lhs.false7.i.i:                               ; preds = %land.lhs.true.i.i
+  %number.i.i = getelementptr inbounds %struct.snd_card, %struct.snd_card* %90, i64 0, i32 0, !dbg !2586
+  %91 = load i32, i32* %number.i.i, align 8, !dbg !2586, !tbaa !2336
+  %cmp10.i.i = icmp eq i32 %91, %86, !dbg !2587
+  br i1 %cmp10.i.i, label %if.end12.i.i, label %for.inc.i.i, !dbg !2588
+
+if.end12.i.i:                                     ; preds = %lor.lhs.false7.i.i, %if.end.i.i
+  %tmr_device.i.i = getelementptr inbounds i8, i8* %.pn42.pn.i.i, i64 -352, !dbg !2589
+  %92 = bitcast i8* %tmr_device.i.i to i32*, !dbg !2589
+  %93 = load i32, i32* %92, align 8, !dbg !2589, !tbaa !2362
+  %cmp13.i.i = icmp eq i32 %93, %87, !dbg !2590
+  br i1 %cmp13.i.i, label %if.end15.i.i, label %for.inc.i.i, !dbg !2591
+
+if.end15.i.i:                                     ; preds = %if.end12.i.i
+  %tmr_subdevice.i.i = getelementptr inbounds i8, i8* %.pn42.pn.i.i, i64 -348, !dbg !2592
+  %94 = bitcast i8* %tmr_subdevice.i.i to i32*, !dbg !2592
+  %95 = load i32, i32* %94, align 4, !dbg !2592, !tbaa !2367
+  %cmp16.i.i = icmp eq i32 %95, %tid.sroa.7.0.copyload.i, !dbg !2593
+  br i1 %cmp16.i.i, label %if.then9.i, label %for.inc.i.i, !dbg !2594
+
+for.inc.i.i:                                      ; preds = %if.end15.i.i, %if.end12.i.i, %lor.lhs.false7.i.i, %land.lhs.true.i.i, %for.body.i.i
+  %96 = bitcast i8* %.pn42.pn.i.i to i8**, !dbg !2575
+  %.pn.i.i = load i8*, i8** %96, align 8, !dbg !2575, !tbaa !2378
+  %cmp.i1.i = icmp eq i8* %.pn.i.i, bitcast (%struct.list_head* @snd_timer_list to i8*), !dbg !2575
+  br i1 %cmp.i1.i, label %if.end48.thread.i, label %for.body.i.i, !dbg !2575, !llvm.loop !2595
+
+if.then9.i:                                       ; preds = %if.end15.i.i
+  %card.i106 = getelementptr inbounds i8, i8* %.pn42.pn.i.i, i64 -368, !dbg !2597
+  %97 = bitcast i8* %card.i106 to %struct.snd_card**, !dbg !2597
+  %98 = load %struct.snd_card*, %struct.snd_card** %97, align 8, !dbg !2597, !tbaa !2333
+  %tobool.i107 = icmp eq %struct.snd_card* %98, null, !dbg !2598
+  br i1 %tobool.i107, label %cond.end.i110, label %cond.true.i, !dbg !2598
+
+cond.true.i:                                      ; preds = %if.then9.i
+  %number.i108 = getelementptr inbounds %struct.snd_card, %struct.snd_card* %98, i64 0, i32 0, !dbg !2599
+  %99 = load i32, i32* %number.i108, align 8, !dbg !2599, !tbaa !2336
+  br label %cond.end.i110, !dbg !2598
+
+cond.end.i110:                                    ; preds = %cond.true.i, %if.then9.i
+  %cond.i109 = phi i32 [ %99, %cond.true.i ], [ -1, %if.then9.i ], !dbg !2598
+  %card11.i = getelementptr inbounds i8, i8* %call.i, i64 24, !dbg !2600
+  %100 = bitcast i8* %card11.i to i32*, !dbg !2600
+  store i32 %cond.i109, i32* %100, align 8, !dbg !2601, !tbaa !2602
+  %flags.i = getelementptr inbounds i8, i8* %.pn42.pn.i.i, i64 -168, !dbg !2604
+  %101 = bitcast i8* %flags.i to i32*, !dbg !2604
+  %102 = load i32, i32* %101, align 8, !dbg !2604, !tbaa !2605
+  %and.i = and i32 %102, 4, !dbg !2606
+  %tobool14.i = icmp eq i32 %and.i, 0, !dbg !2606
+  br i1 %tobool14.i, label %if.end21.i112, label %cont19.i, !dbg !2607
+
+cont19.i:                                         ; preds = %cond.end.i110
+  %flags20.i = getelementptr inbounds i8, i8* %call.i, i64 20, !dbg !2608
+  %103 = bitcast i8* %flags20.i to i32*, !dbg !2608
+  %104 = load i32, i32* %103, align 4, !dbg !2609, !tbaa !2610
+  %or.i = or i32 %104, 1, !dbg !2609
+  store i32 %or.i, i32* %103, align 4, !dbg !2609, !tbaa !2610
+  br label %if.end21.i112, !dbg !2611
+
+if.end21.i112:                                    ; preds = %cont19.i, %cond.end.i110
+  %id.i111 = getelementptr inbounds i8, i8* %call.i, i64 28, !dbg !2612
+  %105 = getelementptr inbounds i8, i8* %.pn42.pn.i.i, i64 -344, !dbg !2613
+  %call24.i = tail call i64 @strlcpy(i8* nonnull %id.i111, i8* nonnull %105, i64 64) #10, !dbg !2614
+  %name.i = getelementptr inbounds i8, i8* %call.i, i64 92, !dbg !2615
+  %106 = getelementptr inbounds i8, i8* %.pn42.pn.i.i, i64 -280, !dbg !2616
+  %call28.i = tail call i64 @strlcpy(i8* nonnull %name.i, i8* nonnull %106, i64 80) #10, !dbg !2617
+  %resolution.i = getelementptr inbounds i8, i8* %.pn42.pn.i.i, i64 -160, !dbg !2618
+  %107 = bitcast i8* %resolution.i to i64*, !dbg !2618
+  %108 = load i64, i64* %107, align 8, !dbg !2618, !tbaa !2619
+  %resolution30.i = getelementptr inbounds i8, i8* %call.i, i64 184, !dbg !2620
+  %109 = bitcast i8* %resolution30.i to i64*, !dbg !2620
+  store i64 %108, i64* %109, align 8, !dbg !2621, !tbaa !2622
+  %resolution_min.i = getelementptr inbounds i8, i8* %.pn42.pn.i.i, i64 -152, !dbg !2623
+  %110 = bitcast i8* %resolution_min.i to i64*, !dbg !2623
+  %111 = load i64, i64* %110, align 8, !dbg !2623, !tbaa !2624
+  %cmp34.i = icmp eq i64 %111, 0, !dbg !2625
+  br i1 %cmp34.i, label %if.end42.i, label %if.then36.i113, !dbg !2626
+
+if.then36.i113:                                   ; preds = %if.end21.i112
+  %resolution_min39.i = getelementptr inbounds i8, i8* %call.i, i64 192, !dbg !2627
+  %112 = bitcast i8* %resolution_min39.i to i64*, !dbg !2627
+  store i64 %111, i64* %112, align 8, !dbg !2628, !tbaa !2629
+  %resolution_max.i = getelementptr inbounds i8, i8* %.pn42.pn.i.i, i64 -144, !dbg !2630
+  %113 = bitcast i8* %resolution_max.i to i64*, !dbg !2630
+  %114 = load i64, i64* %113, align 8, !dbg !2630, !tbaa !2631
+  %resolution_max41.i = getelementptr inbounds i8, i8* %call.i, i64 200, !dbg !2632
+  %115 = bitcast i8* %resolution_max41.i to i64*, !dbg !2632
+  store i64 %114, i64* %115, align 8, !dbg !2633, !tbaa !2634
+  br label %if.end42.i, !dbg !2635
+
+if.end42.i:                                       ; preds = %if.then36.i113, %if.end21.i112
+  %open_list_head.i = getelementptr inbounds i8, i8* %.pn42.pn.i.i, i64 16, !dbg !2636
+  %116 = bitcast i8* %open_list_head.i to %struct.list_head*, !dbg !2636
+  %p.0.in29.i = bitcast i8* %open_list_head.i to %struct.list_head**, !dbg !2636
+  %p.030.i = load %struct.list_head*, %struct.list_head** %p.0.in29.i, align 8, !dbg !2636, !tbaa !2378
+  %cmp4431.i = icmp eq %struct.list_head* %p.030.i, %116, !dbg !2636
+  br i1 %cmp4431.i, label %land.lhs.true.i, label %for.body.lr.ph.i, !dbg !2636
+
+for.body.lr.ph.i:                                 ; preds = %if.end42.i
+  %clients.i = getelementptr inbounds i8, i8* %call.i, i64 208, !dbg !2637
+  %117 = bitcast i8* %clients.i to i32*, !dbg !2637
+  %.pre.i = load i32, i32* %117, align 8, !dbg !2638, !tbaa !2639
+  br label %for.body.i114, !dbg !2636
+
+for.body.i114:                                    ; preds = %cont46.i, %for.body.lr.ph.i
+  %118 = phi i32 [ %.pre.i, %for.body.lr.ph.i ], [ %120, %cont46.i ], !dbg !2638
+  %p.032.i = phi %struct.list_head* [ %p.030.i, %for.body.lr.ph.i ], [ %p.0.i116, %cont46.i ]
+  %119 = tail call { i32, i1 } @llvm.uadd.with.overflow.i32(i32 %118, i32 1) #10, !dbg !2638, !nosanitize !2
+  %120 = extractvalue { i32, i1 } %119, 0, !dbg !2638, !nosanitize !2
+  %121 = extractvalue { i32, i1 } %119, 1, !dbg !2638, !nosanitize !2
+  br i1 %121, label %handler.add_overflow.i115, label %cont46.i, !dbg !2638, !prof !2375, !nosanitize !2, !kubo_edge_san !2
+
+handler.add_overflow.i115:                        ; preds = %for.body.i114
+  %122 = zext i32 %118 to i64, !dbg !2638, !nosanitize !2
+  tail call void @__ubsan_handle_add_overflow(i8* bitcast ({ { [68 x i8]*, i32, i32 }, { i16, i16, [15 x i8] }* }* @2299 to i8*), i64 %122, i64 1) #10, !dbg !2638, !nosanitize !2
+  br label %cont46.i, !dbg !2638, !nosanitize !2
+
+cont46.i:                                         ; preds = %handler.add_overflow.i115, %for.body.i114
+  store i32 %120, i32* %117, align 8, !dbg !2638, !tbaa !2639
+  %p.0.in.i = getelementptr inbounds %struct.list_head, %struct.list_head* %p.032.i, i64 0, i32 0, !dbg !2636
+  %p.0.i116 = load %struct.list_head*, %struct.list_head** %p.0.in.i, align 8, !dbg !2636, !tbaa !2378
+  %cmp44.i = icmp eq %struct.list_head* %p.0.i116, %116, !dbg !2636
+  br i1 %cmp44.i, label %land.lhs.true.i, label %for.body.i114, !dbg !2636, !llvm.loop !2640
+
+if.end48.thread.i:                                ; preds = %for.inc.i.i, %if.end.i
+  tail call void @mutex_unlock(%struct.mutex* nonnull @register_mutex.1447) #10, !dbg !2642
+  br label %if.end54.i, !dbg !2643
+
+land.lhs.true.i:                                  ; preds = %cont46.i, %if.end42.i
+  tail call void @mutex_unlock(%struct.mutex* nonnull @register_mutex.1447) #10, !dbg !2642
+  %call2.i.i117 = tail call i64 @_copy_to_user(i8* %76, i8* nonnull %call.i, i64 248) #10, !dbg !2644
+  %tobool52.i = icmp eq i64 %call2.i.i117, 0, !dbg !2646
+  %spec.select.i118 = select i1 %tobool52.i, i64 0, i64 -14, !dbg !2647
+  br label %if.end54.i, !dbg !2647
+
+if.end54.i:                                       ; preds = %land.lhs.true.i, %if.end48.thread.i
+  %err.1.i = phi i64 [ %spec.select.i118, %land.lhs.true.i ], [ -19, %if.end48.thread.i ], !dbg !2637
+  tail call void @kfree(i8* %call.i) #10, !dbg !2648
+  br label %snd_timer_user_ginfo.exit, !dbg !2649
+
+snd_timer_user_ginfo.exit:                        ; preds = %if.then.i, %handler.implicit_conversion.i, %if.end54.i
+  %retval.0.i119 = phi i64 [ %err.1.i, %if.end54.i ], [ %77, %handler.implicit_conversion.i ], [ %77, %if.then.i ], !dbg !2637
+  %sext = shl i64 %retval.0.i119, 32, !dbg !2650
+  %conv34 = ashr exact i64 %sext, 32, !dbg !2650
+  br label %cleanup65, !dbg !2651
+
+sw.bb35:                                          ; preds = %entry
+  %123 = bitcast %struct.snd_timer_gparams* %gparams.i to i8*, !dbg !2652
+  call void @llvm.lifetime.start.p0i8(i64 72, i8* nonnull %123) #10, !dbg !2652
+  %124 = inttoptr i64 %arg to i8*, !dbg !2655
+  %call2.i.i120 = call i64 @_copy_from_user(i8* nonnull %123, i8* %124, i64 72) #10, !dbg !2656
+  %tobool.i121 = icmp eq i64 %call2.i.i120, 0, !dbg !2658
+  br i1 %tobool.i121, label %if.end.i124, label %snd_timer_user_gparams.exit, !dbg !2658
+
+if.end.i124:                                      ; preds = %sw.bb35
+  call void @mutex_lock_nested(%struct.mutex* nonnull @register_mutex.1447, i32 0) #10, !dbg !2659
+  %.pn42.i.i122 = load i8*, i8** bitcast (%struct.list_head* @snd_timer_list to i8**), align 8, !dbg !2662, !tbaa !2378
+  %cmp45.i.i123 = icmp eq i8* %.pn42.i.i122, bitcast (%struct.list_head* @snd_timer_list to i8*), !dbg !2662
+  br i1 %cmp45.i.i123, label %timer_set_gparams.exit.i, label %for.body.lr.ph.i.i128, !dbg !2662
+
+for.body.lr.ph.i.i128:                            ; preds = %if.end.i124
+  %dev_class.i.i = getelementptr inbounds %struct.snd_timer_gparams, %struct.snd_timer_gparams* %gparams.i, i64 0, i32 0, i32 0, !dbg !2664
+  %125 = load i32, i32* %dev_class.i.i, align 8, !dbg !2664, !tbaa !2297
+  %card9.i.i = getelementptr inbounds %struct.snd_timer_gparams, %struct.snd_timer_gparams* %gparams.i, i64 0, i32 0, i32 2, !dbg !2664
+  %device.i.i125 = getelementptr inbounds %struct.snd_timer_gparams, %struct.snd_timer_gparams* %gparams.i, i64 0, i32 0, i32 3, !dbg !2664
+  %subdevice.i.i126 = getelementptr inbounds %struct.snd_timer_gparams, %struct.snd_timer_gparams* %gparams.i, i64 0, i32 0, i32 4, !dbg !2664
+  %126 = and i32 %125, -2, !dbg !2664
+  %switch.i.i127 = icmp eq i32 %126, 2, !dbg !2664
+  %127 = load i32, i32* %card9.i.i, align 8, !dbg !2664
+  %128 = load i32, i32* %device.i.i125, align 4, !dbg !2664
+  %129 = load i32, i32* %subdevice.i.i126, align 8, !dbg !2664
+  br label %for.body.i.i133, !dbg !2662
+
+for.body.i.i133:                                  ; preds = %for.inc.i.i148, %for.body.lr.ph.i.i128
+  %.pn42.pn.i.i129 = phi i8* [ %.pn42.i.i122, %for.body.lr.ph.i.i128 ], [ %.pn.i.i146, %for.inc.i.i148 ]
+  %timer.048.in.i.i130 = getelementptr i8, i8* %.pn42.pn.i.i129, i64 -376, !dbg !2662
+  %tmr_class.i.i131 = bitcast i8* %timer.048.in.i.i130 to i32*, !dbg !2665
+  %130 = load i32, i32* %tmr_class.i.i131, align 8, !dbg !2665, !tbaa !2324
+  %cmp1.i.i132 = icmp eq i32 %130, %125, !dbg !2666
+  br i1 %cmp1.i.i132, label %if.end.i1.i, label %for.inc.i.i148, !dbg !2667
+
+if.end.i1.i:                                      ; preds = %for.body.i.i133
+  br i1 %switch.i.i127, label %land.lhs.true.i.i136, label %if.end12.i.i142, !dbg !2668
+
+land.lhs.true.i.i136:                             ; preds = %if.end.i1.i
+  %card.i.i134 = getelementptr inbounds i8, i8* %.pn42.pn.i.i129, i64 -368, !dbg !2669
+  %131 = bitcast i8* %card.i.i134 to %struct.snd_card**, !dbg !2669
+  %132 = load %struct.snd_card*, %struct.snd_card** %131, align 8, !dbg !2669, !tbaa !2333
+  %cmp6.i.i135 = icmp eq %struct.snd_card* %132, null, !dbg !2670
+  br i1 %cmp6.i.i135, label %for.inc.i.i148, label %lor.lhs.false7.i.i139, !dbg !2671
+
+lor.lhs.false7.i.i139:                            ; preds = %land.lhs.true.i.i136
+  %number.i.i137 = getelementptr inbounds %struct.snd_card, %struct.snd_card* %132, i64 0, i32 0, !dbg !2672
+  %133 = load i32, i32* %number.i.i137, align 8, !dbg !2672, !tbaa !2336
+  %cmp10.i.i138 = icmp eq i32 %133, %127, !dbg !2673
+  br i1 %cmp10.i.i138, label %if.end12.i.i142, label %for.inc.i.i148, !dbg !2674
+
+if.end12.i.i142:                                  ; preds = %lor.lhs.false7.i.i139, %if.end.i1.i
+  %tmr_device.i.i140 = getelementptr inbounds i8, i8* %.pn42.pn.i.i129, i64 -352, !dbg !2675
+  %134 = bitcast i8* %tmr_device.i.i140 to i32*, !dbg !2675
+  %135 = load i32, i32* %134, align 8, !dbg !2675, !tbaa !2362
+  %cmp13.i.i141 = icmp eq i32 %135, %128, !dbg !2676
+  br i1 %cmp13.i.i141, label %if.end15.i.i145, label %for.inc.i.i148, !dbg !2677
+
+if.end15.i.i145:                                  ; preds = %if.end12.i.i142
+  %tmr_subdevice.i.i143 = getelementptr inbounds i8, i8* %.pn42.pn.i.i129, i64 -348, !dbg !2678
+  %136 = bitcast i8* %tmr_subdevice.i.i143 to i32*, !dbg !2678
+  %137 = load i32, i32* %136, align 4, !dbg !2678, !tbaa !2367
+  %cmp16.i.i144 = icmp eq i32 %137, %129, !dbg !2679
+  br i1 %cmp16.i.i144, label %if.end.i.i149, label %for.inc.i.i148, !dbg !2680
+
+for.inc.i.i148:                                   ; preds = %if.end15.i.i145, %if.end12.i.i142, %lor.lhs.false7.i.i139, %land.lhs.true.i.i136, %for.body.i.i133
+  %138 = bitcast i8* %.pn42.pn.i.i129 to i8**, !dbg !2662
+  %.pn.i.i146 = load i8*, i8** %138, align 8, !dbg !2662, !tbaa !2378
+  %cmp.i.i147 = icmp eq i8* %.pn.i.i146, bitcast (%struct.list_head* @snd_timer_list to i8*), !dbg !2662
+  br i1 %cmp.i.i147, label %timer_set_gparams.exit.i, label %for.body.i.i133, !dbg !2662, !llvm.loop !2681
+
+if.end.i.i149:                                    ; preds = %if.end15.i.i145
+  %timer.048.le.i.i = bitcast i8* %timer.048.in.i.i130 to %struct.snd_timer*, !dbg !2662
+  %open_list_head.i.i = getelementptr inbounds i8, i8* %.pn42.pn.i.i129, i64 16, !dbg !2683
+  %139 = bitcast i8* %open_list_head.i.i to %struct.list_head*, !dbg !2683
+  %140 = bitcast i8* %open_list_head.i.i to i64*, !dbg !2684
+  %141 = load volatile i64, i64* %140, align 8, !dbg !2684, !tbaa !2308
+  %142 = inttoptr i64 %141 to %struct.list_head*, !dbg !2687
+  %cmp.i.i.i = icmp eq %struct.list_head* %139, %142, !dbg !2688
+  br i1 %cmp.i.i.i, label %if.end4.i.i, label %timer_set_gparams.exit.i, !dbg !2689
+
+if.end4.i.i:                                      ; preds = %if.end.i.i149
+  %set_period.i.i = getelementptr inbounds i8, i8* %.pn42.pn.i.i129, i64 -88, !dbg !2690
+  %143 = bitcast i8* %set_period.i.i to i32 (%struct.snd_timer*, i64, i64)**, !dbg !2690
+  %144 = load i32 (%struct.snd_timer*, i64, i64)*, i32 (%struct.snd_timer*, i64, i64)** %143, align 8, !dbg !2690, !tbaa !2691
+  %tobool5.i.i = icmp eq i32 (%struct.snd_timer*, i64, i64)* %144, null, !dbg !2692
+  br i1 %tobool5.i.i, label %timer_set_gparams.exit.i, label %if.end7.i.i, !dbg !2693
+
+if.end7.i.i:                                      ; preds = %if.end4.i.i
+  %period_num.i.i = getelementptr inbounds %struct.snd_timer_gparams, %struct.snd_timer_gparams* %gparams.i, i64 0, i32 1, !dbg !2694
+  %145 = load i64, i64* %period_num.i.i, align 8, !dbg !2694, !tbaa !2695
+  %period_den.i.i = getelementptr inbounds %struct.snd_timer_gparams, %struct.snd_timer_gparams* %gparams.i, i64 0, i32 2, !dbg !2697
+  %146 = load i64, i64* %period_den.i.i, align 8, !dbg !2697, !tbaa !2698
+  %call10.i.i = call i32 %144(%struct.snd_timer* nonnull %timer.048.le.i.i, i64 %145, i64 %146) #10, !dbg !2699
+  br label %timer_set_gparams.exit.i, !dbg !2700
+
+timer_set_gparams.exit.i:                         ; preds = %for.inc.i.i148, %if.end7.i.i, %if.end4.i.i, %if.end.i.i149, %if.end.i124
+  %err.0.i.i = phi i32 [ %call10.i.i, %if.end7.i.i ], [ -16, %if.end.i.i149 ], [ -38, %if.end4.i.i ], [ -19, %if.end.i124 ], [ -19, %for.inc.i.i148 ], !dbg !2701
+  call void @mutex_unlock(%struct.mutex* nonnull @register_mutex.1447) #10, !dbg !2702
+  br label %snd_timer_user_gparams.exit, !dbg !2703
+
+snd_timer_user_gparams.exit:                      ; preds = %sw.bb35, %timer_set_gparams.exit.i
+  %retval.0.i150 = phi i32 [ %err.0.i.i, %timer_set_gparams.exit.i ], [ -14, %sw.bb35 ], !dbg !2704
+  call void @llvm.lifetime.end.p0i8(i64 72, i8* nonnull %123) #10, !dbg !2705
+  %conv37 = sext i32 %retval.0.i150 to i64, !dbg !2706
+  br label %cleanup65, !dbg !2707
+
+sw.bb38:                                          ; preds = %entry
+  %147 = bitcast %struct.snd_timer_gstatus* %gstatus.i to i8*, !dbg !2708
+  call void @llvm.lifetime.start.p0i8(i64 80, i8* nonnull %147) #10, !dbg !2708
+  %148 = inttoptr i64 %arg to i8*, !dbg !2711
+  %call2.i.i151 = call i64 @_copy_from_user(i8* nonnull %147, i8* %148, i64 80) #10, !dbg !2712
+  %tobool.i152 = icmp eq i64 %call2.i.i151, 0, !dbg !2714
+  br i1 %tobool.i152, label %if.end.i159, label %snd_timer_user_gstatus.exit, !dbg !2714
+
+if.end.i159:                                      ; preds = %sw.bb38
+  %149 = bitcast %struct.snd_timer_gstatus* %gstatus.i to <4 x i32>*, !dbg !2715
+  %150 = load <4 x i32>, <4 x i32>* %149, align 16, !dbg !2715
+  %tid.sroa.7.0..sroa_idx21.i = getelementptr inbounds %struct.snd_timer_gstatus, %struct.snd_timer_gstatus* %gstatus.i, i64 0, i32 0, i32 4, !dbg !2715
+  %tid.sroa.7.0.copyload.i156 = load i32, i32* %tid.sroa.7.0..sroa_idx21.i, align 16, !dbg !2715
+  call void @llvm.memset.p0i8.i64(i8* nonnull align 16 %147, i8 0, i64 80, i1 false) #10, !dbg !2716
+  %151 = bitcast %struct.snd_timer_gstatus* %gstatus.i to <4 x i32>*, !dbg !2717
+  store <4 x i32> %150, <4 x i32>* %151, align 16, !dbg !2717
+  store i32 %tid.sroa.7.0.copyload.i156, i32* %tid.sroa.7.0..sroa_idx21.i, align 16, !dbg !2717
+  call void @mutex_lock_nested(%struct.mutex* nonnull @register_mutex.1447, i32 0) #10, !dbg !2718
+  %.pn42.i.i157 = load i8*, i8** bitcast (%struct.list_head* @snd_timer_list to i8**), align 8, !dbg !2719, !tbaa !2378
+  %cmp45.i.i158 = icmp eq i8* %.pn42.i.i157, bitcast (%struct.list_head* @snd_timer_list to i8*), !dbg !2719
+  br i1 %cmp45.i.i158, label %if.end17.thread.i, label %for.body.lr.ph.i.i161, !dbg !2719
+
+for.body.lr.ph.i.i161:                            ; preds = %if.end.i159
+  %152 = extractelement <4 x i32> %150, i32 0, !dbg !2721
+  %153 = and i32 %152, -2, !dbg !2721
+  %switch.i.i160 = icmp eq i32 %153, 2, !dbg !2721
+  %154 = extractelement <4 x i32> %150, i32 2, !dbg !2721
+  %155 = extractelement <4 x i32> %150, i32 3, !dbg !2721
+  br label %for.body.i.i166, !dbg !2719
+
+for.body.i.i166:                                  ; preds = %for.inc.i.i182, %for.body.lr.ph.i.i161
+  %.pn42.pn.i.i162 = phi i8* [ %.pn42.i.i157, %for.body.lr.ph.i.i161 ], [ %.pn.i.i180, %for.inc.i.i182 ]
+  %timer.048.in.i.i163 = getelementptr i8, i8* %.pn42.pn.i.i162, i64 -376, !dbg !2719
+  %tmr_class.i.i164 = bitcast i8* %timer.048.in.i.i163 to i32*, !dbg !2722
+  %156 = load i32, i32* %tmr_class.i.i164, align 8, !dbg !2722, !tbaa !2324
+  %cmp1.i.i165 = icmp eq i32 %156, %152, !dbg !2723
+  br i1 %cmp1.i.i165, label %if.end.i.i167, label %for.inc.i.i182, !dbg !2724
+
+if.end.i.i167:                                    ; preds = %for.body.i.i166
+  br i1 %switch.i.i160, label %land.lhs.true.i.i170, label %if.end12.i.i176, !dbg !2725
+
+land.lhs.true.i.i170:                             ; preds = %if.end.i.i167
+  %card.i.i168 = getelementptr inbounds i8, i8* %.pn42.pn.i.i162, i64 -368, !dbg !2726
+  %157 = bitcast i8* %card.i.i168 to %struct.snd_card**, !dbg !2726
+  %158 = load %struct.snd_card*, %struct.snd_card** %157, align 8, !dbg !2726, !tbaa !2333
+  %cmp6.i.i169 = icmp eq %struct.snd_card* %158, null, !dbg !2727
+  br i1 %cmp6.i.i169, label %for.inc.i.i182, label %lor.lhs.false7.i.i173, !dbg !2728
+
+lor.lhs.false7.i.i173:                            ; preds = %land.lhs.true.i.i170
+  %number.i.i171 = getelementptr inbounds %struct.snd_card, %struct.snd_card* %158, i64 0, i32 0, !dbg !2729
+  %159 = load i32, i32* %number.i.i171, align 8, !dbg !2729, !tbaa !2336
+  %cmp10.i.i172 = icmp eq i32 %159, %154, !dbg !2730
+  br i1 %cmp10.i.i172, label %if.end12.i.i176, label %for.inc.i.i182, !dbg !2731
+
+if.end12.i.i176:                                  ; preds = %lor.lhs.false7.i.i173, %if.end.i.i167
+  %tmr_device.i.i174 = getelementptr inbounds i8, i8* %.pn42.pn.i.i162, i64 -352, !dbg !2732
+  %160 = bitcast i8* %tmr_device.i.i174 to i32*, !dbg !2732
+  %161 = load i32, i32* %160, align 8, !dbg !2732, !tbaa !2362
+  %cmp13.i.i175 = icmp eq i32 %161, %155, !dbg !2733
+  br i1 %cmp13.i.i175, label %if.end15.i.i179, label %for.inc.i.i182, !dbg !2734
+
+if.end15.i.i179:                                  ; preds = %if.end12.i.i176
+  %tmr_subdevice.i.i177 = getelementptr inbounds i8, i8* %.pn42.pn.i.i162, i64 -348, !dbg !2735
+  %162 = bitcast i8* %tmr_subdevice.i.i177 to i32*, !dbg !2735
+  %163 = load i32, i32* %162, align 4, !dbg !2735, !tbaa !2367
+  %cmp16.i.i178 = icmp eq i32 %163, %tid.sroa.7.0.copyload.i156, !dbg !2736
+  br i1 %cmp16.i.i178, label %if.then4.i185, label %for.inc.i.i182, !dbg !2737
+
+for.inc.i.i182:                                   ; preds = %if.end15.i.i179, %if.end12.i.i176, %lor.lhs.false7.i.i173, %land.lhs.true.i.i170, %for.body.i.i166
+  %164 = bitcast i8* %.pn42.pn.i.i162 to i8**, !dbg !2719
+  %.pn.i.i180 = load i8*, i8** %164, align 8, !dbg !2719, !tbaa !2378
+  %cmp.i.i181 = icmp eq i8* %.pn.i.i180, bitcast (%struct.list_head* @snd_timer_list to i8*), !dbg !2719
+  br i1 %cmp.i.i181, label %if.end17.thread.i, label %for.body.i.i166, !dbg !2719, !llvm.loop !2738
+
+if.then4.i185:                                    ; preds = %if.end15.i.i179
+  %timer.048.le.i.i183 = bitcast i8* %timer.048.in.i.i163 to %struct.snd_timer*, !dbg !2719
+  %lock.i = getelementptr inbounds i8, i8* %.pn42.pn.i.i162, i64 -72, !dbg !2740
+  %rlock.i.i = bitcast i8* %lock.i to %struct.raw_spinlock*, !dbg !2741
+  call void @_raw_spin_lock_irq(%struct.raw_spinlock* nonnull %rlock.i.i) #10, !dbg !2741
+  %c_resolution.i.i = getelementptr inbounds i8, i8* %.pn42.pn.i.i162, i64 -112, !dbg !2745
+  %165 = bitcast i8* %c_resolution.i.i to i64 (%struct.snd_timer*)**, !dbg !2745
+  %166 = load i64 (%struct.snd_timer*)*, i64 (%struct.snd_timer*)** %165, align 8, !dbg !2745, !tbaa !2748
+  %tobool.i.i184 = icmp eq i64 (%struct.snd_timer*)* %166, null, !dbg !2749
+  br i1 %tobool.i.i184, label %if.else.i.i, label %if.then.i.i, !dbg !2749
+
+if.then.i.i:                                      ; preds = %if.then4.i185
+  %call.i.i = call i64 %166(%struct.snd_timer* nonnull %timer.048.le.i.i183) #10, !dbg !2750
+  br label %snd_timer_hw_resolution.exit.i, !dbg !2751
+
+if.else.i.i:                                      ; preds = %if.then4.i185
+  %resolution.i.i = getelementptr inbounds i8, i8* %.pn42.pn.i.i162, i64 -160, !dbg !2752
+  %167 = bitcast i8* %resolution.i.i to i64*, !dbg !2752
+  %168 = load i64, i64* %167, align 8, !dbg !2752, !tbaa !2619
+  br label %snd_timer_hw_resolution.exit.i, !dbg !2753
+
+snd_timer_hw_resolution.exit.i:                   ; preds = %if.else.i.i, %if.then.i.i
+  %retval.0.i2.i = phi i64 [ %call.i.i, %if.then.i.i ], [ %168, %if.else.i.i ], !dbg !2754
+  %resolution.i186 = getelementptr inbounds %struct.snd_timer_gstatus, %struct.snd_timer_gstatus* %gstatus.i, i64 0, i32 1, !dbg !2755
+  store i64 %retval.0.i2.i, i64* %resolution.i186, align 8, !dbg !2756, !tbaa !2757
+  %precise_resolution.i = getelementptr inbounds i8, i8* %.pn42.pn.i.i162, i64 -80, !dbg !2759
+  %169 = bitcast i8* %precise_resolution.i to i32 (%struct.snd_timer*, i64*, i64*)**, !dbg !2759
+  %170 = load i32 (%struct.snd_timer*, i64*, i64*)*, i32 (%struct.snd_timer*, i64*, i64*)** %169, align 8, !dbg !2759, !tbaa !2760
+  %tobool6.i = icmp eq i32 (%struct.snd_timer*, i64*, i64*)* %170, null, !dbg !2761
+  %resolution_num12.i = getelementptr inbounds %struct.snd_timer_gstatus, %struct.snd_timer_gstatus* %gstatus.i, i64 0, i32 2, !dbg !2762
+  br i1 %tobool6.i, label %if.else.i187, label %if.then7.i, !dbg !2761
+
+if.then7.i:                                       ; preds = %snd_timer_hw_resolution.exit.i
+  %resolution_den.i = getelementptr inbounds %struct.snd_timer_gstatus, %struct.snd_timer_gstatus* %gstatus.i, i64 0, i32 3, !dbg !2763
+  %call10.i = call i32 %170(%struct.snd_timer* nonnull %timer.048.le.i.i183, i64* nonnull %resolution_num12.i, i64* nonnull %resolution_den.i) #10, !dbg !2764
+  br label %land.lhs.true.i189, !dbg !2765
+
+if.else.i187:                                     ; preds = %snd_timer_hw_resolution.exit.i
+  store i64 %retval.0.i2.i, i64* %resolution_num12.i, align 16, !dbg !2766, !tbaa !2767
+  %resolution_den13.i = getelementptr inbounds %struct.snd_timer_gstatus, %struct.snd_timer_gstatus* %gstatus.i, i64 0, i32 3, !dbg !2768
+  store i64 1000000000, i64* %resolution_den13.i, align 8, !dbg !2769, !tbaa !2770
+  br label %land.lhs.true.i189
+
+if.end17.thread.i:                                ; preds = %for.inc.i.i182, %if.end.i159
+  call void @mutex_unlock(%struct.mutex* nonnull @register_mutex.1447) #10, !dbg !2771
+  br label %snd_timer_user_gstatus.exit, !dbg !2772
+
+land.lhs.true.i189:                               ; preds = %if.else.i187, %if.then7.i
+  call void @_raw_spin_unlock_irq(%struct.raw_spinlock* nonnull %rlock.i.i) #10, !dbg !2773
+  call void @mutex_unlock(%struct.mutex* nonnull @register_mutex.1447) #10, !dbg !2771
+  %call2.i1.i = call i64 @_copy_to_user(i8* %148, i8* nonnull %147, i64 80) #10, !dbg !2776
+  %tobool20.i = icmp eq i64 %call2.i1.i, 0, !dbg !2778
+  %phitmp332 = select i1 %tobool20.i, i64 0, i64 -14, !dbg !2779
+  br label %snd_timer_user_gstatus.exit, !dbg !2779
+
+snd_timer_user_gstatus.exit:                      ; preds = %sw.bb38, %if.end17.thread.i, %land.lhs.true.i189
+  %retval.0.i190 = phi i64 [ -14, %sw.bb38 ], [ %phitmp332, %land.lhs.true.i189 ], [ -19, %if.end17.thread.i ]
+  call void @llvm.lifetime.end.p0i8(i64 80, i8* nonnull %147) #10, !dbg !2780
+  br label %cleanup65, !dbg !2781
+
+sw.bb41:                                          ; preds = %entry
+  %171 = bitcast %struct.snd_timer_select* %tselect.i to i8*, !dbg !2782
+  call void @llvm.lifetime.start.p0i8(i64 52, i8* nonnull %171) #10, !dbg !2782
+  %172 = getelementptr inbounds [32 x i8], [32 x i8]* %str.i, i64 0, i64 0, !dbg !2785
+  call void @llvm.lifetime.start.p0i8(i64 32, i8* nonnull %172) #10, !dbg !2785
+  %timeri.i = getelementptr inbounds %struct.snd_timer_user, %struct.snd_timer_user* %2, i64 0, i32 0, !dbg !2786
+  %173 = load %struct.snd_timer_instance*, %struct.snd_timer_instance** %timeri.i, align 8, !dbg !2786, !tbaa !2537
+  %tobool.i191 = icmp eq %struct.snd_timer_instance* %173, null, !dbg !2787
+  br i1 %tobool.i191, label %if.end.i193, label %cont.i.i, !dbg !2787
+
+cont.i.i:                                         ; preds = %sw.bb41
+  %174 = bitcast %struct.device** %card_dev_to_put.i.i to i8*, !dbg !2788
+  call void @llvm.lifetime.start.p0i8(i64 8, i8* nonnull %174) #10, !dbg !2788
+  store %struct.device* null, %struct.device** %card_dev_to_put.i.i, align 8, !dbg !2791, !tbaa !2792
+  tail call void @mutex_lock_nested(%struct.mutex* nonnull @register_mutex.1447, i32 0) #10, !dbg !2793
+  call fastcc void @snd_timer_close_locked(%struct.snd_timer_instance* nonnull %173, %struct.device** nonnull %card_dev_to_put.i.i) #10, !dbg !2794
+  tail call void @mutex_unlock(%struct.mutex* nonnull @register_mutex.1447) #10, !dbg !2795
+  %175 = load %struct.device*, %struct.device** %card_dev_to_put.i.i, align 8, !dbg !2796, !tbaa !2792
+  %tobool22.i.i = icmp eq %struct.device* %175, null, !dbg !2796
+  br i1 %tobool22.i.i, label %snd_timer_close.exit.i, label %if.then23.i.i, !dbg !2796
+
+if.then23.i.i:                                    ; preds = %cont.i.i
+  tail call void bitcast (void (%struct.device.679*)* @put_device to void (%struct.device*)*)(%struct.device* nonnull %175) #10, !dbg !2797
+  br label %snd_timer_close.exit.i, !dbg !2797
+
+snd_timer_close.exit.i:                           ; preds = %if.then23.i.i, %cont.i.i
+  call void @llvm.lifetime.end.p0i8(i64 8, i8* nonnull %174) #10, !dbg !2798
+  store %struct.snd_timer_instance* null, %struct.snd_timer_instance** %timeri.i, align 8, !dbg !2799, !tbaa !2537
+  br label %if.end.i193, !dbg !2800
+
+if.end.i193:                                      ; preds = %snd_timer_close.exit.i, %sw.bb41
+  %176 = inttoptr i64 %arg to i8*, !dbg !2801
+  %call2.i.i192 = call i64 @_copy_from_user(i8* nonnull %171, i8* %176, i64 52) #10, !dbg !2802
+  %tobool4.i = icmp eq i64 %call2.i.i192, 0, !dbg !2804
+  br i1 %tobool4.i, label %if.end6.i, label %snd_timer_user_tselect.exit, !dbg !2804
+
+if.end6.i:                                        ; preds = %if.end.i193
+  %177 = call %struct.task_struct* asm "movq %gs:${1:P},$0", "=r,im,~{dirflag},~{fpsr},~{flags}"(%struct.task_struct** nonnull @current_task) #12, !dbg !2805, !srcloc !2809
+  %pid.i = getelementptr inbounds %struct.task_struct, %struct.task_struct* %177, i64 0, i32 55, !dbg !2810
+  %178 = load i32, i32* %pid.i, align 16, !dbg !2810, !tbaa !2811
+  %call8.i = call i32 (i8*, i8*, ...) @sprintf(i8* nonnull %172, i8* getelementptr inbounds ([15 x i8], [15 x i8]* @.str.27.1506, i64 0, i64 0), i32 %178) #10, !dbg !2849
+  %id.i194 = getelementptr inbounds %struct.snd_timer_select, %struct.snd_timer_select* %tselect.i, i64 0, i32 0, !dbg !2850
+  %dev_class.i195 = getelementptr inbounds %struct.snd_timer_select, %struct.snd_timer_select* %tselect.i, i64 0, i32 0, i32 0, !dbg !2851
+  %179 = load i32, i32* %dev_class.i195, align 4, !dbg !2851, !tbaa !2852
+  %cmp.i196 = icmp eq i32 %179, 0, !dbg !2854
+  br i1 %cmp.i196, label %if.end11.i, label %if.then9.i197, !dbg !2855
+
+if.then9.i197:                                    ; preds = %if.end6.i
+  %dev_sclass.i = getelementptr inbounds %struct.snd_timer_select, %struct.snd_timer_select* %tselect.i, i64 0, i32 0, i32 1, !dbg !2856
+  store i32 1, i32* %dev_sclass.i, align 4, !dbg !2857, !tbaa !2858
+  br label %if.end11.i, !dbg !2859
+
+if.end11.i:                                       ; preds = %if.then9.i197, %if.end6.i
+  %180 = load i32, i32* %pid.i, align 16, !dbg !2860, !tbaa !2811
+  %src..negativitycheck.i = icmp sgt i32 %180, -1, !dbg !2861
+  br i1 %src..negativitycheck.i, label %cont.i199, label %handler.implicit_conversion.i198, !dbg !2861, !prof !2570, !nosanitize !2
+
+handler.implicit_conversion.i198:                 ; preds = %if.end11.i
+  %181 = zext i32 %180 to i64, !dbg !2861, !nosanitize !2
+  call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [68 x i8]*, i32, i32 }, { i16, i16, [20 x i8] }*, { i16, i16, [15 x i8] }*, i8 }* @2300 to i8*), i64 %181, i64 %181) #10, !dbg !2861, !nosanitize !2
+  br label %cont.i199, !dbg !2861, !nosanitize !2
+
+cont.i199:                                        ; preds = %handler.implicit_conversion.i198, %if.end11.i
+  %call17.i = call i32 @snd_timer_open(%struct.snd_timer_instance** %timeri.i, i8* nonnull %172, %struct.snd_compr_tstamp* nonnull %id.i194, i32 %180) #10, !dbg !2862
+  %cmp18.i = icmp slt i32 %call17.i, 0, !dbg !2863
+  br i1 %cmp18.i, label %snd_timer_user_tselect.exit, label %cont22.i, !dbg !2864
+
+cont22.i:                                         ; preds = %cont.i199
+  %182 = load %struct.snd_timer_instance*, %struct.snd_timer_instance** %timeri.i, align 8, !dbg !2865, !tbaa !2537
+  %flags.i200 = getelementptr inbounds %struct.snd_timer_instance, %struct.snd_timer_instance* %182, i64 0, i32 2, !dbg !2866
+  %183 = load i32, i32* %flags.i200, align 8, !dbg !2867, !tbaa !2868
+  %or.i201 = or i32 %183, 16, !dbg !2867
+  store i32 %or.i201, i32* %flags.i200, align 8, !dbg !2867, !tbaa !2868
+  %tread.i = getelementptr inbounds %struct.snd_timer_user, %struct.snd_timer_user* %2, i64 0, i32 1, !dbg !2870
+  %184 = load i32, i32* %tread.i, align 8, !dbg !2870, !tbaa !2545
+  %tobool24.i = icmp eq i32 %184, 0, !dbg !2871
+  %cond.i202 = select i1 %tobool24.i, void (%struct.snd_timer_instance*, i64, i64)* @snd_timer_user_interrupt, void (%struct.snd_timer_instance*, i64, i64)* @snd_timer_user_tinterrupt, !dbg !2871
+  %callback.i = getelementptr inbounds %struct.snd_timer_instance, %struct.snd_timer_instance* %182, i64 0, i32 5, !dbg !2872
+  store void (%struct.snd_timer_instance*, i64, i64)* %cond.i202, void (%struct.snd_timer_instance*, i64, i64)** %callback.i, align 8, !dbg !2873, !tbaa !2874
+  %ccallback.i = getelementptr inbounds %struct.snd_timer_instance, %struct.snd_timer_instance* %182, i64 0, i32 6, !dbg !2875
+  store void (%struct.snd_timer_instance*, i32, %struct.timespec64*, i64)* @snd_timer_user_ccallback, void (%struct.snd_timer_instance*, i32, %struct.timespec64*, i64)** %ccallback.i, align 8, !dbg !2876, !tbaa !2877
+  %callback_data.i = getelementptr inbounds %struct.snd_timer_instance, %struct.snd_timer_instance* %182, i64 0, i32 8, !dbg !2878
+  %185 = bitcast i8** %callback_data.i to %struct.snd_timer_user**, !dbg !2879
+  store %struct.snd_timer_user* %2, %struct.snd_timer_user** %185, align 8, !dbg !2879, !tbaa !2880
+  %disconnect.i = getelementptr inbounds %struct.snd_timer_instance, %struct.snd_timer_instance* %182, i64 0, i32 7, !dbg !2881
+  store void (%struct.snd_timer_instance*)* @snd_timer_user_disconnect, void (%struct.snd_timer_instance*)** %disconnect.i, align 8, !dbg !2882, !tbaa !2883
+  br label %snd_timer_user_tselect.exit, !dbg !2884
+
+snd_timer_user_tselect.exit:                      ; preds = %if.end.i193, %cont.i199, %cont22.i
+  %err.0.i = phi i32 [ %call17.i, %cont.i199 ], [ %call17.i, %cont22.i ], [ -14, %if.end.i193 ], !dbg !2885
+  call void @llvm.lifetime.end.p0i8(i64 32, i8* nonnull %172) #10, !dbg !2886
+  call void @llvm.lifetime.end.p0i8(i64 52, i8* nonnull %171) #10, !dbg !2886
+  %conv43 = sext i32 %err.0.i to i64, !dbg !2887
+  br label %cleanup65, !dbg !2888
+
+sw.bb44:                                          ; preds = %entry
+  %timeri.i204 = getelementptr inbounds %struct.snd_timer_user, %struct.snd_timer_user* %2, i64 0, i32 0, !dbg !2889
+  %186 = load %struct.snd_timer_instance*, %struct.snd_timer_instance** %timeri.i204, align 8, !dbg !2889, !tbaa !2537
+  %tobool.i205 = icmp eq %struct.snd_timer_instance* %186, null, !dbg !2892
+  br i1 %tobool.i205, label %cleanup65, label %if.end.i206, !dbg !2893
+
+if.end.i206:                                      ; preds = %sw.bb44
+  %timer.i = getelementptr inbounds %struct.snd_timer_instance, %struct.snd_timer_instance* %186, i64 0, i32 0, !dbg !2894
+  %187 = load %struct.snd_timer*, %struct.snd_timer** %timer.i, align 8, !dbg !2894, !tbaa !2895
+  %tobool2.i = icmp eq %struct.snd_timer* %187, null, !dbg !2896
+  br i1 %tobool2.i, label %cleanup65, label %if.end4.i, !dbg !2897
+
+if.end4.i:                                        ; preds = %if.end.i206
+  %188 = load %struct.kmem_cache*, %struct.kmem_cache** getelementptr inbounds ([3 x [14 x %struct.kmem_cache*]], [3 x [14 x %struct.kmem_cache*]]* @kmalloc_caches, i64 0, i64 0, i64 8), align 16, !dbg !2898, !tbaa !2792
+  %call11.i.i.i = tail call noalias i8* @kmem_cache_alloc_trace(%struct.kmem_cache* %188, i32 3520, i64 232) #10, !dbg !2904
+  %ptrint.i.i.i = ptrtoint i8* %call11.i.i.i to i64, !dbg !2904
+  %maskedptr.i.i.i = and i64 %ptrint.i.i.i, 7, !dbg !2904
+  %maskcond.i.i.i = icmp eq i64 %maskedptr.i.i.i, 0, !dbg !2904
+  tail call void @llvm.assume(i1 %maskcond.i.i.i) #10, !dbg !2904
+  %tobool5.i = icmp eq i8* %call11.i.i.i, null, !dbg !2905
+  br i1 %tobool5.i, label %cleanup65, label %if.end7.i, !dbg !2906
+
+if.end7.i:                                        ; preds = %if.end4.i
+  %card.i207 = getelementptr inbounds %struct.snd_timer, %struct.snd_timer* %187, i64 0, i32 1, !dbg !2907
+  %189 = load %struct.snd_card*, %struct.snd_card** %card.i207, align 8, !dbg !2907, !tbaa !2333
+  %tobool8.i = icmp eq %struct.snd_card* %189, null, !dbg !2908
+  br i1 %tobool8.i, label %cond.end.i213, label %cond.true.i209, !dbg !2908
+
+cond.true.i209:                                   ; preds = %if.end7.i
+  %number.i208 = getelementptr inbounds %struct.snd_card, %struct.snd_card* %189, i64 0, i32 0, !dbg !2909
+  %190 = load i32, i32* %number.i208, align 8, !dbg !2909, !tbaa !2336
+  br label %cond.end.i213, !dbg !2908
+
+cond.end.i213:                                    ; preds = %cond.true.i209, %if.end7.i
+  %cond.i210 = phi i32 [ %190, %cond.true.i209 ], [ -1, %if.end7.i ], !dbg !2908
+  %card10.i = getelementptr inbounds i8, i8* %call11.i.i.i, i64 4, !dbg !2910
+  %191 = bitcast i8* %card10.i to i32*, !dbg !2910
+  store i32 %cond.i210, i32* %191, align 4, !dbg !2911, !tbaa !2912
+  %flags.i211 = getelementptr inbounds %struct.snd_timer, %struct.snd_timer* %187, i64 0, i32 12, i32 0, !dbg !2914
+  %192 = load i32, i32* %flags.i211, align 8, !dbg !2914, !tbaa !2605
+  %and.i212 = and i32 %192, 4, !dbg !2915
+  %tobool11.i = icmp eq i32 %and.i212, 0, !dbg !2915
+  br i1 %tobool11.i, label %if.end18.i, label %cont16.i, !dbg !2916
+
+cont16.i:                                         ; preds = %cond.end.i213
+  %flags17.i = bitcast i8* %call11.i.i.i to i32*, !dbg !2917
+  %193 = load i32, i32* %flags17.i, align 8, !dbg !2918, !tbaa !2919
+  %or.i214 = or i32 %193, 1, !dbg !2918
+  store i32 %or.i214, i32* %flags17.i, align 8, !dbg !2918, !tbaa !2919
+  br label %if.end18.i, !dbg !2920
+
+if.end18.i:                                       ; preds = %cont16.i, %cond.end.i213
+  %id.i215 = getelementptr inbounds i8, i8* %call11.i.i.i, i64 8, !dbg !2921
+  %arraydecay20.i = getelementptr inbounds %struct.snd_timer, %struct.snd_timer* %187, i64 0, i32 5, i64 0, !dbg !2922
+  %call21.i = tail call i64 @strlcpy(i8* nonnull %id.i215, i8* nonnull %arraydecay20.i, i64 64) #10, !dbg !2923
+  %name.i216 = getelementptr inbounds i8, i8* %call11.i.i.i, i64 72, !dbg !2924
+  %arraydecay24.i = getelementptr inbounds %struct.snd_timer, %struct.snd_timer* %187, i64 0, i32 6, i64 0, !dbg !2925
+  %call25.i = tail call i64 @strlcpy(i8* nonnull %name.i216, i8* nonnull %arraydecay24.i, i64 80) #10, !dbg !2926
+  %resolution.i217 = getelementptr inbounds %struct.snd_timer, %struct.snd_timer* %187, i64 0, i32 12, i32 1, !dbg !2927
+  %194 = load i64, i64* %resolution.i217, align 8, !dbg !2927, !tbaa !2619
+  %resolution27.i = getelementptr inbounds i8, i8* %call11.i.i.i, i64 160, !dbg !2928
+  %195 = bitcast i8* %resolution27.i to i64*, !dbg !2928
+  store i64 %194, i64* %195, align 8, !dbg !2929, !tbaa !2930
+  %196 = inttoptr i64 %arg to i8*, !dbg !2931
+  %call2.i.i218 = tail call i64 @_copy_to_user(i8* %196, i8* nonnull %call11.i.i.i, i64 232) #10, !dbg !2932
+  %tobool29.i = icmp eq i64 %call2.i.i218, 0, !dbg !2934
+  tail call void @kfree(i8* nonnull %call11.i.i.i) #10, !dbg !2935
+  %phitmp331 = select i1 %tobool29.i, i64 0, i64 -14, !dbg !2936
+  br label %cleanup65, !dbg !2936
+
+sw.bb47:                                          ; preds = %entry
+  %197 = bitcast %struct.snd_timer_params* %params.i to i8*, !dbg !2937
+  call void @llvm.lifetime.start.p0i8(i64 80, i8* nonnull %197) #10, !dbg !2937
+  %timeri.i222 = getelementptr inbounds %struct.snd_timer_user, %struct.snd_timer_user* %2, i64 0, i32 0, !dbg !2940
+  %198 = load %struct.snd_timer_instance*, %struct.snd_timer_instance** %timeri.i222, align 8, !dbg !2940, !tbaa !2537
+  %tobool.i223 = icmp eq %struct.snd_timer_instance* %198, null, !dbg !2941
+  br i1 %tobool.i223, label %snd_timer_user_params.exit, label %if.end.i226, !dbg !2942
+
+if.end.i226:                                      ; preds = %sw.bb47
+  %timer.i224 = getelementptr inbounds %struct.snd_timer_instance, %struct.snd_timer_instance* %198, i64 0, i32 0, !dbg !2943
+  %199 = load %struct.snd_timer*, %struct.snd_timer** %timer.i224, align 8, !dbg !2943, !tbaa !2895
+  %tobool2.i225 = icmp eq %struct.snd_timer* %199, null, !dbg !2944
+  br i1 %tobool2.i225, label %snd_timer_user_params.exit, label %if.end4.i229, !dbg !2945
+
+if.end4.i229:                                     ; preds = %if.end.i226
+  %200 = inttoptr i64 %arg to i8*, !dbg !2946
+  %call2.i.i227 = call i64 @_copy_from_user(i8* nonnull %197, i8* %200, i64 80) #10, !dbg !2947
+  %tobool5.i228 = icmp eq i64 %call2.i.i227, 0, !dbg !2949
+  br i1 %tobool5.i228, label %if.end7.i233, label %snd_timer_user_params.exit, !dbg !2949
+
+if.end7.i233:                                     ; preds = %if.end4.i229
+  %flags.i230 = getelementptr inbounds %struct.snd_timer, %struct.snd_timer* %199, i64 0, i32 12, i32 0, !dbg !2950
+  %201 = load i32, i32* %flags.i230, align 8, !dbg !2950, !tbaa !2605
+  %and.i231 = and i32 %201, 4, !dbg !2951
+  %tobool8.i232 = icmp eq i32 %and.i231, 0, !dbg !2951
+  br i1 %tobool8.i232, label %if.then9.i235, label %if.end24.i, !dbg !2952
+
+if.then9.i235:                                    ; preds = %if.end7.i233
+  %ticks.i = getelementptr inbounds %struct.snd_timer_params, %struct.snd_timer_params* %params.i, i64 0, i32 1, !dbg !2953
+  %202 = load i32, i32* %ticks.i, align 4, !dbg !2953, !tbaa !2954
+  %cmp.i234 = icmp eq i32 %202, 0, !dbg !2956
+  br i1 %cmp.i234, label %_end.i, label %if.end13.i, !dbg !2957
+
+if.end13.i:                                       ; preds = %if.then9.i235
+  %203 = load %struct.snd_timer_instance*, %struct.snd_timer_instance** %timeri.i222, align 8, !dbg !2958, !tbaa !2537
+  %cmp.i.i236 = icmp eq %struct.snd_timer_instance* %203, null, !dbg !2959
+  br i1 %cmp.i.i236, label %snd_timer_resolution.exit.i, label %if.end.i.i238, !dbg !2962
+
+if.end.i.i238:                                    ; preds = %if.end13.i
+  %timer3.i.i = getelementptr inbounds %struct.snd_timer_instance, %struct.snd_timer_instance* %203, i64 0, i32 0, !dbg !2963
+  %204 = load %struct.snd_timer*, %struct.snd_timer** %timer3.i.i, align 8, !dbg !2963, !tbaa !2895
+  %tobool.i.i237 = icmp eq %struct.snd_timer* %204, null, !dbg !2964
+  br i1 %tobool.i.i237, label %snd_timer_resolution.exit.i, label %do.body5.i.i, !dbg !2964
+
+do.body5.i.i:                                     ; preds = %if.end.i.i238
+  %rlock.i.i.i = getelementptr inbounds %struct.snd_timer, %struct.snd_timer* %204, i64 0, i32 13, i32 0, i32 0, !dbg !2965
+  %call7.i.i = call i64 @_raw_spin_lock_irqsave(%struct.raw_spinlock* nonnull %rlock.i.i.i) #10, !dbg !2968
+  %c_resolution.i.i.i = getelementptr inbounds %struct.snd_timer, %struct.snd_timer* %204, i64 0, i32 12, i32 7, !dbg !2969
+  %205 = load i64 (%struct.snd_timer*)*, i64 (%struct.snd_timer*)** %c_resolution.i.i.i, align 8, !dbg !2969, !tbaa !2748
+  %tobool.i.i.i = icmp eq i64 (%struct.snd_timer*)* %205, null, !dbg !2971
+  br i1 %tobool.i.i.i, label %if.else.i.i.i, label %if.then.i.i.i, !dbg !2971
+
+if.then.i.i.i:                                    ; preds = %do.body5.i.i
+  %call.i.i.i = call i64 %205(%struct.snd_timer* nonnull %204) #10, !dbg !2972
+  br label %snd_timer_hw_resolution.exit.i.i, !dbg !2973
+
+if.else.i.i.i:                                    ; preds = %do.body5.i.i
+  %resolution.i.i.i = getelementptr inbounds %struct.snd_timer, %struct.snd_timer* %204, i64 0, i32 12, i32 1, !dbg !2974
+  %206 = load i64, i64* %resolution.i.i.i, align 8, !dbg !2974, !tbaa !2619
+  br label %snd_timer_hw_resolution.exit.i.i, !dbg !2975
+
+snd_timer_hw_resolution.exit.i.i:                 ; preds = %if.else.i.i.i, %if.then.i.i.i
+  %retval.0.i.i.i = phi i64 [ %call.i.i.i, %if.then.i.i.i ], [ %206, %if.else.i.i.i ], !dbg !2976
+  call void @_raw_spin_unlock_irqrestore(%struct.raw_spinlock* nonnull %rlock.i.i.i, i64 %call7.i.i) #10, !dbg !2977
+  %.pre.i239 = load i32, i32* %ticks.i, align 4, !dbg !2980, !tbaa !2954
+  br label %snd_timer_resolution.exit.i, !dbg !2981
+
+snd_timer_resolution.exit.i:                      ; preds = %snd_timer_hw_resolution.exit.i.i, %if.end.i.i238, %if.end13.i
+  %207 = phi i32 [ %202, %if.end13.i ], [ %.pre.i239, %snd_timer_hw_resolution.exit.i.i ], [ %202, %if.end.i.i238 ], !dbg !2980
+  %retval.0.i.i = phi i64 [ 0, %if.end13.i ], [ %retval.0.i.i.i, %snd_timer_hw_resolution.exit.i.i ], [ 0, %if.end.i.i238 ], !dbg !2982
+  %conv.i240 = zext i32 %207 to i64, !dbg !2983
+  %208 = call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %retval.0.i.i, i64 %conv.i240) #10, !dbg !2984, !nosanitize !2
+  %209 = extractvalue { i64, i1 } %208, 0, !dbg !2984, !nosanitize !2
+  %210 = extractvalue { i64, i1 } %208, 1, !dbg !2984, !nosanitize !2
+  br i1 %210, label %handler.mul_overflow.i, label %cont17.i, !dbg !2984, !prof !2375, !nosanitize !2, !kubo_edge_san !2
+
+handler.mul_overflow.i:                           ; preds = %snd_timer_resolution.exit.i
+  call void @__ubsan_handle_mul_overflow(i8* bitcast ({ { [68 x i8]*, i32, i32 }, { i16, i16, [21 x i8] }* }* @2301 to i8*), i64 %retval.0.i.i, i64 %conv.i240) #10, !dbg !2984, !nosanitize !2
+  br label %cont17.i, !dbg !2984, !nosanitize !2
+
+cont17.i:                                         ; preds = %handler.mul_overflow.i, %snd_timer_resolution.exit.i
+  %cmp20.i = icmp ult i64 %209, 1000000, !dbg !2985
+  br i1 %cmp20.i, label %_end.i, label %if.end24.i
+
+if.end24.i:                                       ; preds = %cont17.i, %if.end7.i233
+  %queue_size.i = getelementptr inbounds %struct.snd_timer_params, %struct.snd_timer_params* %params.i, i64 0, i32 2, !dbg !2986
+  %211 = load i32, i32* %queue_size.i, align 4, !dbg !2986, !tbaa !2987
+  %cmp27.i = icmp ne i32 %211, 0, !dbg !2988
+  %.off.i = add i32 %211, -32, !dbg !2989
+  %212 = icmp ugt i32 %.off.i, 992, !dbg !2989
+  %or.cond.i = and i1 %cmp27.i, %212, !dbg !2990
+  br i1 %or.cond.i, label %_end.i, label %if.end40.i, !dbg !2990
+
+if.end40.i:                                       ; preds = %if.end24.i
+  %filter.i = getelementptr inbounds %struct.snd_timer_params, %struct.snd_timer_params* %params.i, i64 0, i32 4, !dbg !2991
+  %213 = load i32, i32* %filter.i, align 4, !dbg !2991, !tbaa !2992
+  call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [68 x i8]*, i32, i32 }, { i16, i16, [6 x i8] }*, { i16, i16, [15 x i8] }*, i8 }* @2302 to i8*), i64 4294512192, i64 4294512192) #10, !dbg !2993, !nosanitize !2
+  %and97.i = and i32 %213, -455104, !dbg !2994
+  %tobool98.i = icmp eq i32 %and97.i, 0, !dbg !2994
+  br i1 %tobool98.i, label %if.end100.i, label %_end.i, !dbg !2995
+
+if.end100.i:                                      ; preds = %if.end40.i
+  %214 = load %struct.snd_timer_instance*, %struct.snd_timer_instance** %timeri.i222, align 8, !dbg !2996, !tbaa !2537
+  %flags.i.i = getelementptr inbounds %struct.snd_timer_instance, %struct.snd_timer_instance* %214, i64 0, i32 2, !dbg !2997
+  %215 = load i32, i32* %flags.i.i, align 8, !dbg !2997, !tbaa !2868
+  %and.i.i = and i32 %215, 1, !dbg !3000
+  %tobool.i254.i = icmp eq i32 %and.i.i, 0, !dbg !3000
+  br i1 %tobool.i254.i, label %if.else.i.i243, label %if.then.i.i242, !dbg !3001
+
+if.then.i.i242:                                   ; preds = %if.end100.i
+  %call.i.i241 = call fastcc i32 @snd_timer_stop_slave(%struct.snd_timer_instance* nonnull %214, i1 zeroext true) #10, !dbg !3002
+  br label %snd_timer_stop.exit.i, !dbg !3003
+
+if.else.i.i243:                                   ; preds = %if.end100.i
+  %call1.i.i = call fastcc i32 @snd_timer_stop1(%struct.snd_timer_instance* nonnull %214, i1 zeroext true) #10, !dbg !3004
+  br label %snd_timer_stop.exit.i, !dbg !3005
+
+snd_timer_stop.exit.i:                            ; preds = %if.else.i.i243, %if.then.i.i242
+  %rlock.i.i244 = getelementptr inbounds %struct.snd_timer, %struct.snd_timer* %199, i64 0, i32 13, i32 0, i32 0, !dbg !3006
+  call void @_raw_spin_lock_irq(%struct.raw_spinlock* nonnull %rlock.i.i244) #10, !dbg !3006
+  call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [68 x i8]*, i32, i32 }, { i16, i16, [6 x i8] }*, { i16, i16, [15 x i8] }*, i8 }* @2303 to i8*), i64 4294967095, i64 4294967095) #10, !dbg !3008, !nosanitize !2
+  %216 = load %struct.snd_timer_instance*, %struct.snd_timer_instance** %timeri.i222, align 8, !dbg !3009, !tbaa !2537
+  %flags106.i = getelementptr inbounds %struct.snd_timer_instance, %struct.snd_timer_instance* %216, i64 0, i32 2, !dbg !3010
+  %217 = load i32, i32* %flags106.i, align 8, !dbg !3011, !tbaa !2868
+  %and107.i = and i32 %217, -201, !dbg !3011
+  store i32 %and107.i, i32* %flags106.i, align 8, !dbg !3011, !tbaa !2868
+  %flags108.i = getelementptr inbounds %struct.snd_timer_params, %struct.snd_timer_params* %params.i, i64 0, i32 0, !dbg !3012
+  %218 = load i32, i32* %flags108.i, align 4, !dbg !3012, !tbaa !3013
+  %219 = and i32 %218, 7, !dbg !3014
+  %220 = icmp eq i32 %219, 0, !dbg !3014
+  br i1 %220, label %228, label %221, !dbg !3014
+
+221:                                              ; preds = %snd_timer_stop.exit.i
+  %and130.i = shl i32 %218, 5, !dbg !3016
+  %222 = and i32 %and130.i, 64, !dbg !3016
+  %and115.i = shl i32 %218, 3, !dbg !3017
+  %223 = and i32 %and115.i, 8, !dbg !3017
+  %224 = or i32 %223, %and107.i, !dbg !3017
+  %225 = or i32 %224, %222, !dbg !3016
+  %226 = and i32 %and130.i, 128, !dbg !3018
+  %227 = or i32 %225, %226, !dbg !3018
+  store i32 %227, i32* %flags106.i, align 8, !dbg !3014, !tbaa !2868
+  br label %228, !dbg !3014
+
+228:                                              ; preds = %221, %snd_timer_stop.exit.i
+  call void @_raw_spin_unlock_irq(%struct.raw_spinlock* nonnull %rlock.i.i244) #10, !dbg !3014
+  %229 = load i32, i32* %queue_size.i, align 4, !dbg !3019, !tbaa !2987
+  %cmp159.i = icmp eq i32 %229, 0, !dbg !3020
+  br i1 %cmp159.i, label %if.end175.i, label %land.lhs.true161.i, !dbg !3021
+
+land.lhs.true161.i:                               ; preds = %228
+  %queue_size162.i = getelementptr inbounds %struct.snd_timer_user, %struct.snd_timer_user* %2, i64 0, i32 7, !dbg !3022
+  %230 = load i32, i32* %queue_size162.i, align 4, !dbg !3022, !tbaa !2551
+  %cmp164.i = icmp eq i32 %230, %229, !dbg !3023
+  br i1 %cmp164.i, label %if.end175.i, label %if.then166.i, !dbg !3024
+
+if.then166.i:                                     ; preds = %land.lhs.true161.i
+  %dst..negativitycheck.i = icmp sgt i32 %229, -1, !dbg !3025
+  br i1 %dst..negativitycheck.i, label %cont169.i, label %handler.implicit_conversion168.i, !dbg !3025, !prof !2570, !nosanitize !2
+
+handler.implicit_conversion168.i:                 ; preds = %if.then166.i
+  %231 = zext i32 %229 to i64, !dbg !3025, !nosanitize !2
+  call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [68 x i8]*, i32, i32 }, { i16, i16, [15 x i8] }*, { i16, i16, [6 x i8] }*, i8 }* @2304 to i8*), i64 %231, i64 %231) #10, !dbg !3025, !nosanitize !2
+  br label %cont169.i, !dbg !3025, !nosanitize !2
+
+cont169.i:                                        ; preds = %handler.implicit_conversion168.i, %if.then166.i
+  %call170.i = call fastcc i32 @realloc_user_queue(%struct.snd_timer_user* nonnull %2, i32 %229) #10, !dbg !3026
+  %cmp171.i = icmp slt i32 %call170.i, 0, !dbg !3027
+  br i1 %cmp171.i, label %_end.i, label %if.end175.i, !dbg !3028
+
+if.end175.i:                                      ; preds = %cont169.i, %land.lhs.true161.i, %228
+  %rlock.i257.i = getelementptr inbounds %struct.snd_timer_user, %struct.snd_timer_user* %2, i64 0, i32 11, i32 0, i32 0, !dbg !3029
+  call void @_raw_spin_lock_irq(%struct.raw_spinlock* nonnull %rlock.i257.i) #10, !dbg !3029
+  %qused.i = getelementptr inbounds %struct.snd_timer_user, %struct.snd_timer_user* %2, i64 0, i32 6, !dbg !3031
+  store i32 0, i32* %qused.i, align 8, !dbg !3032, !tbaa !3033
+  %qtail.i = getelementptr inbounds %struct.snd_timer_user, %struct.snd_timer_user* %2, i64 0, i32 5, !dbg !3034
+  store i32 0, i32* %qtail.i, align 4, !dbg !3035, !tbaa !3036
+  %qhead.i = getelementptr inbounds %struct.snd_timer_user, %struct.snd_timer_user* %2, i64 0, i32 4, !dbg !3037
+  store i32 0, i32* %qhead.i, align 8, !dbg !3038, !tbaa !3039
+  %232 = load %struct.snd_timer_instance*, %struct.snd_timer_instance** %timeri.i222, align 8, !dbg !3040, !tbaa !2537
+  %flags177.i = getelementptr inbounds %struct.snd_timer_instance, %struct.snd_timer_instance* %232, i64 0, i32 2, !dbg !3041
+  %233 = load i32, i32* %flags177.i, align 8, !dbg !3041, !tbaa !2868
+  %234 = trunc i32 %233 to i8, !dbg !3042
+  %tobool181.i = icmp slt i8 %234, 0, !dbg !3042
+  br i1 %tobool181.i, label %if.then182.i, label %if.end201.i, !dbg !3043
+
+if.then182.i:                                     ; preds = %if.end175.i
+  %tread.i245 = getelementptr inbounds %struct.snd_timer_user, %struct.snd_timer_user* %2, i64 0, i32 1, !dbg !3044
+  %235 = load i32, i32* %tread.i245, align 8, !dbg !3044, !tbaa !2545
+  %tobool183.i = icmp eq i32 %235, 0, !dbg !3045
+  br i1 %tobool183.i, label %cont199.i, label %if.then184.i, !dbg !3045
+
+if.then184.i:                                     ; preds = %if.then182.i
+  %236 = bitcast %struct.snd_timer_tread* %tread185.i to i8*, !dbg !3046
+  call void @llvm.lifetime.start.p0i8(i64 32, i8* nonnull %236) #10, !dbg !3046
+  call void @llvm.memset.p0i8.i64(i8* nonnull align 8 %236, i8 0, i64 32, i1 false) #10, !dbg !3047
+  %event.i = getelementptr inbounds %struct.snd_timer_tread, %struct.snd_timer_tread* %tread185.i, i64 0, i32 0, !dbg !3048
+  store i32 6, i32* %event.i, align 8, !dbg !3049, !tbaa !3050
+  %tv_sec.i = getelementptr inbounds %struct.snd_timer_tread, %struct.snd_timer_tread* %tread185.i, i64 0, i32 1, i32 0, !dbg !3052
+  %237 = bitcast i64* %tv_sec.i to i8*, !dbg !3053
+  call void @llvm.memset.p0i8.i64(i8* nonnull align 8 %237, i8 0, i64 20, i1 false) #10, !dbg !3054
+  call fastcc void @snd_timer_user_append_to_tqueue(%struct.snd_timer_user* nonnull %2, %struct.snd_timer_tread* nonnull %tread185.i) #10, !dbg !3053
+  call void @llvm.lifetime.end.p0i8(i64 32, i8* nonnull %236) #10, !dbg !3055
+  br label %if.end201.i, !dbg !3055
+
+cont199.i:                                        ; preds = %if.then182.i
+  %queue.i = getelementptr inbounds %struct.snd_timer_user, %struct.snd_timer_user* %2, i64 0, i32 9, !dbg !3056
+  %238 = load %struct.util_est*, %struct.util_est** %queue.i, align 8, !dbg !3056, !tbaa !3057
+  %resolution191.i = getelementptr inbounds %struct.util_est, %struct.util_est* %238, i64 0, i32 0, !dbg !3058
+  store i32 0, i32* %resolution191.i, align 4, !dbg !3059, !tbaa !3060
+  %ticks194.i = getelementptr inbounds %struct.util_est, %struct.util_est* %238, i64 0, i32 1, !dbg !3062
+  store i32 0, i32* %ticks194.i, align 4, !dbg !3063, !tbaa !3064
+  store i32 1, i32* %qused.i, align 8, !dbg !3065, !tbaa !3033
+  store i32 1, i32* %qtail.i, align 4, !dbg !3066, !tbaa !3036
+  br label %if.end201.i
+
+if.end201.i:                                      ; preds = %cont199.i, %if.then184.i, %if.end175.i
+  %239 = load i32, i32* %filter.i, align 4, !dbg !3067, !tbaa !2992
+  %filter203.i = getelementptr inbounds %struct.snd_timer_user, %struct.snd_timer_user* %2, i64 0, i32 13, !dbg !3068
+  store i32 %239, i32* %filter203.i, align 8, !dbg !3069, !tbaa !3070
+  %ticks204.i = getelementptr inbounds %struct.snd_timer_params, %struct.snd_timer_params* %params.i, i64 0, i32 1, !dbg !3071
+  %240 = load i32, i32* %ticks204.i, align 4, !dbg !3071, !tbaa !2954
+  %conv205.i = zext i32 %240 to i64, !dbg !3072
+  %ticks206.i = getelementptr inbounds %struct.snd_timer_user, %struct.snd_timer_user* %2, i64 0, i32 2, !dbg !3073
+  store i64 %conv205.i, i64* %ticks206.i, align 8, !dbg !3074, !tbaa !3075
+  call void @_raw_spin_unlock_irq(%struct.raw_spinlock* nonnull %rlock.i257.i) #10, !dbg !3076
+  br label %_end.i, !dbg !3078
+
+_end.i:                                           ; preds = %if.end201.i, %cont169.i, %if.end40.i, %if.end24.i, %cont17.i, %if.then9.i235
+  %err.1.i246 = phi i32 [ %call170.i, %cont169.i ], [ 0, %if.end201.i ], [ -22, %if.end40.i ], [ -22, %if.then9.i235 ], [ -22, %cont17.i ], [ -22, %if.end24.i ], !dbg !3079
+  %call2.i259.i = call i64 @_copy_to_user(i8* %200, i8* nonnull %197, i64 80) #10, !dbg !3080
+  %tobool209.i = icmp eq i64 %call2.i259.i, 0, !dbg !3082
+  %241 = sext i32 %err.1.i246 to i64, !dbg !3079
+  %phitmp330 = select i1 %tobool209.i, i64 %241, i64 -14, !dbg !3079
+  br label %snd_timer_user_params.exit, !dbg !3079
+
+snd_timer_user_params.exit:                       ; preds = %sw.bb47, %if.end.i226, %if.end4.i229, %_end.i
+  %retval.0.i247 = phi i64 [ -77, %sw.bb47 ], [ -77, %if.end.i226 ], [ -14, %if.end4.i229 ], [ %phitmp330, %_end.i ]
+  call void @llvm.lifetime.end.p0i8(i64 80, i8* nonnull %197) #10, !dbg !3083
+  br label %cleanup65, !dbg !3084
+
+sw.bb50:                                          ; preds = %entry
+  %242 = inttoptr i64 %arg to %struct.snd_timer_status*, !dbg !3085
+  %call51 = tail call fastcc i32 @snd_timer_user_status(%struct.file* nonnull %file, %struct.snd_timer_status* %242), !dbg !3086
+  %conv52 = sext i32 %call51 to i64, !dbg !3086
+  br label %cleanup65, !dbg !3087
+
+sw.bb53:                                          ; preds = %entry, %entry
+  %timeri.i249 = getelementptr inbounds %struct.snd_timer_user, %struct.snd_timer_user* %2, i64 0, i32 0, !dbg !3088
+  %243 = load %struct.snd_timer_instance*, %struct.snd_timer_instance** %timeri.i249, align 8, !dbg !3088, !tbaa !2537
+  %tobool.i250 = icmp eq %struct.snd_timer_instance* %243, null, !dbg !3091
+  br i1 %tobool.i250, label %snd_timer_user_start.exit, label %if.end.i254, !dbg !3092
+
+if.end.i254:                                      ; preds = %sw.bb53
+  %flags.i.i251 = getelementptr inbounds %struct.snd_timer_instance, %struct.snd_timer_instance* %243, i64 0, i32 2, !dbg !3093
+  %244 = load i32, i32* %flags.i.i251, align 8, !dbg !3093, !tbaa !2868
+  %and.i.i252 = and i32 %244, 1, !dbg !3095
+  %tobool.i.i253 = icmp eq i32 %and.i.i252, 0, !dbg !3095
+  br i1 %tobool.i.i253, label %if.else.i.i258, label %if.then.i.i256, !dbg !3096
+
+if.then.i.i256:                                   ; preds = %if.end.i254
+  %call.i.i255 = tail call fastcc i32 @snd_timer_stop_slave(%struct.snd_timer_instance* nonnull %243, i1 zeroext true) #10, !dbg !3097
+  br label %snd_timer_stop.exit.i261, !dbg !3098
+
+if.else.i.i258:                                   ; preds = %if.end.i254
+  %call1.i.i257 = tail call fastcc i32 @snd_timer_stop1(%struct.snd_timer_instance* nonnull %243, i1 zeroext true) #10, !dbg !3099
+  br label %snd_timer_stop.exit.i261, !dbg !3100
+
+snd_timer_stop.exit.i261:                         ; preds = %if.else.i.i258, %if.then.i.i256
+  %245 = load %struct.snd_timer_instance*, %struct.snd_timer_instance** %timeri.i249, align 8, !dbg !3101, !tbaa !2537
+  %lost.i = getelementptr inbounds %struct.snd_timer_instance, %struct.snd_timer_instance* %245, i64 0, i32 13, !dbg !3102
+  store i64 0, i64* %lost.i, align 8, !dbg !3103, !tbaa !3104
+  %last_resolution.i = getelementptr inbounds %struct.snd_timer_user, %struct.snd_timer_user* %2, i64 0, i32 12, !dbg !3105
+  store i64 0, i64* %last_resolution.i, align 8, !dbg !3106, !tbaa !3107
+  %ticks.i259 = getelementptr inbounds %struct.snd_timer_user, %struct.snd_timer_user* %2, i64 0, i32 2, !dbg !3108
+  %246 = load i64, i64* %ticks.i259, align 8, !dbg !3108, !tbaa !3075
+  %conv.i260 = trunc i64 %246 to i32, !dbg !3109
+  %247 = icmp ult i64 %246, 4294967296, !dbg !3109
+  br i1 %247, label %cont7.i, label %handler.implicit_conversion6.i, !dbg !3109, !prof !2570, !nosanitize !2
+
+handler.implicit_conversion6.i:                   ; preds = %snd_timer_stop.exit.i261
+  %anyext.i = and i64 %246, 4294967295, !dbg !3109
+  tail call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [68 x i8]*, i32, i32 }, { i16, i16, [16 x i8] }*, { i16, i16, [15 x i8] }*, i8 }* @2305 to i8*), i64 %246, i64 %anyext.i) #10, !dbg !3109, !nosanitize !2
+  br label %cont7.i, !dbg !3109, !nosanitize !2
+
+cont7.i:                                          ; preds = %handler.implicit_conversion6.i, %snd_timer_stop.exit.i261
+  %cmp.i315 = icmp eq %struct.snd_timer_instance* %245, null, !dbg !3110
+  %cmp1.i = icmp eq i32 %conv.i260, 0, !dbg !3113
+  %or.cond.i316 = or i1 %cmp.i315, %cmp1.i, !dbg !3114
+  br i1 %or.cond.i316, label %snd_timer_start.exit.thread, label %if.end.i320, !dbg !3114
+
+if.end.i320:                                      ; preds = %cont7.i
+  %flags.i317 = getelementptr inbounds %struct.snd_timer_instance, %struct.snd_timer_instance* %245, i64 0, i32 2, !dbg !3115
+  %248 = load i32, i32* %flags.i317, align 8, !dbg !3115, !tbaa !2868
+  %and.i318 = and i32 %248, 1, !dbg !3116
+  %tobool.i319 = icmp eq i32 %and.i318, 0, !dbg !3116
+  br i1 %tobool.i319, label %if.else.i324, label %if.then4.i322, !dbg !3117
+
+if.then4.i322:                                    ; preds = %if.end.i320
+  %call.i321 = tail call fastcc i32 @snd_timer_start_slave(%struct.snd_timer_instance* nonnull %245, i1 zeroext true) #10, !dbg !3118
+  br label %snd_timer_start.exit, !dbg !3119
+
+if.else.i324:                                     ; preds = %if.end.i320
+  %conv.i323 = and i64 %246, 4294967295, !dbg !3120
+  %call5.i = tail call fastcc i32 @snd_timer_start1(%struct.snd_timer_instance* nonnull %245, i1 zeroext true, i64 %conv.i323) #10, !dbg !3121
+  br label %snd_timer_start.exit, !dbg !3122
+
+snd_timer_start.exit:                             ; preds = %if.then4.i322, %if.else.i324
+  %retval.0.i325 = phi i32 [ %call.i321, %if.then4.i322 ], [ %call5.i, %if.else.i324 ], !dbg !3123
+  %cmp.i263 = icmp slt i32 %retval.0.i325, 0, !dbg !3124
+  br i1 %cmp.i263, label %snd_timer_start.exit.thread, label %snd_timer_user_start.exit, !dbg !3125
+
+snd_timer_start.exit.thread:                      ; preds = %cont7.i, %snd_timer_start.exit
+  %retval.0.i325328 = phi i32 [ %retval.0.i325, %snd_timer_start.exit ], [ -22, %cont7.i ]
+  br label %snd_timer_user_start.exit, !dbg !3125
+
+snd_timer_user_start.exit:                        ; preds = %snd_timer_start.exit.thread, %snd_timer_start.exit, %sw.bb53
+  %retval.0.i264 = phi i32 [ -77, %sw.bb53 ], [ %retval.0.i325328, %snd_timer_start.exit.thread ], [ 0, %snd_timer_start.exit ], !dbg !3125
+  %conv55 = sext i32 %retval.0.i264 to i64, !dbg !3126
+  br label %cleanup65, !dbg !3127
+
+sw.bb56:                                          ; preds = %entry, %entry
+  %timeri.i266 = getelementptr inbounds %struct.snd_timer_user, %struct.snd_timer_user* %2, i64 0, i32 0, !dbg !3128
+  %249 = load %struct.snd_timer_instance*, %struct.snd_timer_instance** %timeri.i266, align 8, !dbg !3128, !tbaa !2537
+  %tobool.i267 = icmp eq %struct.snd_timer_instance* %249, null, !dbg !3131
+  br i1 %tobool.i267, label %cleanup65, label %if.end.i271, !dbg !3132
+
+if.end.i271:                                      ; preds = %sw.bb56
+  %flags.i.i268 = getelementptr inbounds %struct.snd_timer_instance, %struct.snd_timer_instance* %249, i64 0, i32 2, !dbg !3133
+  %250 = load i32, i32* %flags.i.i268, align 8, !dbg !3133, !tbaa !2868
+  %and.i.i269 = and i32 %250, 1, !dbg !3135
+  %tobool.i.i270 = icmp eq i32 %and.i.i269, 0, !dbg !3135
+  br i1 %tobool.i.i270, label %if.else.i.i275, label %if.then.i.i273, !dbg !3136
+
+if.then.i.i273:                                   ; preds = %if.end.i271
+  %call.i.i272 = tail call fastcc i32 @snd_timer_stop_slave(%struct.snd_timer_instance* nonnull %249, i1 zeroext true) #10, !dbg !3137
+  br label %snd_timer_stop.exit.i278, !dbg !3138
+
+if.else.i.i275:                                   ; preds = %if.end.i271
+  %call1.i.i274 = tail call fastcc i32 @snd_timer_stop1(%struct.snd_timer_instance* nonnull %249, i1 zeroext true) #10, !dbg !3139
+  br label %snd_timer_stop.exit.i278, !dbg !3140
+
+snd_timer_stop.exit.i278:                         ; preds = %if.else.i.i275, %if.then.i.i273
+  %retval.0.i.i276 = phi i32 [ %call.i.i272, %if.then.i.i273 ], [ %call1.i.i274, %if.else.i.i275 ], !dbg !3141
+  %cmp.i277 = icmp slt i32 %retval.0.i.i276, 0, !dbg !3142
+  %call..i = select i1 %cmp.i277, i32 %retval.0.i.i276, i32 0, !dbg !3143
+  %phitmp329 = sext i32 %call..i to i64, !dbg !3143
+  br label %cleanup65, !dbg !3143
+
+sw.bb59:                                          ; preds = %entry, %entry
+  %timeri.i281 = getelementptr inbounds %struct.snd_timer_user, %struct.snd_timer_user* %2, i64 0, i32 0, !dbg !3144
+  %251 = load %struct.snd_timer_instance*, %struct.snd_timer_instance** %timeri.i281, align 8, !dbg !3144, !tbaa !2537
+  %tobool.i282 = icmp eq %struct.snd_timer_instance* %251, null, !dbg !3147
+  br i1 %tobool.i282, label %snd_timer_user_continue.exit, label %if.end.i286, !dbg !3148
+
+if.end.i286:                                      ; preds = %sw.bb59
+  %flags.i283 = getelementptr inbounds %struct.snd_timer_instance, %struct.snd_timer_instance* %251, i64 0, i32 2, !dbg !3149
+  %252 = load i32, i32* %flags.i283, align 8, !dbg !3149, !tbaa !2868
+  %and.i284 = and i32 %252, 65536, !dbg !3150
+  %tobool2.i285 = icmp eq i32 %and.i284, 0, !dbg !3150
+  br i1 %tobool2.i285, label %if.end.i.i288, label %if.end.i21.i, !dbg !3151
+
+if.end.i.i288:                                    ; preds = %if.end.i286
+  %and.i.i.i = and i32 %252, 1, !dbg !3152
+  %tobool.i.i.i287 = icmp eq i32 %and.i.i.i, 0, !dbg !3152
+  br i1 %tobool.i.i.i287, label %if.else.i.i.i291, label %if.then.i.i.i290, !dbg !3155
+
+if.then.i.i.i290:                                 ; preds = %if.end.i.i288
+  %call.i.i.i289 = tail call fastcc i32 @snd_timer_stop_slave(%struct.snd_timer_instance* nonnull %251, i1 zeroext true) #10, !dbg !3156
+  br label %snd_timer_stop.exit.i.i, !dbg !3157
+
+if.else.i.i.i291:                                 ; preds = %if.end.i.i288
+  %call1.i.i.i = tail call fastcc i32 @snd_timer_stop1(%struct.snd_timer_instance* nonnull %251, i1 zeroext true) #10, !dbg !3158
+  br label %snd_timer_stop.exit.i.i, !dbg !3159
+
+snd_timer_stop.exit.i.i:                          ; preds = %if.else.i.i.i291, %if.then.i.i.i290
+  %253 = load %struct.snd_timer_instance*, %struct.snd_timer_instance** %timeri.i281, align 8, !dbg !3160, !tbaa !2537
+  %lost.i.i = getelementptr inbounds %struct.snd_timer_instance, %struct.snd_timer_instance* %253, i64 0, i32 13, !dbg !3161
+  store i64 0, i64* %lost.i.i, align 8, !dbg !3162, !tbaa !3104
+  %last_resolution.i.i = getelementptr inbounds %struct.snd_timer_user, %struct.snd_timer_user* %2, i64 0, i32 12, !dbg !3163
+  store i64 0, i64* %last_resolution.i.i, align 8, !dbg !3164, !tbaa !3107
+  %ticks.i.i = getelementptr inbounds %struct.snd_timer_user, %struct.snd_timer_user* %2, i64 0, i32 2, !dbg !3165
+  %254 = load i64, i64* %ticks.i.i, align 8, !dbg !3165, !tbaa !3075
+  %conv.i.i = trunc i64 %254 to i32, !dbg !3166
+  %255 = icmp ult i64 %254, 4294967296, !dbg !3166
+  br i1 %255, label %cont7.i.i, label %handler.implicit_conversion6.i.i, !dbg !3166, !prof !2570, !nosanitize !2
+
+handler.implicit_conversion6.i.i:                 ; preds = %snd_timer_stop.exit.i.i
+  %anyext.i.i = and i64 %254, 4294967295, !dbg !3166
+  tail call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [68 x i8]*, i32, i32 }, { i16, i16, [16 x i8] }*, { i16, i16, [15 x i8] }*, i8 }* @2305 to i8*), i64 %254, i64 %anyext.i.i) #10, !dbg !3166, !nosanitize !2
+  br label %cont7.i.i, !dbg !3166, !nosanitize !2
+
+cont7.i.i:                                        ; preds = %handler.implicit_conversion6.i.i, %snd_timer_stop.exit.i.i
+  %cmp.i23.i = icmp eq %struct.snd_timer_instance* %253, null, !dbg !3167
+  %cmp1.i.i292 = icmp eq i32 %conv.i.i, 0, !dbg !3169
+  %or.cond.i.i = or i1 %cmp.i23.i, %cmp1.i.i292, !dbg !3170
+  br i1 %or.cond.i.i, label %snd_timer_start.exit.thread.i, label %if.end.i27.i, !dbg !3170
+
+if.end.i27.i:                                     ; preds = %cont7.i.i
+  %flags.i24.i = getelementptr inbounds %struct.snd_timer_instance, %struct.snd_timer_instance* %253, i64 0, i32 2, !dbg !3171
+  %256 = load i32, i32* %flags.i24.i, align 8, !dbg !3171, !tbaa !2868
+  %and.i25.i = and i32 %256, 1, !dbg !3172
+  %tobool.i26.i = icmp eq i32 %and.i25.i, 0, !dbg !3172
+  br i1 %tobool.i26.i, label %if.else.i30.i, label %if.then4.i.i, !dbg !3173
+
+if.then4.i.i:                                     ; preds = %if.end.i27.i
+  %call.i28.i = tail call fastcc i32 @snd_timer_start_slave(%struct.snd_timer_instance* nonnull %253, i1 zeroext true) #10, !dbg !3174
+  br label %snd_timer_start.exit.i, !dbg !3175
+
+if.else.i30.i:                                    ; preds = %if.end.i27.i
+  %conv.i29.i = and i64 %254, 4294967295, !dbg !3176
+  %call5.i.i = tail call fastcc i32 @snd_timer_start1(%struct.snd_timer_instance* nonnull %253, i1 zeroext true, i64 %conv.i29.i) #10, !dbg !3177
+  br label %snd_timer_start.exit.i, !dbg !3178
+
+snd_timer_start.exit.i:                           ; preds = %if.else.i30.i, %if.then4.i.i
+  %retval.0.i31.i = phi i32 [ %call.i28.i, %if.then4.i.i ], [ %call5.i.i, %if.else.i30.i ], !dbg !3179
+  %cmp.i.i293 = icmp slt i32 %retval.0.i31.i, 0, !dbg !3180
+  br i1 %cmp.i.i293, label %snd_timer_start.exit.thread.i, label %snd_timer_user_continue.exit, !dbg !3181
+
+snd_timer_start.exit.thread.i:                    ; preds = %snd_timer_start.exit.i, %cont7.i.i
+  %retval.0.i3134.i = phi i32 [ %retval.0.i31.i, %snd_timer_start.exit.i ], [ -22, %cont7.i.i ]
+  br label %snd_timer_user_continue.exit, !dbg !3181
+
+if.end.i21.i:                                     ; preds = %if.end.i286
+  %lost.i294 = getelementptr inbounds %struct.snd_timer_instance, %struct.snd_timer_instance* %251, i64 0, i32 13, !dbg !3182
+  store i64 0, i64* %lost.i294, align 8, !dbg !3183, !tbaa !3104
+  %and4.i.i = and i32 %252, 1, !dbg !3184
+  %tobool5.i.i295 = icmp eq i32 %and4.i.i, 0, !dbg !3184
+  br i1 %tobool5.i.i295, label %if.else.i.i297, label %if.then6.i.i, !dbg !3187
+
+if.then6.i.i:                                     ; preds = %if.end.i21.i
+  %call.i.i296 = tail call fastcc i32 @snd_timer_start_slave(%struct.snd_timer_instance* nonnull %251, i1 zeroext false) #10, !dbg !3188
+  br label %snd_timer_continue.exit.i, !dbg !3189
+
+if.else.i.i297:                                   ; preds = %if.end.i21.i
+  %call9.i.i = tail call fastcc i32 @snd_timer_start1(%struct.snd_timer_instance* nonnull %251, i1 zeroext false, i64 0) #10, !dbg !3190
+  br label %snd_timer_continue.exit.i, !dbg !3191
+
+snd_timer_continue.exit.i:                        ; preds = %if.else.i.i297, %if.then6.i.i
+  %retval.0.i22.i = phi i32 [ %call.i.i296, %if.then6.i.i ], [ %call9.i.i, %if.else.i.i297 ], !dbg !3192
+  %cmp.i298 = icmp slt i32 %retval.0.i22.i, 0, !dbg !3193
+  %call9..i = select i1 %cmp.i298, i32 %retval.0.i22.i, i32 0, !dbg !3194
+  br label %snd_timer_user_continue.exit, !dbg !3194
+
+snd_timer_user_continue.exit:                     ; preds = %sw.bb59, %snd_timer_start.exit.i, %snd_timer_start.exit.thread.i, %snd_timer_continue.exit.i
+  %retval.0.i299 = phi i32 [ -77, %sw.bb59 ], [ %call9..i, %snd_timer_continue.exit.i ], [ %retval.0.i3134.i, %snd_timer_start.exit.thread.i ], [ 0, %snd_timer_start.exit.i ], !dbg !3194
+  %conv61 = sext i32 %retval.0.i299 to i64, !dbg !3195
+  br label %cleanup65, !dbg !3196
+
+sw.bb62:                                          ; preds = %entry, %entry
+  %timeri.i301 = getelementptr inbounds %struct.snd_timer_user, %struct.snd_timer_user* %2, i64 0, i32 0, !dbg !3197
+  %257 = load %struct.snd_timer_instance*, %struct.snd_timer_instance** %timeri.i301, align 8, !dbg !3197, !tbaa !2537
+  %tobool.i302 = icmp eq %struct.snd_timer_instance* %257, null, !dbg !3200
+  br i1 %tobool.i302, label %cleanup65, label %if.end.i306, !dbg !3201
+
+if.end.i306:                                      ; preds = %sw.bb62
+  %flags.i.i303 = getelementptr inbounds %struct.snd_timer_instance, %struct.snd_timer_instance* %257, i64 0, i32 2, !dbg !3202
+  %258 = load i32, i32* %flags.i.i303, align 8, !dbg !3202, !tbaa !2868
+  %and.i.i304 = and i32 %258, 1, !dbg !3205
+  %tobool.i.i305 = icmp eq i32 %and.i.i304, 0, !dbg !3205
+  br i1 %tobool.i.i305, label %if.else.i.i310, label %if.then.i.i308, !dbg !3206
+
+if.then.i.i308:                                   ; preds = %if.end.i306
+  %call.i.i307 = tail call fastcc i32 @snd_timer_stop_slave(%struct.snd_timer_instance* nonnull %257, i1 zeroext false) #10, !dbg !3207
+  br label %snd_timer_pause.exit.i, !dbg !3208
+
+if.else.i.i310:                                   ; preds = %if.end.i306
+  %call1.i.i309 = tail call fastcc i32 @snd_timer_stop1(%struct.snd_timer_instance* nonnull %257, i1 zeroext false) #10, !dbg !3209
+  br label %snd_timer_pause.exit.i, !dbg !3210
+
+snd_timer_pause.exit.i:                           ; preds = %if.else.i.i310, %if.then.i.i308
+  %retval.0.i.i311 = phi i32 [ %call.i.i307, %if.then.i.i308 ], [ %call1.i.i309, %if.else.i.i310 ], !dbg !3211
+  %cmp.i312 = icmp slt i32 %retval.0.i.i311, 0, !dbg !3212
+  %call..i313 = select i1 %cmp.i312, i32 %retval.0.i.i311, i32 0, !dbg !3213
+  %phitmp = sext i32 %call..i313 to i64, !dbg !3213
+  br label %cleanup65, !dbg !3213
+
+cleanup65:                                        ; preds = %snd_timer_pause.exit.i, %sw.bb62, %snd_timer_stop.exit.i278, %sw.bb56, %if.end18.i, %if.end4.i, %if.end.i206, %sw.bb44, %entry, %if.then28, %sw.bb9, %if.end, %if.end19, %land.lhs.true, %snd_timer_user_continue.exit, %snd_timer_user_start.exit, %sw.bb50, %snd_timer_user_params.exit, %snd_timer_user_tselect.exit, %snd_timer_user_gstatus.exit, %snd_timer_user_gparams.exit, %snd_timer_user_ginfo.exit, %snd_timer_user_next_device.exit, %sw.bb
+  %retval.1 = phi i64 [ %conv61, %snd_timer_user_continue.exit ], [ %conv55, %snd_timer_user_start.exit ], [ %conv52, %sw.bb50 ], [ %retval.0.i247, %snd_timer_user_params.exit ], [ %conv43, %snd_timer_user_tselect.exit ], [ %retval.0.i190, %snd_timer_user_gstatus.exit ], [ %conv37, %snd_timer_user_gparams.exit ], [ %conv34, %snd_timer_user_ginfo.exit ], [ %retval.0.i, %snd_timer_user_next_device.exit ], [ %cond, %sw.bb ], [ -12, %if.then28 ], [ -16, %sw.bb9 ], [ -14, %if.end ], [ 0, %if.end19 ], [ 0, %land.lhs.true ], [ -25, %entry ], [ %phitmp331, %if.end18.i ], [ -77, %sw.bb44 ], [ -77, %if.end.i206 ], [ -12, %if.end4.i ], [ -77, %sw.bb56 ], [ %phitmp329, %snd_timer_stop.exit.i278 ], [ -77, %sw.bb62 ], [ %phitmp, %snd_timer_pause.exit.i ], !dbg !3214
+  ret i64 %retval.1, !dbg !3215
+}
+

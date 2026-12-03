@@ -1,0 +1,68 @@
+{
+  "status": "complete",
+  "source": "/home/ok/kubo-repro/paper/kernel-demo/buggy/kubo_demo.c",
+  "source_sha256": "767fabc0a02ba1db981978ba8955443f5f5f9ac228d24e47ce124fc940778ac6",
+  "work": "/home/ok/kubo-repro/paper/custom/kubo_demo-20261110T023043405965Z",
+  "output": "/mnt/c/Users/Lenovo/Desktop/\u6570\u7406\u903b\u8f91\u5927\u4f5c\u4e1a/paper_reproduction/results/custom/kubo_demo-20261110T023043405965Z",
+  "scope": "one C translation unit; integer division sanitizer; static only",
+  "explicit_user_argument_assumptions": [],
+  "steps": {
+    "compile": {
+      "exit_code": 0,
+      "seconds": 0.775
+    },
+    "verify": {
+      "exit_code": 0,
+      "seconds": 0.077
+    },
+    "disassemble": {
+      "exit_code": 0,
+      "seconds": 0.023
+    },
+    "entry": {
+      "exit_code": 0,
+      "seconds": 0.015
+    },
+    "callgraph": {
+      "exit_code": 0,
+      "seconds": 0.1
+    },
+    "taint": {
+      "exit_code": 0,
+      "seconds": 0.072
+    },
+    "kubo": {
+      "exit_code": 0,
+      "seconds": 0.121
+    },
+    "source-map-0": {
+      "exit_code": 0,
+      "seconds": 0.015
+    }
+  },
+  "analyzer_sha256": "97e2faba35e646b9aab805109d6aed7e0dad12be8530a646132853f65e78ec79",
+  "recognized_entry_text": "IOCTL:kubo_demo_ioctl",
+  "confirmed_records": 1,
+  "reports": [
+    {
+      "function": "average_bytes",
+      "source": "kubo_demo.c",
+      "line": 9,
+      "artifact": "source-report-0.txt"
+    }
+  ],
+  "false_records": 0,
+  "unsure_records": 1,
+  "handler_sites": 1,
+  "caller_propagation_observed": true,
+  "artifacts": {
+    "module.bc": "f125ca1a15dcb347c5bbb4772bb1ab33619c00b6362a23f039b95511641f3250",
+    "module.ll": "b121e1ae895493a1ad5844dbffadb4370b815d71aeb2c9ea5675504fe36e2d78",
+    "entry.txt": "809c4e8f0a50f40d745e093b3ba734ba8977b8ae5461559c9bc0ff61fed9a449",
+    "cg.txt": "b0da0f9f5284c94161cb57db2887a4bfc13c6a9e04bb65fb1708f1677dc46aaa",
+    "taint.txt": "e25d9084aef18e538dcbb9618923edf45a6972c56c1f63069cc597befa71e7c8",
+    "user.txt": "949604952dc0627d71ac543644f2cd3cfe468c7aeb5c4c64b65212d9885042f3",
+    "result.txt": "dbcd1ac0a057de48dba015c02b5c049c59a4fd6609b954c21675f528afeb8a70",
+    "source-report-0.txt": "446e99d972903264795d79cff4a6c53e80866ff155e7736b52bc9ed14836c9d2"
+  }
+}

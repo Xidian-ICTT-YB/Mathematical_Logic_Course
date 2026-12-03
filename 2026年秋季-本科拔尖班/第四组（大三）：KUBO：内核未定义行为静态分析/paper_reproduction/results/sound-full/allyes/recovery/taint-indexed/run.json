@@ -1,0 +1,115 @@
+{
+  "status": "partial",
+  "started_utc": "2026-11-12T02:53:11.084982+00:00",
+  "input_sha256": "1f515bb4aa65bfd1669e07b64091b6f04df23d1f2dcd84dbd2ff365de6c3664d",
+  "callgraph_sha256": "78e4ef50f6cf80a9b6500749eeb90409c6b3a8c4797d2f4afbee03b6019c845f",
+  "plugin_sha256": "e6189a27e0e97b73d0f985766d6485231a40859e65d3310749e79caebead3c34",
+  "original_taint_sha256": "eef4d05218025108dd1b6f6f834c9beb79f963773bcc0f0de5f8dfdb51be8492",
+  "seconds_per_function": 900,
+  "memory_gib": 8,
+  "targets": [
+    "pcm_open.3148",
+    "snd_ac97_mixer",
+    "snd_hda_gen_parse_auto_config",
+    "omap_mcbsp_dai_hw_params",
+    "omap_mcbsp_dai_trigger"
+  ],
+  "results": [
+    {
+      "function": "pcm_open.3148",
+      "command": [
+        "/home/ok/kubo-repro/paper/sound-case/kubo/llvm/bins-9.0/bin/opt",
+        "-load",
+        "/home/ok/kubo-repro/paper/sound-case/sound-indexed-taint-build/SoundyAliasAnalysis/libSoundyAliasAnalysis.so",
+        "-dr_checker",
+        "-callgraphFile=/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/cg.txt",
+        "-disable-output",
+        "-outputFile=/mnt/c/Users/Lenovo/Desktop/Mathematical Logic Course Project/paper_reproduction/results/sound-full/allyes/recovery/taint-indexed/pcm_open.3148.txt",
+        "-recovery-function=pcm_open.3148",
+        "-recovery-seconds=900",
+        "/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/module.bc"
+      ],
+      "status": "complete",
+      "exit_code": 0,
+      "seconds": 121.252,
+      "summary_sha256": "8cce09b22e4e83e3ca787d6432e1e3a07176c15a79478d7b6365d75ed7ff2cc5"
+    },
+    {
+      "function": "snd_ac97_mixer",
+      "command": [
+        "/home/ok/kubo-repro/paper/sound-case/kubo/llvm/bins-9.0/bin/opt",
+        "-load",
+        "/home/ok/kubo-repro/paper/sound-case/sound-indexed-taint-build/SoundyAliasAnalysis/libSoundyAliasAnalysis.so",
+        "-dr_checker",
+        "-callgraphFile=/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/cg.txt",
+        "-disable-output",
+        "-outputFile=/mnt/c/Users/Lenovo/Desktop/Mathematical Logic Course Project/paper_reproduction/results/sound-full/allyes/recovery/taint-indexed/snd_ac97_mixer.txt",
+        "-recovery-function=snd_ac97_mixer",
+        "-recovery-seconds=900",
+        "/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/module.bc"
+      ],
+      "status": "incomplete",
+      "exit_code": -6,
+      "seconds": 190.638,
+      "summary_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "function": "snd_hda_gen_parse_auto_config",
+      "command": [
+        "/home/ok/kubo-repro/paper/sound-case/kubo/llvm/bins-9.0/bin/opt",
+        "-load",
+        "/home/ok/kubo-repro/paper/sound-case/sound-indexed-taint-build/SoundyAliasAnalysis/libSoundyAliasAnalysis.so",
+        "-dr_checker",
+        "-callgraphFile=/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/cg.txt",
+        "-disable-output",
+        "-outputFile=/mnt/c/Users/Lenovo/Desktop/Mathematical Logic Course Project/paper_reproduction/results/sound-full/allyes/recovery/taint-indexed/snd_hda_gen_parse_auto_config.txt",
+        "-recovery-function=snd_hda_gen_parse_auto_config",
+        "-recovery-seconds=900",
+        "/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/module.bc"
+      ],
+      "status": "incomplete",
+      "exit_code": -6,
+      "seconds": 183.381,
+      "summary_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "function": "omap_mcbsp_dai_hw_params",
+      "command": [
+        "/home/ok/kubo-repro/paper/sound-case/kubo/llvm/bins-9.0/bin/opt",
+        "-load",
+        "/home/ok/kubo-repro/paper/sound-case/sound-indexed-taint-build/SoundyAliasAnalysis/libSoundyAliasAnalysis.so",
+        "-dr_checker",
+        "-callgraphFile=/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/cg.txt",
+        "-disable-output",
+        "-outputFile=/mnt/c/Users/Lenovo/Desktop/Mathematical Logic Course Project/paper_reproduction/results/sound-full/allyes/recovery/taint-indexed/omap_mcbsp_dai_hw_params.txt",
+        "-recovery-function=omap_mcbsp_dai_hw_params",
+        "-recovery-seconds=900",
+        "/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/module.bc"
+      ],
+      "status": "complete",
+      "exit_code": 0,
+      "seconds": 87.796,
+      "summary_sha256": "8a5e8d14cb1d6491ae211af95dd2bf9ca9211216615f4c04d58955e52e605f42"
+    },
+    {
+      "function": "omap_mcbsp_dai_trigger",
+      "command": [
+        "/home/ok/kubo-repro/paper/sound-case/kubo/llvm/bins-9.0/bin/opt",
+        "-load",
+        "/home/ok/kubo-repro/paper/sound-case/sound-indexed-taint-build/SoundyAliasAnalysis/libSoundyAliasAnalysis.so",
+        "-dr_checker",
+        "-callgraphFile=/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/cg.txt",
+        "-disable-output",
+        "-outputFile=/mnt/c/Users/Lenovo/Desktop/Mathematical Logic Course Project/paper_reproduction/results/sound-full/allyes/recovery/taint-indexed/omap_mcbsp_dai_trigger.txt",
+        "-recovery-function=omap_mcbsp_dai_trigger",
+        "-recovery-seconds=900",
+        "/home/ok/kubo-repro/paper/sound-case/sound-full-analysis/module.bc"
+      ],
+      "status": "incomplete",
+      "exit_code": -6,
+      "seconds": 167.211,
+      "summary_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "completed_utc": "2026-11-12T03:05:41.665726+00:00"
+}

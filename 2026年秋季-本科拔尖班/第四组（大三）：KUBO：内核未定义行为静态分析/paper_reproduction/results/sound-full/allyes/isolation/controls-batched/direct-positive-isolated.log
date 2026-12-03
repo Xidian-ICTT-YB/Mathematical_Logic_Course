@@ -1,0 +1,27 @@
+parsing callgraph...done in 1.820000e-04s
+parsing __user pointer...done
+parsing taint summary...done
+parsing ioctl/syscall functions...
+done
+parsing sysctl...
+done
+[info]dealing with func:__x64_sys_kubo_direct
+analyzing seeds:  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %numerator, i64 0) #2, !dbg !10, !nosanitize !2
+[info]  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %numerator, i64 0) #2, !dbg !10, !nosanitize !2
+doesn't need to be post-bug analyzed
+total seed num:1
+ true seed num:1
+ unsure seed num:0
+ false seed num:0
+confirmed UB:0,1,0
+  tail call void @__ubsan_handle_divrem_overflow(i8* %1, i64 %numerator, i64 0) #2, !dbg !10, !nosanitize !2
+
+for current function:__x64_sys_kubo_direct:
+inter trace order by dep idx:
+inter trace order by seed :
+[info] hop 0 takes 0.028844s for __x64_sys_kubo_direct
+total seed num:0
+ true seed num:0
+ unsure seed num:0
+ false seed num:0
+[isolation] __x64_sys_kubo_direct exit=0 signal=0

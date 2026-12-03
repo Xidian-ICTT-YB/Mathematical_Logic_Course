@@ -1,0 +1,48 @@
+{
+  "status": "complete",
+  "signature": {
+    "command": [
+      "/home/ok/kubo-repro/paper/sound-case/kubo/llvm/bins-9.0/bin/opt",
+      "-load",
+      "/home/ok/kubo-repro/paper/sound-case/sound-recovery-build/KSym/KSym.so",
+      "-KSym",
+      "-kubo-isolate-functions",
+      "-kubo-include-blacklisted",
+      "-kubo-only-functions=/mnt/c/Users/Lenovo/Desktop/Mathematical Logic Course Project/paper_reproduction/results/sound-full/allyes/recovery/roots/controls/guarded-negative/__x64_sys_kubo_guarded/inventory/function.txt",
+      "-kubo-worker-memory-gib=8",
+      "-kubo-function-seconds=120",
+      "-cgf",
+      "/home/ok/kubo-repro/paper/micro/guarded-negative/cg.txt",
+      "-outf",
+      "/mnt/c/Users/Lenovo/Desktop/Mathematical Logic Course Project/paper_reproduction/results/sound-full/allyes/recovery/roots/controls/guarded-negative/__x64_sys_kubo_guarded/inventory/result",
+      "-taintf",
+      "/home/ok/kubo-repro/paper/micro/guarded-negative/taint.txt",
+      "-usrinputf",
+      "/home/ok/kubo-repro/paper/micro/guarded-negative/user.txt",
+      "-entryf",
+      "/home/ok/kubo-repro/paper/micro/guarded-negative/entry.txt",
+      "-disable-output",
+      "/home/ok/kubo-repro/paper/micro/guarded-negative/module.bc",
+      "-kubo-list-seeds",
+      "-kubo-check-probe-index"
+    ],
+    "plugin_sha256": "3274d50cd2d10413d85e15a51ba47a3455c49c111a4219f4ac73c0b72e28bf52",
+    "inputs": {
+      "module.bc": "b7626098771e7251d4348bb060a6a1dd0894b7faa8c5f06707cf0bde3c2598ea",
+      "cg.txt": "199bcbc6fbfbe371a1cef64b68f1ecc3251a57c36cccf3cf3a9bd5b22b0ed25b",
+      "taint.txt": "3a0f17548c6621adc893434b6cf91cecae76a05b9052880fa345774770392247",
+      "user.txt": "768971dc7f1a64bed0e4ea7cf342087a4e590af3b5041b018d711c349fea6030",
+      "entry.txt": "4768b8c8977c8ceec2e2c665afe050bbc16955d41494aa5effb2be75a0aa1427"
+    }
+  },
+  "pid": 2453,
+  "started_utc": "2026-11-12T02:57:14.065414+00:00",
+  "function": "__x64_sys_kubo_guarded",
+  "coordinate": null,
+  "exit_code": 0,
+  "seconds": 0.108,
+  "retained_coordinates": [],
+  "confirmed_records": 0,
+  "caller_timeouts": [],
+  "completed_utc": "2026-11-12T02:57:14.188006+00:00"
+}

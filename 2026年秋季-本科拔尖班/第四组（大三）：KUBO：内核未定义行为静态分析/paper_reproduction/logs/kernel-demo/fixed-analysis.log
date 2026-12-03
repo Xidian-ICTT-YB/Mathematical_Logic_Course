@@ -1,0 +1,16 @@
+COMMAND: /home/ok/kubo-repro/venv/bin/python '/mnt/c/Users/Lenovo/Desktop/数理逻辑大作业/paper_reproduction/scripts/analyze_c_file.py' /home/ok/kubo-repro/paper/kernel-demo/fixed/kubo_demo.c --clang-arg=-c --clang-arg=-std=gnu89 --clang-arg=-O2 --clang-arg=-nostdinc --clang-arg=-fshort-wchar --clang-arg=-isystem --clang-arg=/usr/lib/gcc/x86_64-linux-gnu/11/include --clang-arg=-I/home/ok/kubo-repro/paper/obj-5.2/arch/x86/include/generated --clang-arg=-I/home/ok/kubo-repro/paper/obj-5.2/arch/x86/include/generated/uapi --clang-arg=-I/home/ok/kubo-repro/paper/obj-5.2/include --clang-arg=-I/home/ok/kubo-repro/paper/obj-5.2/include/generated/uapi --clang-arg=-I/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include --clang-arg=-I/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/uapi --clang-arg=-I/home/ok/kubo-repro/paper/linux-5.2/include --clang-arg=-I/home/ok/kubo-repro/paper/linux-5.2/include/uapi --clang-arg=-include --clang-arg=/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler_types.h --clang-arg=-include --clang-arg=/home/ok/kubo-repro/paper/linux-5.2/include/linux/kconfig.h --clang-arg=-DCONFIG_AS_AVX2=1 --clang-arg=-DCONFIG_AS_AVX512=1 --clang-arg=-DCONFIG_AS_AVX=1 --clang-arg=-DCONFIG_AS_CFI=1 --clang-arg=-DCONFIG_AS_CFI_SECTIONS=1 --clang-arg=-DCONFIG_AS_CFI_SIGNAL_FRAME=1 --clang-arg=-DCONFIG_AS_SHA1_NI=1 --clang-arg=-DCONFIG_AS_SHA256_NI=1 --clang-arg=-DCONFIG_AS_SSSE3=1 '--clang-arg=-DKBUILD_BASENAME="kubo_demo"' '--clang-arg=-DKBUILD_MODNAME="kubo_demo"' --clang-arg=-DMODULE --clang-arg=-D__KERNEL__
+SOURCE: /home/ok/kubo-repro/paper/kernel-demo/fixed/kubo_demo.c
+OUTPUT: /mnt/c/Users/Lenovo/Desktop/数理逻辑大作业/paper_reproduction/results/custom/kubo_demo-20261110T025237120802Z
+START compile
+START verify
+START disassemble
+START entry
+AUTO ENTRIES: IOCTL:kubo_demo_ioctl
+EXPLICIT USER ARGUMENTS: (none)
+START callgraph
+START taint
+START kubo
+
+COMPLETE | CHECKPOINTS=1 | CONFIRMED=0 | FALSE_RECORDS=1
+RESULT: /mnt/c/Users/Lenovo/Desktop/数理逻辑大作业/paper_reproduction/results/custom/kubo_demo-20261110T025237120802Z/result.txt
+NOTE: zero confirmed records do not establish that the entire program is safe.

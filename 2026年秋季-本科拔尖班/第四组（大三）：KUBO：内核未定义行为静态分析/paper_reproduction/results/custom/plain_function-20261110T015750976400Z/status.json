@@ -1,0 +1,56 @@
+{
+  "status": "complete",
+  "source": "/mnt/c/Users/Lenovo/Desktop/\u6570\u7406\u903b\u8f91\u5927\u4f5c\u4e1a/paper_reproduction/sources/demo/plain_function.c",
+  "source_sha256": "24c87811392bd8316b4e08834a226f53a1c77a9ec151fe645f89442867d6bb62",
+  "work": "/home/ok/kubo-repro/paper/custom/plain_function-20261110T015750976400Z",
+  "output": "/mnt/c/Users/Lenovo/Desktop/\u6570\u7406\u903b\u8f91\u5927\u4f5c\u4e1a/paper_reproduction/results/custom/plain_function-20261110T015750976400Z",
+  "scope": "one C translation unit; integer division sanitizer; static only",
+  "explicit_user_argument_assumptions": [],
+  "steps": {
+    "compile": {
+      "exit_code": 0,
+      "seconds": 0.173
+    },
+    "verify": {
+      "exit_code": 0,
+      "seconds": 0.023
+    },
+    "disassemble": {
+      "exit_code": 0,
+      "seconds": 0.01
+    },
+    "entry": {
+      "exit_code": 0,
+      "seconds": 0.014
+    },
+    "callgraph": {
+      "exit_code": 0,
+      "seconds": 0.04
+    },
+    "taint": {
+      "exit_code": 0,
+      "seconds": 0.04
+    },
+    "kubo": {
+      "exit_code": 0,
+      "seconds": 0.122
+    }
+  },
+  "analyzer_sha256": "97e2faba35e646b9aab805109d6aed7e0dad12be8530a646132853f65e78ec79",
+  "recognized_entry_text": "",
+  "confirmed_records": 0,
+  "reports": [],
+  "false_records": 0,
+  "unsure_records": 1,
+  "handler_sites": 1,
+  "caller_propagation_observed": false,
+  "artifacts": {
+    "module.bc": "6a4567709399df1ce0f556e6453e04798742845377d10f9cf0f3f629a91e3562",
+    "module.ll": "abdf028c4a75912fcea65e39a710427ed449047c595690920de2f6a7cb5434bf",
+    "entry.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cg.txt": "a01a62524ec971a7dda69056712bb4bcd2b50689571340b98211976a61f8fd47",
+    "taint.txt": "06ff242cf0fbcd646762ad0d68ea37fa698bb4cb0757b4aef1c564865aef7458",
+    "user.txt": "fbe2ce4e0fad2523b3638f4a3d2904fb2ec39bd973fef4b3bcea0c6b7771999c",
+    "result.txt": "0c2fe8798927e3ee3755db9d04a4a3a242fe35a33a11aaaf1510107ee0f3c9d2"
+  }
+}

@@ -1,0 +1,185 @@
+COMMAND: /home/ok/kubo-repro/kubo/llvm/kubo-bins-9.0/build/bin/clang -gline-tables-only -fno-discard-value-names -fsanitize=integer-divide-by-zero -emit-llvm -c -std=gnu89 -O2 -nostdinc -fshort-wchar -isystem /usr/lib/gcc/x86_64-linux-gnu/11/include -I./arch/x86/include/generated -I./arch/x86/include/generated/uapi -I./drivers/block -I./include -I./include/generated/uapi -I/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include -I/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/uapi -I/home/ok/kubo-repro/paper/linux-5.2/drivers/block -I/home/ok/kubo-repro/paper/linux-5.2/include -I/home/ok/kubo-repro/paper/linux-5.2/include/uapi -include /home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler_types.h -include /home/ok/kubo-repro/paper/linux-5.2/include/linux/kconfig.h -DCONFIG_AS_AVX2=1 -DCONFIG_AS_AVX512=1 -DCONFIG_AS_AVX=1 -DCONFIG_AS_CFI=1 -DCONFIG_AS_CFI_SECTIONS=1 -DCONFIG_AS_CFI_SIGNAL_FRAME=1 -DCONFIG_AS_SHA1_NI=1 -DCONFIG_AS_SHA256_NI=1 -DCONFIG_AS_SSSE3=1 '-DKBUILD_BASENAME="floppy"' '-DKBUILD_MODNAME="floppy"' -D__KERNEL__ -o /home/ok/kubo-repro/paper/fixed/raw.bc /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-fixed-kubo.c
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-fixed-kubo.c:168:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/module.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/stat.h:19:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/time.h:6:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/seqlock.h:36:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/spinlock.h:51:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/preempt.h:78:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/preempt.h:7:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/thread_info.h:38:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/thread_info.h:53:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/cpufeature.h:5:
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/processor.h:537:17: warning: taking address of packed member 'sp0' of class or structure 'x86_hw_tss' may result in an unaligned pointer value [-Waddress-of-packed-member]
+        this_cpu_write(cpu_tss_rw.x86_tss.sp0, sp0);
+                       ^~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/percpu-defs.h:509:68: note: expanded from macro 'this_cpu_write'
+#define this_cpu_write(pcp, val)        __pcpu_size_call(this_cpu_write_, pcp, val)
+                                                                          ^~~
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/percpu-defs.h:376:22: note: expanded from macro '__pcpu_size_call'
+        __verify_pcpu_ptr(&(variable));                                 \
+                            ^~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/percpu-defs.h:220:47: note: expanded from macro '__verify_pcpu_ptr'
+        const void __percpu *__vpp_verify = (typeof((ptr) + 0))NULL;    \
+                                                     ^~~
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-fixed-kubo.c:168:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/module.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/stat.h:19:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/time.h:6:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/seqlock.h:36:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/spinlock.h:51:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/preempt.h:78:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/preempt.h:7:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/thread_info.h:38:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/thread_info.h:53:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/cpufeature.h:5:
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/processor.h:554:30: warning: taking address of packed member 'sp1' of class or structure 'x86_hw_tss' may result in an unaligned pointer value [-Waddress-of-packed-member]
+        return this_cpu_read_stable(cpu_current_top_of_stack);
+                                    ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/processor.h:381:34: note: expanded from macro 'cpu_current_top_of_stack'
+#define cpu_current_top_of_stack cpu_tss_rw.x86_tss.sp1
+                                 ^~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/percpu.h:392:59: note: expanded from macro 'this_cpu_read_stable'
+#define this_cpu_read_stable(var)       percpu_stable_op("mov", var)
+                                                                ^~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/percpu.h:219:16: note: expanded from macro 'percpu_stable_op'
+                    : "p" (&(var)));                    \
+                             ^~~
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-fixed-kubo.c:168:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/module.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/stat.h:19:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/time.h:6:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/seqlock.h:36:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/spinlock.h:51:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/preempt.h:78:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/preempt.h:7:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/thread_info.h:38:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/thread_info.h:53:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/cpufeature.h:5:
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/processor.h:554:30: warning: taking address of packed member 'sp1' of class or structure 'x86_hw_tss' may result in an unaligned pointer value [-Waddress-of-packed-member]
+        return this_cpu_read_stable(cpu_current_top_of_stack);
+                                    ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/processor.h:381:34: note: expanded from macro 'cpu_current_top_of_stack'
+#define cpu_current_top_of_stack cpu_tss_rw.x86_tss.sp1
+                                 ^~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/percpu.h:392:59: note: expanded from macro 'this_cpu_read_stable'
+#define this_cpu_read_stable(var)       percpu_stable_op("mov", var)
+                                                                ^~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/percpu.h:224:16: note: expanded from macro 'percpu_stable_op'
+                    : "p" (&(var)));                    \
+                             ^~~
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-fixed-kubo.c:168:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/module.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/stat.h:19:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/time.h:6:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/seqlock.h:36:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/spinlock.h:51:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/preempt.h:78:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/preempt.h:7:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/thread_info.h:38:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/thread_info.h:53:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/cpufeature.h:5:
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/processor.h:554:30: warning: taking address of packed member 'sp1' of class or structure 'x86_hw_tss' may result in an unaligned pointer value [-Waddress-of-packed-member]
+        return this_cpu_read_stable(cpu_current_top_of_stack);
+                                    ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/processor.h:381:34: note: expanded from macro 'cpu_current_top_of_stack'
+#define cpu_current_top_of_stack cpu_tss_rw.x86_tss.sp1
+                                 ^~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/percpu.h:392:59: note: expanded from macro 'this_cpu_read_stable'
+#define this_cpu_read_stable(var)       percpu_stable_op("mov", var)
+                                                                ^~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/percpu.h:229:16: note: expanded from macro 'percpu_stable_op'
+                    : "p" (&(var)));                    \
+                             ^~~
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-fixed-kubo.c:168:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/module.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/stat.h:19:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/time.h:6:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/seqlock.h:36:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/spinlock.h:51:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/preempt.h:78:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/preempt.h:7:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/thread_info.h:38:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/thread_info.h:53:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/cpufeature.h:5:
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/processor.h:554:30: warning: taking address of packed member 'sp1' of class or structure 'x86_hw_tss' may result in an unaligned pointer value [-Waddress-of-packed-member]
+        return this_cpu_read_stable(cpu_current_top_of_stack);
+                                    ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/processor.h:381:34: note: expanded from macro 'cpu_current_top_of_stack'
+#define cpu_current_top_of_stack cpu_tss_rw.x86_tss.sp1
+                                 ^~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/percpu.h:392:59: note: expanded from macro 'this_cpu_read_stable'
+#define this_cpu_read_stable(var)       percpu_stable_op("mov", var)
+                                                                ^~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/percpu.h:234:16: note: expanded from macro 'percpu_stable_op'
+                    : "p" (&(var)));                    \
+                             ^~~
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-fixed-kubo.c:168:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/module.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/stat.h:19:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/time.h:6:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/seqlock.h:36:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/spinlock.h:89:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/spinlock.h:27:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/qspinlock.h:95:
+/home/ok/kubo-repro/paper/linux-5.2/include/asm-generic/qspinlock.h:65:55: warning: passing 'u32 *' (aka 'unsigned int *') to parameter of type 'int *' converts between pointers to integer types with different sign [-Wpointer-sign]
+        return likely(atomic_try_cmpxchg_acquire(&lock->val, &val, _Q_LOCKED_VAL));
+                                                             ^~~~
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler.h:77:40: note: expanded from macro 'likely'
+# define likely(x)      __builtin_expect(!!(x), 1)
+                                            ^
+/home/ok/kubo-repro/paper/linux-5.2/include/asm-generic/atomic-instrumented.h:691:38: note: passing argument to parameter 'old' here
+atomic_try_cmpxchg(atomic_t *v, int *old, int new)
+                                     ^
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-fixed-kubo.c:168:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/module.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/stat.h:19:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/time.h:6:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/seqlock.h:36:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/spinlock.h:89:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/spinlock.h:27:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/qspinlock.h:95:
+/home/ok/kubo-repro/paper/linux-5.2/include/asm-generic/qspinlock.h:78:52: warning: passing 'u32 *' (aka 'unsigned int *') to parameter of type 'int *' converts between pointers to integer types with different sign [-Wpointer-sign]
+        if (likely(atomic_try_cmpxchg_acquire(&lock->val, &val, _Q_LOCKED_VAL)))
+                                                          ^~~~
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler.h:77:40: note: expanded from macro 'likely'
+# define likely(x)      __builtin_expect(!!(x), 1)
+                                            ^
+/home/ok/kubo-repro/paper/linux-5.2/include/asm-generic/atomic-instrumented.h:691:38: note: passing argument to parameter 'old' here
+atomic_try_cmpxchg(atomic_t *v, int *old, int new)
+                                     ^
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-fixed-kubo.c:168:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/module.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/stat.h:19:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/time.h:6:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/seqlock.h:36:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/spinlock.h:89:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/spinlock.h:43:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/qrwlock.h:6:
+/home/ok/kubo-repro/paper/linux-5.2/include/asm-generic/qrwlock.h:65:56: warning: passing 'u32 *' (aka 'unsigned int *') to parameter of type 'int *' converts between pointers to integer types with different sign [-Wpointer-sign]
+        return likely(atomic_try_cmpxchg_acquire(&lock->cnts, &cnts,
+                                                              ^~~~~
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler.h:77:40: note: expanded from macro 'likely'
+# define likely(x)      __builtin_expect(!!(x), 1)
+                                            ^
+/home/ok/kubo-repro/paper/linux-5.2/include/asm-generic/atomic-instrumented.h:691:38: note: passing argument to parameter 'old' here
+atomic_try_cmpxchg(atomic_t *v, int *old, int new)
+                                     ^
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-fixed-kubo.c:168:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/module.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/stat.h:19:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/time.h:6:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/seqlock.h:36:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/spinlock.h:89:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/spinlock.h:43:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/qrwlock.h:6:
+/home/ok/kubo-repro/paper/linux-5.2/include/asm-generic/qrwlock.h:92:53: warning: passing 'u32 *' (aka 'unsigned int *') to parameter of type 'int *' converts between pointers to integer types with different sign [-Wpointer-sign]
+        if (likely(atomic_try_cmpxchg_acquire(&lock->cnts, &cnts, _QW_LOCKED)))
+                                                           ^~~~~
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler.h:77:40: note: expanded from macro 'likely'
+# define likely(x)      __builtin_expect(!!(x), 1)
+                                            ^
+/home/ok/kubo-repro/paper/linux-5.2/include/asm-generic/atomic-instrumented.h:691:38: note: passing argument to parameter 'old' here
+atomic_try_cmpxchg(atomic_t *v, int *old, int new)
+                                     ^
+9 warnings generated.

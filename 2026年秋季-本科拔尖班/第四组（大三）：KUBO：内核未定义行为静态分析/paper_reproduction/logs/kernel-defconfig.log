@@ -1,0 +1,22 @@
+COMMAND: make -C /home/ok/kubo-repro/paper/linux-5.2 O=/home/ok/kubo-repro/paper/obj-5.2 defconfig
+make: Entering directory '/home/ok/kubo-repro/paper/linux-5.2'
+make[1]: Entering directory '/home/ok/kubo-repro/paper/obj-5.2'
+  HOSTCC  scripts/basic/fixdep
+  GEN     Makefile
+  HOSTCC  scripts/kconfig/conf.o
+  HOSTCC  scripts/kconfig/confdata.o
+  HOSTCC  scripts/kconfig/expr.o
+  LEX     scripts/kconfig/lexer.lex.c
+  YACC    scripts/kconfig/parser.tab.h
+  HOSTCC  scripts/kconfig/lexer.lex.o
+  YACC    scripts/kconfig/parser.tab.c
+  HOSTCC  scripts/kconfig/parser.tab.o
+  HOSTCC  scripts/kconfig/preprocess.o
+  HOSTCC  scripts/kconfig/symbol.o
+  HOSTLD  scripts/kconfig/conf
+*** Default configuration is based on 'x86_64_defconfig'
+#
+# configuration written to .config
+#
+make[1]: Leaving directory '/home/ok/kubo-repro/paper/obj-5.2'
+make: Leaving directory '/home/ok/kubo-repro/paper/linux-5.2'

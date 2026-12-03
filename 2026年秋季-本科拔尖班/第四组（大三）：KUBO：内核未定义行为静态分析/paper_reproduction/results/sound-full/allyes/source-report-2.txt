@@ -1,0 +1,2336 @@
+  tail call void @__ubsan_handle_out_of_bounds(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [13 x i8] }*, { i16, i16, [29 x i8] }* }* @9795 to i8*), i64 %258) #10, !dbg !2651, !nosanitize !2
+linux-5.4.1/sound/isa/wavefront/wavefront_synth.c|wavefront_send_alias|1193
+
+; Function Attrs: nounwind uwtable
+define dso_local i32 @snd_wavefront_synth_ioctl(%struct.snd_hwdep.90615* nocapture readonly %hw, %struct.file* nocapture readnone %file, i32 %cmd, i64 %arg) #3 !dbg !2256 {
+entry:
+  %log_ns.i.i = alloca [1 x i8], align 1
+  %buf.i164.i = alloca [33 x i8], align 16
+  %buf.i.i = alloca [134 x i8], align 16
+  %drumbuf.i.i = alloca [9 x i8], align 1
+  %rbuf.i.i.i = alloca [8 x i8], align 1
+  %wbuf.i.i.i = alloca [2 x i8], align 1
+  %sample_hdr.i.i = alloca [25 x i8], align 16
+  %0 = inttoptr i64 %arg to i8*, !dbg !2259
+  %card1 = getelementptr inbounds %struct.snd_hwdep.90615, %struct.snd_hwdep.90615* %hw, i64 0, i32 0, !dbg !2260
+  %1 = load %struct.snd_card*, %struct.snd_card** %card1, align 8, !dbg !2260, !tbaa !2261
+  %tobool = icmp eq %struct.snd_card* %1, null, !dbg !2295
+  br i1 %tobool, label %do.body10, label %if.end22, !dbg !2295, !prof !2296
+
+do.body10:                                        ; preds = %entry
+  tail call void asm sideeffect "1:\09.byte 0x0f, 0x0b\0A.pushsection __bug_table,\22aw\22\0A2:\09.long 1b - 2b\09# bug_entry::bug_addr\0A\09.long ${0:c} - 2b\09# bug_entry::file\0A\09.word ${1:c}\09# bug_entry::line\0A\09.word ${2:c}\09# bug_entry::flags\0A\09.org 2b+${3:c}\0A.popsection", "i,i,i,i,~{dirflag},~{fpsr},~{flags}"(i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 1659, i32 2305, i64 12) #10, !dbg !2295, !srcloc !2297
+  br label %cleanup, !dbg !2295
+
+if.end22:                                         ; preds = %entry
+  %private_data = getelementptr inbounds %struct.snd_card, %struct.snd_card* %1, i64 0, i32 9, !dbg !2298
+  %2 = load i8*, i8** %private_data, align 8, !dbg !2298, !tbaa !2299
+  %tobool24 = icmp eq i8* %2, null, !dbg !2298
+  %3 = bitcast i8* %2 to %struct._snd_wavefront_card*, !dbg !2298
+  br i1 %tobool24, label %do.body41, label %if.end57, !dbg !2298, !prof !2296
+
+do.body41:                                        ; preds = %if.end22
+  tail call void asm sideeffect "1:\09.byte 0x0f, 0x0b\0A.pushsection __bug_table,\22aw\22\0A2:\09.long 1b - 2b\09# bug_entry::bug_addr\0A\09.long ${0:c} - 2b\09# bug_entry::file\0A\09.word ${1:c}\09# bug_entry::line\0A\09.word ${2:c}\09# bug_entry::flags\0A\09.org 2b+${3:c}\0A.popsection", "i,i,i,i,~{dirflag},~{fpsr},~{flags}"(i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 1661, i32 2305, i64 12) #10, !dbg !2298, !srcloc !2306
+  br label %cleanup, !dbg !2298
+
+if.end57:                                         ; preds = %if.end22
+  switch i32 %cmd, label %cleanup [
+    i32 2, label %sw.bb
+    i32 1, label %sw.bb62
+  ], !dbg !2307
+
+sw.bb:                                            ; preds = %if.end57
+  %wavefront = bitcast i8* %2 to %struct._snd_wavefront*, !dbg !2308
+  %4 = load %struct.kmem_cache*, %struct.kmem_cache** getelementptr inbounds ([3 x [14 x %struct.kmem_cache*]], [3 x [14 x %struct.kmem_cache*]]* @kmalloc_caches, i64 0, i64 0, i64 9), align 8, !dbg !2309, !tbaa !2315
+  %call11.i.i = tail call noalias i8* @kmem_cache_alloc_trace(%struct.kmem_cache* %4, i32 3264, i64 296) #10, !dbg !2316
+  %ptrint.i.i = ptrtoint i8* %call11.i.i to i64, !dbg !2316
+  %maskedptr.i.i = and i64 %ptrint.i.i, 7, !dbg !2316
+  %maskcond.i.i = icmp eq i64 %maskedptr.i.i, 0, !dbg !2316
+  tail call void @llvm.assume(i1 %maskcond.i.i) #10, !dbg !2316
+  %tobool.i = icmp eq i8* %call11.i.i, null, !dbg !2317
+  br i1 %tobool.i, label %cleanup, label %if.end.i, !dbg !2318
+
+if.end.i:                                         ; preds = %sw.bb
+  %call2.i.i = tail call i64 @_copy_from_user(i8* nonnull %call11.i.i, i8* %0, i64 36) #10, !dbg !2319
+  %tobool2.i = icmp eq i64 %call2.i.i, 0, !dbg !2323
+  br i1 %tobool2.i, label %if.end4.i, label %cont.i, !dbg !2323
+
+cont.i:                                           ; preds = %if.end.i
+  tail call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 1374, i8* getelementptr inbounds ([29 x i8], [29 x i8]* @.str.78.7426, i64 0, i64 0)) #10, !dbg !2324
+  br label %wavefront_load_patch.exit.thread141, !dbg !2325
+
+if.end4.i:                                        ; preds = %if.end.i
+  %5 = getelementptr inbounds i8, i8* %2, i64 32, !dbg !2326
+  %6 = load i8, i8* %5, align 8, !dbg !2326, !tbaa !2327
+  %7 = and i8 %6, 4, !dbg !2326
+  %cmp.i = icmp eq i8 %7, 0, !dbg !2326
+  br i1 %cmp.i, label %if.end11.i, label %cont8.i, !dbg !2326
+
+cont8.i:                                          ; preds = %if.end4.i
+  %8 = getelementptr inbounds i8, i8* %call11.i.i, i64 4, !dbg !2326
+  %9 = load i8, i8* %8, align 4, !dbg !2326, !tbaa !2330
+  %conv9.i = zext i8 %9 to i32, !dbg !2326
+  %number.i = getelementptr inbounds i8, i8* %call11.i.i, i64 6, !dbg !2326
+  %10 = bitcast i8* %number.i to i16*, !dbg !2326
+  %11 = load i16, i16* %10, align 2, !dbg !2326, !tbaa !2333
+  %conv10.i = zext i16 %11 to i32, !dbg !2326
+  %size.i = getelementptr inbounds i8, i8* %call11.i.i, i64 8, !dbg !2326
+  %12 = bitcast i8* %size.i to i32*, !dbg !2326
+  %13 = load i32, i32* %12, align 8, !dbg !2326, !tbaa !2334
+  tail call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 1385, i8* getelementptr inbounds ([60 x i8], [60 x i8]* @.str.79.7427, i64 0, i64 0), i32 %conv9.i, i32 %conv10.i, i32 %13) #10, !dbg !2326
+  br label %if.end11.i, !dbg !2326
+
+if.end11.i:                                       ; preds = %cont8.i, %if.end4.i
+  %14 = getelementptr inbounds i8, i8* %call11.i.i, i64 4, !dbg !2335
+  %15 = load i8, i8* %14, align 4, !dbg !2335, !tbaa !2330
+  switch i8 %15, label %cont61.i [
+    i8 0, label %sw.bb.i
+    i8 1, label %sw.bb19.i
+    i8 2, label %sw.bb28.i
+    i8 4, label %sw.bb36.i
+    i8 6, label %sw.bb44.i
+    i8 5, label %sw.bb52.i
+  ], !dbg !2336
+
+sw.bb.i:                                          ; preds = %if.end11.i
+  %hdr.i = getelementptr inbounds i8, i8* %call11.i.i, i64 32, !dbg !2337
+  %hdrptr.i = getelementptr inbounds i8, i8* %call11.i.i, i64 16, !dbg !2338
+  %16 = bitcast i8* %hdrptr.i to i8**, !dbg !2338
+  %17 = load i8*, i8** %16, align 8, !dbg !2338, !tbaa !2339
+  %call2.i100.i = tail call i64 @_copy_from_user(i8* nonnull %hdr.i, i8* %17, i64 20) #10, !dbg !2340
+  %tobool15.i = icmp eq i64 %call2.i100.i, 0, !dbg !2342
+  br i1 %tobool15.i, label %if.end17.i, label %wavefront_load_patch.exit.thread141, !dbg !2342
+
+if.end17.i:                                       ; preds = %sw.bb.i
+  %dataptr.i = getelementptr inbounds i8, i8* %call11.i.i, i64 24, !dbg !2343
+  %18 = bitcast i8* %dataptr.i to i16**, !dbg !2343
+  %19 = load i16*, i16** %18, align 8, !dbg !2343, !tbaa !2344
+  %20 = getelementptr inbounds [25 x i8], [25 x i8]* %sample_hdr.i.i, i64 0, i64 0, !dbg !2345
+  call void @llvm.lifetime.start.p0i8(i64 25, i8* nonnull %20) #10, !dbg !2345
+  %21 = load i8, i8* %5, align 8, !dbg !2348, !tbaa !2327
+  %22 = and i8 %21, 4, !dbg !2348
+  %cmp.i.i = icmp eq i8 %22, 0, !dbg !2348
+  br i1 %cmp.i.i, label %if.end.i.i, label %cont5.i.i, !dbg !2348
+
+cont5.i.i:                                        ; preds = %if.end17.i
+  %23 = ptrtoint i16* %19 to i64, !dbg !2348
+  %size.i.i = getelementptr inbounds i8, i8* %call11.i.i, i64 8, !dbg !2348
+  %24 = bitcast i8* %size.i.i to i32*, !dbg !2348
+  %25 = load i32, i32* %24, align 8, !dbg !2348, !tbaa !2334
+  %tobool.i.i = icmp eq i32 %25, 0, !dbg !2348
+  %cond.i.i = select i1 %tobool.i.i, i8* getelementptr inbounds ([8 x i8], [8 x i8]* @.str.88.7428, i64 0, i64 0), i8* getelementptr inbounds ([1 x i8], [1 x i8]* @.str.87.7429, i64 0, i64 0), !dbg !2348
+  %number.i.i = getelementptr inbounds i8, i8* %call11.i.i, i64 6, !dbg !2348
+  %26 = bitcast i8* %number.i.i to i16*, !dbg !2348
+  %27 = load i16, i16* %26, align 2, !dbg !2348, !tbaa !2333
+  %conv6.i.i = zext i16 %27 to i32, !dbg !2348
+  %28 = load i8, i8* %14, align 4, !dbg !2348, !tbaa !2330
+  %conv7.i.i = zext i8 %28 to i32, !dbg !2348
+  tail call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 892, i8* getelementptr inbounds ([61 x i8], [61 x i8]* @.str.86.7430, i64 0, i64 0), i8* %cond.i.i, i32 %conv6.i.i, i32 %conv7.i.i, i32 %25, i64 %23) #10, !dbg !2348
+  br label %if.end.i.i, !dbg !2348
+
+if.end.i.i:                                       ; preds = %if.end17.i, %cont5.i.i
+  %number10.i.i = getelementptr inbounds i8, i8* %call11.i.i, i64 6, !dbg !2349
+  %29 = bitcast i8* %number10.i.i to i16*, !dbg !2349
+  %30 = load i16, i16* %29, align 2, !dbg !2349, !tbaa !2333
+  %cmp12.i.i = icmp eq i16 %30, 999, !dbg !2350
+  br i1 %cmp12.i.i, label %for.body.i.i.i, label %if.end25.i.i, !dbg !2351
+
+for.body.i.i.i:                                   ; preds = %if.end.i.i, %for.inc.i.i.i.3
+  %indvars.iv.i.i.i = phi i64 [ %indvars.iv.next.i.i.i.3, %for.inc.i.i.i.3 ], [ 0, %if.end.i.i ]
+  %arrayidx.i.i.i = getelementptr inbounds %struct._snd_wavefront_card, %struct._snd_wavefront_card* %3, i64 0, i32 0, i32 14, i64 %indvars.iv.i.i.i, !dbg !2352
+  %31 = load i8, i8* %arrayidx.i.i.i, align 1, !dbg !2352, !tbaa !2355
+  %32 = and i8 %31, 64, !dbg !2356
+  %tobool.i.i.i = icmp eq i8 %32, 0, !dbg !2356
+  br i1 %tobool.i.i.i, label %wavefront_find_free_sample.exit.i.i, label %for.inc.i.i.i, !dbg !2357
+
+for.inc.i.i.i:                                    ; preds = %for.body.i.i.i
+  %indvars.iv.next.i.i.i = or i64 %indvars.iv.i.i.i, 1, !dbg !2358
+  %arrayidx.i.i.i.1 = getelementptr inbounds %struct._snd_wavefront_card, %struct._snd_wavefront_card* %3, i64 0, i32 0, i32 14, i64 %indvars.iv.next.i.i.i, !dbg !2352
+  %33 = load i8, i8* %arrayidx.i.i.i.1, align 1, !dbg !2352, !tbaa !2355
+  %34 = and i8 %33, 64, !dbg !2356
+  %tobool.i.i.i.1 = icmp eq i8 %34, 0, !dbg !2356
+  br i1 %tobool.i.i.i.1, label %wavefront_find_free_sample.exit.i.i, label %for.inc.i.i.i.1, !dbg !2357
+
+wavefront_find_free_sample.exit.thread.i.i:       ; preds = %for.inc.i.i.i.3
+  tail call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 1341, i8* getelementptr inbounds ([23 x i8], [23 x i8]* @.str.98.7431, i64 0, i64 0)) #10, !dbg !2359
+  br label %wavefront_send_sample.exit.i, !dbg !2360
+
+wavefront_find_free_sample.exit.i.i:              ; preds = %for.inc.i.i.i.2, %for.inc.i.i.i.1, %for.inc.i.i.i, %for.body.i.i.i
+  %indvars.iv.i.i.i.lcssa = phi i64 [ %indvars.iv.i.i.i, %for.body.i.i.i ], [ %indvars.iv.next.i.i.i, %for.inc.i.i.i ], [ %indvars.iv.next.i.i.i.1, %for.inc.i.i.i.1 ], [ %indvars.iv.next.i.i.i.2, %for.inc.i.i.i.2 ]
+  %35 = trunc i64 %indvars.iv.i.i.i.lcssa to i32, !dbg !2361
+  %cmp15.i.i = icmp slt i32 %35, 0, !dbg !2362
+  br i1 %cmp15.i.i, label %wavefront_send_sample.exit.i, label %cont20.i.i, !dbg !2360
+
+cont20.i.i:                                       ; preds = %wavefront_find_free_sample.exit.i.i
+  tail call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 900, i8* getelementptr inbounds ([26 x i8], [26 x i8]* @.str.89.7432, i64 0, i64 0), i32 %35) #10, !dbg !2363
+  %conv21.i.i = trunc i64 %indvars.iv.i.i.i.lcssa to i16, !dbg !2364
+  %36 = icmp ult i32 %35, 65536, !dbg !2364
+  br i1 %36, label %cont23.i.i, label %handler.implicit_conversion22.i.i, !dbg !2364, !prof !2365, !nosanitize !2
+
+handler.implicit_conversion22.i.i:                ; preds = %cont20.i.i
+  %37 = and i64 %indvars.iv.i.i.i.lcssa, 4294967295, !dbg !2364
+  %conv21.mask.i.i = and i64 %indvars.iv.i.i.i.lcssa, 65535, !dbg !2364
+  tail call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [6 x i8] }*, { i16, i16, [29 x i8] }*, i8 }* @9778 to i8*), i64 %37, i64 %conv21.mask.i.i) #10, !dbg !2364, !nosanitize !2
+  br label %cont23.i.i, !dbg !2364, !nosanitize !2
+
+cont23.i.i:                                       ; preds = %handler.implicit_conversion22.i.i, %cont20.i.i
+  store i16 %conv21.i.i, i16* %29, align 2, !dbg !2366, !tbaa !2333
+  br label %if.end25.i.i
+
+if.end25.i.i:                                     ; preds = %cont23.i.i, %if.end.i.i
+  %38 = phi i16 [ %conv21.i.i, %cont23.i.i ], [ %30, %if.end.i.i ], !dbg !2367
+  %cmp28.i.i = icmp ugt i16 %38, 511, !dbg !2368
+  br i1 %cmp28.i.i, label %wavefront_send_sample.exit.i, label %if.end31.i.i, !dbg !2369
+
+if.end31.i.i:                                     ; preds = %if.end25.i.i
+  %size32.i.i = getelementptr inbounds i8, i8* %call11.i.i, i64 8, !dbg !2370
+  %39 = bitcast i8* %size32.i.i to i32*, !dbg !2370
+  %40 = load i32, i32* %39, align 8, !dbg !2370, !tbaa !2334
+  %tobool33.i.i = icmp eq i32 %40, 0, !dbg !2371
+  br i1 %tobool33.i.i, label %if.end66.i.i, label %if.then34.i.i, !dbg !2371
+
+if.then34.i.i:                                    ; preds = %if.end31.i.i
+  %41 = getelementptr inbounds i8, i8* %2, i64 949, !dbg !2372
+  %42 = load i8, i8* %41, align 1, !dbg !2372, !tbaa !2373
+  %tobool35.i.i = icmp eq i8 %42, 0, !dbg !2374
+  br i1 %tobool35.i.i, label %cont9.i.i.i, label %cont38.i.i, !dbg !2374
+
+cont38.i.i:                                       ; preds = %if.then34.i.i
+  %43 = zext i16 %38 to i64, !dbg !2375, !nosanitize !2
+  %arrayidx.i.i = getelementptr inbounds %struct._snd_wavefront_card, %struct._snd_wavefront_card* %3, i64 0, i32 0, i32 14, i64 %43, !dbg !2375
+  %44 = load i8, i8* %arrayidx.i.i, align 1, !dbg !2375, !tbaa !2355
+  %45 = and i8 %44, 32, !dbg !2376
+  %tobool41.i.i = icmp eq i8 %45, 0, !dbg !2376
+  br i1 %tobool41.i.i, label %cont9.i.i.i, label %cont44.i.i, !dbg !2375
+
+cont44.i.i:                                       ; preds = %cont38.i.i
+  %conv46.i.i = zext i16 %38 to i32, !dbg !2377
+  tail call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 936, i8* getelementptr inbounds ([32 x i8], [32 x i8]* @.str.90.7433, i64 0, i64 0), i32 %conv46.i.i) #10, !dbg !2377
+  br label %wavefront_send_sample.exit.i, !dbg !2378
+
+cont9.i.i.i:                                      ; preds = %cont38.i.i, %if.then34.i.i
+  %46 = getelementptr inbounds [2 x i8], [2 x i8]* %wbuf.i.i.i, i64 0, i64 0, !dbg !2379
+  call void @llvm.lifetime.start.p0i8(i64 2, i8* nonnull %46) #10, !dbg !2379
+  %47 = trunc i16 %38 to i8, !dbg !2382
+  %conv.i.i.i = and i8 %47, 127, !dbg !2382
+  store i8 %conv.i.i.i, i8* %46, align 1, !dbg !2383, !tbaa !2355
+  %48 = lshr i16 %38, 7, !dbg !2384
+  %conv3.i.i.i = trunc i16 %48 to i8, !dbg !2385
+  %arrayidx10.i.i.i = getelementptr inbounds [2 x i8], [2 x i8]* %wbuf.i.i.i, i64 0, i64 1, !dbg !2386
+  store i8 %conv3.i.i.i, i8* %arrayidx10.i.i.i, align 1, !dbg !2386, !tbaa !2355
+  %call.i.i.i = call i32 @snd_wavefront_cmd(%struct._snd_wavefront* nonnull %wavefront, i32 132, i8* null, i8* nonnull %46) #10, !dbg !2387
+  %cmp.i.i.i = icmp eq i32 %call.i.i.i, 0, !dbg !2388
+  br i1 %cmp.i.i.i, label %cont15.i.i.i, label %if.end52.i.i, !dbg !2389
+
+cont15.i.i.i:                                     ; preds = %cont9.i.i.i
+  %49 = zext i16 %38 to i64, !dbg !2390
+  %arrayidx16.i.i.i = getelementptr inbounds %struct._snd_wavefront_card, %struct._snd_wavefront_card* %3, i64 0, i32 0, i32 14, i64 %49, !dbg !2390
+  store i8 3, i8* %arrayidx16.i.i.i, align 1, !dbg !2390, !tbaa !2355
+  br label %if.end52.i.i, !dbg !2391
+
+if.end52.i.i:                                     ; preds = %cont15.i.i.i, %cont9.i.i.i
+  call void @llvm.lifetime.end.p0i8(i64 2, i8* nonnull %46) #10, !dbg !2392
+  %.pr.i.i = load i32, i32* %39, align 8, !dbg !2393, !tbaa !2334
+  %tobool54.i.i = icmp eq i32 %.pr.i.i, 0, !dbg !2394
+  br i1 %tobool54.i.i, label %if.end66.i.i, label %if.then55.i.i, !dbg !2394
+
+if.then55.i.i:                                    ; preds = %if.end52.i.i
+  %50 = getelementptr inbounds [8 x i8], [8 x i8]* %rbuf.i.i.i, i64 0, i64 0, !dbg !2395
+  call void @llvm.lifetime.start.p0i8(i64 8, i8* nonnull %50) #10, !dbg !2395
+  %call.i9.i.i = call i32 @snd_wavefront_cmd(%struct._snd_wavefront* nonnull %wavefront, i32 133, i8* nonnull %50, i8* null) #10, !dbg !2398
+  %tobool.i10.i.i = icmp eq i32 %call.i9.i.i, 0, !dbg !2398
+  br i1 %tobool.i10.i.i, label %cont2.i.3.i.i.i, label %cont.i.i.i, !dbg !2398
+
+cont.i.i.i:                                       ; preds = %if.then55.i.i
+  call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 850, i8* getelementptr inbounds ([25 x i8], [25 x i8]* @.str.99.7434, i64 0, i64 0)) #10, !dbg !2399
+  br label %wavefront_freemem.exit.i.i, !dbg !2400
+
+cont2.i.3.i.i.i:                                  ; preds = %if.then55.i.i
+  %arrayidx.i.phi.trans.insert.i.i.i = getelementptr inbounds [8 x i8], [8 x i8]* %rbuf.i.i.i, i64 0, i64 3, !dbg !2401
+  %.pre.i.i.i = load i8, i8* %arrayidx.i.phi.trans.insert.i.i.i, align 1, !dbg !2404, !tbaa !2355
+  %phitmp.i.i.i = zext i8 %.pre.i.i.i to i32, !dbg !2405
+  %phitmp3.i.i.i = shl nuw nsw i32 %phitmp.i.i.i, 7, !dbg !2405
+  %arrayidx.i.1.i.i.i = getelementptr inbounds [8 x i8], [8 x i8]* %rbuf.i.i.i, i64 0, i64 2, !dbg !2404
+  %51 = load i8, i8* %arrayidx.i.1.i.i.i, align 1, !dbg !2404, !tbaa !2355
+  %conv.i.1.i.i.i = zext i8 %51 to i32, !dbg !2404
+  %52 = add nuw nsw i32 %phitmp3.i.i.i, %conv.i.1.i.i.i, !dbg !2406
+  %shl.i.2.i.i.i = shl nuw nsw i32 %52, 7, !dbg !2405
+  %arrayidx.i.2.i.i.i = getelementptr inbounds [8 x i8], [8 x i8]* %rbuf.i.i.i, i64 0, i64 1, !dbg !2404
+  %53 = load i8, i8* %arrayidx.i.2.i.i.i, align 1, !dbg !2404, !tbaa !2355
+  %conv.i.2.i.i.i = zext i8 %53 to i32, !dbg !2404
+  %54 = add nuw nsw i32 %shl.i.2.i.i.i, %conv.i.2.i.i.i, !dbg !2406
+  %shl.i.3.i.i.i = shl nuw nsw i32 %54, 7, !dbg !2405
+  %55 = load i8, i8* %50, align 1, !dbg !2404, !tbaa !2355
+  %conv.i.3.i.i.i = zext i8 %55 to i32, !dbg !2404
+  %56 = add nuw nsw i32 %shl.i.3.i.i.i, %conv.i.3.i.i.i, !dbg !2406
+  br label %wavefront_freemem.exit.i.i
+
+wavefront_freemem.exit.i.i:                       ; preds = %cont2.i.3.i.i.i, %cont.i.i.i
+  %retval.0.i11.i.i = phi i32 [ -1, %cont.i.i.i ], [ %56, %cont2.i.3.i.i.i ], !dbg !2407
+  call void @llvm.lifetime.end.p0i8(i64 8, i8* nonnull %50) #10, !dbg !2408
+  %freemem.i.i = getelementptr inbounds i8, i8* %2, i64 36, !dbg !2409
+  %57 = bitcast i8* %freemem.i.i to i32*, !dbg !2409
+  store i32 %retval.0.i11.i.i, i32* %57, align 4, !dbg !2410, !tbaa !2411
+  %58 = load i32, i32* %39, align 8, !dbg !2412, !tbaa !2334
+  %cmp59.i.i = icmp slt i32 %retval.0.i11.i.i, %58, !dbg !2413
+  br i1 %cmp59.i.i, label %cont63.i.i, label %if.end66.i.i, !dbg !2414
+
+cont63.i.i:                                       ; preds = %wavefront_freemem.exit.i.i
+  call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 950, i8* getelementptr inbounds ([45 x i8], [45 x i8]* @.str.91.7435, i64 0, i64 0), i32 %58) #10, !dbg !2415
+  br label %wavefront_send_sample.exit.i, !dbg !2416
+
+if.end66.i.i:                                     ; preds = %wavefront_freemem.exit.i.i, %if.end52.i.i, %if.end31.i.i
+  %59 = phi i32 [ 0, %if.end31.i.i ], [ 0, %if.end52.i.i ], [ %58, %wavefront_freemem.exit.i.i ]
+  %60 = getelementptr inbounds i8, i8* %call11.i.i, i64 50, !dbg !2417
+  %bf.load72.i.i = load i8, i8* %60, align 2, !dbg !2417
+  %bf.lshr.i.i = lshr i8 %bf.load72.i.i, 7, !dbg !2417
+  %61 = shl nuw nsw i8 %bf.lshr.i.i, 2, !dbg !2417
+  %62 = lshr i8 %bf.load72.i.i, 4, !dbg !2417
+  %63 = and i8 %62, 2, !dbg !2417
+  %or2.i.i = or i8 %61, %63, !dbg !2417
+  %bf.lshr84.i.i = lshr i8 %bf.load72.i.i, 2, !dbg !2417
+  %bf.clear85.i.i = and i8 %bf.lshr84.i.i, 1, !dbg !2417
+  %or873.i.i = or i8 %or2.i.i, %bf.clear85.i.i, !dbg !2417
+  %or87.i.i = zext i8 %or873.i.i to i32, !dbg !2417
+  %cmp88.i.i = icmp eq i8 %or873.i.i, 0, !dbg !2418
+  %bf.clear93.i.i = and i8 %bf.load72.i.i, 3, !dbg !2419
+  %cmp95.i.i = icmp eq i8 %bf.clear93.i.i, 0, !dbg !2420
+  %or.cond.i.i = or i1 %cmp95.i.i, %cmp88.i.i, !dbg !2421
+  br i1 %or.cond.i.i, label %if.end100.i.i, label %cont99.i.i, !dbg !2421
+
+cont99.i.i:                                       ; preds = %if.end66.i.i
+  call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 960, i8* getelementptr inbounds ([50 x i8], [50 x i8]* @.str.92.7436, i64 0, i64 0)) #10, !dbg !2422
+  br label %wavefront_send_sample.exit.i, !dbg !2423
+
+if.end100.i.i:                                    ; preds = %if.end66.i.i
+  %64 = icmp eq i8 %or873.i.i, 7, !dbg !2424
+  br i1 %64, label %sw.epilog.i.i, label %switch.lookup, !dbg !2424
+
+switch.lookup:                                    ; preds = %if.end100.i.i
+  %65 = zext i8 %or873.i.i to i64, !dbg !2424
+  %switch.gep = getelementptr inbounds [7 x i32], [7 x i32]* @switch.table.snd_wavefront_synth_ioctl, i64 0, i64 %65, !dbg !2424
+  %switch.load = load i32, i32* %switch.gep, align 4, !dbg !2424
+  %66 = zext i8 %or873.i.i to i64, !dbg !2424
+  %switch.gep170 = getelementptr inbounds [7 x i32], [7 x i32]* @switch.table.snd_wavefront_synth_ioctl.151, i64 0, i64 %66, !dbg !2424
+  %switch.load171 = load i32, i32* %switch.gep170, align 4, !dbg !2424
+  br label %sw.epilog.i.i, !dbg !2424
+
+sw.epilog.i.i:                                    ; preds = %if.end100.i.i, %switch.lookup
+  %skip.0.i.i = phi i32 [ %or87.i.i, %if.end100.i.i ], [ %switch.load, %switch.lookup ], !dbg !2425
+  %initial_skip.0.i.i = phi i32 [ 0, %if.end100.i.i ], [ %switch.load171, %switch.lookup ], !dbg !2425
+  %67 = load i8, i8* %5, align 8, !dbg !2426, !tbaa !2327
+  %68 = and i8 %67, 4, !dbg !2426
+  %cmp110.i.i = icmp eq i8 %68, 0, !dbg !2426
+  br i1 %cmp110.i.i, label %cont151.i.i, label %cont138.i.i, !dbg !2426
+
+cont138.i.i:                                      ; preds = %sw.epilog.i.i
+  call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 998, i8* getelementptr inbounds ([55 x i8], [55 x i8]* @.str.93.7437, i64 0, i64 0), i32 %or87.i.i, i32 %initial_skip.0.i.i, i32 %skip.0.i.i) #10, !dbg !2426
+  %bf.load155.pre.i.i = load i8, i8* %60, align 2, !dbg !2427
+  %.pre.i.i = load i32, i32* %39, align 8, !dbg !2428, !tbaa !2334
+  br label %cont151.i.i, !dbg !2426
+
+cont151.i.i:                                      ; preds = %cont138.i.i, %sw.epilog.i.i
+  %69 = phi i32 [ %59, %sw.epilog.i.i ], [ %.pre.i.i, %cont138.i.i ], !dbg !2429
+  %bf.load155.i.i = phi i8 [ %bf.load72.i.i, %sw.epilog.i.i ], [ %bf.load155.pre.i.i, %cont138.i.i ], !dbg !2427
+  %bf.clear170.i.i = and i8 %bf.load155.i.i, 91, !dbg !2427
+  store i8 %bf.clear170.i.i, i8* %60, align 2, !dbg !2427
+  %70 = load i16, i16* %29, align 2, !dbg !2430, !tbaa !2333
+  %71 = trunc i16 %70 to i8, !dbg !2431
+  %conv.i12.i.i = and i8 %71, 127, !dbg !2431
+  store i8 %conv.i12.i.i, i8* %20, align 16, !dbg !2434, !tbaa !2355
+  %72 = lshr i16 %70, 7, !dbg !2435
+  %incdec.ptr.i.i.i = getelementptr inbounds [25 x i8], [25 x i8]* %sample_hdr.i.i, i64 0, i64 1, !dbg !2436
+  %73 = trunc i16 %72 to i8, !dbg !2431
+  %conv.i12.1.i.i = and i8 %73, 127, !dbg !2431
+  store i8 %conv.i12.1.i.i, i8* %incdec.ptr.i.i.i, align 1, !dbg !2434, !tbaa !2355
+  %incdec.ptr.i.1.i.i = getelementptr inbounds [25 x i8], [25 x i8]* %sample_hdr.i.i, i64 0, i64 2, !dbg !2436
+  %div.i.i = lshr i32 %69, 1, !dbg !2437
+  %tobool184.i.i = icmp eq i32 %69, 0, !dbg !2438
+  br i1 %tobool184.i.i, label %if.end189.i.i, label %for.body.i23.preheader.i.i, !dbg !2438
+
+for.body.i23.preheader.i.i:                       ; preds = %cont151.i.i
+  %74 = trunc i32 %div.i.i to i8, !dbg !2439
+  %conv.i19.i.i = and i8 %74, 127, !dbg !2439
+  store i8 %conv.i19.i.i, i8* %incdec.ptr.i.1.i.i, align 2, !dbg !2441, !tbaa !2355
+  %shr.i20.i.i = lshr i32 %69, 8, !dbg !2442
+  %incdec.ptr.i21.i.i = getelementptr inbounds [25 x i8], [25 x i8]* %sample_hdr.i.i, i64 0, i64 3, !dbg !2443
+  %75 = trunc i32 %shr.i20.i.i to i8, !dbg !2439
+  %conv.i19.1.i.i = and i8 %75, 127, !dbg !2439
+  store i8 %conv.i19.1.i.i, i8* %incdec.ptr.i21.i.i, align 1, !dbg !2441, !tbaa !2355
+  %shr.i20.1.i.i = lshr i32 %69, 15, !dbg !2442
+  %incdec.ptr.i21.1.i.i = getelementptr inbounds [25 x i8], [25 x i8]* %sample_hdr.i.i, i64 0, i64 4, !dbg !2443
+  %76 = trunc i32 %shr.i20.1.i.i to i8, !dbg !2439
+  %conv.i19.2.i.i = and i8 %76, 127, !dbg !2439
+  store i8 %conv.i19.2.i.i, i8* %incdec.ptr.i21.1.i.i, align 4, !dbg !2441, !tbaa !2355
+  %shr.i20.2.i.i = lshr i32 %69, 22, !dbg !2442
+  %incdec.ptr.i21.2.i.i = getelementptr inbounds [25 x i8], [25 x i8]* %sample_hdr.i.i, i64 0, i64 5, !dbg !2443
+  %77 = trunc i32 %shr.i20.2.i.i to i8, !dbg !2439
+  %conv.i19.3.i.i = and i8 %77, 127, !dbg !2439
+  store i8 %conv.i19.3.i.i, i8* %incdec.ptr.i21.2.i.i, align 1, !dbg !2441, !tbaa !2355
+  %incdec.ptr.i21.3.i.i = getelementptr inbounds [25 x i8], [25 x i8]* %sample_hdr.i.i, i64 0, i64 6, !dbg !2443
+  br label %if.end189.i.i, !dbg !2444
+
+if.end189.i.i:                                    ; preds = %for.body.i23.preheader.i.i, %cont151.i.i
+  %shptr.0.i.i = phi i8* [ %incdec.ptr.i.1.i.i, %cont151.i.i ], [ %incdec.ptr.i21.3.i.i, %for.body.i23.preheader.i.i ], !dbg !2425
+  %78 = bitcast i8* %hdr.i to i32*, !dbg !2444
+  %79 = load i32, i32* %78, align 8, !dbg !2444, !tbaa !2355
+  %shr.i29.i.i = lshr i32 %79, 7, !dbg !2445
+  %shr.i29.1.i.i = lshr i32 %79, 14, !dbg !2445
+  %shr.i29.2.i.i = lshr i32 %79, 21, !dbg !2445
+  %80 = getelementptr inbounds i8, i8* %call11.i.i, i64 36, !dbg !2447
+  %81 = bitcast i8* %80 to i32*, !dbg !2447
+  %82 = load i32, i32* %81, align 4, !dbg !2447, !tbaa !2355
+  %shr.i38.i.i = lshr i32 %82, 7, !dbg !2448
+  %shr.i38.1.i.i = lshr i32 %82, 14, !dbg !2448
+  %shr.i38.2.i.i = lshr i32 %82, 21, !dbg !2448
+  %83 = getelementptr inbounds i8, i8* %call11.i.i, i64 40, !dbg !2450
+  %84 = bitcast i8* %83 to i32*, !dbg !2450
+  %85 = load i32, i32* %84, align 8, !dbg !2450, !tbaa !2355
+  %shr.i47.i.i = lshr i32 %85, 7, !dbg !2451
+  %shr.i47.1.i.i = lshr i32 %85, 14, !dbg !2451
+  %shr.i47.2.i.i = lshr i32 %85, 21, !dbg !2451
+  %86 = getelementptr inbounds i8, i8* %call11.i.i, i64 44, !dbg !2453
+  %87 = bitcast i8* %86 to i32*, !dbg !2453
+  %88 = load i32, i32* %87, align 4, !dbg !2453, !tbaa !2355
+  %shr.i56.i.i = lshr i32 %88, 7, !dbg !2454
+  %shr.i56.1.i.i = lshr i32 %88, 14, !dbg !2454
+  %shr.i56.2.i.i = lshr i32 %88, 21, !dbg !2454
+  %89 = insertelement <16 x i32> undef, i32 %79, i32 0, !dbg !2456
+  %90 = insertelement <16 x i32> %89, i32 %shr.i29.i.i, i32 1, !dbg !2456
+  %91 = insertelement <16 x i32> %90, i32 %shr.i29.1.i.i, i32 2, !dbg !2456
+  %92 = insertelement <16 x i32> %91, i32 %shr.i29.2.i.i, i32 3, !dbg !2456
+  %93 = insertelement <16 x i32> %92, i32 %82, i32 4, !dbg !2456
+  %94 = insertelement <16 x i32> %93, i32 %shr.i38.i.i, i32 5, !dbg !2456
+  %95 = insertelement <16 x i32> %94, i32 %shr.i38.1.i.i, i32 6, !dbg !2456
+  %96 = insertelement <16 x i32> %95, i32 %shr.i38.2.i.i, i32 7, !dbg !2456
+  %97 = insertelement <16 x i32> %96, i32 %85, i32 8, !dbg !2456
+  %98 = insertelement <16 x i32> %97, i32 %shr.i47.i.i, i32 9, !dbg !2456
+  %99 = insertelement <16 x i32> %98, i32 %shr.i47.1.i.i, i32 10, !dbg !2456
+  %100 = insertelement <16 x i32> %99, i32 %shr.i47.2.i.i, i32 11, !dbg !2456
+  %101 = insertelement <16 x i32> %100, i32 %88, i32 12, !dbg !2456
+  %102 = insertelement <16 x i32> %101, i32 %shr.i56.i.i, i32 13, !dbg !2456
+  %103 = insertelement <16 x i32> %102, i32 %shr.i56.1.i.i, i32 14, !dbg !2456
+  %104 = insertelement <16 x i32> %103, i32 %shr.i56.2.i.i, i32 15, !dbg !2456
+  %105 = trunc <16 x i32> %104 to <16 x i8>, !dbg !2456
+  %106 = and <16 x i8> %105, <i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127>, !dbg !2456
+  %107 = bitcast i8* %shptr.0.i.i to <16 x i8>*, !dbg !2457
+  store <16 x i8> %106, <16 x i8>* %107, align 1, !dbg !2457, !tbaa !2355
+  %incdec.ptr.i57.3.i.i = getelementptr inbounds i8, i8* %shptr.0.i.i, i64 16, !dbg !2458
+  %FrequencyBias.i.i = getelementptr inbounds i8, i8* %call11.i.i, i64 48, !dbg !2459
+  %108 = bitcast i8* %FrequencyBias.i.i to i16*, !dbg !2459
+  %109 = load i16, i16* %108, align 8, !dbg !2459, !tbaa !2355
+  %conv212.i.i = sext i16 %109 to i32, !dbg !2460
+  %src..negativitycheck.i.i = icmp sgt i16 %109, -1, !dbg !2460
+  br i1 %src..negativitycheck.i.i, label %cont214.i.i, label %handler.implicit_conversion213.i.i, !dbg !2460, !prof !2365, !nosanitize !2
+
+handler.implicit_conversion213.i.i:               ; preds = %if.end189.i.i
+  %110 = zext i16 %109 to i64, !dbg !2460, !nosanitize !2
+  %111 = zext i32 %conv212.i.i to i64, !dbg !2460, !nosanitize !2
+  call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [20 x i8] }*, { i16, i16, [15 x i8] }*, i8 }* @9779 to i8*), i64 %110, i64 %111) #10, !dbg !2460, !nosanitize !2
+  br label %cont214.i.i, !dbg !2460, !nosanitize !2
+
+cont214.i.i:                                      ; preds = %handler.implicit_conversion213.i.i, %if.end189.i.i
+  %112 = trunc i16 %109 to i8, !dbg !2461
+  %conv.i64.i.i = and i8 %112, 127, !dbg !2461
+  store i8 %conv.i64.i.i, i8* %incdec.ptr.i57.3.i.i, align 1, !dbg !2463, !tbaa !2355
+  %shr.i65.i.i = lshr i32 %conv212.i.i, 7, !dbg !2464
+  %incdec.ptr.i66.i.i = getelementptr inbounds i8, i8* %shptr.0.i.i, i64 17, !dbg !2465
+  %113 = trunc i32 %shr.i65.i.i to i8, !dbg !2461
+  %conv.i64.1.i.i = and i8 %113, 127, !dbg !2461
+  store i8 %conv.i64.1.i.i, i8* %incdec.ptr.i66.i.i, align 1, !dbg !2463, !tbaa !2355
+  %shr.i65.1.i.i = lshr i32 %conv212.i.i, 14, !dbg !2464
+  %incdec.ptr.i66.1.i.i = getelementptr inbounds i8, i8* %shptr.0.i.i, i64 18, !dbg !2465
+  %114 = trunc i32 %shr.i65.1.i.i to i8, !dbg !2461
+  %conv.i64.2.i.i = and i8 %114, 127, !dbg !2461
+  store i8 %conv.i64.2.i.i, i8* %incdec.ptr.i66.1.i.i, align 1, !dbg !2463, !tbaa !2355
+  %incdec.ptr.i66.2.i.i = getelementptr inbounds i8, i8* %shptr.0.i.i, i64 19, !dbg !2465
+  %115 = bitcast i8* %60 to i16*, !dbg !2466
+  %116 = load i16, i16* %115, align 2, !dbg !2467, !tbaa !2468
+  %conv221.i.i = sext i16 %116 to i32, !dbg !2467
+  %src..negativitycheck222.i.i = icmp sgt i16 %116, -1, !dbg !2467
+  br i1 %src..negativitycheck222.i.i, label %cont225.i.i, label %handler.implicit_conversion224.i.i, !dbg !2467, !prof !2365, !nosanitize !2
+
+handler.implicit_conversion224.i.i:               ; preds = %cont214.i.i
+  %117 = zext i16 %116 to i64, !dbg !2467, !nosanitize !2
+  %118 = zext i32 %conv221.i.i to i64, !dbg !2467, !nosanitize !2
+  call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [20 x i8] }*, { i16, i16, [15 x i8] }*, i8 }* @9780 to i8*), i64 %117, i64 %118) #10, !dbg !2467, !nosanitize !2
+  br label %cont225.i.i, !dbg !2467, !nosanitize !2
+
+cont225.i.i:                                      ; preds = %handler.implicit_conversion224.i.i, %cont214.i.i
+  %119 = trunc i16 %116 to i8, !dbg !2469
+  %conv.i73.i.i = and i8 %119, 127, !dbg !2469
+  store i8 %conv.i73.i.i, i8* %incdec.ptr.i66.2.i.i, align 1, !dbg !2471, !tbaa !2355
+  %shr.i74.i.i = lshr i32 %conv221.i.i, 7, !dbg !2472
+  %incdec.ptr.i75.i.i = getelementptr inbounds i8, i8* %shptr.0.i.i, i64 20, !dbg !2473
+  %120 = trunc i32 %shr.i74.i.i to i8, !dbg !2469
+  %conv.i73.1.i.i = and i8 %120, 127, !dbg !2469
+  store i8 %conv.i73.1.i.i, i8* %incdec.ptr.i75.i.i, align 1, !dbg !2471, !tbaa !2355
+  %121 = load i32, i32* %39, align 8, !dbg !2474, !tbaa !2334
+  %tobool230.i.i = icmp eq i32 %121, 0, !dbg !2475
+  %cond231.i.i = select i1 %tobool230.i.i, i32 172, i32 128, !dbg !2475
+  %call232.i.i = call i32 @snd_wavefront_cmd(%struct._snd_wavefront* nonnull %wavefront, i32 %cond231.i.i, i8* null, i8* nonnull %20) #10, !dbg !2476
+  %tobool233.i.i = icmp eq i32 %call232.i.i, 0, !dbg !2476
+  %122 = load i32, i32* %39, align 8, !dbg !2425, !tbaa !2334
+  %cmp244.i.i = icmp eq i32 %122, 0, !dbg !2425
+  br i1 %tobool233.i.i, label %if.end240.i.i, label %cont236.i.i, !dbg !2476
+
+cont236.i.i:                                      ; preds = %cont225.i.i
+  %cond239.i.i = select i1 %cmp244.i.i, i8* getelementptr inbounds ([8 x i8], [8 x i8]* @.str.88.7428, i64 0, i64 0), i8* getelementptr inbounds ([1 x i8], [1 x i8]* @.str.87.7429, i64 0, i64 0), !dbg !2477
+  call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 1057, i8* getelementptr inbounds ([28 x i8], [28 x i8]* @.str.94.7438, i64 0, i64 0), i8* %cond239.i.i) #10, !dbg !2477
+  br label %wavefront_send_sample.exit.i, !dbg !2478
+
+if.end240.i.i:                                    ; preds = %cont225.i.i
+  br i1 %cmp244.i.i, label %wavefront_send_sample.exit.i, label %if.end247.i.i, !dbg !2479
+
+if.end247.i.i:                                    ; preds = %if.end240.i.i
+  %idx.ext.i.i = zext i32 %div.i.i to i64, !dbg !2480
+  %add.ptr248.i.i = getelementptr inbounds i16, i16* %19, i64 %idx.ext.i.i, !dbg !2480
+  %cmp25391.i.i = icmp eq i32 %div.i.i, 0, !dbg !2481
+  br i1 %cmp25391.i.i, label %cont398.i.i, label %for.body.lr.ph.i.i, !dbg !2482
+
+for.body.lr.ph.i.i:                               ; preds = %if.end247.i.i
+  %idx.ext249.i.i = zext i32 %initial_skip.0.i.i to i64, !dbg !2483
+  %add.ptr250.i.i = getelementptr inbounds i16, i16* %19, i64 %idx.ext249.i.i, !dbg !2483
+  %idx.ext302.i.i = zext i32 %skip.0.i.i to i64, !dbg !2425
+  %base.i.i = getelementptr inbounds i8, i8* %2, i64 8, !dbg !2425
+  %123 = bitcast i8* %base.i.i to i64*, !dbg !2425
+  %124 = add nsw i32 %div.i.i, -1, !dbg !2482
+  %125 = lshr i32 %124, 11, !dbg !2482
+  %126 = add nuw nsw i32 %125, 1, !dbg !2482
+  %wide.trip.count.i.i = zext i32 %126 to i64, !dbg !2481
+  br label %for.body.i.i, !dbg !2482
+
+for.body.i.i:                                     ; preds = %cont395.i.i, %for.body.lr.ph.i.i
+  %indvars.iv100.i.i = phi i64 [ 0, %for.body.lr.ph.i.i ], [ %indvars.iv.next101.i.i, %cont395.i.i ]
+  %indvars.iv.i.i = phi i64 [ 0, %for.body.lr.ph.i.i ], [ %indvars.iv.next.i.i, %cont395.i.i ]
+  %dataptr.addr.096.i.i = phi i16* [ %add.ptr250.i.i, %for.body.lr.ph.i.i ], [ %dataptr.addr.1.lcssa.i.i, %cont395.i.i ]
+  %sample_short.sroa.9.095.i.i = phi i8 [ 0, %for.body.lr.ph.i.i ], [ %sample_short.sroa.9.1.lcssa.i.i, %cont395.i.i ]
+  %sample_short.sroa.0.094.i.i = phi i8 [ 0, %for.body.lr.ph.i.i ], [ %sample_short.sroa.0.1.lcssa.i.i, %cont395.i.i ]
+  %127 = trunc i64 %indvars.iv100.i.i to i32, !dbg !2484
+  %128 = call { i32, i1 } @llvm.usub.with.overflow.i32(i32 %div.i.i, i32 %127) #10, !dbg !2484, !nosanitize !2
+  %129 = extractvalue { i32, i1 } %128, 0, !dbg !2484, !nosanitize !2
+  %130 = extractvalue { i32, i1 } %128, 1, !dbg !2484, !nosanitize !2
+  br i1 %130, label %handler.sub_overflow.i.i, label %cont255.i.i, !dbg !2484, !prof !2485, !nosanitize !2, !kubo_edge_san !2
+
+handler.sub_overflow.i.i:                         ; preds = %for.body.i.i
+  call void @__ubsan_handle_sub_overflow(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [15 x i8] }* }* @9781 to i8*), i64 %idx.ext.i.i, i64 %indvars.iv100.i.i) #10, !dbg !2484, !nosanitize !2
+  br label %cont255.i.i, !dbg !2484, !nosanitize !2
+
+cont255.i.i:                                      ; preds = %handler.sub_overflow.i.i, %for.body.i.i
+  %cmp256.i.i = icmp ugt i32 %129, 2048, !dbg !2486
+  br i1 %cmp256.i.i, label %if.end267.i.i, label %if.else.i.i, !dbg !2487
+
+if.else.i.i:                                      ; preds = %cont255.i.i
+  br i1 %130, label %handler.sub_overflow259.i.i, label %cont262.i.i, !dbg !2488, !prof !2485, !nosanitize !2, !kubo_edge_san !2
+
+handler.sub_overflow259.i.i:                      ; preds = %if.else.i.i
+  call void @__ubsan_handle_sub_overflow(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [15 x i8] }* }* @9782 to i8*), i64 %idx.ext.i.i, i64 %indvars.iv100.i.i) #10, !dbg !2488, !nosanitize !2
+  br label %cont262.i.i, !dbg !2488, !nosanitize !2
+
+cont262.i.i:                                      ; preds = %handler.sub_overflow259.i.i, %if.else.i.i
+  %131 = add nuw nsw i32 %129, 7, !dbg !2488
+  %and266.i.i = and i32 %131, -8, !dbg !2488
+  br label %if.end267.i.i
+
+if.end267.i.i:                                    ; preds = %cont262.i.i, %cont255.i.i
+  %blocksize.0.i.i = phi i32 [ %and266.i.i, %cont262.i.i ], [ 2048, %cont255.i.i ], !dbg !2425
+  %call268.i.i = call i32 @snd_wavefront_cmd(%struct._snd_wavefront* nonnull %wavefront, i32 129, i8* null, i8* null) #10, !dbg !2489
+  %tobool269.i.i = icmp eq i32 %call268.i.i, 0, !dbg !2489
+  br i1 %tobool269.i.i, label %for.cond276.preheader.i.i, label %cont272.i.i, !dbg !2489
+
+for.cond276.preheader.i.i:                        ; preds = %if.end267.i.i
+  %cmp27784.i.i = icmp eq i32 %blocksize.0.i.i, 0, !dbg !2490
+  br i1 %cmp27784.i.i, label %for.end.i.i, label %for.body279.lr.ph.i.i, !dbg !2491
+
+for.body279.lr.ph.i.i:                            ; preds = %for.cond276.preheader.i.i
+  %132 = add nsw i32 %blocksize.0.i.i, -1, !dbg !2425
+  br label %for.body279.i.i, !dbg !2491
+
+cont272.i.i:                                      ; preds = %if.end267.i.i
+  call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 1083, i8* getelementptr inbounds ([33 x i8], [33 x i8]* @.str.95.7439, i64 0, i64 0)) #10, !dbg !2492
+  br label %wavefront_send_sample.exit.i, !dbg !2493
+
+for.body279.i.i:                                  ; preds = %for.inc.i.i, %for.body279.lr.ph.i.i
+  %dataptr.addr.188.i.i = phi i16* [ %dataptr.addr.096.i.i, %for.body279.lr.ph.i.i ], [ %dataptr.addr.2.i.i, %for.inc.i.i ]
+  %sample_short.sroa.9.187.i.i = phi i8 [ %sample_short.sroa.9.095.i.i, %for.body279.lr.ph.i.i ], [ %sample_short.sroa.9.2.i.i, %for.inc.i.i ]
+  %sample_short.sroa.0.186.i.i = phi i8 [ %sample_short.sroa.0.094.i.i, %for.body279.lr.ph.i.i ], [ %sample_short.sroa.0.2.i.i, %for.inc.i.i ]
+  %i.085.i.i = phi i32 [ 0, %for.body279.lr.ph.i.i ], [ %144, %for.inc.i.i ]
+  %cmp280.i.i = icmp ult i16* %dataptr.addr.188.i.i, %add.ptr248.i.i, !dbg !2494
+  br i1 %cmp280.i.i, label %if.then282.i.i, label %if.end345.i.i, !dbg !2495
+
+if.then282.i.i:                                   ; preds = %for.body279.i.i
+  call void asm sideeffect "# ALT: oldnstr\0A661:\0A\09\0A662:\0A# ALT: padding\0A.skip -(((6651f-6641f)-(662b-661b)) > 0) * ((6651f-6641f)-(662b-661b)),0x90\0A663:\0A.pushsection .altinstructions,\22a\22\0A .long 661b - .\0A .long 6641f - .\0A .word ( 9*32+20)\0A .byte 663b-661b\0A .byte 6651f-6641f\0A .byte 663b-662b\0A.popsection\0A.pushsection .altinstr_replacement, \22ax\22\0A# ALT: replacement 1\0A6641:\0A\09.byte 0x0f,0x01,0xcb\0A6651:\0A.popsection\0A", "~{memory},~{dirflag},~{fpsr},~{flags}"() #10, !dbg !2496, !srcloc !2500
+  call void asm sideeffect "# ALT: oldnstr\0A661:\0A\09\0A662:\0A# ALT: padding\0A.skip -(((6651f-6641f)-(662b-661b)) > 0) * ((6651f-6641f)-(662b-661b)),0x90\0A663:\0A.pushsection .altinstructions,\22a\22\0A .long 661b - .\0A .long 6641f - .\0A .word ( 3*32+18)\0A .byte 663b-661b\0A .byte 6651f-6641f\0A .byte 663b-662b\0A.popsection\0A.pushsection .altinstr_replacement, \22ax\22\0A# ALT: replacement 1\0A6641:\0A\09lfence\0A6651:\0A.popsection\0A", "~{memory},~{dirflag},~{fpsr},~{flags}"() #10, !dbg !2501, !srcloc !2502
+  %133 = bitcast i16* %dataptr.addr.188.i.i to %struct.__large_struct*, !dbg !2501
+  %134 = call { i32, i64 } asm sideeffect "\0A1:\09movw $2,${1:w}\0A2:\0A.section .fixup,\22ax\22\0A3:\09mov $3,$0\0A\09xorw ${1:w},${1:w}\0A\09jmp 2b\0A.previous\0A .pushsection \22__ex_table\22,\22a\22\0A .balign 4\0A .long (1b) - .\0A .long (3b) - .\0A .long (ex_handler_uaccess) - .\0A .popsection\0A", "=r,=r,*m,i,0,~{dirflag},~{fpsr},~{flags}"(%struct.__large_struct* %133, i32 -14, i32 0) #10, !dbg !2501, !srcloc !2503
+  %asmresult287.i.i = extractvalue { i32, i64 } %134, 1, !dbg !2501
+  call void asm sideeffect "# ALT: oldnstr\0A661:\0A\09\0A662:\0A# ALT: padding\0A.skip -(((6651f-6641f)-(662b-661b)) > 0) * ((6651f-6641f)-(662b-661b)),0x90\0A663:\0A.pushsection .altinstructions,\22a\22\0A .long 661b - .\0A .long 6641f - .\0A .word ( 9*32+20)\0A .byte 663b-661b\0A .byte 6651f-6641f\0A .byte 663b-662b\0A.popsection\0A.pushsection .altinstr_replacement, \22ax\22\0A# ALT: replacement 1\0A6641:\0A\09.byte 0x0f,0x01,0xca\0A6651:\0A.popsection\0A", "~{memory},~{dirflag},~{fpsr},~{flags}"() #10, !dbg !2504, !srcloc !2507
+  %conv300.i.i = trunc i64 %asmresult287.i.i to i16, !dbg !2501
+  %sample_short.sroa.0.0.extract.trunc.i.i = trunc i64 %asmresult287.i.i to i8, !dbg !2501
+  %sample_short.sroa.9.0.extract.shift.i.i = lshr i16 %conv300.i.i, 8, !dbg !2501
+  %sample_short.sroa.9.0.extract.trunc.i.i = trunc i16 %sample_short.sroa.9.0.extract.shift.i.i to i8, !dbg !2501
+  %add.ptr303.i.i = getelementptr inbounds i16, i16* %dataptr.addr.188.i.i, i64 %idx.ext302.i.i, !dbg !2508
+  br label %if.end345.i.i, !dbg !2509
+
+if.end345.i.i:                                    ; preds = %if.then282.i.i, %for.body279.i.i
+  %sample_short.sroa.0.2.i.i = phi i8 [ %sample_short.sroa.0.0.extract.trunc.i.i, %if.then282.i.i ], [ %sample_short.sroa.0.186.i.i, %for.body279.i.i ], !dbg !2425
+  %sample_short.sroa.9.2.i.i = phi i8 [ %sample_short.sroa.9.0.extract.trunc.i.i, %if.then282.i.i ], [ %sample_short.sroa.9.187.i.i, %for.body279.i.i ], !dbg !2425
+  %dataptr.addr.2.i.i = phi i16* [ %add.ptr303.i.i, %if.then282.i.i ], [ %dataptr.addr.188.i.i, %for.body279.i.i ], !dbg !2425
+  %cmp350.i.i = icmp ult i32 %i.085.i.i, %132, !dbg !2510
+  %sample_short.sroa.9.0.insert.ext474.i.i = zext i8 %sample_short.sroa.9.2.i.i to i16, !dbg !2425
+  %sample_short.sroa.9.0.insert.shift475.i.i = shl nuw i16 %sample_short.sroa.9.0.insert.ext474.i.i, 8, !dbg !2425
+  %sample_short.sroa.0.0.insert.ext468.i.i = zext i8 %sample_short.sroa.0.2.i.i to i16, !dbg !2425
+  %sample_short.sroa.0.0.insert.insert470.i.i = or i16 %sample_short.sroa.9.0.insert.shift475.i.i, %sample_short.sroa.0.0.insert.ext468.i.i, !dbg !2425
+  %135 = load i64, i64* %123, align 8, !dbg !2425, !tbaa !2511
+  br i1 %cmp350.i.i, label %cont354.i.i, label %cont366.i.i, !dbg !2512
+
+cont354.i.i:                                      ; preds = %if.end345.i.i
+  %136 = call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %135, i64 4) #10, !dbg !2513, !nosanitize !2
+  %137 = extractvalue { i64, i1 } %136, 0, !dbg !2513, !nosanitize !2
+  %138 = extractvalue { i64, i1 } %136, 1, !dbg !2513, !nosanitize !2
+  br i1 %138, label %handler.add_overflow355.i.i, label %cont356.i.i, !dbg !2513, !prof !2485, !nosanitize !2, !kubo_edge_san !2
+
+handler.add_overflow355.i.i:                      ; preds = %cont354.i.i
+  call void @__ubsan_handle_add_overflow(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [16 x i8] }* }* @9783 to i8*), i64 %135, i64 4) #10, !dbg !2513, !nosanitize !2
+  br label %cont356.i.i, !dbg !2513, !nosanitize !2
+
+cont356.i.i:                                      ; preds = %handler.add_overflow355.i.i, %cont354.i.i
+  %conv357.i.i = trunc i64 %137 to i32, !dbg !2514
+  %.simplified5.i.i = icmp ult i64 %137, 2147483648, !dbg !2514
+  br i1 %.simplified5.i.i, label %cont362.i.i, label %handler.implicit_conversion361.i.i, !dbg !2514, !prof !2365, !nosanitize !2
+
+handler.implicit_conversion361.i.i:               ; preds = %cont356.i.i
+  %139 = and i64 %137, 4294967295, !dbg !2514
+  call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [16 x i8] }*, { i16, i16, [6 x i8] }*, i8 }* @9784 to i8*), i64 %137, i64 %139) #10, !dbg !2514, !nosanitize !2
+  br label %cont362.i.i, !dbg !2514, !nosanitize !2
+
+cont362.i.i:                                      ; preds = %handler.implicit_conversion361.i.i, %cont356.i.i
+  call void asm sideeffect "outw ${0:w}, ${1:w}", "{ax},N{dx},~{dirflag},~{fpsr},~{flags}"(i16 %sample_short.sroa.0.0.insert.insert470.i.i, i32 %conv357.i.i) #10, !dbg !2515, !srcloc !2519
+  br label %for.inc.i.i, !dbg !2520
+
+cont366.i.i:                                      ; preds = %if.end345.i.i
+  %140 = call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %135, i64 6) #10, !dbg !2521, !nosanitize !2
+  %141 = extractvalue { i64, i1 } %140, 0, !dbg !2521, !nosanitize !2
+  %142 = extractvalue { i64, i1 } %140, 1, !dbg !2521, !nosanitize !2
+  br i1 %142, label %handler.add_overflow367.i.i, label %cont368.i.i, !dbg !2521, !prof !2485, !nosanitize !2, !kubo_edge_san !2
+
+handler.add_overflow367.i.i:                      ; preds = %cont366.i.i
+  call void @__ubsan_handle_add_overflow(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [16 x i8] }* }* @9785 to i8*), i64 %135, i64 6) #10, !dbg !2521, !nosanitize !2
+  br label %cont368.i.i, !dbg !2521, !nosanitize !2
+
+cont368.i.i:                                      ; preds = %handler.add_overflow367.i.i, %cont366.i.i
+  %conv369.i.i = trunc i64 %141 to i32, !dbg !2522
+  %.simplified.i.i = icmp ult i64 %141, 2147483648, !dbg !2522
+  br i1 %.simplified.i.i, label %cont374.i.i, label %handler.implicit_conversion373.i.i, !dbg !2522, !prof !2365, !nosanitize !2
+
+handler.implicit_conversion373.i.i:               ; preds = %cont368.i.i
+  %143 = and i64 %141, 4294967295, !dbg !2522
+  call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [16 x i8] }*, { i16, i16, [6 x i8] }*, i8 }* @9786 to i8*), i64 %141, i64 %143) #10, !dbg !2522, !nosanitize !2
+  br label %cont374.i.i, !dbg !2522, !nosanitize !2
+
+cont374.i.i:                                      ; preds = %handler.implicit_conversion373.i.i, %cont368.i.i
+  call void asm sideeffect "outw ${0:w}, ${1:w}", "{ax},N{dx},~{dirflag},~{fpsr},~{flags}"(i16 %sample_short.sroa.0.0.insert.insert470.i.i, i32 %conv369.i.i) #10, !dbg !2523, !srcloc !2519
+  br label %for.inc.i.i
+
+for.inc.i.i:                                      ; preds = %cont374.i.i, %cont362.i.i
+  %144 = add nuw i32 %i.085.i.i, 1, !dbg !2525
+  %exitcond.i.i = icmp eq i32 %144, %blocksize.0.i.i, !dbg !2490
+  br i1 %exitcond.i.i, label %for.end.i.i, label %for.body279.i.i, !dbg !2491, !llvm.loop !2526
+
+for.end.i.i:                                      ; preds = %for.inc.i.i, %for.cond276.preheader.i.i
+  %sample_short.sroa.0.1.lcssa.i.i = phi i8 [ %sample_short.sroa.0.094.i.i, %for.cond276.preheader.i.i ], [ %sample_short.sroa.0.2.i.i, %for.inc.i.i ], !dbg !2425
+  %sample_short.sroa.9.1.lcssa.i.i = phi i8 [ %sample_short.sroa.9.095.i.i, %for.cond276.preheader.i.i ], [ %sample_short.sroa.9.2.i.i, %for.inc.i.i ], !dbg !2425
+  %dataptr.addr.1.lcssa.i.i = phi i16* [ %dataptr.addr.096.i.i, %for.cond276.preheader.i.i ], [ %dataptr.addr.2.i.i, %for.inc.i.i ], !dbg !2425
+  %call378.i.i = call fastcc i32 @wavefront_read(%struct._snd_wavefront* nonnull %wavefront) #10, !dbg !2528
+  switch i32 %call378.i.i, label %cont389.i.i [
+    i32 129, label %cont395.i.i
+    i32 -1, label %cont386.i.i
+  ], !dbg !2529
+
+cont386.i.i:                                      ; preds = %for.end.i.i
+  call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 1143, i8* getelementptr inbounds ([31 x i8], [31 x i8]* @.str.96.7440, i64 0, i64 0)) #10, !dbg !2530
+  br label %wavefront_send_sample.exit.i, !dbg !2531
+
+cont389.i.i:                                      ; preds = %for.end.i.i
+  call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 1148, i8* getelementptr inbounds ([34 x i8], [34 x i8]* @.str.97.7441, i64 0, i64 0), i32 %call378.i.i) #10, !dbg !2532
+  br label %wavefront_send_sample.exit.i, !dbg !2533
+
+cont395.i.i:                                      ; preds = %for.end.i.i
+  %indvars.iv.next101.i.i = add nuw nsw i64 %indvars.iv100.i.i, 2048
+  %indvars.iv.next.i.i = add nuw nsw i64 %indvars.iv.i.i, 1
+  %exitcond102.i.i = icmp eq i64 %indvars.iv.next.i.i, %wide.trip.count.i.i, !dbg !2481
+  br i1 %exitcond102.i.i, label %cont398.i.i, label %for.body.i.i, !dbg !2482, !llvm.loop !2534
+
+cont398.i.i:                                      ; preds = %cont395.i.i, %if.end247.i.i
+  %145 = load i16, i16* %29, align 2, !dbg !2536, !tbaa !2333
+  %146 = zext i16 %145 to i64, !dbg !2537, !nosanitize !2
+  %147 = icmp ult i16 %145, 512, !dbg !2537
+  br i1 %147, label %cont402.i.i, label %handler.out_of_bounds401.i.i, !dbg !2537, !prof !2365, !nosanitize !2, !kubo_edge_san !2
+
+handler.out_of_bounds401.i.i:                     ; preds = %cont398.i.i
+  call void @__ubsan_handle_out_of_bounds(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [13 x i8] }*, { i16, i16, [29 x i8] }* }* @9787 to i8*), i64 %146) #10, !dbg !2537, !nosanitize !2
+  br label %cont402.i.i, !dbg !2537, !nosanitize !2
+
+cont402.i.i:                                      ; preds = %handler.out_of_bounds401.i.i, %cont398.i.i
+  %arrayidx404.i.i = getelementptr inbounds %struct._snd_wavefront_card, %struct._snd_wavefront_card* %3, i64 0, i32 0, i32 14, i64 %146, !dbg !2537
+  store i8 64, i8* %arrayidx404.i.i, align 1, !dbg !2537, !tbaa !2355
+  br label %wavefront_send_sample.exit.i, !dbg !2538
+
+wavefront_send_sample.exit.i:                     ; preds = %cont402.i.i, %cont389.i.i, %cont386.i.i, %cont272.i.i, %if.end240.i.i, %cont236.i.i, %cont99.i.i, %cont63.i.i, %cont44.i.i, %if.end25.i.i, %wavefront_find_free_sample.exit.i.i, %wavefront_find_free_sample.exit.thread.i.i
+  %retval.1.i.i = phi i32 [ -13, %cont44.i.i ], [ -12, %cont63.i.i ], [ -22, %cont99.i.i ], [ -5, %cont236.i.i ], [ -5, %cont272.i.i ], [ -5, %cont386.i.i ], [ -5, %cont389.i.i ], [ -12, %wavefront_find_free_sample.exit.i.i ], [ -22, %if.end25.i.i ], [ 0, %if.end240.i.i ], [ 0, %cont402.i.i ], [ -12, %wavefront_find_free_sample.exit.thread.i.i ], !dbg !2425
+  call void @llvm.lifetime.end.p0i8(i64 25, i8* nonnull %20) #10, !dbg !2539
+  br label %wavefront_load_patch.exit, !dbg !2540
+
+sw.bb19.i:                                        ; preds = %if.end11.i
+  %hdr20.i = getelementptr inbounds i8, i8* %call11.i.i, i64 32, !dbg !2541
+  %hdrptr22.i = getelementptr inbounds i8, i8* %call11.i.i, i64 16, !dbg !2542
+  %148 = bitcast i8* %hdrptr22.i to i8**, !dbg !2542
+  %149 = load i8*, i8** %148, align 8, !dbg !2542, !tbaa !2339
+  %call2.i101.i = tail call i64 @_copy_from_user(i8* nonnull %hdr20.i, i8* %149, i64 258) #10, !dbg !2543
+  %tobool24.i = icmp eq i64 %call2.i101.i, 0, !dbg !2545
+  br i1 %tobool24.i, label %if.end26.i, label %wavefront_load_patch.exit.thread141, !dbg !2545
+
+if.end26.i:                                       ; preds = %sw.bb19.i
+  %150 = load %struct.kmem_cache*, %struct.kmem_cache** getelementptr inbounds ([3 x [14 x %struct.kmem_cache*]], [3 x [14 x %struct.kmem_cache*]]* @kmalloc_caches, i64 0, i64 0, i64 9), align 8, !dbg !2546, !tbaa !2315
+  %call11.i.i.i = tail call noalias i8* @kmem_cache_alloc_trace(%struct.kmem_cache* %150, i32 3264, i64 259) #10, !dbg !2550
+  %ptrint.i.i.i = ptrtoint i8* %call11.i.i.i to i64, !dbg !2550
+  %maskedptr.i.i.i = and i64 %ptrint.i.i.i, 7, !dbg !2550
+  %maskcond.i.i.i = icmp eq i64 %maskedptr.i.i.i, 0, !dbg !2550
+  tail call void @llvm.assume(i1 %maskcond.i.i.i) #10, !dbg !2550
+  %tobool.i102.i = icmp eq i8* %call11.i.i.i, null, !dbg !2551
+  br i1 %tobool.i102.i, label %wavefront_load_patch.exit.thread141, label %if.end.i108.i, !dbg !2552
+
+if.end.i108.i:                                    ; preds = %if.end26.i
+  %number.i103.i = getelementptr inbounds i8, i8* %call11.i.i, i64 6, !dbg !2553
+  %151 = bitcast i8* %number.i103.i to i16*, !dbg !2553
+  %152 = load i16, i16* %151, align 2, !dbg !2553, !tbaa !2333
+  %153 = trunc i16 %152 to i8, !dbg !2554
+  %conv.i.i104.i = and i8 %153, 127, !dbg !2554
+  store i8 %conv.i.i104.i, i8* %call11.i.i.i, align 8, !dbg !2556, !tbaa !2355
+  %incdec.ptr.i.i105.i = getelementptr inbounds i8, i8* %call11.i.i.i, i64 1, !dbg !2557
+  %shr.i.i.i = lshr i16 %152, 7, !dbg !2554
+  %154 = trunc i16 %shr.i.i.i to i8, !dbg !2554
+  %conv.i.1.i.i = and i8 %154, 127, !dbg !2554
+  store i8 %conv.i.1.i.i, i8* %incdec.ptr.i.i105.i, align 1, !dbg !2556, !tbaa !2355
+  %ms.i.i = bitcast i8* %hdr20.i to %struct.wf_multisample*, !dbg !2558
+  %NumberOfSamples.i.i = bitcast i8* %hdr20.i to i16*, !dbg !2559
+  %155 = load i16, i16* %NumberOfSamples.i.i, align 8, !dbg !2559, !tbaa !2355
+  %156 = and i16 %155, 7, !dbg !2560
+  %and.i.i = zext i16 %156 to i32, !dbg !2560
+  %shl.i.i = shl i32 1, %and.i.i, !dbg !2561
+  %conv10.i.i = trunc i16 %155 to i8, !dbg !2562
+  %arrayidx11.i.i = getelementptr inbounds i8, i8* %call11.i.i.i, i64 2, !dbg !2563
+  store i8 %conv10.i.i, i8* %arrayidx11.i.i, align 2, !dbg !2563, !tbaa !2355
+  %157 = load i8, i8* %5, align 8, !dbg !2564, !tbaa !2327
+  %158 = and i8 %157, 4, !dbg !2564
+  %cmp.i107.i = icmp eq i8 %158, 0, !dbg !2564
+  br i1 %cmp.i107.i, label %if.end24.i.i, label %cont17.i.i, !dbg !2564
+
+cont17.i.i:                                       ; preds = %if.end.i108.i
+  %conv.i.i = zext i16 %152 to i32, !dbg !2565
+  %conv23.i.i = sext i16 %155 to i32, !dbg !2564
+  tail call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 1222, i8* getelementptr inbounds ([29 x i8], [29 x i8]* @.str.100.7442, i64 0, i64 0), i32 %conv.i.i, i32 %conv23.i.i, i32 %shl.i.i) #10, !dbg !2564
+  br label %if.end24.i.i, !dbg !2564
+
+if.end24.i.i:                                     ; preds = %cont17.i.i, %if.end.i108.i
+  %159 = zext i32 %shl.i.i to i64, !dbg !2566
+  br label %for.body.i110.i, !dbg !2566
+
+for.body.i110.i:                                  ; preds = %cont59.i.i, %if.end24.i.i
+  %indvars.iv.i109.i = phi i64 [ 0, %if.end24.i.i ], [ %indvars.iv.next.i112.i, %cont59.i.i ]
+  %160 = load i8, i8* %5, align 8, !dbg !2567, !tbaa !2327
+  %161 = and i8 %160, 6, !dbg !2567
+  %cmp30.i.i = icmp eq i8 %161, 6, !dbg !2567
+  br i1 %cmp30.i.i, label %cont34.i.i, label %if.end40.i.i, !dbg !2567
+
+cont34.i.i:                                       ; preds = %for.body.i110.i
+  %162 = icmp ult i64 %indvars.iv.i109.i, 128, !dbg !2567
+  br i1 %162, label %cont37.i.i, label %handler.out_of_bounds.i.i, !dbg !2567, !prof !2365, !nosanitize !2, !kubo_edge_san !2
+
+handler.out_of_bounds.i.i:                        ; preds = %cont34.i.i
+  tail call void @__ubsan_handle_out_of_bounds(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [12 x i8] }*, { i16, i16, [6 x i8] }* }* @9788 to i8*), i64 %indvars.iv.i109.i) #10, !dbg !2567, !nosanitize !2
+  br label %cont37.i.i, !dbg !2567, !nosanitize !2
+
+cont37.i.i:                                       ; preds = %handler.out_of_bounds.i.i, %cont34.i.i
+  %arrayidx38.i.i = getelementptr inbounds %struct.wf_multisample, %struct.wf_multisample* %ms.i.i, i64 0, i32 1, i64 %indvars.iv.i109.i, !dbg !2567
+  %163 = load i16, i16* %arrayidx38.i.i, align 2, !dbg !2567, !tbaa !2355
+  %conv39.i.i = sext i16 %163 to i32, !dbg !2567
+  %164 = trunc i64 %indvars.iv.i109.i to i32, !dbg !2567
+  tail call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 1226, i8* getelementptr inbounds ([17 x i8], [17 x i8]* @.str.101.7443, i64 0, i64 0), i32 %164, i32 %conv39.i.i) #10, !dbg !2567
+  br label %if.end40.i.i, !dbg !2567
+
+if.end40.i.i:                                     ; preds = %cont37.i.i, %for.body.i110.i
+  %165 = icmp ult i64 %indvars.iv.i109.i, 128, !dbg !2568
+  br i1 %165, label %cont45.i.i, label %handler.out_of_bounds44.i.i, !dbg !2568, !prof !2365, !nosanitize !2, !kubo_edge_san !2
+
+handler.out_of_bounds44.i.i:                      ; preds = %if.end40.i.i
+  tail call void @__ubsan_handle_out_of_bounds(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [12 x i8] }*, { i16, i16, [6 x i8] }* }* @9789 to i8*), i64 %indvars.iv.i109.i) #10, !dbg !2568, !nosanitize !2
+  br label %cont45.i.i, !dbg !2568, !nosanitize !2
+
+cont45.i.i:                                       ; preds = %handler.out_of_bounds44.i.i, %if.end40.i.i
+  %arrayidx47.i.i = getelementptr inbounds %struct.wf_multisample, %struct.wf_multisample* %ms.i.i, i64 0, i32 1, i64 %indvars.iv.i109.i, !dbg !2568
+  %166 = load i16, i16* %arrayidx47.i.i, align 2, !dbg !2568, !tbaa !2355
+  %conv48.i.i = sext i16 %166 to i32, !dbg !2568
+  %src..negativitycheck.i111.i = icmp sgt i16 %166, -1, !dbg !2568
+  br i1 %src..negativitycheck.i111.i, label %cont59.i.i, label %handler.implicit_conversion49.i.i, !dbg !2568, !prof !2365, !nosanitize !2
+
+handler.implicit_conversion49.i.i:                ; preds = %cont45.i.i
+  %167 = zext i16 %166 to i64, !dbg !2568, !nosanitize !2
+  %168 = zext i32 %conv48.i.i to i64, !dbg !2568, !nosanitize !2
+  tail call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [20 x i8] }*, { i16, i16, [15 x i8] }*, i8 }* @9790 to i8*), i64 %167, i64 %168) #10, !dbg !2568, !nosanitize !2
+  br label %cont59.i.i, !dbg !2568, !nosanitize !2
+
+cont59.i.i:                                       ; preds = %handler.implicit_conversion49.i.i, %cont45.i.i
+  %169 = shl nuw nsw i64 %indvars.iv.i109.i, 1
+  %170 = add nuw nsw i64 %169, 3
+  %arrayidx54.i.i = getelementptr inbounds i8, i8* %call11.i.i.i, i64 %170, !dbg !2569
+  %171 = trunc i16 %166 to i8, !dbg !2570
+  %conv.i111.i.i = and i8 %171, 127, !dbg !2570
+  store i8 %conv.i111.i.i, i8* %arrayidx54.i.i, align 1, !dbg !2572, !tbaa !2355
+  %shr.i112.i.i = lshr i32 %conv48.i.i, 7, !dbg !2573
+  %incdec.ptr.i113.i.i = getelementptr inbounds i8, i8* %arrayidx54.i.i, i64 1, !dbg !2574
+  %172 = trunc i32 %shr.i112.i.i to i8, !dbg !2570
+  %conv.i111.1.i.i = and i8 %172, 127, !dbg !2570
+  store i8 %conv.i111.1.i.i, i8* %incdec.ptr.i113.i.i, align 2, !dbg !2572, !tbaa !2355
+  %indvars.iv.next.i112.i = add nuw nsw i64 %indvars.iv.i109.i, 1
+  %cmp25.i.i = icmp ult i64 %indvars.iv.next.i112.i, %159, !dbg !2575
+  br i1 %cmp25.i.i, label %for.body.i110.i, label %for.end.i113.i, !dbg !2566, !llvm.loop !2576
+
+for.end.i113.i:                                   ; preds = %cont59.i.i
+  %173 = shl nuw nsw i32 %shl.i.i, 1, !dbg !2578
+  %174 = add nuw nsw i32 %173, 3, !dbg !2579
+  %conv64.i.i = zext i32 %174 to i64, !dbg !2580
+  %175 = inttoptr i64 %conv64.i.i to i8*, !dbg !2581
+  %call65.i.i = tail call i32 @snd_wavefront_cmd(%struct._snd_wavefront* nonnull %wavefront, i32 130, i8* nonnull %175, i8* nonnull %call11.i.i.i) #10, !dbg !2582
+  %tobool66.i.i = icmp eq i32 %call65.i.i, 0, !dbg !2582
+  br i1 %tobool66.i.i, label %cont72.i.i, label %cont69.i.i, !dbg !2582
+
+cont69.i.i:                                       ; preds = %for.end.i113.i
+  tail call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 1239, i8* getelementptr inbounds ([33 x i8], [33 x i8]* @.str.102.7444, i64 0, i64 0)) #10, !dbg !2583
+  tail call void @kfree(i8* nonnull %call11.i.i.i) #10, !dbg !2584
+  br label %wavefront_load_patch.exit.thread141, !dbg !2585
+
+cont72.i.i:                                       ; preds = %for.end.i113.i
+  %176 = load i16, i16* %151, align 2, !dbg !2586, !tbaa !2333
+  %177 = zext i16 %176 to i64, !dbg !2587, !nosanitize !2
+  %178 = icmp ult i16 %176, 512, !dbg !2587
+  br i1 %178, label %wavefront_load_patch.exit.thread144, label %handler.out_of_bounds74.i.i, !dbg !2587, !prof !2365, !nosanitize !2, !kubo_edge_san !2
+
+handler.out_of_bounds74.i.i:                      ; preds = %cont72.i.i
+  tail call void @__ubsan_handle_out_of_bounds(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [13 x i8] }*, { i16, i16, [29 x i8] }* }* @9791 to i8*), i64 %177) #10, !dbg !2587, !nosanitize !2
+  br label %wavefront_load_patch.exit.thread144, !dbg !2587, !nosanitize !2
+
+wavefront_load_patch.exit.thread144:              ; preds = %cont72.i.i, %handler.out_of_bounds74.i.i
+  %arrayidx77.i.i = getelementptr inbounds %struct._snd_wavefront_card, %struct._snd_wavefront_card* %3, i64 0, i32 0, i32 14, i64 %177, !dbg !2587
+  store i8 65, i8* %arrayidx77.i.i, align 1, !dbg !2587, !tbaa !2355
+  tail call void @kfree(i8* nonnull %call11.i.i.i) #10, !dbg !2588
+  tail call void @kfree(i8* nonnull %call11.i.i) #10, !dbg !2589
+  br label %421, !dbg !2590
+
+sw.bb28.i:                                        ; preds = %if.end11.i
+  %hdr29.i = getelementptr inbounds i8, i8* %call11.i.i, i64 32, !dbg !2591
+  %hdrptr30.i = getelementptr inbounds i8, i8* %call11.i.i, i64 16, !dbg !2592
+  %179 = bitcast i8* %hdrptr30.i to i8**, !dbg !2592
+  %180 = load i8*, i8** %179, align 8, !dbg !2592, !tbaa !2339
+  %call2.i114.i = tail call i64 @_copy_from_user(i8* nonnull %hdr29.i, i8* %180, i64 22) #10, !dbg !2593
+  %tobool32.i = icmp eq i64 %call2.i114.i, 0, !dbg !2595
+  br i1 %tobool32.i, label %if.end34.i, label %wavefront_load_patch.exit.thread141, !dbg !2595
+
+if.end34.i:                                       ; preds = %sw.bb28.i
+  %181 = getelementptr inbounds [25 x i8], [25 x i8]* %sample_hdr.i.i, i64 0, i64 0, !dbg !2596
+  call void @llvm.lifetime.start.p0i8(i64 25, i8* nonnull %181) #10, !dbg !2596
+  %182 = load i8, i8* %5, align 8, !dbg !2599, !tbaa !2327
+  %183 = and i8 %182, 4, !dbg !2599
+  %cmp.i116.i = icmp eq i8 %183, 0, !dbg !2599
+  br i1 %cmp.i116.i, label %if.end34.if.end.i123_crit_edge.i, label %cont.i.i, !dbg !2599
+
+if.end34.if.end.i123_crit_edge.i:                 ; preds = %if.end34.i
+  %.pre.i = bitcast i8* %hdr29.i to i16*, !dbg !2600
+  br label %if.end.i123.i, !dbg !2599
+
+cont.i.i:                                         ; preds = %if.end34.i
+  %number.i117.i = getelementptr inbounds i8, i8* %call11.i.i, i64 6, !dbg !2599
+  %184 = bitcast i8* %number.i117.i to i16*, !dbg !2599
+  %185 = load i16, i16* %184, align 2, !dbg !2599, !tbaa !2333
+  %conv2.i.i = zext i16 %185 to i32, !dbg !2599
+  %OriginalSample.i.i = bitcast i8* %hdr29.i to i16*, !dbg !2599
+  %186 = load i16, i16* %OriginalSample.i.i, align 8, !dbg !2599, !tbaa !2355
+  %conv3.i.i = sext i16 %186 to i32, !dbg !2599
+  tail call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 1173, i8* getelementptr inbounds ([36 x i8], [36 x i8]* @.str.103.7445, i64 0, i64 0), i32 %conv2.i.i, i32 %conv3.i.i) #10, !dbg !2599
+  br label %if.end.i123.i, !dbg !2599
+
+if.end.i123.i:                                    ; preds = %cont.i.i, %if.end34.if.end.i123_crit_edge.i
+  %OriginalSample11.i.pre-phi.i = phi i16* [ %.pre.i, %if.end34.if.end.i123_crit_edge.i ], [ %OriginalSample.i.i, %cont.i.i ], !dbg !2600
+  %number4.i.i = getelementptr inbounds i8, i8* %call11.i.i, i64 6, !dbg !2601
+  %187 = bitcast i8* %number4.i.i to i16*, !dbg !2601
+  %188 = load i16, i16* %187, align 2, !dbg !2601, !tbaa !2333
+  %189 = trunc i16 %188 to i8, !dbg !2602
+  %conv.i.i119.i = and i8 %189, 127, !dbg !2602
+  store i8 %conv.i.i119.i, i8* %181, align 16, !dbg !2604, !tbaa !2355
+  %190 = lshr i16 %188, 7, !dbg !2605
+  %incdec.ptr.i.i120.i = getelementptr inbounds [25 x i8], [25 x i8]* %sample_hdr.i.i, i64 0, i64 1, !dbg !2606
+  %191 = trunc i16 %190 to i8, !dbg !2602
+  %conv.i.1.i121.i = and i8 %191, 127, !dbg !2602
+  store i8 %conv.i.1.i121.i, i8* %incdec.ptr.i.i120.i, align 1, !dbg !2604, !tbaa !2355
+  %192 = load i16, i16* %OriginalSample11.i.pre-phi.i, align 8, !dbg !2600, !tbaa !2355
+  %conv12.i.i = sext i16 %192 to i32, !dbg !2607
+  %src..negativitycheck.i122.i = icmp sgt i16 %192, -1, !dbg !2607
+  br i1 %src..negativitycheck.i122.i, label %cont16.i.i, label %handler.implicit_conversion13.i.i, !dbg !2607, !prof !2365, !nosanitize !2
+
+handler.implicit_conversion13.i.i:                ; preds = %if.end.i123.i
+  %193 = zext i16 %192 to i64, !dbg !2607, !nosanitize !2
+  %194 = zext i32 %conv12.i.i to i64, !dbg !2607, !nosanitize !2
+  tail call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [20 x i8] }*, { i16, i16, [15 x i8] }*, i8 }* @9792 to i8*), i64 %193, i64 %194) #10, !dbg !2607, !nosanitize !2
+  br label %cont16.i.i, !dbg !2607, !nosanitize !2
+
+cont16.i.i:                                       ; preds = %handler.implicit_conversion13.i.i, %if.end.i123.i
+  %arrayidx17.i.i = getelementptr inbounds [25 x i8], [25 x i8]* %sample_hdr.i.i, i64 0, i64 2, !dbg !2608
+  %195 = trunc i16 %192 to i8, !dbg !2609
+  %shr.i108.i.i = lshr i32 %conv12.i.i, 7, !dbg !2611
+  %196 = trunc i32 %shr.i108.i.i to i8, !dbg !2609
+  %197 = getelementptr inbounds i8, i8* %call11.i.i, i64 34, !dbg !2612
+  %198 = bitcast i8* %197 to i32*, !dbg !2612
+  %199 = load i32, i32* %198, align 2, !dbg !2612, !tbaa !2355
+  %200 = trunc i32 %199 to i8, !dbg !2613
+  %shr.i162.i.i = lshr i32 %199, 7, !dbg !2615
+  %201 = trunc i32 %shr.i162.i.i to i8, !dbg !2613
+  %shr.i162.1.i.i = lshr i32 %199, 14, !dbg !2615
+  %202 = trunc i32 %shr.i162.1.i.i to i8, !dbg !2613
+  %shr.i162.2.i.i = lshr i32 %199, 21, !dbg !2615
+  %203 = trunc i32 %shr.i162.2.i.i to i8, !dbg !2613
+  %204 = getelementptr inbounds i8, i8* %call11.i.i, i64 38, !dbg !2616
+  %205 = bitcast i8* %204 to i32*, !dbg !2616
+  %206 = load i32, i32* %205, align 2, !dbg !2616, !tbaa !2355
+  %207 = trunc i32 %206 to i8, !dbg !2617
+  %shr.i153.i.i = lshr i32 %206, 7, !dbg !2619
+  %208 = trunc i32 %shr.i153.i.i to i8, !dbg !2617
+  %shr.i153.1.i.i = lshr i32 %206, 14, !dbg !2619
+  %209 = trunc i32 %shr.i153.1.i.i to i8, !dbg !2617
+  %shr.i153.2.i.i = lshr i32 %206, 21, !dbg !2619
+  %210 = trunc i32 %shr.i153.2.i.i to i8, !dbg !2617
+  %211 = getelementptr inbounds i8, i8* %call11.i.i, i64 46, !dbg !2620
+  %212 = bitcast i8* %211 to i32*, !dbg !2620
+  %213 = load i32, i32* %212, align 2, !dbg !2620, !tbaa !2355
+  %214 = trunc i32 %213 to i8, !dbg !2621
+  %shr.i144.i.i = lshr i32 %213, 7, !dbg !2623
+  %215 = trunc i32 %shr.i144.i.i to i8, !dbg !2621
+  %shr.i144.1.i.i = lshr i32 %213, 14, !dbg !2623
+  %216 = trunc i32 %shr.i144.1.i.i to i8, !dbg !2621
+  %shr.i144.2.i.i = lshr i32 %213, 21, !dbg !2623
+  %217 = trunc i32 %shr.i144.2.i.i to i8, !dbg !2621
+  %218 = getelementptr inbounds i8, i8* %call11.i.i, i64 42, !dbg !2624
+  %219 = bitcast i8* %218 to i32*, !dbg !2624
+  %220 = load i32, i32* %219, align 2, !dbg !2624, !tbaa !2355
+  %221 = trunc i32 %220 to i8, !dbg !2625
+  %shr.i135.i.i = lshr i32 %220, 7, !dbg !2627
+  %222 = trunc i32 %shr.i135.i.i to i8, !dbg !2625
+  %223 = insertelement <16 x i8> undef, i8 %195, i32 0, !dbg !2609
+  %224 = insertelement <16 x i8> %223, i8 %196, i32 1, !dbg !2609
+  %225 = insertelement <16 x i8> %224, i8 %200, i32 2, !dbg !2609
+  %226 = insertelement <16 x i8> %225, i8 %201, i32 3, !dbg !2609
+  %227 = insertelement <16 x i8> %226, i8 %202, i32 4, !dbg !2609
+  %228 = insertelement <16 x i8> %227, i8 %203, i32 5, !dbg !2609
+  %229 = insertelement <16 x i8> %228, i8 %207, i32 6, !dbg !2609
+  %230 = insertelement <16 x i8> %229, i8 %208, i32 7, !dbg !2609
+  %231 = insertelement <16 x i8> %230, i8 %209, i32 8, !dbg !2609
+  %232 = insertelement <16 x i8> %231, i8 %210, i32 9, !dbg !2609
+  %233 = insertelement <16 x i8> %232, i8 %214, i32 10, !dbg !2609
+  %234 = insertelement <16 x i8> %233, i8 %215, i32 11, !dbg !2609
+  %235 = insertelement <16 x i8> %234, i8 %216, i32 12, !dbg !2609
+  %236 = insertelement <16 x i8> %235, i8 %217, i32 13, !dbg !2609
+  %237 = insertelement <16 x i8> %236, i8 %221, i32 14, !dbg !2609
+  %238 = insertelement <16 x i8> %237, i8 %222, i32 15, !dbg !2609
+  %239 = and <16 x i8> %238, <i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127>, !dbg !2609
+  %240 = bitcast i8* %arrayidx17.i.i to <16 x i8>*, !dbg !2628
+  store <16 x i8> %239, <16 x i8>* %240, align 2, !dbg !2628, !tbaa !2355
+  %shr.i135.1.i.i = lshr i32 %220, 14, !dbg !2627
+  %incdec.ptr.i136.1.i.i = getelementptr inbounds [25 x i8], [25 x i8]* %sample_hdr.i.i, i64 0, i64 18, !dbg !2629
+  %241 = trunc i32 %shr.i135.1.i.i to i8, !dbg !2625
+  %conv.i134.2.i.i = and i8 %241, 127, !dbg !2625
+  store i8 %conv.i134.2.i.i, i8* %incdec.ptr.i136.1.i.i, align 2, !dbg !2630, !tbaa !2355
+  %shr.i135.2.i.i = lshr i32 %220, 21, !dbg !2627
+  %incdec.ptr.i136.2.i.i = getelementptr inbounds [25 x i8], [25 x i8]* %sample_hdr.i.i, i64 0, i64 19, !dbg !2629
+  %242 = trunc i32 %shr.i135.2.i.i to i8, !dbg !2625
+  %conv.i134.3.i.i = and i8 %242, 127, !dbg !2625
+  store i8 %conv.i134.3.i.i, i8* %incdec.ptr.i136.2.i.i, align 1, !dbg !2630, !tbaa !2355
+  %243 = getelementptr inbounds i8, i8* %call11.i.i, i64 50, !dbg !2631
+  %244 = bitcast i8* %243 to i16*, !dbg !2631
+  %245 = load i16, i16* %244, align 2, !dbg !2631, !tbaa !2355
+  %conv55.i.i = sext i16 %245 to i32, !dbg !2632
+  %src..negativitycheck56.i.i = icmp sgt i16 %245, -1, !dbg !2632
+  br i1 %src..negativitycheck56.i.i, label %cont61.i.i, label %handler.implicit_conversion58.i.i, !dbg !2632, !prof !2365, !nosanitize !2
+
+handler.implicit_conversion58.i.i:                ; preds = %cont16.i.i
+  %246 = zext i16 %245 to i64, !dbg !2632, !nosanitize !2
+  %247 = zext i32 %conv55.i.i to i64, !dbg !2632, !nosanitize !2
+  tail call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [20 x i8] }*, { i16, i16, [15 x i8] }*, i8 }* @9793 to i8*), i64 %246, i64 %247) #10, !dbg !2632, !nosanitize !2
+  br label %cont61.i.i, !dbg !2632, !nosanitize !2
+
+cont61.i.i:                                       ; preds = %handler.implicit_conversion58.i.i, %cont16.i.i
+  %arrayidx62.i.i = getelementptr inbounds [25 x i8], [25 x i8]* %sample_hdr.i.i, i64 0, i64 20, !dbg !2633
+  %248 = trunc i16 %245 to i8, !dbg !2634
+  %conv.i125.i.i = and i8 %248, 127, !dbg !2634
+  store i8 %conv.i125.i.i, i8* %arrayidx62.i.i, align 4, !dbg !2636, !tbaa !2355
+  %shr.i126.i.i = lshr i32 %conv55.i.i, 7, !dbg !2637
+  %incdec.ptr.i127.i.i = getelementptr inbounds [25 x i8], [25 x i8]* %sample_hdr.i.i, i64 0, i64 21, !dbg !2638
+  %249 = trunc i32 %shr.i126.i.i to i8, !dbg !2634
+  %conv.i125.1.i.i = and i8 %249, 127, !dbg !2634
+  store i8 %conv.i125.1.i.i, i8* %incdec.ptr.i127.i.i, align 1, !dbg !2636, !tbaa !2355
+  %shr.i126.1.i.i = lshr i32 %conv55.i.i, 14, !dbg !2637
+  %incdec.ptr.i127.1.i.i = getelementptr inbounds [25 x i8], [25 x i8]* %sample_hdr.i.i, i64 0, i64 22, !dbg !2638
+  %250 = trunc i32 %shr.i126.1.i.i to i8, !dbg !2634
+  %conv.i125.2.i.i = and i8 %250, 127, !dbg !2634
+  store i8 %conv.i125.2.i.i, i8* %incdec.ptr.i127.1.i.i, align 2, !dbg !2636, !tbaa !2355
+  %add.ptr.i125.i = getelementptr inbounds i8, i8* %call11.i.i, i64 52, !dbg !2639
+  %251 = bitcast i8* %add.ptr.i125.i to i16*, !dbg !2639
+  %252 = load i16, i16* %251, align 4, !dbg !2640, !tbaa !2468
+  %conv69.i.i = sext i16 %252 to i32, !dbg !2640
+  %src..negativitycheck70.i.i = icmp sgt i16 %252, -1, !dbg !2640
+  br i1 %src..negativitycheck70.i.i, label %cont75.i127.i, label %handler.implicit_conversion72.i.i, !dbg !2640, !prof !2365, !nosanitize !2
+
+handler.implicit_conversion72.i.i:                ; preds = %cont61.i.i
+  %253 = zext i16 %252 to i64, !dbg !2640, !nosanitize !2
+  %254 = zext i32 %conv69.i.i to i64, !dbg !2640, !nosanitize !2
+  tail call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [20 x i8] }*, { i16, i16, [15 x i8] }*, i8 }* @9794 to i8*), i64 %253, i64 %254) #10, !dbg !2640, !nosanitize !2
+  br label %cont75.i127.i, !dbg !2640, !nosanitize !2
+
+cont75.i127.i:                                    ; preds = %handler.implicit_conversion72.i.i, %cont61.i.i
+  %arrayidx76.i.i = getelementptr inbounds [25 x i8], [25 x i8]* %sample_hdr.i.i, i64 0, i64 23, !dbg !2641
+  %255 = trunc i16 %252 to i8, !dbg !2642
+  %conv.i116.i.i = and i8 %255, 127, !dbg !2642
+  store i8 %conv.i116.i.i, i8* %arrayidx76.i.i, align 1, !dbg !2644, !tbaa !2355
+  %shr.i117.i.i = lshr i32 %conv69.i.i, 7, !dbg !2645
+  %incdec.ptr.i118.i.i = getelementptr inbounds [25 x i8], [25 x i8]* %sample_hdr.i.i, i64 0, i64 24, !dbg !2646
+  %256 = trunc i32 %shr.i117.i.i to i8, !dbg !2642
+  %conv.i116.1.i.i = and i8 %256, 127, !dbg !2642
+  store i8 %conv.i116.1.i.i, i8* %incdec.ptr.i118.i.i, align 8, !dbg !2644, !tbaa !2355
+  %call80.i.i = call i32 @snd_wavefront_cmd(%struct._snd_wavefront* nonnull %wavefront, i32 131, i8* null, i8* nonnull %181) #10, !dbg !2647
+  %tobool.i126.i = icmp eq i32 %call80.i.i, 0, !dbg !2647
+  br i1 %tobool.i126.i, label %cont86.i.i, label %cont83.i.i, !dbg !2647
+
+cont83.i.i:                                       ; preds = %cont75.i127.i
+  tail call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 1189, i8* getelementptr inbounds ([24 x i8], [24 x i8]* @.str.104.7446, i64 0, i64 0)) #10, !dbg !2648
+  br label %wavefront_send_alias.exit.i, !dbg !2649
+
+cont86.i.i:                                       ; preds = %cont75.i127.i
+  %257 = load i16, i16* %187, align 2, !dbg !2650, !tbaa !2333
+  %258 = zext i16 %257 to i64, !dbg !2651, !nosanitize !2
+  %259 = icmp ult i16 %257, 512, !dbg !2651
+  br i1 %259, label %cont89.i.i, label %handler.out_of_bounds88.i.i, !dbg !2651, !prof !2365, !nosanitize !2, !kubo_edge_san !2
+
+handler.out_of_bounds88.i.i:                      ; preds = %cont86.i.i
+  tail call void @__ubsan_handle_out_of_bounds(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [13 x i8] }*, { i16, i16, [29 x i8] }* }* @9795 to i8*), i64 %258) #10, !dbg !2651, !nosanitize !2
+  br label %cont89.i.i, !dbg !2651, !nosanitize !2
+
+cont89.i.i:                                       ; preds = %handler.out_of_bounds88.i.i, %cont86.i.i
+  %arrayidx90.i.i = getelementptr inbounds %struct._snd_wavefront_card, %struct._snd_wavefront_card* %3, i64 0, i32 0, i32 14, i64 %258, !dbg !2651
+  store i8 66, i8* %arrayidx90.i.i, align 1, !dbg !2651, !tbaa !2355
+  br label %wavefront_send_alias.exit.i, !dbg !2652
+
+wavefront_send_alias.exit.i:                      ; preds = %cont89.i.i, %cont83.i.i
+  %retval.0.i128.i = phi i32 [ -5, %cont83.i.i ], [ 0, %cont89.i.i ], !dbg !2653
+  call void @llvm.lifetime.end.p0i8(i64 25, i8* nonnull %181) #10, !dbg !2654
+  br label %wavefront_load_patch.exit, !dbg !2655
+
+sw.bb36.i:                                        ; preds = %if.end11.i
+  %hdr37.i = getelementptr inbounds i8, i8* %call11.i.i, i64 32, !dbg !2656
+  %hdrptr38.i = getelementptr inbounds i8, i8* %call11.i.i, i64 16, !dbg !2657
+  %260 = bitcast i8* %hdrptr38.i to i8**, !dbg !2657
+  %261 = load i8*, i8** %260, align 8, !dbg !2657, !tbaa !2339
+  %call2.i129.i = tail call i64 @_copy_from_user(i8* nonnull %hdr37.i, i8* %261, i64 4) #10, !dbg !2658
+  %tobool40.i = icmp eq i64 %call2.i129.i, 0, !dbg !2660
+  br i1 %tobool40.i, label %if.end42.i, label %wavefront_load_patch.exit.thread141, !dbg !2660
+
+if.end42.i:                                       ; preds = %sw.bb36.i
+  %262 = getelementptr inbounds [9 x i8], [9 x i8]* %drumbuf.i.i, i64 0, i64 0, !dbg !2661
+  call void @llvm.lifetime.start.p0i8(i64 9, i8* nonnull %262) #10, !dbg !2661
+  %263 = load i8, i8* %5, align 8, !dbg !2664, !tbaa !2327
+  %264 = and i8 %263, 4, !dbg !2664
+  %cmp.i132.i = icmp eq i8 %264, 0, !dbg !2664
+  br i1 %cmp.i132.i, label %cont24.3.i.i, label %cont.i136.i, !dbg !2664
+
+cont.i136.i:                                      ; preds = %if.end42.i
+  %number.i133.i = getelementptr inbounds i8, i8* %call11.i.i, i64 6, !dbg !2664
+  %265 = bitcast i8* %number.i133.i to i16*, !dbg !2664
+  %266 = load i16, i16* %265, align 2, !dbg !2664, !tbaa !2333
+  %conv2.i134.i = zext i16 %266 to i32, !dbg !2664
+  %267 = load i8, i8* %hdr37.i, align 8, !dbg !2664, !tbaa !2665
+  %conv3.i135.i = zext i8 %267 to i32, !dbg !2664
+  tail call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 1314, i8* getelementptr inbounds ([48 x i8], [48 x i8]* @.str.105.7447, i64 0, i64 0), i32 %conv2.i134.i, i32 %conv3.i135.i) #10, !dbg !2664
+  br label %cont24.3.i.i, !dbg !2664
+
+cont28.i.i:                                       ; preds = %cont24.3.i.i
+  tail call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 1323, i8* getelementptr inbounds ([23 x i8], [23 x i8]* @.str.106.7448, i64 0, i64 0)) #10, !dbg !2667
+  br label %wavefront_send_drum.exit.i, !dbg !2668
+
+cont24.3.i.i:                                     ; preds = %if.end42.i, %cont.i136.i
+  %number4.i138.i = getelementptr inbounds i8, i8* %call11.i.i, i64 6, !dbg !2669
+  %268 = bitcast i8* %number4.i138.i to i16*, !dbg !2669
+  %269 = load i16, i16* %268, align 2, !dbg !2669, !tbaa !2333
+  %270 = trunc i16 %269 to i8, !dbg !2670
+  %conv7.i139.i = and i8 %270, 127, !dbg !2670
+  store i8 %conv7.i139.i, i8* %262, align 1, !dbg !2671, !tbaa !2355
+  %271 = load i8, i8* %hdr37.i, align 8, !dbg !2672, !tbaa !2355
+  %arrayidx20.i.i = getelementptr inbounds [9 x i8], [9 x i8]* %drumbuf.i.i, i64 0, i64 1, !dbg !2673
+  %conv.i.i140.i = and i8 %271, 127, !dbg !2674
+  store i8 %conv.i.i140.i, i8* %arrayidx20.i.i, align 1, !dbg !2676, !tbaa !2355
+  %272 = lshr i8 %271, 7, !dbg !2677
+  %incdec.ptr.i.i141.i = getelementptr inbounds [9 x i8], [9 x i8]* %drumbuf.i.i, i64 0, i64 2, !dbg !2678
+  store i8 %272, i8* %incdec.ptr.i.i141.i, align 1, !dbg !2676, !tbaa !2355
+  %arrayidx13.1.phi.trans.insert.i.i = getelementptr inbounds i8, i8* %call11.i.i, i64 33, !dbg !2679
+  %.pre.i142.i = load i8, i8* %arrayidx13.1.phi.trans.insert.i.i, align 1, !dbg !2672, !tbaa !2355
+  %arrayidx20.1.i.i = getelementptr inbounds [9 x i8], [9 x i8]* %drumbuf.i.i, i64 0, i64 3, !dbg !2673
+  %conv.i.143.i.i = and i8 %.pre.i142.i, 127, !dbg !2674
+  store i8 %conv.i.143.i.i, i8* %arrayidx20.1.i.i, align 1, !dbg !2676, !tbaa !2355
+  %273 = lshr i8 %.pre.i142.i, 7, !dbg !2677
+  %incdec.ptr.i.1.i143.i = getelementptr inbounds [9 x i8], [9 x i8]* %drumbuf.i.i, i64 0, i64 4, !dbg !2678
+  store i8 %273, i8* %incdec.ptr.i.1.i143.i, align 1, !dbg !2676, !tbaa !2355
+  %arrayidx13.2.phi.trans.insert.i.i = getelementptr inbounds i8, i8* %call11.i.i, i64 34, !dbg !2679
+  %.pre44.i.i = load i8, i8* %arrayidx13.2.phi.trans.insert.i.i, align 2, !dbg !2672, !tbaa !2355
+  %arrayidx20.2.i.i = getelementptr inbounds [9 x i8], [9 x i8]* %drumbuf.i.i, i64 0, i64 5, !dbg !2673
+  %conv.i.2.i.i = and i8 %.pre44.i.i, 127, !dbg !2674
+  store i8 %conv.i.2.i.i, i8* %arrayidx20.2.i.i, align 1, !dbg !2676, !tbaa !2355
+  %274 = lshr i8 %.pre44.i.i, 7, !dbg !2677
+  %incdec.ptr.i.2.i.i = getelementptr inbounds [9 x i8], [9 x i8]* %drumbuf.i.i, i64 0, i64 6, !dbg !2678
+  store i8 %274, i8* %incdec.ptr.i.2.i.i, align 1, !dbg !2676, !tbaa !2355
+  %arrayidx13.3.phi.trans.insert.i.i = getelementptr inbounds i8, i8* %call11.i.i, i64 35, !dbg !2679
+  %.pre45.i.i = load i8, i8* %arrayidx13.3.phi.trans.insert.i.i, align 1, !dbg !2672, !tbaa !2355
+  %arrayidx20.3.i.i = getelementptr inbounds [9 x i8], [9 x i8]* %drumbuf.i.i, i64 0, i64 7, !dbg !2673
+  %conv.i.3.i.i = and i8 %.pre45.i.i, 127, !dbg !2674
+  store i8 %conv.i.3.i.i, i8* %arrayidx20.3.i.i, align 1, !dbg !2676, !tbaa !2355
+  %275 = lshr i8 %.pre45.i.i, 7, !dbg !2677
+  %incdec.ptr.i.3.i.i = getelementptr inbounds [9 x i8], [9 x i8]* %drumbuf.i.i, i64 0, i64 8, !dbg !2678
+  store i8 %275, i8* %incdec.ptr.i.3.i.i, align 1, !dbg !2676, !tbaa !2355
+  %call25.i.i = call i32 @snd_wavefront_cmd(%struct._snd_wavefront* nonnull %wavefront, i32 177, i8* null, i8* nonnull %262) #10, !dbg !2680
+  %tobool.i144.i = icmp eq i32 %call25.i.i, 0, !dbg !2680
+  br i1 %tobool.i144.i, label %wavefront_send_drum.exit.i, label %cont28.i.i, !dbg !2680
+
+wavefront_send_drum.exit.i:                       ; preds = %cont24.3.i.i, %cont28.i.i
+  %retval.0.i137.i = phi i32 [ -5, %cont28.i.i ], [ 0, %cont24.3.i.i ], !dbg !2679
+  call void @llvm.lifetime.end.p0i8(i64 9, i8* nonnull %262) #10, !dbg !2681
+  br label %wavefront_load_patch.exit, !dbg !2682
+
+sw.bb44.i:                                        ; preds = %if.end11.i
+  %hdr45.i = getelementptr inbounds i8, i8* %call11.i.i, i64 32, !dbg !2683
+  %hdrptr46.i = getelementptr inbounds i8, i8* %call11.i.i, i64 16, !dbg !2684
+  %276 = bitcast i8* %hdrptr46.i to i8**, !dbg !2684
+  %277 = load i8*, i8** %276, align 8, !dbg !2684, !tbaa !2339
+  %call2.i145.i = tail call i64 @_copy_from_user(i8* nonnull %hdr45.i, i8* %277, i64 66) #10, !dbg !2685
+  %tobool48.i = icmp eq i64 %call2.i145.i, 0, !dbg !2687
+  br i1 %tobool48.i, label %if.end50.i, label %wavefront_load_patch.exit.thread141, !dbg !2687
+
+if.end50.i:                                       ; preds = %sw.bb44.i
+  %278 = getelementptr inbounds [134 x i8], [134 x i8]* %buf.i.i, i64 0, i64 0, !dbg !2688
+  call void @llvm.lifetime.start.p0i8(i64 134, i8* nonnull %278) #10, !dbg !2688
+  %279 = load i8, i8* %5, align 8, !dbg !2691, !tbaa !2327
+  %280 = and i8 %279, 4, !dbg !2691
+  %cmp.i147.i = icmp eq i8 %280, 0, !dbg !2691
+  br i1 %cmp.i147.i, label %if.end.i151.i, label %cont.i150.i, !dbg !2691
+
+cont.i150.i:                                      ; preds = %if.end50.i
+  %number.i148.i = getelementptr inbounds i8, i8* %call11.i.i, i64 6, !dbg !2691
+  %281 = bitcast i8* %number.i148.i to i16*, !dbg !2691
+  %282 = load i16, i16* %281, align 2, !dbg !2691, !tbaa !2333
+  %conv2.i149.i = zext i16 %282 to i32, !dbg !2691
+  tail call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 784, i8* getelementptr inbounds ([22 x i8], [22 x i8]* @.str.107.7449, i64 0, i64 0), i32 %conv2.i149.i) #10, !dbg !2691
+  br label %if.end.i151.i, !dbg !2691
+
+if.end.i151.i:                                    ; preds = %if.end50.i, %cont.i150.i
+  %number3.i.i = getelementptr inbounds i8, i8* %call11.i.i, i64 6, !dbg !2692
+  %283 = bitcast i8* %number3.i.i to i16*, !dbg !2692
+  %284 = load i16, i16* %283, align 2, !dbg !2692, !tbaa !2333
+  %cmp5.i.i = icmp ugt i16 %284, 255, !dbg !2693
+  br i1 %cmp5.i.i, label %wavefront_send_patch.exit.i, label %cont10.i.i, !dbg !2694
+
+cont10.i.i:                                       ; preds = %if.end.i151.i
+  %conv4.i.i = zext i16 %284 to i64, !dbg !2694
+  %arrayidx.i152.i = getelementptr inbounds %struct._snd_wavefront_card, %struct._snd_wavefront_card* %3, i64 0, i32 0, i32 13, i64 %conv4.i.i, !dbg !2695
+  %285 = load i8, i8* %arrayidx.i152.i, align 1, !dbg !2695, !tbaa !2355
+  %286 = or i8 %285, 64, !dbg !2695
+  store i8 %286, i8* %arrayidx.i152.i, align 1, !dbg !2695, !tbaa !2355
+  %287 = trunc i16 %284 to i8, !dbg !2696
+  %conv.i.i153.i = and i8 %287, 127, !dbg !2696
+  store i8 %conv.i.i153.i, i8* %278, align 16, !dbg !2698, !tbaa !2355
+  %288 = lshr i16 %284, 7, !dbg !2699
+  %incdec.ptr.i.i154.i = getelementptr inbounds [134 x i8], [134 x i8]* %buf.i.i, i64 0, i64 1, !dbg !2700
+  %289 = trunc i16 %288 to i8, !dbg !2696
+  %conv.i.1.i155.i = and i8 %289, 127, !dbg !2696
+  store i8 %conv.i.1.i155.i, i8* %incdec.ptr.i.i154.i, align 1, !dbg !2698, !tbaa !2355
+  %incdec.ptr.i.1.i156.i = getelementptr inbounds [134 x i8], [134 x i8]* %buf.i.i, i64 0, i64 2, !dbg !2700
+  %scevgep = getelementptr inbounds [134 x i8], [134 x i8]* %buf.i.i, i64 0, i64 2, !dbg !2701
+  %scevgep166 = getelementptr inbounds [134 x i8], [134 x i8]* %buf.i.i, i64 1, i64 0, !dbg !2701
+  %scevgep167 = getelementptr i8, i8* %call11.i.i, i64 98, !dbg !2701
+  %bound0 = icmp ult i8* %scevgep, %scevgep167, !dbg !2701
+  %bound1 = icmp ult i8* %hdr45.i, %scevgep166, !dbg !2701
+  %found.conflict = and i1 %bound0, %bound1, !dbg !2701
+  br i1 %found.conflict, label %for.body.i39.i.i.preheader, label %vector.body, !dbg !2701
+
+vector.body:                                      ; preds = %cont10.i.i
+  %ind.end = getelementptr inbounds [134 x i8], [134 x i8]* %buf.i.i, i64 0, i64 130, !dbg !2701
+  %290 = bitcast i8* %hdr45.i to <16 x i8>*, !dbg !2704
+  %wide.load = load <16 x i8>, <16 x i8>* %290, align 8, !dbg !2704, !tbaa !2355, !alias.scope !2705
+  %291 = and <16 x i8> %wide.load, <i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127>, !dbg !2708
+  %292 = getelementptr inbounds [134 x i8], [134 x i8]* %buf.i.i, i64 0, i64 2, !dbg !2709
+  %293 = lshr <16 x i8> %wide.load, <i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7>, !dbg !2710
+  %294 = bitcast i8* %292 to <32 x i8>*, !dbg !2709
+  %interleaved.vec = shufflevector <16 x i8> %291, <16 x i8> %293, <32 x i32> <i32 0, i32 16, i32 1, i32 17, i32 2, i32 18, i32 3, i32 19, i32 4, i32 20, i32 5, i32 21, i32 6, i32 22, i32 7, i32 23, i32 8, i32 24, i32 9, i32 25, i32 10, i32 26, i32 11, i32 27, i32 12, i32 28, i32 13, i32 29, i32 14, i32 30, i32 15, i32 31>, !dbg !2711
+  store <32 x i8> %interleaved.vec, <32 x i8>* %294, align 2, !dbg !2711, !tbaa !2355
+  %295 = getelementptr inbounds i8, i8* %call11.i.i, i64 48, !dbg !2704
+  %296 = bitcast i8* %295 to <16 x i8>*, !dbg !2704
+  %wide.load.1 = load <16 x i8>, <16 x i8>* %296, align 8, !dbg !2704, !tbaa !2355, !alias.scope !2705
+  %297 = and <16 x i8> %wide.load.1, <i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127>, !dbg !2708
+  %298 = lshr <16 x i8> %wide.load.1, <i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7>, !dbg !2710
+  %299 = getelementptr inbounds [134 x i8], [134 x i8]* %buf.i.i, i64 0, i64 34, !dbg !2709
+  %300 = bitcast i8* %299 to <32 x i8>*, !dbg !2709
+  %interleaved.vec.1 = shufflevector <16 x i8> %297, <16 x i8> %298, <32 x i32> <i32 0, i32 16, i32 1, i32 17, i32 2, i32 18, i32 3, i32 19, i32 4, i32 20, i32 5, i32 21, i32 6, i32 22, i32 7, i32 23, i32 8, i32 24, i32 9, i32 25, i32 10, i32 26, i32 11, i32 27, i32 12, i32 28, i32 13, i32 29, i32 14, i32 30, i32 15, i32 31>, !dbg !2711
+  store <32 x i8> %interleaved.vec.1, <32 x i8>* %300, align 2, !dbg !2711, !tbaa !2355
+  %301 = getelementptr inbounds i8, i8* %call11.i.i, i64 64, !dbg !2704
+  %302 = bitcast i8* %301 to <16 x i8>*, !dbg !2704
+  %wide.load.2 = load <16 x i8>, <16 x i8>* %302, align 8, !dbg !2704, !tbaa !2355, !alias.scope !2705
+  %303 = and <16 x i8> %wide.load.2, <i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127>, !dbg !2708
+  %304 = lshr <16 x i8> %wide.load.2, <i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7>, !dbg !2710
+  %305 = getelementptr inbounds [134 x i8], [134 x i8]* %buf.i.i, i64 0, i64 66, !dbg !2709
+  %306 = bitcast i8* %305 to <32 x i8>*, !dbg !2709
+  %interleaved.vec.2 = shufflevector <16 x i8> %303, <16 x i8> %304, <32 x i32> <i32 0, i32 16, i32 1, i32 17, i32 2, i32 18, i32 3, i32 19, i32 4, i32 20, i32 5, i32 21, i32 6, i32 22, i32 7, i32 23, i32 8, i32 24, i32 9, i32 25, i32 10, i32 26, i32 11, i32 27, i32 12, i32 28, i32 13, i32 29, i32 14, i32 30, i32 15, i32 31>, !dbg !2711
+  store <32 x i8> %interleaved.vec.2, <32 x i8>* %306, align 2, !dbg !2711, !tbaa !2355
+  %307 = getelementptr inbounds i8, i8* %call11.i.i, i64 80, !dbg !2704
+  %308 = bitcast i8* %307 to <16 x i8>*, !dbg !2704
+  %wide.load.3 = load <16 x i8>, <16 x i8>* %308, align 8, !dbg !2704, !tbaa !2355, !alias.scope !2705
+  %309 = and <16 x i8> %wide.load.3, <i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127, i8 127>, !dbg !2708
+  %310 = lshr <16 x i8> %wide.load.3, <i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7, i8 7>, !dbg !2710
+  %311 = getelementptr inbounds [134 x i8], [134 x i8]* %buf.i.i, i64 0, i64 98, !dbg !2709
+  %312 = bitcast i8* %311 to <32 x i8>*, !dbg !2709
+  %interleaved.vec.3 = shufflevector <16 x i8> %309, <16 x i8> %310, <32 x i32> <i32 0, i32 16, i32 1, i32 17, i32 2, i32 18, i32 3, i32 19, i32 4, i32 20, i32 5, i32 21, i32 6, i32 22, i32 7, i32 23, i32 8, i32 24, i32 9, i32 25, i32 10, i32 26, i32 11, i32 27, i32 12, i32 28, i32 13, i32 29, i32 14, i32 30, i32 15, i32 31>, !dbg !2711
+  store <32 x i8> %interleaved.vec.3, <32 x i8>* %312, align 2, !dbg !2711, !tbaa !2355
+  br label %for.body.i39.i.i.preheader, !dbg !2701
+
+for.body.i39.i.i.preheader:                       ; preds = %vector.body, %cont10.i.i
+  %indvars.iv.i.i158.i.ph = phi i64 [ 0, %cont10.i.i ], [ 64, %vector.body ]
+  %dst.addr.03.i.i.i.ph = phi i8* [ %incdec.ptr.i.1.i156.i, %cont10.i.i ], [ %ind.end, %vector.body ]
+  br label %for.body.i39.i.i, !dbg !2701
+
+for.body.i39.i.i:                                 ; preds = %for.body.i39.i.i, %for.body.i39.i.i.preheader
+  %indvars.iv.i.i158.i = phi i64 [ %indvars.iv.i.i158.i.ph, %for.body.i39.i.i.preheader ], [ %indvars.iv.next.i.i160.i.1, %for.body.i39.i.i ]
+  %dst.addr.03.i.i.i = phi i8* [ %dst.addr.03.i.i.i.ph, %for.body.i39.i.i.preheader ], [ %incdec.ptr16.i.i.i.1, %for.body.i39.i.i ]
+  %arrayidx.i.i159.i = getelementptr inbounds i8, i8* %hdr45.i, i64 %indvars.iv.i.i158.i, !dbg !2704
+  %313 = load i8, i8* %arrayidx.i.i159.i, align 2, !dbg !2704, !tbaa !2355
+  %314 = and i8 %313, 127, !dbg !2708
+  %incdec.ptr.i37.i.i = getelementptr inbounds i8, i8* %dst.addr.03.i.i.i, i64 1, !dbg !2709
+  store i8 %314, i8* %dst.addr.03.i.i.i, align 1, !dbg !2712, !tbaa !2355
+  %315 = load i8, i8* %arrayidx.i.i159.i, align 2, !dbg !2713, !tbaa !2355
+  %316 = lshr i8 %315, 7, !dbg !2710
+  %incdec.ptr16.i.i.i = getelementptr inbounds i8, i8* %dst.addr.03.i.i.i, i64 2, !dbg !2714
+  store i8 %316, i8* %incdec.ptr.i37.i.i, align 1, !dbg !2711, !tbaa !2355
+  %indvars.iv.next.i.i160.i = or i64 %indvars.iv.i.i158.i, 1, !dbg !2715
+  %arrayidx.i.i159.i.1 = getelementptr inbounds i8, i8* %hdr45.i, i64 %indvars.iv.next.i.i160.i, !dbg !2704
+  %317 = load i8, i8* %arrayidx.i.i159.i.1, align 1, !dbg !2704, !tbaa !2355
+  %318 = and i8 %317, 127, !dbg !2708
+  %incdec.ptr.i37.i.i.1 = getelementptr inbounds i8, i8* %dst.addr.03.i.i.i, i64 3, !dbg !2709
+  store i8 %318, i8* %incdec.ptr16.i.i.i, align 1, !dbg !2712, !tbaa !2355
+  %319 = load i8, i8* %arrayidx.i.i159.i.1, align 1, !dbg !2713, !tbaa !2355
+  %320 = lshr i8 %319, 7, !dbg !2710
+  %incdec.ptr16.i.i.i.1 = getelementptr inbounds i8, i8* %dst.addr.03.i.i.i, i64 4, !dbg !2714
+  store i8 %320, i8* %incdec.ptr.i37.i.i.1, align 1, !dbg !2711, !tbaa !2355
+  %indvars.iv.next.i.i160.i.1 = add nuw nsw i64 %indvars.iv.i.i158.i, 2, !dbg !2715
+  %exitcond.i38.i.i.1 = icmp eq i64 %indvars.iv.next.i.i160.i.1, 66, !dbg !2716
+  br i1 %exitcond.i38.i.i.1, label %munge_buf.exit.i.i, label %for.body.i39.i.i, !dbg !2701, !llvm.loop !2717
+
+munge_buf.exit.i.i:                               ; preds = %for.body.i39.i.i
+  %call23.i.i = call i32 @snd_wavefront_cmd(%struct._snd_wavefront* nonnull %wavefront, i32 134, i8* null, i8* nonnull %278) #10, !dbg !2720
+  %tobool.i161.i = icmp eq i32 %call23.i.i, 0, !dbg !2720
+  br i1 %tobool.i161.i, label %wavefront_send_patch.exit.i, label %cont26.i.i, !dbg !2720
+
+cont26.i.i:                                       ; preds = %munge_buf.exit.i.i
+  tail call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 795, i8* getelementptr inbounds ([23 x i8], [23 x i8]* @.str.108.7450, i64 0, i64 0)) #10, !dbg !2721
+  br label %wavefront_send_patch.exit.i, !dbg !2722
+
+wavefront_send_patch.exit.i:                      ; preds = %cont26.i.i, %munge_buf.exit.i.i, %if.end.i151.i
+  %retval.0.i162.i = phi i32 [ -5, %cont26.i.i ], [ -22, %if.end.i151.i ], [ 0, %munge_buf.exit.i.i ], !dbg !2723
+  call void @llvm.lifetime.end.p0i8(i64 134, i8* nonnull %278) #10, !dbg !2724
+  br label %wavefront_load_patch.exit, !dbg !2725
+
+sw.bb52.i:                                        ; preds = %if.end11.i
+  %hdr53.i = getelementptr inbounds i8, i8* %call11.i.i, i64 32, !dbg !2726
+  %hdrptr54.i = getelementptr inbounds i8, i8* %call11.i.i, i64 16, !dbg !2727
+  %321 = bitcast i8* %hdrptr54.i to i8**, !dbg !2727
+  %322 = load i8*, i8** %321, align 8, !dbg !2727, !tbaa !2339
+  %call2.i163.i = tail call i64 @_copy_from_user(i8* nonnull %hdr53.i, i8* %322, i64 16) #10, !dbg !2728
+  %tobool56.i = icmp eq i64 %call2.i163.i, 0, !dbg !2730
+  br i1 %tobool56.i, label %if.end58.i, label %wavefront_load_patch.exit.thread141, !dbg !2730
+
+if.end58.i:                                       ; preds = %sw.bb52.i
+  %323 = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 0, !dbg !2731
+  call void @llvm.lifetime.start.p0i8(i64 33, i8* nonnull %323) #10, !dbg !2731
+  %324 = load i8, i8* %5, align 8, !dbg !2734, !tbaa !2327
+  %325 = and i8 %324, 4, !dbg !2734
+  %cmp.i166.i = icmp eq i8 %325, 0, !dbg !2734
+  br i1 %cmp.i166.i, label %if.end.i172.i, label %cont.i169.i, !dbg !2734
+
+cont.i169.i:                                      ; preds = %if.end58.i
+  %number.i167.i = getelementptr inbounds i8, i8* %call11.i.i, i64 6, !dbg !2734
+  %326 = bitcast i8* %number.i167.i to i16*, !dbg !2734
+  %327 = load i16, i16* %326, align 2, !dbg !2734, !tbaa !2333
+  %conv2.i168.i = zext i16 %327 to i32, !dbg !2734
+  tail call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 810, i8* getelementptr inbounds ([24 x i8], [24 x i8]* @.str.109.7451, i64 0, i64 0), i32 %conv2.i168.i) #10, !dbg !2734
+  br label %if.end.i172.i, !dbg !2734
+
+if.end.i172.i:                                    ; preds = %if.end58.i, %cont.i169.i
+  %number3.i170.i = getelementptr inbounds i8, i8* %call11.i.i, i64 6, !dbg !2735
+  %328 = bitcast i8* %number3.i170.i to i16*, !dbg !2735
+  %329 = load i16, i16* %328, align 2, !dbg !2735, !tbaa !2333
+  %cmp5.i171.i = icmp ugt i16 %329, 127, !dbg !2736
+  br i1 %cmp5.i171.i, label %wavefront_send_program.exit.i, label %handler.implicit_conversion9.i.i, !dbg !2737
+
+handler.implicit_conversion9.i.i:                 ; preds = %if.end.i172.i
+  tail call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [6 x i8] }*, { i16, i16, [7 x i8] }*, i8 }* @9796 to i8*), i64 128, i64 128) #10, !dbg !2738, !nosanitize !2
+  %330 = load i16, i16* %328, align 2, !dbg !2739, !tbaa !2333
+  %331 = zext i16 %330 to i64, !dbg !2740, !nosanitize !2
+  %332 = icmp ult i16 %330, 128, !dbg !2740
+  br i1 %332, label %cont12.i.i, label %handler.out_of_bounds.i173.i, !dbg !2740, !prof !2365, !nosanitize !2, !kubo_edge_san !2
+
+handler.out_of_bounds.i173.i:                     ; preds = %handler.implicit_conversion9.i.i
+  tail call void @__ubsan_handle_out_of_bounds(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [13 x i8] }*, { i16, i16, [29 x i8] }* }* @9797 to i8*), i64 %331) #10, !dbg !2740, !nosanitize !2
+  br label %cont12.i.i, !dbg !2740, !nosanitize !2
+
+cont12.i.i:                                       ; preds = %handler.out_of_bounds.i173.i, %handler.implicit_conversion9.i.i
+  %arrayidx.i174.i = getelementptr inbounds %struct._snd_wavefront_card, %struct._snd_wavefront_card* %3, i64 0, i32 0, i32 12, i64 %331, !dbg !2740
+  store i8 -128, i8* %arrayidx.i174.i, align 1, !dbg !2740, !tbaa !2355
+  %mute.i.i = getelementptr inbounds i8, i8* %call11.i.i, i64 33, !dbg !2741
+  %333 = bitcast i8* %mute.i.i to i24*, !dbg !2741
+  %bf.load.i.i = load i24, i24* %333, align 1, !dbg !2741
+  %334 = trunc i24 %bf.load.i.i to i8, !dbg !2742
+  %tobool.i176.i = icmp slt i8 %334, 0, !dbg !2742
+  br i1 %tobool.i176.i, label %cont28.i177.i, label %for.inc.i179.i, !dbg !2742
+
+cont28.i177.i:                                    ; preds = %cont12.i.i
+  %335 = load i8, i8* %hdr53.i, align 8, !dbg !2743, !tbaa !2355
+  %336 = zext i8 %335 to i64, !dbg !2744, !nosanitize !2
+  %arrayidx30.i.i = getelementptr inbounds %struct._snd_wavefront_card, %struct._snd_wavefront_card* %3, i64 0, i32 0, i32 13, i64 %336, !dbg !2744
+  %337 = load i8, i8* %arrayidx30.i.i, align 1, !dbg !2744, !tbaa !2355
+  %conv31.i.i = sext i8 %337 to i32, !dbg !2744
+  %or.i.i = or i32 %conv31.i.i, 128, !dbg !2744
+  %conv32.i.i = trunc i32 %or.i.i to i8, !dbg !2744
+  %338 = add nsw i32 %or.i.i, 128, !dbg !2744
+  %339 = icmp ult i32 %338, 256, !dbg !2744
+  br i1 %339, label %cont34.i178.i, label %handler.implicit_conversion33.i.i, !dbg !2744, !prof !2365, !nosanitize !2
+
+handler.implicit_conversion33.i.i:                ; preds = %cont28.i177.i
+  %340 = zext i32 %or.i.i to i64, !dbg !2744, !nosanitize !2
+  %conv32.mask.i.i = and i32 %or.i.i, 255, !dbg !2744
+  %341 = zext i32 %conv32.mask.i.i to i64, !dbg !2744
+  tail call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [6 x i8] }*, { i16, i16, [7 x i8] }*, i8 }* @9798 to i8*), i64 %340, i64 %341) #10, !dbg !2744, !nosanitize !2
+  br label %cont34.i178.i, !dbg !2744, !nosanitize !2
+
+cont34.i178.i:                                    ; preds = %handler.implicit_conversion33.i.i, %cont28.i177.i
+  store i8 %conv32.i.i, i8* %arrayidx30.i.i, align 1, !dbg !2744, !tbaa !2355
+  br label %for.inc.i179.i, !dbg !2745
+
+for.inc.i179.i:                                   ; preds = %cont34.i178.i, %cont12.i.i
+  %mute.1.i.i = getelementptr inbounds i8, i8* %call11.i.i, i64 37, !dbg !2741
+  %342 = bitcast i8* %mute.1.i.i to i24*, !dbg !2741
+  %bf.load.1.i.i = load i24, i24* %342, align 1, !dbg !2741
+  %343 = trunc i24 %bf.load.1.i.i to i8, !dbg !2742
+  %tobool.1.i.i = icmp slt i8 %343, 0, !dbg !2742
+  br i1 %tobool.1.i.i, label %cont28.1.i.i, label %for.inc.1.i.i, !dbg !2742
+
+handler.implicit_conversion41.i.i:                ; preds = %for.inc.3.i.i
+  %344 = zext i16 %419 to i64, !dbg !2746, !nosanitize !2
+  %conv38.mask.i.i = and i16 %419, 255, !dbg !2746
+  %345 = zext i16 %conv38.mask.i.i to i64, !dbg !2746
+  tail call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [29 x i8] }*, { i16, i16, [16 x i8] }*, i8 }* @9799 to i8*), i64 %344, i64 %345) #10, !dbg !2746, !nosanitize !2
+  br label %cont44.i186.i, !dbg !2746, !nosanitize !2
+
+cont44.i186.i:                                    ; preds = %for.inc.3.i.i, %handler.implicit_conversion41.i.i
+  store i8 %conv38.i.i, i8* %323, align 16, !dbg !2747, !tbaa !2355
+  %arrayidx50.i.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 1, !dbg !2748
+  %346 = load i8, i8* %hdr53.i, align 8, !dbg !2749, !tbaa !2355
+  %347 = and i8 %346, 127, !dbg !2751
+  %incdec.ptr.i.i180.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 2, !dbg !2752
+  store i8 %347, i8* %arrayidx50.i.i, align 1, !dbg !2753, !tbaa !2355
+  %348 = lshr i8 %346, 7, !dbg !2754
+  %incdec.ptr16.i.i181.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 3, !dbg !2755
+  store i8 %348, i8* %incdec.ptr.i.i180.i, align 2, !dbg !2756, !tbaa !2355
+  %349 = load i8, i8* %mute.i.i, align 1, !dbg !2749, !tbaa !2355
+  %350 = and i8 %349, 127, !dbg !2751
+  %incdec.ptr.i.1.i182.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 4, !dbg !2752
+  store i8 %350, i8* %incdec.ptr16.i.i181.i, align 1, !dbg !2753, !tbaa !2355
+  %351 = lshr i8 %349, 7, !dbg !2754
+  %incdec.ptr16.i.1.i.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 5, !dbg !2755
+  store i8 %351, i8* %incdec.ptr.i.1.i182.i, align 4, !dbg !2756, !tbaa !2355
+  %arrayidx.i.2.i.i = getelementptr inbounds i8, i8* %call11.i.i, i64 34, !dbg !2749
+  %352 = load i8, i8* %arrayidx.i.2.i.i, align 2, !dbg !2749, !tbaa !2355
+  %353 = and i8 %352, 127, !dbg !2751
+  %incdec.ptr.i.2.i183.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 6, !dbg !2752
+  store i8 %353, i8* %incdec.ptr16.i.1.i.i, align 1, !dbg !2753, !tbaa !2355
+  %354 = lshr i8 %352, 7, !dbg !2754
+  %incdec.ptr16.i.2.i.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 7, !dbg !2755
+  store i8 %354, i8* %incdec.ptr.i.2.i183.i, align 2, !dbg !2756, !tbaa !2355
+  %arrayidx.i.3.i.i = getelementptr inbounds i8, i8* %call11.i.i, i64 35, !dbg !2749
+  %355 = load i8, i8* %arrayidx.i.3.i.i, align 1, !dbg !2749, !tbaa !2355
+  %356 = and i8 %355, 127, !dbg !2751
+  %incdec.ptr.i.3.i184.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 8, !dbg !2752
+  store i8 %356, i8* %incdec.ptr16.i.2.i.i, align 1, !dbg !2753, !tbaa !2355
+  %357 = lshr i8 %355, 7, !dbg !2754
+  %incdec.ptr16.i.3.i.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 9, !dbg !2755
+  store i8 %357, i8* %incdec.ptr.i.3.i184.i, align 8, !dbg !2756, !tbaa !2355
+  %arrayidx.i.4.i.i = getelementptr inbounds i8, i8* %call11.i.i, i64 36, !dbg !2749
+  %358 = load i8, i8* %arrayidx.i.4.i.i, align 4, !dbg !2749, !tbaa !2355
+  %359 = and i8 %358, 127, !dbg !2751
+  %incdec.ptr.i.4.i.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 10, !dbg !2752
+  store i8 %359, i8* %incdec.ptr16.i.3.i.i, align 1, !dbg !2753, !tbaa !2355
+  %360 = lshr i8 %358, 7, !dbg !2754
+  %incdec.ptr16.i.4.i.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 11, !dbg !2755
+  store i8 %360, i8* %incdec.ptr.i.4.i.i, align 2, !dbg !2756, !tbaa !2355
+  %361 = load i8, i8* %mute.1.i.i, align 1, !dbg !2749, !tbaa !2355
+  %362 = and i8 %361, 127, !dbg !2751
+  %incdec.ptr.i.5.i.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 12, !dbg !2752
+  store i8 %362, i8* %incdec.ptr16.i.4.i.i, align 1, !dbg !2753, !tbaa !2355
+  %363 = lshr i8 %361, 7, !dbg !2754
+  %incdec.ptr16.i.5.i.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 13, !dbg !2755
+  store i8 %363, i8* %incdec.ptr.i.5.i.i, align 4, !dbg !2756, !tbaa !2355
+  %arrayidx.i.6.i.i = getelementptr inbounds i8, i8* %call11.i.i, i64 38, !dbg !2749
+  %364 = load i8, i8* %arrayidx.i.6.i.i, align 2, !dbg !2749, !tbaa !2355
+  %365 = and i8 %364, 127, !dbg !2751
+  %incdec.ptr.i.6.i.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 14, !dbg !2752
+  store i8 %365, i8* %incdec.ptr16.i.5.i.i, align 1, !dbg !2753, !tbaa !2355
+  %366 = lshr i8 %364, 7, !dbg !2754
+  %incdec.ptr16.i.6.i.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 15, !dbg !2755
+  store i8 %366, i8* %incdec.ptr.i.6.i.i, align 2, !dbg !2756, !tbaa !2355
+  %arrayidx.i.7.i.i = getelementptr inbounds i8, i8* %call11.i.i, i64 39, !dbg !2749
+  %367 = load i8, i8* %arrayidx.i.7.i.i, align 1, !dbg !2749, !tbaa !2355
+  %368 = and i8 %367, 127, !dbg !2751
+  %incdec.ptr.i.7.i.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 16, !dbg !2752
+  store i8 %368, i8* %incdec.ptr16.i.6.i.i, align 1, !dbg !2753, !tbaa !2355
+  %369 = lshr i8 %367, 7, !dbg !2754
+  %incdec.ptr16.i.7.i.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 17, !dbg !2755
+  store i8 %369, i8* %incdec.ptr.i.7.i.i, align 16, !dbg !2756, !tbaa !2355
+  %arrayidx.i.8.i.i = getelementptr inbounds i8, i8* %call11.i.i, i64 40, !dbg !2749
+  %370 = load i8, i8* %arrayidx.i.8.i.i, align 8, !dbg !2749, !tbaa !2355
+  %371 = and i8 %370, 127, !dbg !2751
+  %incdec.ptr.i.8.i.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 18, !dbg !2752
+  store i8 %371, i8* %incdec.ptr16.i.7.i.i, align 1, !dbg !2753, !tbaa !2355
+  %372 = lshr i8 %370, 7, !dbg !2754
+  %incdec.ptr16.i.8.i.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 19, !dbg !2755
+  store i8 %372, i8* %incdec.ptr.i.8.i.i, align 2, !dbg !2756, !tbaa !2355
+  %373 = load i8, i8* %mute.2.i.i, align 1, !dbg !2749, !tbaa !2355
+  %374 = and i8 %373, 127, !dbg !2751
+  %incdec.ptr.i.9.i.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 20, !dbg !2752
+  store i8 %374, i8* %incdec.ptr16.i.8.i.i, align 1, !dbg !2753, !tbaa !2355
+  %375 = lshr i8 %373, 7, !dbg !2754
+  %incdec.ptr16.i.9.i.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 21, !dbg !2755
+  store i8 %375, i8* %incdec.ptr.i.9.i.i, align 4, !dbg !2756, !tbaa !2355
+  %arrayidx.i.10.i.i = getelementptr inbounds i8, i8* %call11.i.i, i64 42, !dbg !2749
+  %376 = load i8, i8* %arrayidx.i.10.i.i, align 2, !dbg !2749, !tbaa !2355
+  %377 = and i8 %376, 127, !dbg !2751
+  %incdec.ptr.i.10.i.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 22, !dbg !2752
+  store i8 %377, i8* %incdec.ptr16.i.9.i.i, align 1, !dbg !2753, !tbaa !2355
+  %378 = lshr i8 %376, 7, !dbg !2754
+  %incdec.ptr16.i.10.i.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 23, !dbg !2755
+  store i8 %378, i8* %incdec.ptr.i.10.i.i, align 2, !dbg !2756, !tbaa !2355
+  %arrayidx.i.11.i.i = getelementptr inbounds i8, i8* %call11.i.i, i64 43, !dbg !2749
+  %379 = load i8, i8* %arrayidx.i.11.i.i, align 1, !dbg !2749, !tbaa !2355
+  %380 = and i8 %379, 127, !dbg !2751
+  %incdec.ptr.i.11.i.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 24, !dbg !2752
+  store i8 %380, i8* %incdec.ptr16.i.10.i.i, align 1, !dbg !2753, !tbaa !2355
+  %381 = lshr i8 %379, 7, !dbg !2754
+  %incdec.ptr16.i.11.i.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 25, !dbg !2755
+  store i8 %381, i8* %incdec.ptr.i.11.i.i, align 8, !dbg !2756, !tbaa !2355
+  %arrayidx.i.12.i.i = getelementptr inbounds i8, i8* %call11.i.i, i64 44, !dbg !2749
+  %382 = load i8, i8* %arrayidx.i.12.i.i, align 4, !dbg !2749, !tbaa !2355
+  %383 = and i8 %382, 127, !dbg !2751
+  %incdec.ptr.i.12.i.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 26, !dbg !2752
+  store i8 %383, i8* %incdec.ptr16.i.11.i.i, align 1, !dbg !2753, !tbaa !2355
+  %384 = lshr i8 %382, 7, !dbg !2754
+  %incdec.ptr16.i.12.i.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 27, !dbg !2755
+  store i8 %384, i8* %incdec.ptr.i.12.i.i, align 2, !dbg !2756, !tbaa !2355
+  %385 = load i8, i8* %mute.3.i.i, align 1, !dbg !2749, !tbaa !2355
+  %386 = and i8 %385, 127, !dbg !2751
+  %incdec.ptr.i.13.i.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 28, !dbg !2752
+  store i8 %386, i8* %incdec.ptr16.i.12.i.i, align 1, !dbg !2753, !tbaa !2355
+  %387 = lshr i8 %385, 7, !dbg !2754
+  %incdec.ptr16.i.13.i.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 29, !dbg !2755
+  store i8 %387, i8* %incdec.ptr.i.13.i.i, align 4, !dbg !2756, !tbaa !2355
+  %arrayidx.i.14.i.i = getelementptr inbounds i8, i8* %call11.i.i, i64 46, !dbg !2749
+  %388 = load i8, i8* %arrayidx.i.14.i.i, align 2, !dbg !2749, !tbaa !2355
+  %389 = and i8 %388, 127, !dbg !2751
+  %incdec.ptr.i.14.i.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 30, !dbg !2752
+  store i8 %389, i8* %incdec.ptr16.i.13.i.i, align 1, !dbg !2753, !tbaa !2355
+  %390 = lshr i8 %388, 7, !dbg !2754
+  %incdec.ptr16.i.14.i.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 31, !dbg !2755
+  store i8 %390, i8* %incdec.ptr.i.14.i.i, align 2, !dbg !2756, !tbaa !2355
+  %arrayidx.i.15.i.i = getelementptr inbounds i8, i8* %call11.i.i, i64 47, !dbg !2749
+  %391 = load i8, i8* %arrayidx.i.15.i.i, align 1, !dbg !2749, !tbaa !2355
+  %392 = and i8 %391, 127, !dbg !2751
+  %incdec.ptr.i.15.i.i = getelementptr inbounds [33 x i8], [33 x i8]* %buf.i164.i, i64 0, i64 32, !dbg !2752
+  store i8 %392, i8* %incdec.ptr16.i.14.i.i, align 1, !dbg !2753, !tbaa !2355
+  %393 = lshr i8 %391, 7, !dbg !2754
+  store i8 %393, i8* %incdec.ptr.i.15.i.i, align 16, !dbg !2756, !tbaa !2355
+  %call53.i.i = call i32 @snd_wavefront_cmd(%struct._snd_wavefront* nonnull %wavefront, i32 135, i8* null, i8* nonnull %323) #10, !dbg !2757
+  %tobool54.i185.i = icmp eq i32 %call53.i.i, 0, !dbg !2757
+  br i1 %tobool54.i185.i, label %wavefront_send_program.exit.i, label %cont57.i.i, !dbg !2757
+
+cont57.i.i:                                       ; preds = %cont44.i186.i
+  tail call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 836, i8* getelementptr inbounds ([23 x i8], [23 x i8]* @.str.108.7450, i64 0, i64 0)) #10, !dbg !2758
+  br label %wavefront_send_program.exit.i, !dbg !2759
+
+cont28.1.i.i:                                     ; preds = %for.inc.i179.i
+  %patch_number.1.i.i = getelementptr inbounds i8, i8* %call11.i.i, i64 36, !dbg !2743
+  %394 = load i8, i8* %patch_number.1.i.i, align 4, !dbg !2743, !tbaa !2355
+  %395 = zext i8 %394 to i64, !dbg !2744, !nosanitize !2
+  %arrayidx30.1.i.i = getelementptr inbounds %struct._snd_wavefront_card, %struct._snd_wavefront_card* %3, i64 0, i32 0, i32 13, i64 %395, !dbg !2744
+  %396 = load i8, i8* %arrayidx30.1.i.i, align 1, !dbg !2744, !tbaa !2355
+  %conv31.1.i.i = sext i8 %396 to i32, !dbg !2744
+  %or.1.i.i = or i32 %conv31.1.i.i, 128, !dbg !2744
+  %conv32.1.i.i = trunc i32 %or.1.i.i to i8, !dbg !2744
+  %397 = add nsw i32 %or.1.i.i, 128, !dbg !2744
+  %398 = icmp ult i32 %397, 256, !dbg !2744
+  br i1 %398, label %cont34.1.i.i, label %handler.implicit_conversion33.1.i.i, !dbg !2744, !prof !2365, !nosanitize !2
+
+handler.implicit_conversion33.1.i.i:              ; preds = %cont28.1.i.i
+  %399 = zext i32 %or.1.i.i to i64, !dbg !2744, !nosanitize !2
+  %conv32.mask.1.i.i = and i32 %or.1.i.i, 255, !dbg !2744
+  %400 = zext i32 %conv32.mask.1.i.i to i64, !dbg !2744
+  tail call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [6 x i8] }*, { i16, i16, [7 x i8] }*, i8 }* @9798 to i8*), i64 %399, i64 %400) #10, !dbg !2744, !nosanitize !2
+  br label %cont34.1.i.i, !dbg !2744, !nosanitize !2
+
+cont34.1.i.i:                                     ; preds = %handler.implicit_conversion33.1.i.i, %cont28.1.i.i
+  store i8 %conv32.1.i.i, i8* %arrayidx30.1.i.i, align 1, !dbg !2744, !tbaa !2355
+  br label %for.inc.1.i.i, !dbg !2745
+
+for.inc.1.i.i:                                    ; preds = %cont34.1.i.i, %for.inc.i179.i
+  %mute.2.i.i = getelementptr inbounds i8, i8* %call11.i.i, i64 41, !dbg !2741
+  %401 = bitcast i8* %mute.2.i.i to i24*, !dbg !2741
+  %bf.load.2.i.i = load i24, i24* %401, align 1, !dbg !2741
+  %402 = trunc i24 %bf.load.2.i.i to i8, !dbg !2742
+  %tobool.2.i.i = icmp slt i8 %402, 0, !dbg !2742
+  br i1 %tobool.2.i.i, label %cont28.2.i.i, label %for.inc.2.i.i, !dbg !2742
+
+cont28.2.i.i:                                     ; preds = %for.inc.1.i.i
+  %patch_number.2.i.i = getelementptr inbounds i8, i8* %call11.i.i, i64 40, !dbg !2743
+  %403 = load i8, i8* %patch_number.2.i.i, align 8, !dbg !2743, !tbaa !2355
+  %404 = zext i8 %403 to i64, !dbg !2744, !nosanitize !2
+  %arrayidx30.2.i.i = getelementptr inbounds %struct._snd_wavefront_card, %struct._snd_wavefront_card* %3, i64 0, i32 0, i32 13, i64 %404, !dbg !2744
+  %405 = load i8, i8* %arrayidx30.2.i.i, align 1, !dbg !2744, !tbaa !2355
+  %conv31.2.i.i = sext i8 %405 to i32, !dbg !2744
+  %or.2.i.i = or i32 %conv31.2.i.i, 128, !dbg !2744
+  %conv32.2.i.i = trunc i32 %or.2.i.i to i8, !dbg !2744
+  %406 = add nsw i32 %or.2.i.i, 128, !dbg !2744
+  %407 = icmp ult i32 %406, 256, !dbg !2744
+  br i1 %407, label %cont34.2.i.i, label %handler.implicit_conversion33.2.i.i, !dbg !2744, !prof !2365, !nosanitize !2
+
+handler.implicit_conversion33.2.i.i:              ; preds = %cont28.2.i.i
+  %408 = zext i32 %or.2.i.i to i64, !dbg !2744, !nosanitize !2
+  %conv32.mask.2.i.i = and i32 %or.2.i.i, 255, !dbg !2744
+  %409 = zext i32 %conv32.mask.2.i.i to i64, !dbg !2744
+  tail call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [6 x i8] }*, { i16, i16, [7 x i8] }*, i8 }* @9798 to i8*), i64 %408, i64 %409) #10, !dbg !2744, !nosanitize !2
+  br label %cont34.2.i.i, !dbg !2744, !nosanitize !2
+
+cont34.2.i.i:                                     ; preds = %handler.implicit_conversion33.2.i.i, %cont28.2.i.i
+  store i8 %conv32.2.i.i, i8* %arrayidx30.2.i.i, align 1, !dbg !2744, !tbaa !2355
+  br label %for.inc.2.i.i, !dbg !2745
+
+for.inc.2.i.i:                                    ; preds = %cont34.2.i.i, %for.inc.1.i.i
+  %mute.3.i.i = getelementptr inbounds i8, i8* %call11.i.i, i64 45, !dbg !2741
+  %410 = bitcast i8* %mute.3.i.i to i24*, !dbg !2741
+  %bf.load.3.i.i = load i24, i24* %410, align 1, !dbg !2741
+  %411 = trunc i24 %bf.load.3.i.i to i8, !dbg !2742
+  %tobool.3.i.i = icmp slt i8 %411, 0, !dbg !2742
+  br i1 %tobool.3.i.i, label %cont28.3.i.i, label %for.inc.3.i.i, !dbg !2742
+
+cont28.3.i.i:                                     ; preds = %for.inc.2.i.i
+  %patch_number.3.i.i = getelementptr inbounds i8, i8* %call11.i.i, i64 44, !dbg !2743
+  %412 = load i8, i8* %patch_number.3.i.i, align 4, !dbg !2743, !tbaa !2355
+  %413 = zext i8 %412 to i64, !dbg !2744, !nosanitize !2
+  %arrayidx30.3.i.i = getelementptr inbounds %struct._snd_wavefront_card, %struct._snd_wavefront_card* %3, i64 0, i32 0, i32 13, i64 %413, !dbg !2744
+  %414 = load i8, i8* %arrayidx30.3.i.i, align 1, !dbg !2744, !tbaa !2355
+  %conv31.3.i.i = sext i8 %414 to i32, !dbg !2744
+  %or.3.i.i = or i32 %conv31.3.i.i, 128, !dbg !2744
+  %conv32.3.i.i = trunc i32 %or.3.i.i to i8, !dbg !2744
+  %415 = add nsw i32 %or.3.i.i, 128, !dbg !2744
+  %416 = icmp ult i32 %415, 256, !dbg !2744
+  br i1 %416, label %cont34.3.i.i, label %handler.implicit_conversion33.3.i.i, !dbg !2744, !prof !2365, !nosanitize !2
+
+handler.implicit_conversion33.3.i.i:              ; preds = %cont28.3.i.i
+  %417 = zext i32 %or.3.i.i to i64, !dbg !2744, !nosanitize !2
+  %conv32.mask.3.i.i = and i32 %or.3.i.i, 255, !dbg !2744
+  %418 = zext i32 %conv32.mask.3.i.i to i64, !dbg !2744
+  tail call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [6 x i8] }*, { i16, i16, [7 x i8] }*, i8 }* @9798 to i8*), i64 %417, i64 %418) #10, !dbg !2744, !nosanitize !2
+  br label %cont34.3.i.i, !dbg !2744, !nosanitize !2
+
+cont34.3.i.i:                                     ; preds = %handler.implicit_conversion33.3.i.i, %cont28.3.i.i
+  store i8 %conv32.3.i.i, i8* %arrayidx30.3.i.i, align 1, !dbg !2744, !tbaa !2355
+  br label %for.inc.3.i.i, !dbg !2745
+
+for.inc.3.i.i:                                    ; preds = %cont34.3.i.i, %for.inc.2.i.i
+  %419 = load i16, i16* %328, align 2, !dbg !2760, !tbaa !2333
+  %conv38.i.i = trunc i16 %419 to i8, !dbg !2746
+  %420 = icmp ult i16 %419, 256, !dbg !2746
+  br i1 %420, label %cont44.i186.i, label %handler.implicit_conversion41.i.i, !dbg !2746, !prof !2365, !nosanitize !2
+
+wavefront_send_program.exit.i:                    ; preds = %cont57.i.i, %cont44.i186.i, %if.end.i172.i
+  %retval.0.i187.i = phi i32 [ -5, %cont57.i.i ], [ -22, %if.end.i172.i ], [ 0, %cont44.i186.i ], !dbg !2761
+  call void @llvm.lifetime.end.p0i8(i64 33, i8* nonnull %323) #10, !dbg !2762
+  br label %wavefront_load_patch.exit, !dbg !2763
+
+cont61.i:                                         ; preds = %if.end11.i
+  %conv13.i = zext i8 %15 to i32, !dbg !2764
+  tail call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 1453, i8* getelementptr inbounds ([24 x i8], [24 x i8]* @.str.80.7452, i64 0, i64 0), i32 %conv13.i) #10, !dbg !2765
+  br label %wavefront_load_patch.exit.thread141, !dbg !2766
+
+wavefront_load_patch.exit.thread141:              ; preds = %cont.i, %cont61.i, %sw.bb.i, %sw.bb19.i, %sw.bb28.i, %sw.bb36.i, %sw.bb44.i, %sw.bb52.i, %cont69.i.i, %if.end26.i
+  tail call void @kfree(i8* nonnull %call11.i.i) #10, !dbg !2589
+  br label %cleanup, !dbg !2590
+
+wavefront_load_patch.exit:                        ; preds = %wavefront_send_sample.exit.i, %wavefront_send_alias.exit.i, %wavefront_send_drum.exit.i, %wavefront_send_patch.exit.i, %wavefront_send_program.exit.i
+  %err.0.i = phi i32 [ %retval.0.i187.i, %wavefront_send_program.exit.i ], [ %retval.0.i162.i, %wavefront_send_patch.exit.i ], [ %retval.0.i137.i, %wavefront_send_drum.exit.i ], [ %retval.0.i128.i, %wavefront_send_alias.exit.i ], [ %retval.1.i.i, %wavefront_send_sample.exit.i ], !dbg !2767
+  call void @kfree(i8* nonnull %call11.i.i) #10, !dbg !2589
+  %cmp = icmp eq i32 %err.0.i, 0, !dbg !2768
+  br i1 %cmp, label %421, label %cleanup, !dbg !2590
+
+421:                                              ; preds = %wavefront_load_patch.exit.thread144, %wavefront_load_patch.exit
+  br label %cleanup, !dbg !2590
+
+sw.bb62:                                          ; preds = %if.end57
+  %call63 = tail call i8* @memdup_user(i8* %0, i64 524) #10, !dbg !2769
+  %cmp.i104 = icmp ugt i8* %call63, inttoptr (i64 -4096 to i8*), !dbg !2770
+  br i1 %cmp.i104, label %if.then65, label %if.end68, !dbg !2774
+
+if.then65:                                        ; preds = %sw.bb62
+  %422 = ptrtoint i8* %call63 to i64, !dbg !2775
+  %conv67 = trunc i64 %422 to i32, !dbg !2778
+  %423 = add i64 %422, 2147483648, !dbg !2778
+  %424 = icmp ult i64 %423, 4294967296, !dbg !2778
+  br i1 %424, label %cleanup, label %handler.implicit_conversion, !dbg !2778, !prof !2365, !nosanitize !2
+
+handler.implicit_conversion:                      ; preds = %if.then65
+  %425 = and i64 %422, 4294967295, !dbg !2778
+  tail call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [7 x i8] }*, { i16, i16, [6 x i8] }*, i8 }* @9800 to i8*), i64 %422, i64 %425) #10, !dbg !2778, !nosanitize !2
+  br label %cleanup, !dbg !2778, !nosanitize !2
+
+if.end68:                                         ; preds = %sw.bb62
+  %426 = bitcast i8* %call63 to %struct.wavefront_control*, !dbg !2769
+  %wavefront.i = bitcast i8* %2 to %struct._snd_wavefront*, !dbg !2779
+  %427 = getelementptr inbounds i8, i8* %2, i64 32, !dbg !2782
+  %428 = load i8, i8* %427, align 8, !dbg !2782, !tbaa !2327
+  %429 = and i8 %428, 1, !dbg !2782
+  %cmp.i107 = icmp eq i8 %429, 0, !dbg !2782
+  %.pre = bitcast i8* %call63 to i32*, !dbg !2783
+  br i1 %cmp.i107, label %if.end.i109, label %cont.i108, !dbg !2782
+
+cont.i108:                                        ; preds = %if.end68
+  %430 = load i32, i32* %.pre, align 4, !dbg !2782, !tbaa !2784
+  tail call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 1509, i8* getelementptr inbounds ([29 x i8], [29 x i8]* @.str.110.7453, i64 0, i64 0), i32 %430) #10, !dbg !2782
+  br label %if.end.i109, !dbg !2782
+
+if.end.i109:                                      ; preds = %if.end68, %cont.i108
+  %431 = load i32, i32* %.pre, align 4, !dbg !2786, !tbaa !2784
+  switch i32 %431, label %sw.epilog.i [
+    i32 5, label %cont4.i
+    i32 6, label %cont17.i
+    i32 7, label %sw.bb34.i
+    i32 8, label %sw.bb40.i
+    i32 9, label %cont61.i111
+    i32 0, label %sw.bb87.i
+    i32 163, label %sw.bb101.i
+    i32 174, label %sw.bb111.i
+    i32 175, label %cont123.i
+  ], !dbg !2787
+
+cont4.i:                                          ; preds = %if.end.i109
+  tail call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 1516, i8* getelementptr inbounds ([22 x i8], [22 x i8]* @.str.111.7454, i64 0, i64 0)) #10, !dbg !2788
+  %base.i = getelementptr inbounds i8, i8* %2, i64 8, !dbg !2789
+  %432 = bitcast i8* %base.i to i64*, !dbg !2789
+  %433 = load i64, i64* %432, align 8, !dbg !2789, !tbaa !2511
+  %434 = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %433, i64 3) #10, !dbg !2789, !nosanitize !2
+  %435 = extractvalue { i64, i1 } %434, 0, !dbg !2789, !nosanitize !2
+  %436 = extractvalue { i64, i1 } %434, 1, !dbg !2789, !nosanitize !2
+  br i1 %436, label %handler.add_overflow.i, label %cont9.i, !dbg !2789, !prof !2485, !nosanitize !2, !kubo_edge_san !2
+
+handler.add_overflow.i:                           ; preds = %cont4.i
+  tail call void @__ubsan_handle_add_overflow(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [16 x i8] }* }* @9801 to i8*), i64 %433, i64 3) #10, !dbg !2789, !nosanitize !2
+  br label %cont9.i, !dbg !2789, !nosanitize !2
+
+cont9.i:                                          ; preds = %handler.add_overflow.i, %cont4.i
+  %conv10.i110 = trunc i64 %435 to i32, !dbg !2790
+  %.simplified236.i = icmp ult i64 %435, 2147483648, !dbg !2790
+  br i1 %.simplified236.i, label %cont12.i, label %handler.implicit_conversion11.i, !dbg !2790, !prof !2365, !nosanitize !2
+
+handler.implicit_conversion11.i:                  ; preds = %cont9.i
+  %437 = and i64 %435, 4294967295, !dbg !2790
+  tail call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [16 x i8] }*, { i16, i16, [6 x i8] }*, i8 }* @9802 to i8*), i64 %435, i64 %437) #10, !dbg !2790, !nosanitize !2
+  br label %cont12.i, !dbg !2790, !nosanitize !2
+
+cont12.i:                                         ; preds = %handler.implicit_conversion11.i, %cont9.i
+  tail call void asm sideeffect "outb ${0:b}, ${1:w}", "{ax},N{dx},~{dirflag},~{fpsr},~{flags}"(i8 -96, i32 %conv10.i110) #10, !dbg !2791, !srcloc !2794
+  %438 = getelementptr inbounds i8, i8* %2, i64 948, !dbg !2795
+  store i8 1, i8* %438, align 4, !dbg !2796, !tbaa !2797
+  br label %if.else, !dbg !2798
+
+cont17.i:                                         ; preds = %if.end.i109
+  tail call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 1522, i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.112.7455, i64 0, i64 0)) #10, !dbg !2799
+  %base20.i = getelementptr inbounds i8, i8* %2, i64 8, !dbg !2800
+  %439 = bitcast i8* %base20.i to i64*, !dbg !2800
+  %440 = load i64, i64* %439, align 8, !dbg !2800, !tbaa !2511
+  %441 = tail call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %440, i64 3) #10, !dbg !2800, !nosanitize !2
+  %442 = extractvalue { i64, i1 } %441, 0, !dbg !2800, !nosanitize !2
+  %443 = extractvalue { i64, i1 } %441, 1, !dbg !2800, !nosanitize !2
+  br i1 %443, label %handler.add_overflow23.i, label %cont24.i, !dbg !2800, !prof !2485, !nosanitize !2, !kubo_edge_san !2
+
+handler.add_overflow23.i:                         ; preds = %cont17.i
+  tail call void @__ubsan_handle_add_overflow(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [16 x i8] }* }* @9803 to i8*), i64 %440, i64 3) #10, !dbg !2800, !nosanitize !2
+  br label %cont24.i, !dbg !2800, !nosanitize !2
+
+cont24.i:                                         ; preds = %handler.add_overflow23.i, %cont17.i
+  %conv25.i = trunc i64 %442 to i32, !dbg !2801
+  %.simplified.i = icmp ult i64 %442, 2147483648, !dbg !2801
+  br i1 %.simplified.i, label %cont30.i, label %handler.implicit_conversion29.i, !dbg !2801, !prof !2365, !nosanitize !2
+
+handler.implicit_conversion29.i:                  ; preds = %cont24.i
+  %444 = and i64 %442, 4294967295, !dbg !2801
+  tail call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [16 x i8] }*, { i16, i16, [6 x i8] }*, i8 }* @9804 to i8*), i64 %442, i64 %444) #10, !dbg !2801, !nosanitize !2
+  br label %cont30.i, !dbg !2801, !nosanitize !2
+
+cont30.i:                                         ; preds = %handler.implicit_conversion29.i, %cont24.i
+  tail call void asm sideeffect "outb ${0:b}, ${1:w}", "{ax},N{dx},~{dirflag},~{fpsr},~{flags}"(i8 -32, i32 %conv25.i) #10, !dbg !2802, !srcloc !2794
+  %445 = getelementptr inbounds i8, i8* %2, i64 948, !dbg !2804
+  store i8 1, i8* %445, align 4, !dbg !2805, !tbaa !2797
+  br label %if.else, !dbg !2806
+
+sw.bb34.i:                                        ; preds = %if.end.i109
+  %446 = getelementptr inbounds i8, i8* %2, i64 948, !dbg !2807
+  %447 = load i8, i8* %446, align 4, !dbg !2807, !tbaa !2797
+  %src..negativitycheck.i = icmp sgt i8 %447, -1, !dbg !2808
+  br i1 %src..negativitycheck.i, label %cont38.i, label %handler.implicit_conversion37.i, !dbg !2808, !prof !2365, !nosanitize !2
+
+handler.implicit_conversion37.i:                  ; preds = %sw.bb34.i
+  %448 = zext i8 %447 to i64, !dbg !2808, !nosanitize !2
+  tail call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [7 x i8] }*, { i16, i16, [16 x i8] }*, i8 }* @9805 to i8*), i64 %448, i64 %448) #10, !dbg !2808, !nosanitize !2
+  br label %cont38.i, !dbg !2808, !nosanitize !2
+
+cont38.i:                                         ; preds = %handler.implicit_conversion37.i, %sw.bb34.i
+  %449 = getelementptr inbounds i8, i8* %call63, i64 5, !dbg !2809
+  store i8 %447, i8* %449, align 1, !dbg !2809, !tbaa !2355
+  br label %if.else, !dbg !2810
+
+sw.bb40.i:                                        ; preds = %if.end.i109
+  %450 = getelementptr inbounds i8, i8* %call63, i64 263, !dbg !2811
+  %451 = load i8, i8* %450, align 1, !dbg !2811, !tbaa !2355
+  %dst..negativitycheck.i = icmp sgt i8 %451, -1, !dbg !2811
+  br i1 %dst..negativitycheck.i, label %cont46.i, label %handler.implicit_conversion45.i, !dbg !2811, !prof !2365, !nosanitize !2
+
+handler.implicit_conversion45.i:                  ; preds = %sw.bb40.i
+  %452 = zext i8 %451 to i64, !dbg !2811, !nosanitize !2
+  tail call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [16 x i8] }*, { i16, i16, [7 x i8] }*, i8 }* @9806 to i8*), i64 %452, i64 %452) #10, !dbg !2811, !nosanitize !2
+  br label %cont46.i, !dbg !2811, !nosanitize !2
+
+cont46.i:                                         ; preds = %handler.implicit_conversion45.i, %sw.bb40.i
+  %453 = getelementptr inbounds i8, i8* %2, i64 949, !dbg !2812
+  store i8 %451, i8* %453, align 1, !dbg !2813, !tbaa !2373
+  %454 = getelementptr inbounds i8, i8* %call63, i64 4, !dbg !2814
+  store i8 0, i8* %454, align 4, !dbg !2815, !tbaa !2816
+  br label %if.else, !dbg !2817
+
+cont61.i111:                                      ; preds = %if.end.i109
+  %455 = getelementptr inbounds i8, i8* %call63, i64 264, !dbg !2818
+  %456 = load i8, i8* %455, align 1, !dbg !2818, !tbaa !2355
+  %conv59.i = zext i8 %456 to i32, !dbg !2818
+  %457 = getelementptr inbounds i8, i8* %call63, i64 263, !dbg !2819
+  %458 = load i8, i8* %457, align 1, !dbg !2819, !tbaa !2355
+  %conv54.i = zext i8 %458 to i32, !dbg !2819
+  %shl.i = shl nuw nsw i32 %conv59.i, 7, !dbg !2820
+  %or.i = or i32 %shl.i, %conv54.i, !dbg !2821
+  %cmp64.i = icmp ugt i32 %or.i, 511, !dbg !2822
+  br i1 %cmp64.i, label %cont68.i, label %if.end72.i, !dbg !2823
+
+cont68.i:                                         ; preds = %cont61.i111
+  tail call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 1540, i8* getelementptr inbounds ([20 x i8], [20 x i8]* @.str.113.7456, i64 0, i64 0), i32 %or.i) #10, !dbg !2824
+  %459 = getelementptr inbounds i8, i8* %call63, i64 4, !dbg !2825
+  store i8 22, i8* %459, align 4, !dbg !2826, !tbaa !2816
+  br label %if.end78, !dbg !2827
+
+if.end72.i:                                       ; preds = %cont61.i111
+  %460 = zext i32 %or.i to i64, !dbg !2828
+  %arrayidx75.i = getelementptr inbounds %struct._snd_wavefront_card, %struct._snd_wavefront_card* %3, i64 0, i32 0, i32 14, i64 %460, !dbg !2828
+  %461 = load i8, i8* %arrayidx75.i, align 1, !dbg !2828, !tbaa !2355
+  %src..negativitycheck76.i = icmp sgt i8 %461, -1, !dbg !2828
+  br i1 %src..negativitycheck76.i, label %cont79.i, label %handler.implicit_conversion78.i, !dbg !2828, !prof !2365, !nosanitize !2
+
+handler.implicit_conversion78.i:                  ; preds = %if.end72.i
+  %462 = zext i8 %461 to i64, !dbg !2828, !nosanitize !2
+  tail call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [7 x i8] }*, { i16, i16, [16 x i8] }*, i8 }* @9807 to i8*), i64 %462, i64 %462) #10, !dbg !2828, !nosanitize !2
+  br label %cont79.i, !dbg !2828, !nosanitize !2
+
+cont79.i:                                         ; preds = %handler.implicit_conversion78.i, %if.end72.i
+  %463 = getelementptr inbounds i8, i8* %call63, i64 5, !dbg !2829
+  store i8 %461, i8* %463, align 1, !dbg !2829, !tbaa !2355
+  %464 = getelementptr inbounds i8, i8* %call63, i64 4, !dbg !2830
+  store i8 0, i8* %464, align 4, !dbg !2831, !tbaa !2816
+  br label %if.else, !dbg !2832
+
+sw.bb87.i:                                        ; preds = %if.end.i109
+  %465 = getelementptr inbounds i8, i8* %call63, i64 263, !dbg !2833
+  %466 = load i8, i8* %465, align 1, !dbg !2833, !tbaa !2355
+  %dst..negativitycheck92.i = icmp sgt i8 %466, -1, !dbg !2833
+  br i1 %dst..negativitycheck92.i, label %cont95.i, label %handler.implicit_conversion94.i, !dbg !2833, !prof !2365, !nosanitize !2
+
+handler.implicit_conversion94.i:                  ; preds = %sw.bb87.i
+  %467 = zext i8 %466 to i64, !dbg !2833, !nosanitize !2
+  tail call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [16 x i8] }*, { i16, i16, [7 x i8] }*, i8 }* @9808 to i8*), i64 %467, i64 %467) #10, !dbg !2833, !nosanitize !2
+  br label %cont95.i, !dbg !2833, !nosanitize !2
+
+cont95.i:                                         ; preds = %handler.implicit_conversion94.i, %sw.bb87.i
+  store i8 %466, i8* %427, align 8, !dbg !2834, !tbaa !2327
+  %conv100.i = sext i8 %466 to i32, !dbg !2835
+  tail call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 1550, i8* getelementptr inbounds ([14 x i8], [14 x i8]* @.str.114.7457, i64 0, i64 0), i32 %conv100.i) #10, !dbg !2835
+  br label %if.else, !dbg !2836
+
+sw.bb101.i:                                       ; preds = %if.end.i109
+  %468 = getelementptr inbounds i8, i8* %call63, i64 263, !dbg !2837
+  %469 = bitcast i8* %468 to i32*, !dbg !2837
+  %470 = load i32, i32* %469, align 1, !dbg !2837, !tbaa !2838
+  %471 = trunc i32 %470 to i16, !dbg !2839
+  %conv.i.i112 = and i16 %471, 127, !dbg !2839
+  %472 = bitcast i8* %468 to i16*, !dbg !2841
+  %473 = shl i16 %471, 1, !dbg !2841
+  %patchnumbuf.i.sroa.4.0.insert.shift = and i16 %473, 32512, !dbg !2841
+  %patchnumbuf.i.sroa.0.0.insert.insert = or i16 %patchnumbuf.i.sroa.4.0.insert.shift, %conv.i.i112, !dbg !2841
+  store i16 %patchnumbuf.i.sroa.0.0.insert.insert, i16* %472, align 1, !dbg !2841
+  br label %sw.epilog.i, !dbg !2842
+
+sw.bb111.i:                                       ; preds = %if.end.i109
+  %474 = getelementptr inbounds [1 x i8], [1 x i8]* %log_ns.i.i, i64 0, i64 0, !dbg !2843
+  call void @llvm.lifetime.start.p0i8(i64 1, i8* nonnull %474) #10, !dbg !2843
+  %475 = getelementptr inbounds [2 x i8], [2 x i8]* %wbuf.i.i.i, i64 0, i64 0, !dbg !2846
+  call void @llvm.lifetime.start.p0i8(i64 2, i8* nonnull %475) #10, !dbg !2846
+  %476 = getelementptr inbounds i8, i8* %call63, i64 11, !dbg !2847
+  %477 = bitcast i8* %476 to i16*, !dbg !2847
+  %478 = load i16, i16* %477, align 2, !dbg !2847, !tbaa !2333
+  %479 = trunc i16 %478 to i8, !dbg !2848
+  %conv.i.i240.i = and i8 %479, 127, !dbg !2848
+  store i8 %conv.i.i240.i, i8* %475, align 1, !dbg !2850, !tbaa !2355
+  %480 = lshr i16 %478, 7, !dbg !2851
+  %incdec.ptr.i.i.i113 = getelementptr inbounds [2 x i8], [2 x i8]* %wbuf.i.i.i, i64 0, i64 1, !dbg !2852
+  %481 = trunc i16 %480 to i8, !dbg !2848
+  %conv.i.1.i241.i = and i8 %481, 127, !dbg !2848
+  store i8 %conv.i.1.i241.i, i8* %incdec.ptr.i.i.i113, align 1, !dbg !2850, !tbaa !2355
+  %call4.i.i = call i32 @snd_wavefront_cmd(%struct._snd_wavefront* nonnull %wavefront.i, i32 174, i8* nonnull %474, i8* nonnull %475) #10, !dbg !2853
+  %tobool.i.i114 = icmp eq i32 %call4.i.i, 0, !dbg !2853
+  br i1 %tobool.i.i114, label %if.end.i.i115, label %cont6.i.i, !dbg !2853
+
+cont6.i.i:                                        ; preds = %sw.bb111.i
+  call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 1262, i8* getelementptr inbounds ([28 x i8], [28 x i8]* @.str.117.7458, i64 0, i64 0)) #10, !dbg !2854
+  br label %cont119.i, !dbg !2855
+
+if.end.i.i115:                                    ; preds = %sw.bb111.i
+  %482 = load i8, i8* %427, align 8, !dbg !2856, !tbaa !2327
+  %483 = and i8 %482, 2, !dbg !2856
+  %cmp.i242.i = icmp eq i8 %483, 0, !dbg !2856
+  br i1 %cmp.i242.i, label %cont18.i.i, label %cont11.i.i, !dbg !2856
+
+cont11.i.i:                                       ; preds = %if.end.i.i115
+  %484 = load i16, i16* %477, align 2, !dbg !2856, !tbaa !2333
+  %conv13.i.i = zext i16 %484 to i32, !dbg !2856
+  %485 = load i8, i8* %474, align 1, !dbg !2856, !tbaa !2355
+  %conv15.i.i = zext i8 %485 to i32, !dbg !2856
+  call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 1267, i8* getelementptr inbounds ([27 x i8], [27 x i8]* @.str.118.7459, i64 0, i64 0), i32 %conv13.i.i, i32 %conv15.i.i) #10, !dbg !2856
+  br label %cont18.i.i, !dbg !2856
+
+cont18.i.i:                                       ; preds = %cont11.i.i, %if.end.i.i115
+  %486 = load i8, i8* %474, align 1, !dbg !2857, !tbaa !2355
+  %conv20.i.i = zext i8 %486 to i16, !dbg !2857
+  %487 = getelementptr inbounds i8, i8* %call63, i64 37, !dbg !2858
+  %ms.i.i116 = bitcast i8* %487 to %struct.wf_multisample*, !dbg !2859
+  %NumberOfSamples.i.i117 = bitcast i8* %487 to i16*, !dbg !2860
+  store i16 %conv20.i.i, i16* %NumberOfSamples.i.i117, align 8, !dbg !2861, !tbaa !2355
+  %conv24.i.i = zext i8 %486 to i32, !dbg !2862
+  %488 = icmp ult i8 %486, 31, !dbg !2863
+  br i1 %488, label %for.body.lr.ph.i.i119, label %cont26.i.i118, !dbg !2863, !prof !2365, !nosanitize !2, !kubo_edge_san !2
+
+cont26.i.i118:                                    ; preds = %cont18.i.i
+  %489 = zext i8 %486 to i64, !dbg !2863
+  call void @__ubsan_handle_shift_out_of_bounds(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [6 x i8] }*, { i16, i16, [6 x i8] }* }* @9809 to i8*), i64 1, i64 %489) #10, !dbg !2863, !nosanitize !2
+  %cmp27114.i.i = icmp eq i8 %486, 31, !dbg !2864
+  br i1 %cmp27114.i.i, label %cont119.i, label %for.body.lr.ph.i.i119, !dbg !2865
+
+for.body.lr.ph.i.i119:                            ; preds = %cont26.i.i118, %cont18.i.i
+  %shl.i243.i = shl i32 1, %conv24.i.i, !dbg !2863
+  %490 = sext i32 %shl.i243.i to i64, !dbg !2865
+  br label %for.body.i244.i, !dbg !2865
+
+for.body.i244.i:                                  ; preds = %cont87.i.i, %for.body.lr.ph.i.i119
+  %indvars.iv.i.i120 = phi i64 [ 0, %for.body.lr.ph.i.i119 ], [ %indvars.iv.next.i.i124, %cont87.i.i ]
+  %call29.i.i = call fastcc i32 @wavefront_read(%struct._snd_wavefront* nonnull %wavefront.i) #10, !dbg !2866
+  %cmp30.i.i121 = icmp eq i32 %call29.i.i, -1, !dbg !2867
+  br i1 %cmp30.i.i121, label %cont34.i.i122, label %if.end35.i.i, !dbg !2868
+
+cont34.i.i122:                                    ; preds = %for.body.i244.i
+  call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 1281, i8* getelementptr inbounds ([47 x i8], [47 x i8]* @.str.119.7460, i64 0, i64 0)) #10, !dbg !2869
+  br label %cont119.i
+
+if.end35.i.i:                                     ; preds = %for.body.i244.i
+  %491 = add i32 %call29.i.i, 128, !dbg !2870
+  %492 = icmp ult i32 %491, 256, !dbg !2870
+  br i1 %492, label %cont40.i.i, label %handler.implicit_conversion37.i.i, !dbg !2870, !prof !2365, !nosanitize !2
+
+handler.implicit_conversion37.i.i:                ; preds = %if.end35.i.i
+  %493 = zext i32 %call29.i.i to i64, !dbg !2870, !nosanitize !2
+  %conv36.mask.i.i = and i32 %call29.i.i, 255, !dbg !2870
+  %494 = zext i32 %conv36.mask.i.i to i64, !dbg !2870
+  call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [6 x i8] }*, { i16, i16, [7 x i8] }*, i8 }* @9810 to i8*), i64 %493, i64 %494) #10, !dbg !2870, !nosanitize !2
+  br label %cont40.i.i, !dbg !2870, !nosanitize !2
+
+cont40.i.i:                                       ; preds = %handler.implicit_conversion37.i.i, %if.end35.i.i
+  %call42.i.i = call fastcc i32 @wavefront_read(%struct._snd_wavefront* nonnull %wavefront.i) #10, !dbg !2871
+  %cmp43.i.i = icmp eq i32 %call42.i.i, -1, !dbg !2872
+  br i1 %cmp43.i.i, label %cont47.i.i, label %if.end48.i.i, !dbg !2873
+
+cont47.i.i:                                       ; preds = %cont40.i.i
+  call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 1288, i8* getelementptr inbounds ([47 x i8], [47 x i8]* @.str.119.7460, i64 0, i64 0)) #10, !dbg !2874
+  br label %cont119.i
+
+if.end48.i.i:                                     ; preds = %cont40.i.i
+  %495 = add i32 %call42.i.i, 128, !dbg !2875
+  %496 = icmp ult i32 %495, 256, !dbg !2875
+  br i1 %496, label %cont3.i.1.i.i, label %handler.implicit_conversion52.i.i, !dbg !2875, !prof !2365, !nosanitize !2
+
+handler.implicit_conversion52.i.i:                ; preds = %if.end48.i.i
+  %497 = zext i32 %call42.i.i to i64, !dbg !2875, !nosanitize !2
+  %conv49.mask.i.i = and i32 %call42.i.i, 255, !dbg !2875
+  %498 = zext i32 %conv49.mask.i.i to i64, !dbg !2875
+  call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [6 x i8] }*, { i16, i16, [7 x i8] }*, i8 }* @9811 to i8*), i64 %497, i64 %498) #10, !dbg !2875, !nosanitize !2
+  br label %cont3.i.1.i.i, !dbg !2875, !nosanitize !2
+
+handler.implicit_conversion62.i.i:                ; preds = %cont3.i.1.i.i
+  %499 = zext i32 %505 to i64, !dbg !2876, !nosanitize !2
+  call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [6 x i8] }*, { i16, i16, [20 x i8] }*, i8 }* @9812 to i8*), i64 %499, i64 %499) #10, !dbg !2876, !nosanitize !2
+  br label %cont63.i.i123, !dbg !2876, !nosanitize !2
+
+cont63.i.i123:                                    ; preds = %cont3.i.1.i.i, %handler.implicit_conversion62.i.i
+  %500 = icmp ult i64 %indvars.iv.i.i120, 128, !dbg !2877
+  br i1 %500, label %cont67.i.i, label %handler.out_of_bounds66.i.i, !dbg !2877, !prof !2365, !nosanitize !2, !kubo_edge_san !2
+
+handler.out_of_bounds66.i.i:                      ; preds = %cont63.i.i123
+  call void @__ubsan_handle_out_of_bounds(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [12 x i8] }*, { i16, i16, [6 x i8] }* }* @9813 to i8*), i64 %indvars.iv.i.i120) #10, !dbg !2877, !nosanitize !2
+  br label %cont67.i.i, !dbg !2877, !nosanitize !2
+
+cont67.i.i:                                       ; preds = %handler.out_of_bounds66.i.i, %cont63.i.i123
+  %arrayidx68.i.i = getelementptr inbounds %struct.wf_multisample, %struct.wf_multisample* %ms.i.i116, i64 0, i32 1, i64 %indvars.iv.i.i120, !dbg !2877
+  store i16 %conv59.i.i, i16* %arrayidx68.i.i, align 2, !dbg !2877, !tbaa !2355
+  %501 = load i8, i8* %427, align 8, !dbg !2878, !tbaa !2327
+  %502 = and i8 %501, 2, !dbg !2878
+  %cmp72.i.i = icmp eq i8 %502, 0, !dbg !2878
+  br i1 %cmp72.i.i, label %cont87.i.i, label %cont76.i.i, !dbg !2878
+
+cont76.i.i:                                       ; preds = %cont67.i.i
+  br i1 %500, label %cont81.i.i, label %handler.out_of_bounds80.i.i, !dbg !2878, !prof !2365, !nosanitize !2, !kubo_edge_san !2
+
+handler.out_of_bounds80.i.i:                      ; preds = %cont76.i.i
+  call void @__ubsan_handle_out_of_bounds(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [12 x i8] }*, { i16, i16, [6 x i8] }* }* @9814 to i8*), i64 %indvars.iv.i.i120) #10, !dbg !2878, !nosanitize !2
+  %.pre.i245.i = load i16, i16* %arrayidx68.i.i, align 2, !dbg !2878, !tbaa !2355
+  br label %cont81.i.i, !dbg !2878, !nosanitize !2
+
+cont81.i.i:                                       ; preds = %handler.out_of_bounds80.i.i, %cont76.i.i
+  %503 = phi i16 [ %.pre.i245.i, %handler.out_of_bounds80.i.i ], [ %conv59.i.i, %cont76.i.i ], !dbg !2878
+  %conv84.i.i = sext i16 %503 to i32, !dbg !2878
+  %504 = trunc i64 %indvars.iv.i.i120 to i32, !dbg !2878
+  call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 1297, i8* getelementptr inbounds ([25 x i8], [25 x i8]* @.str.120.7461, i64 0, i64 0), i32 %504, i32 %conv84.i.i) #10, !dbg !2878
+  br label %cont87.i.i, !dbg !2878
+
+cont87.i.i:                                       ; preds = %cont81.i.i, %cont67.i.i
+  %indvars.iv.next.i.i124 = add nuw nsw i64 %indvars.iv.i.i120, 1
+  %cmp27.i.i = icmp slt i64 %indvars.iv.next.i.i124, %490, !dbg !2864
+  br i1 %cmp27.i.i, label %for.body.i244.i, label %cont119.i, !dbg !2865, !llvm.loop !2879
+
+cont3.i.1.i.i:                                    ; preds = %handler.implicit_conversion52.i.i, %if.end48.i.i
+  %conv.i111.i.i125 = shl i32 %call42.i.i, 7, !dbg !2881
+  %shl.i.1.i246.i = and i32 %conv.i111.i.i125, 32640, !dbg !2881
+  %conv.i111.1.i.i126 = and i32 %call29.i.i, 255, !dbg !2883
+  %505 = add nuw nsw i32 %shl.i.1.i246.i, %conv.i111.1.i.i126, !dbg !2884
+  %conv59.i.i = trunc i32 %505 to i16, !dbg !2876
+  %506 = icmp ult i32 %505, 32768, !dbg !2876
+  br i1 %506, label %cont63.i.i123, label %handler.implicit_conversion62.i.i, !dbg !2876, !prof !2365, !nosanitize !2
+
+cont119.i:                                        ; preds = %cont87.i.i, %cont47.i.i, %cont34.i.i122, %cont26.i.i118, %cont6.i.i
+  %retval.2.i.i = phi i8 [ -5, %cont6.i.i ], [ -5, %cont34.i.i122 ], [ -5, %cont47.i.i ], [ 0, %cont26.i.i118 ], [ 0, %cont87.i.i ]
+  call void @llvm.lifetime.end.p0i8(i64 2, i8* nonnull %475) #10, !dbg !2885
+  call void @llvm.lifetime.end.p0i8(i64 1, i8* nonnull %474) #10, !dbg !2885
+  %507 = getelementptr inbounds i8, i8* %call63, i64 4, !dbg !2886
+  store i8 %retval.2.i.i, i8* %507, align 4, !dbg !2887, !tbaa !2816
+  br label %if.else, !dbg !2888
+
+cont123.i:                                        ; preds = %if.end.i109
+  tail call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 1568, i8* getelementptr inbounds ([51 x i8], [51 x i8]* @.str.115.7462, i64 0, i64 0)) #10, !dbg !2889
+  %508 = getelementptr inbounds i8, i8* %call63, i64 4, !dbg !2890
+  store i8 22, i8* %508, align 4, !dbg !2891, !tbaa !2816
+  br label %if.end78, !dbg !2892
+
+sw.epilog.i:                                      ; preds = %sw.bb101.i, %if.end.i109
+  %.ptr.ptr = getelementptr inbounds i8, i8* %call63, i64 5, !dbg !2893
+  %509 = getelementptr inbounds i8, i8* %call63, i64 263, !dbg !2893
+  %call132.i = tail call i32 @snd_wavefront_cmd(%struct._snd_wavefront* nonnull %wavefront.i, i32 %431, i8* nonnull %.ptr.ptr, i8* nonnull %509) #10, !dbg !2894
+  %conv133.i = trunc i32 %call132.i to i8, !dbg !2894
+  %510 = add i32 %call132.i, 128, !dbg !2894
+  %511 = icmp ult i32 %510, 256, !dbg !2894
+  br i1 %511, label %sw.epilog.cont137_crit_edge.i, label %handler.implicit_conversion136.i, !dbg !2894, !prof !2365, !nosanitize !2
+
+sw.epilog.cont137_crit_edge.i:                    ; preds = %sw.epilog.i
+  %.pre308.i = and i32 %call132.i, 255, !dbg !2895
+  br label %cont137.i, !dbg !2894
+
+handler.implicit_conversion136.i:                 ; preds = %sw.epilog.i
+  %512 = zext i32 %call132.i to i64, !dbg !2894, !nosanitize !2
+  %conv133.mask.i = and i32 %call132.i, 255, !dbg !2894
+  %513 = zext i32 %conv133.mask.i to i64, !dbg !2894
+  tail call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [6 x i8] }*, { i16, i16, [7 x i8] }*, i8 }* @9815 to i8*), i64 %512, i64 %513) #10, !dbg !2894, !nosanitize !2
+  br label %cont137.i, !dbg !2894, !nosanitize !2
+
+cont137.i:                                        ; preds = %handler.implicit_conversion136.i, %sw.epilog.cont137_crit_edge.i
+  %sext.mask.pre-phi.i = phi i32 [ %.pre308.i, %sw.epilog.cont137_crit_edge.i ], [ %conv133.mask.i, %handler.implicit_conversion136.i ], !dbg !2895
+  %514 = getelementptr inbounds i8, i8* %call63, i64 4, !dbg !2896
+  store i8 %conv133.i, i8* %514, align 4, !dbg !2897, !tbaa !2816
+  %cmp141.i = icmp eq i32 %sext.mask.pre-phi.i, 0, !dbg !2895
+  br i1 %cmp141.i, label %if.then143.i, label %if.else, !dbg !2898
+
+if.then143.i:                                     ; preds = %cont137.i
+  %515 = load i32, i32* %.pre, align 4, !dbg !2899, !tbaa !2784
+  switch i32 %515, label %if.else [
+    i32 133, label %cont2.i.3.i
+    i32 163, label %for.body.i266.i
+    i32 164, label %for.body.i286.i
+    i32 178, label %sw.bb165.i
+    i32 173, label %sw.bb173.i
+    i32 175, label %cont178.i
+    i32 169, label %sw.bb179.i
+    i32 168, label %sw.bb180.i
+  ], !dbg !2900
+
+for.body.i266.i:                                  ; preds = %if.then143.i, %cont10.i272.i
+  %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %cont10.i272.i ], [ 0, %if.then143.i ]
+  %src.addr.02.i256.i.idx = phi i64 [ %src.addr.02.i256.i.add, %cont10.i272.i ], [ 5, %if.then143.i ]
+  %src.addr.02.i256.i.ptr = getelementptr inbounds i8, i8* %call63, i64 %src.addr.02.i256.i.idx, !dbg !2901
+  %516 = load i8, i8* %src.addr.02.i256.i.ptr, align 1, !dbg !2901, !tbaa !2355
+  %arrayidx.i258.i = getelementptr inbounds %struct.wavefront_control, %struct.wavefront_control* %426, i64 0, i32 2, i64 %indvars.iv.i, !dbg !2904
+  store i8 %516, i8* %arrayidx.i258.i, align 1, !dbg !2904, !tbaa !2355
+  %src.addr.02.i256.i.add = add nuw nsw i64 %src.addr.02.i256.i.idx, 2, !dbg !2905
+  %incdec.ptr.i260.i = getelementptr inbounds i8, i8* %src.addr.02.i256.i.ptr, i64 1, !dbg !2906
+  %517 = load i8, i8* %incdec.ptr.i260.i, align 1, !dbg !2907, !tbaa !2355
+  %conv.i261.i = zext i8 %517 to i32, !dbg !2908
+  %shl.i262.i = shl nuw nsw i32 %conv.i261.i, 7, !dbg !2909
+  %conv7.i263.i = zext i8 %516 to i32, !dbg !2910
+  %or.i264.i = or i32 %shl.i262.i, %conv7.i263.i, !dbg !2910
+  %conv8.i265.i = trunc i32 %or.i264.i to i8, !dbg !2910
+  %518 = icmp ult i32 %or.i264.i, 256, !dbg !2910
+  br i1 %518, label %cont10.i272.i, label %handler.implicit_conversion.i268.i, !dbg !2910, !prof !2365, !nosanitize !2
+
+handler.implicit_conversion.i268.i:               ; preds = %for.body.i266.i
+  %519 = zext i32 %or.i264.i to i64, !dbg !2910, !nosanitize !2
+  %conv8.mask.i267.i = and i32 %or.i264.i, 255, !dbg !2910
+  %520 = zext i32 %conv8.mask.i267.i to i64, !dbg !2910
+  tail call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [6 x i8] }*, { i16, i16, [16 x i8] }*, i8 }* @9816 to i8*), i64 %519, i64 %520) #10, !dbg !2910, !nosanitize !2
+  br label %cont10.i272.i, !dbg !2910, !nosanitize !2
+
+cont10.i272.i:                                    ; preds = %handler.implicit_conversion.i268.i, %for.body.i266.i
+  store i8 %conv8.i265.i, i8* %arrayidx.i258.i, align 1, !dbg !2910, !tbaa !2355
+  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1
+  %cmp.i271.i = icmp eq i64 %src.addr.02.i256.i.add, 137, !dbg !2911
+  br i1 %cmp.i271.i, label %if.else, label %for.body.i266.i, !dbg !2912, !llvm.loop !2913
+
+for.body.i286.i:                                  ; preds = %if.then143.i, %cont10.i292.i
+  %indvars.iv298.i = phi i64 [ %indvars.iv.next299.i, %cont10.i292.i ], [ 0, %if.then143.i ]
+  %src.addr.02.i276.i.idx = phi i64 [ %src.addr.02.i276.i.add, %cont10.i292.i ], [ 5, %if.then143.i ]
+  %src.addr.02.i276.i.ptr = getelementptr inbounds i8, i8* %call63, i64 %src.addr.02.i276.i.idx, !dbg !2915
+  %521 = load i8, i8* %src.addr.02.i276.i.ptr, align 1, !dbg !2915, !tbaa !2355
+  %arrayidx.i278.i = getelementptr inbounds %struct.wavefront_control, %struct.wavefront_control* %426, i64 0, i32 2, i64 %indvars.iv298.i, !dbg !2917
+  store i8 %521, i8* %arrayidx.i278.i, align 1, !dbg !2917, !tbaa !2355
+  %src.addr.02.i276.i.add = add nuw nsw i64 %src.addr.02.i276.i.idx, 2, !dbg !2918
+  %incdec.ptr.i280.i = getelementptr inbounds i8, i8* %src.addr.02.i276.i.ptr, i64 1, !dbg !2919
+  %522 = load i8, i8* %incdec.ptr.i280.i, align 1, !dbg !2920, !tbaa !2355
+  %conv.i281.i = zext i8 %522 to i32, !dbg !2921
+  %shl.i282.i = shl nuw nsw i32 %conv.i281.i, 7, !dbg !2922
+  %conv7.i283.i = zext i8 %521 to i32, !dbg !2923
+  %or.i284.i = or i32 %shl.i282.i, %conv7.i283.i, !dbg !2923
+  %conv8.i285.i = trunc i32 %or.i284.i to i8, !dbg !2923
+  %523 = icmp ult i32 %or.i284.i, 256, !dbg !2923
+  br i1 %523, label %cont10.i292.i, label %handler.implicit_conversion.i288.i, !dbg !2923, !prof !2365, !nosanitize !2
+
+handler.implicit_conversion.i288.i:               ; preds = %for.body.i286.i
+  %524 = zext i32 %or.i284.i to i64, !dbg !2923, !nosanitize !2
+  %conv8.mask.i287.i = and i32 %or.i284.i, 255, !dbg !2923
+  %525 = zext i32 %conv8.mask.i287.i to i64, !dbg !2923
+  tail call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [6 x i8] }*, { i16, i16, [16 x i8] }*, i8 }* @9816 to i8*), i64 %524, i64 %525) #10, !dbg !2923, !nosanitize !2
+  br label %cont10.i292.i, !dbg !2923, !nosanitize !2
+
+cont10.i292.i:                                    ; preds = %handler.implicit_conversion.i288.i, %for.body.i286.i
+  store i8 %conv8.i285.i, i8* %arrayidx.i278.i, align 1, !dbg !2923, !tbaa !2355
+  %indvars.iv.next299.i = add nuw nsw i64 %indvars.iv298.i, 1
+  %cmp.i291.i = icmp eq i64 %src.addr.02.i276.i.add, 37, !dbg !2924
+  br i1 %cmp.i291.i, label %if.else, label %for.body.i286.i, !dbg !2925, !llvm.loop !2926
+
+sw.bb165.i:                                       ; preds = %if.then143.i
+  %526 = load i8, i8* %.ptr.ptr, align 1, !dbg !2928, !tbaa !2355
+  %527 = getelementptr inbounds i8, i8* %call63, i64 7, !dbg !2930
+  %528 = getelementptr inbounds i8, i8* %call63, i64 6, !dbg !2931
+  %529 = load i8, i8* %528, align 1, !dbg !2932, !tbaa !2355
+  %conv.i238.i = zext i8 %529 to i32, !dbg !2933
+  %shl.i.i127 = shl nuw nsw i32 %conv.i238.i, 7, !dbg !2934
+  %conv7.i.i128 = zext i8 %526 to i32, !dbg !2935
+  %or.i.i129 = or i32 %shl.i.i127, %conv7.i.i128, !dbg !2935
+  %conv8.i.i = trunc i32 %or.i.i129 to i8, !dbg !2935
+  %530 = icmp ult i32 %or.i.i129, 256, !dbg !2935
+  br i1 %530, label %cont10.i.i131, label %handler.implicit_conversion.i.i, !dbg !2935, !prof !2365, !nosanitize !2
+
+handler.implicit_conversion.i.i:                  ; preds = %sw.bb165.i
+  %531 = zext i32 %or.i.i129 to i64, !dbg !2935, !nosanitize !2
+  %conv8.mask.i.i = and i32 %or.i.i129, 255, !dbg !2935
+  %532 = zext i32 %conv8.mask.i.i to i64, !dbg !2935
+  tail call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [6 x i8] }*, { i16, i16, [16 x i8] }*, i8 }* @9816 to i8*), i64 %531, i64 %532) #10, !dbg !2935, !nosanitize !2
+  br label %cont10.i.i131, !dbg !2935, !nosanitize !2
+
+cont10.i.i131:                                    ; preds = %handler.implicit_conversion.i.i, %sw.bb165.i
+  store i8 %conv8.i.i, i8* %.ptr.ptr, align 1, !dbg !2935, !tbaa !2355
+  %.pre.i130 = load i8, i8* %527, align 1, !dbg !2928, !tbaa !2355
+  %533 = getelementptr inbounds i8, i8* %call63, i64 8, !dbg !2936
+  %.pre302.i = load i8, i8* %533, align 1, !dbg !2932, !tbaa !2355
+  %phitmp.i = zext i8 %.pre302.i to i32, !dbg !2937
+  %phitmp309.i = shl nuw nsw i32 %phitmp.i, 7, !dbg !2937
+  store i8 %.pre.i130, i8* %528, align 1, !dbg !2938, !tbaa !2355
+  %534 = getelementptr inbounds i8, i8* %call63, i64 9, !dbg !2930
+  %conv7.i.1.i = zext i8 %.pre.i130 to i32, !dbg !2935
+  %or.i.1.i = or i32 %phitmp309.i, %conv7.i.1.i, !dbg !2935
+  %conv8.i.1.i = trunc i32 %or.i.1.i to i8, !dbg !2935
+  %535 = icmp ult i32 %or.i.1.i, 256, !dbg !2935
+  br i1 %535, label %cont10.i.1.i, label %handler.implicit_conversion.i.1.i, !dbg !2935, !prof !2365, !nosanitize !2
+
+sw.bb173.i:                                       ; preds = %if.then143.i
+  %536 = getelementptr inbounds i8, i8* %call63, i64 8, !dbg !2939
+  %.pre.i.i132 = load i8, i8* %536, align 1, !dbg !2943, !tbaa !2355
+  %conv.i.i.i133 = zext i8 %.pre.i.i132 to i32, !dbg !2943
+  %shl.i.1.i.i = shl nuw nsw i32 %conv.i.i.i133, 7, !dbg !2944
+  %537 = getelementptr inbounds i8, i8* %call63, i64 7, !dbg !2943
+  %538 = load i8, i8* %537, align 1, !dbg !2943, !tbaa !2355
+  %conv.i.1.i.i134 = zext i8 %538 to i32, !dbg !2943
+  %539 = add nuw nsw i32 %shl.i.1.i.i, %conv.i.1.i.i134, !dbg !2945
+  %shl.i.2.i.i = shl nuw nsw i32 %539, 7, !dbg !2944
+  %540 = getelementptr inbounds i8, i8* %call63, i64 6, !dbg !2943
+  %541 = load i8, i8* %540, align 1, !dbg !2943, !tbaa !2355
+  %conv.i.2.i.i136 = zext i8 %541 to i32, !dbg !2943
+  %542 = add nuw nsw i32 %shl.i.2.i.i, %conv.i.2.i.i136, !dbg !2945
+  %shl.i.3.i.i = shl nuw nsw i32 %542, 7, !dbg !2944
+  %543 = load i8, i8* %.ptr.ptr, align 1, !dbg !2943, !tbaa !2355
+  %conv.i.3.i.i137 = zext i8 %543 to i32, !dbg !2943
+  %544 = add nuw nsw i32 %shl.i.3.i.i, %conv.i.3.i.i137, !dbg !2945
+  %545 = getelementptr inbounds i8, i8* %call63, i64 9, !dbg !2946
+  %546 = getelementptr inbounds i8, i8* %call63, i64 12, !dbg !2947
+  %.pre163.i.i = load i8, i8* %546, align 1, !dbg !2949, !tbaa !2355
+  %conv.i109.i.i = zext i8 %.pre163.i.i to i32, !dbg !2949
+  %shl.i107.1.i.i = shl nuw nsw i32 %conv.i109.i.i, 7, !dbg !2950
+  %547 = getelementptr inbounds i8, i8* %call63, i64 11, !dbg !2949
+  %548 = load i8, i8* %547, align 1, !dbg !2949, !tbaa !2355
+  %conv.i109.1.i.i = zext i8 %548 to i32, !dbg !2949
+  %549 = add nuw nsw i32 %shl.i107.1.i.i, %conv.i109.1.i.i, !dbg !2951
+  %shl.i107.2.i.i = shl nuw nsw i32 %549, 7, !dbg !2950
+  %550 = getelementptr inbounds i8, i8* %call63, i64 10, !dbg !2949
+  %551 = load i8, i8* %550, align 1, !dbg !2949, !tbaa !2355
+  %conv.i109.2.i.i = zext i8 %551 to i32, !dbg !2949
+  %552 = add nuw nsw i32 %shl.i107.2.i.i, %conv.i109.2.i.i, !dbg !2951
+  %shl.i107.3.i.i = shl nuw nsw i32 %552, 7, !dbg !2950
+  %553 = load i8, i8* %545, align 1, !dbg !2949, !tbaa !2355
+  %conv.i109.3.i.i = zext i8 %553 to i32, !dbg !2949
+  %554 = add nuw nsw i32 %shl.i107.3.i.i, %conv.i109.3.i.i, !dbg !2951
+  %555 = getelementptr inbounds i8, i8* %call63, i64 13, !dbg !2952
+  %556 = getelementptr inbounds i8, i8* %call63, i64 16, !dbg !2953
+  %.pre164.i.i = load i8, i8* %556, align 1, !dbg !2955, !tbaa !2355
+  %conv.i122.i.i = zext i8 %.pre164.i.i to i32, !dbg !2955
+  %shl.i120.1.i.i = shl nuw nsw i32 %conv.i122.i.i, 7, !dbg !2956
+  %557 = getelementptr inbounds i8, i8* %call63, i64 15, !dbg !2955
+  %558 = load i8, i8* %557, align 1, !dbg !2955, !tbaa !2355
+  %conv.i122.1.i.i = zext i8 %558 to i32, !dbg !2955
+  %559 = add nuw nsw i32 %shl.i120.1.i.i, %conv.i122.1.i.i, !dbg !2957
+  %shl.i120.2.i.i = shl nuw nsw i32 %559, 7, !dbg !2956
+  %560 = getelementptr inbounds i8, i8* %call63, i64 14, !dbg !2955
+  %561 = load i8, i8* %560, align 1, !dbg !2955, !tbaa !2355
+  %conv.i122.2.i.i = zext i8 %561 to i32, !dbg !2955
+  %562 = add nuw nsw i32 %shl.i120.2.i.i, %conv.i122.2.i.i, !dbg !2957
+  %shl.i120.3.i.i = shl nuw nsw i32 %562, 7, !dbg !2956
+  %563 = load i8, i8* %555, align 1, !dbg !2955, !tbaa !2355
+  %conv.i122.3.i.i = zext i8 %563 to i32, !dbg !2955
+  %564 = add nuw nsw i32 %shl.i120.3.i.i, %conv.i122.3.i.i, !dbg !2957
+  %565 = getelementptr inbounds i8, i8* %call63, i64 17, !dbg !2958
+  %566 = getelementptr inbounds i8, i8* %call63, i64 20, !dbg !2959
+  %.pre165.i.i = load i8, i8* %566, align 1, !dbg !2961, !tbaa !2355
+  %conv.i135.i.i = zext i8 %.pre165.i.i to i32, !dbg !2961
+  %shl.i133.1.i.i = shl nuw nsw i32 %conv.i135.i.i, 7, !dbg !2962
+  %567 = getelementptr inbounds i8, i8* %call63, i64 19, !dbg !2961
+  %568 = load i8, i8* %567, align 1, !dbg !2961, !tbaa !2355
+  %conv.i135.1.i.i = zext i8 %568 to i32, !dbg !2961
+  %569 = add nuw nsw i32 %shl.i133.1.i.i, %conv.i135.1.i.i, !dbg !2963
+  %shl.i133.2.i.i = shl nuw nsw i32 %569, 7, !dbg !2962
+  %570 = getelementptr inbounds i8, i8* %call63, i64 18, !dbg !2961
+  %571 = load i8, i8* %570, align 1, !dbg !2961, !tbaa !2355
+  %conv.i135.2.i.i = zext i8 %571 to i32, !dbg !2961
+  %572 = add nuw nsw i32 %shl.i133.2.i.i, %conv.i135.2.i.i, !dbg !2963
+  %shl.i133.3.i.i = shl nuw nsw i32 %572, 7, !dbg !2962
+  %573 = load i8, i8* %565, align 1, !dbg !2961, !tbaa !2355
+  %conv.i135.3.i.i = zext i8 %573 to i32, !dbg !2961
+  %574 = add nuw nsw i32 %shl.i133.3.i.i, %conv.i135.3.i.i, !dbg !2963
+  %575 = getelementptr inbounds i8, i8* %call63, i64 21, !dbg !2964
+  %576 = getelementptr inbounds i8, i8* %call63, i64 23, !dbg !2965
+  %.pre166.i.i = load i8, i8* %576, align 1, !dbg !2967, !tbaa !2355
+  %phitmp.i.i = zext i8 %.pre166.i.i to i32, !dbg !2968
+  %phitmp167.i.i = shl nuw nsw i32 %phitmp.i.i, 7, !dbg !2968
+  %577 = getelementptr inbounds i8, i8* %call63, i64 22, !dbg !2967
+  %578 = load i8, i8* %577, align 1, !dbg !2967, !tbaa !2355
+  %conv.i148.1.i.i = zext i8 %578 to i32, !dbg !2967
+  %579 = add nuw nsw i32 %phitmp167.i.i, %conv.i148.1.i.i, !dbg !2969
+  %shl.i146.2.i.i = shl nuw nsw i32 %579, 7, !dbg !2968
+  %580 = load i8, i8* %575, align 1, !dbg !2967, !tbaa !2355
+  %conv.i148.2.i.i = zext i8 %580 to i32, !dbg !2967
+  %581 = add nuw nsw i32 %shl.i146.2.i.i, %conv.i148.2.i.i, !dbg !2969
+  %582 = getelementptr inbounds i8, i8* %call63, i64 24, !dbg !2970
+  %583 = load i8, i8* %582, align 1, !dbg !2971, !tbaa !2355
+  %584 = and i8 %583, 3, !dbg !2972
+  %s.sroa.7.18.extract.shift.i.i = lshr i32 %581, 16, !dbg !2973
+  %s.sroa.7.18.extract.trunc.i.i = trunc i32 %s.sroa.7.18.extract.shift.i.i to i8, !dbg !2973
+  %bf.clear.i.i = and i8 %s.sroa.7.18.extract.trunc.i.i, -92, !dbg !2973
+  %bf.set.i.i = or i8 %bf.clear.i.i, %584, !dbg !2973
+  %s.sroa.7.18.insert.ext.i.i = zext i8 %bf.set.i.i to i32, !dbg !2973
+  %s.sroa.7.18.insert.mask.i.i = and i32 %581, 65535, !dbg !2973
+  %bf.clear57.i.i = shl nuw nsw i32 %s.sroa.7.18.insert.ext.i.i, 16, !dbg !2974
+  %s.sroa.7.18.insert.insert101.i.i = or i32 %bf.clear57.i.i, %s.sroa.7.18.insert.mask.i.i, !dbg !2974
+  %s.sroa.0.0..sroa_cast.i.i = bitcast i8* %.ptr.ptr to i32*, !dbg !2975
+  store i32 %544, i32* %s.sroa.0.0..sroa_cast.i.i, align 1, !dbg !2975
+  %s.sroa.4.0..sroa_cast.i.i = bitcast i8* %545 to i32*, !dbg !2975
+  store i32 %554, i32* %s.sroa.4.0..sroa_cast.i.i, align 1, !dbg !2975
+  %s.sroa.5.0..sroa_cast.i.i = bitcast i8* %555 to i32*, !dbg !2975
+  store i32 %564, i32* %s.sroa.5.0..sroa_cast.i.i, align 1, !dbg !2975
+  %s.sroa.6.0..sroa_cast.i.i = bitcast i8* %565 to i32*, !dbg !2975
+  store i32 %574, i32* %s.sroa.6.0..sroa_cast.i.i, align 1, !dbg !2975
+  %s.sroa.7.0..sroa_cast.i.i = bitcast i8* %575 to i32*, !dbg !2975
+  store i32 %s.sroa.7.18.insert.insert101.i.i, i32* %s.sroa.7.0..sroa_cast.i.i, align 1, !dbg !2975
+  br label %if.else, !dbg !2976
+
+cont178.i:                                        ; preds = %if.then143.i
+  tail call void (i32, i8*, i32, i8*, ...) @__snd_printk(i32 0, i8* getelementptr inbounds ([87 x i8], [87 x i8]* @.src.7349, i64 0, i64 0), i32 1611, i8* getelementptr inbounds ([52 x i8], [52 x i8]* @.str.116.7463, i64 0, i64 0)) #10, !dbg !2977
+  br label %if.else, !dbg !2978
+
+sw.bb179.i:                                       ; preds = %if.then143.i
+  tail call void @snd_wavefront_midi_disable_virtual(%struct._snd_wavefront_card* nonnull %3) #10, !dbg !2979
+  br label %if.else, !dbg !2980
+
+sw.bb180.i:                                       ; preds = %if.then143.i
+  tail call void @snd_wavefront_midi_enable_virtual(%struct._snd_wavefront_card* nonnull %3) #10, !dbg !2981
+  br label %if.else, !dbg !2982
+
+cont2.i.3.i:                                      ; preds = %if.then143.i
+  %585 = getelementptr inbounds i8, i8* %call63, i64 8, !dbg !2983
+  %.pre307.i = load i8, i8* %585, align 1, !dbg !2985, !tbaa !2355
+  %phitmp314.i = zext i8 %.pre307.i to i32, !dbg !2986
+  %phitmp315.i = shl nuw nsw i32 %phitmp314.i, 7, !dbg !2986
+  %586 = getelementptr inbounds i8, i8* %call63, i64 7, !dbg !2985
+  %587 = load i8, i8* %586, align 1, !dbg !2985, !tbaa !2355
+  %conv.i250.1.i = zext i8 %587 to i32, !dbg !2985
+  %588 = add nuw nsw i32 %phitmp315.i, %conv.i250.1.i, !dbg !2987
+  %shl.i248.2.i = shl nuw nsw i32 %588, 7, !dbg !2986
+  %589 = getelementptr inbounds i8, i8* %call63, i64 6, !dbg !2985
+  %590 = load i8, i8* %589, align 1, !dbg !2985, !tbaa !2355
+  %conv.i250.2.i = zext i8 %590 to i32, !dbg !2985
+  %591 = add nuw nsw i32 %shl.i248.2.i, %conv.i250.2.i, !dbg !2987
+  %shl.i248.3.i = shl nuw nsw i32 %591, 7, !dbg !2986
+  %592 = load i8, i8* %.ptr.ptr, align 1, !dbg !2985, !tbaa !2355
+  %conv.i250.3.i = zext i8 %592 to i32, !dbg !2985
+  %593 = add nuw nsw i32 %shl.i248.3.i, %conv.i250.3.i, !dbg !2987
+  %freemem.i = getelementptr inbounds i8, i8* %2, i64 36, !dbg !2988
+  %594 = bitcast i8* %freemem.i to i32*, !dbg !2988
+  store i32 %593, i32* %594, align 4, !dbg !2989, !tbaa !2411
+  br label %if.else, !dbg !2990
+
+handler.implicit_conversion.i.1.i:                ; preds = %cont10.i.i131
+  %595 = zext i32 %or.i.1.i to i64, !dbg !2935, !nosanitize !2
+  %conv8.mask.i.1.i = and i32 %or.i.1.i, 255, !dbg !2935
+  %596 = zext i32 %conv8.mask.i.1.i to i64, !dbg !2935
+  tail call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [6 x i8] }*, { i16, i16, [16 x i8] }*, i8 }* @9816 to i8*), i64 %595, i64 %596) #10, !dbg !2935, !nosanitize !2
+  br label %cont10.i.1.i, !dbg !2935, !nosanitize !2
+
+cont10.i.1.i:                                     ; preds = %handler.implicit_conversion.i.1.i, %cont10.i.i131
+  store i8 %conv8.i.1.i, i8* %528, align 1, !dbg !2935, !tbaa !2355
+  %.pre303.i = load i8, i8* %534, align 1, !dbg !2928, !tbaa !2355
+  %597 = getelementptr inbounds i8, i8* %call63, i64 10, !dbg !2936
+  %.pre304.i = load i8, i8* %597, align 1, !dbg !2932, !tbaa !2355
+  %phitmp310.i = zext i8 %.pre304.i to i32, !dbg !2937
+  %phitmp311.i = shl nuw nsw i32 %phitmp310.i, 7, !dbg !2937
+  store i8 %.pre303.i, i8* %527, align 1, !dbg !2938, !tbaa !2355
+  %598 = getelementptr inbounds i8, i8* %call63, i64 11, !dbg !2930
+  %conv7.i.2.i = zext i8 %.pre303.i to i32, !dbg !2935
+  %or.i.2.i = or i32 %phitmp311.i, %conv7.i.2.i, !dbg !2935
+  %conv8.i.2.i = trunc i32 %or.i.2.i to i8, !dbg !2935
+  %599 = icmp ult i32 %or.i.2.i, 256, !dbg !2935
+  br i1 %599, label %cont10.i.2.i, label %handler.implicit_conversion.i.2.i, !dbg !2935, !prof !2365, !nosanitize !2
+
+handler.implicit_conversion.i.2.i:                ; preds = %cont10.i.1.i
+  %600 = zext i32 %or.i.2.i to i64, !dbg !2935, !nosanitize !2
+  %conv8.mask.i.2.i = and i32 %or.i.2.i, 255, !dbg !2935
+  %601 = zext i32 %conv8.mask.i.2.i to i64, !dbg !2935
+  tail call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [6 x i8] }*, { i16, i16, [16 x i8] }*, i8 }* @9816 to i8*), i64 %600, i64 %601) #10, !dbg !2935, !nosanitize !2
+  br label %cont10.i.2.i, !dbg !2935, !nosanitize !2
+
+cont10.i.2.i:                                     ; preds = %handler.implicit_conversion.i.2.i, %cont10.i.1.i
+  store i8 %conv8.i.2.i, i8* %527, align 1, !dbg !2935, !tbaa !2355
+  %.pre305.i = load i8, i8* %598, align 1, !dbg !2928, !tbaa !2355
+  %602 = getelementptr inbounds i8, i8* %call63, i64 12, !dbg !2936
+  %.pre306.i = load i8, i8* %602, align 1, !dbg !2932, !tbaa !2355
+  %phitmp312.i = zext i8 %.pre306.i to i32, !dbg !2937
+  %phitmp313.i = shl nuw nsw i32 %phitmp312.i, 7, !dbg !2937
+  store i8 %.pre305.i, i8* %533, align 1, !dbg !2938, !tbaa !2355
+  %conv7.i.3.i = zext i8 %.pre305.i to i32, !dbg !2935
+  %or.i.3.i = or i32 %phitmp313.i, %conv7.i.3.i, !dbg !2935
+  %conv8.i.3.i = trunc i32 %or.i.3.i to i8, !dbg !2935
+  %603 = icmp ult i32 %or.i.3.i, 256, !dbg !2935
+  br i1 %603, label %cont10.i.3.i, label %handler.implicit_conversion.i.3.i, !dbg !2935, !prof !2365, !nosanitize !2
+
+handler.implicit_conversion.i.3.i:                ; preds = %cont10.i.2.i
+  %604 = zext i32 %or.i.3.i to i64, !dbg !2935, !nosanitize !2
+  %conv8.mask.i.3.i = and i32 %or.i.3.i, 255, !dbg !2935
+  %605 = zext i32 %conv8.mask.i.3.i to i64, !dbg !2935
+  tail call void @__ubsan_handle_implicit_conversion(i8* bitcast ({ { [87 x i8]*, i32, i32 }, { i16, i16, [6 x i8] }*, { i16, i16, [16 x i8] }*, i8 }* @9816 to i8*), i64 %604, i64 %605) #10, !dbg !2935, !nosanitize !2
+  br label %cont10.i.3.i, !dbg !2935, !nosanitize !2
+
+cont10.i.3.i:                                     ; preds = %handler.implicit_conversion.i.3.i, %cont10.i.2.i
+  store i8 %conv8.i.3.i, i8* %533, align 1, !dbg !2935, !tbaa !2355
+  br label %if.else, !dbg !2991
+
+if.else:                                          ; preds = %cont10.i292.i, %cont10.i272.i, %cont119.i, %cont95.i, %cont79.i, %cont46.i, %cont38.i, %cont30.i, %cont12.i, %cont2.i.3.i, %sw.bb173.i, %cont178.i, %sw.bb179.i, %sw.bb180.i, %if.then143.i, %cont137.i, %cont10.i.3.i
+  %call2.i = call i64 @_copy_to_user(i8* %0, i8* nonnull %call63, i64 524) #10, !dbg !2992
+  %tobool74 = icmp eq i64 %call2.i, 0, !dbg !2995
+  %.103 = select i1 %tobool74, i32 0, i32 -14
+  br label %if.end78
+
+if.end78:                                         ; preds = %cont123.i, %cont68.i, %if.else
+  %err.0 = phi i32 [ %.103, %if.else ], [ -5, %cont68.i ], [ -5, %cont123.i ], !dbg !2590
+  call void @kfree(i8* nonnull %call63) #10, !dbg !2996
+  br label %cleanup, !dbg !2997
+
+cleanup:                                          ; preds = %sw.bb, %421, %wavefront_load_patch.exit, %wavefront_load_patch.exit.thread141, %do.body41, %do.body10, %if.end57, %if.then65, %handler.implicit_conversion, %if.end78
+  %retval.0 = phi i32 [ %err.0, %if.end78 ], [ -19, %do.body10 ], [ -19, %do.body41 ], [ %conv67, %handler.implicit_conversion ], [ %conv67, %if.then65 ], [ -22, %if.end57 ], [ 0, %421 ], [ -5, %wavefront_load_patch.exit ], [ -5, %wavefront_load_patch.exit.thread141 ], [ -5, %sw.bb ], !dbg !2590
+  ret i32 %retval.0, !dbg !2998
+
+for.inc.i.i.i.1:                                  ; preds = %for.inc.i.i.i
+  %indvars.iv.next.i.i.i.1 = or i64 %indvars.iv.i.i.i, 2, !dbg !2358
+  %arrayidx.i.i.i.2 = getelementptr inbounds %struct._snd_wavefront_card, %struct._snd_wavefront_card* %3, i64 0, i32 0, i32 14, i64 %indvars.iv.next.i.i.i.1, !dbg !2352
+  %606 = load i8, i8* %arrayidx.i.i.i.2, align 1, !dbg !2352, !tbaa !2355
+  %607 = and i8 %606, 64, !dbg !2356
+  %tobool.i.i.i.2 = icmp eq i8 %607, 0, !dbg !2356
+  br i1 %tobool.i.i.i.2, label %wavefront_find_free_sample.exit.i.i, label %for.inc.i.i.i.2, !dbg !2357
+
+for.inc.i.i.i.2:                                  ; preds = %for.inc.i.i.i.1
+  %indvars.iv.next.i.i.i.2 = or i64 %indvars.iv.i.i.i, 3, !dbg !2358
+  %arrayidx.i.i.i.3 = getelementptr inbounds %struct._snd_wavefront_card, %struct._snd_wavefront_card* %3, i64 0, i32 0, i32 14, i64 %indvars.iv.next.i.i.i.2, !dbg !2352
+  %608 = load i8, i8* %arrayidx.i.i.i.3, align 1, !dbg !2352, !tbaa !2355
+  %609 = and i8 %608, 64, !dbg !2356
+  %tobool.i.i.i.3 = icmp eq i8 %609, 0, !dbg !2356
+  br i1 %tobool.i.i.i.3, label %wavefront_find_free_sample.exit.i.i, label %for.inc.i.i.i.3, !dbg !2357
+
+for.inc.i.i.i.3:                                  ; preds = %for.inc.i.i.i.2
+  %indvars.iv.next.i.i.i.3 = add nuw nsw i64 %indvars.iv.i.i.i, 4, !dbg !2358
+  %exitcond.i.i.i.3 = icmp eq i64 %indvars.iv.next.i.i.i.3, 512, !dbg !2999
+  br i1 %exitcond.i.i.i.3, label %wavefront_find_free_sample.exit.thread.i.i, label %for.body.i.i.i, !dbg !3000, !llvm.loop !3001
+}
+

@@ -1,0 +1,21 @@
+--- sound-batched-pass/KSym/Tool.cpp
++++ sound-recovery-pass/KSym/Tool.cpp
+@@ -9,6 +9,8 @@
+ #include <sys/resource.h>
+ #include <unistd.h>
+ #include <cerrno>
++cl::opt<unsigned> REPRO_MEMORY_GIB("kubo-worker-memory-gib", cl::init(8),
++    cl::desc("Address-space limit for a disposable worker"));
+ cl::opt<unsigned> REPRO_BATCH("kubo-function-batch", cl::init(1),
+     cl::desc("Maximum roots per disposable process"));
+ cl::opt<bool> REPRO_ISOLATE("kubo-isolate-functions", cl::init(false),
+@@ -264,7 +266,8 @@
+                 continue;
+             }
+             isolatedChild = true;
+-            struct rlimit memory = {8ULL * 1024 * 1024 * 1024, 8ULL * 1024 * 1024 * 1024};
++            rlim_t bytes = (rlim_t)REPRO_MEMORY_GIB * 1024 * 1024 * 1024;
++            struct rlimit memory = {bytes, bytes};
+             setrlimit(RLIMIT_AS, &memory);
+             batchRemaining = max(1U, REPRO_BATCH.getValue());
+             // The parent's empty writer owns a separate status file. Child results

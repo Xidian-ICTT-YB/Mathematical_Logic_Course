@@ -1,0 +1,68 @@
+{
+  "status": "complete",
+  "source": "/mnt/c/Users/Lenovo/Desktop/\u6570\u7406\u903b\u8f91\u5927\u4f5c\u4e1a/paper_reproduction/sources/demo/buggy.c",
+  "source_sha256": "d633db34a3e77e6b13f78272bcf1370ee2140998d0c6c1ee15528dc97fea8a87",
+  "work": "/home/ok/kubo-repro/paper/custom/buggy-20261110T015658399552Z",
+  "output": "/mnt/c/Users/Lenovo/Desktop/\u6570\u7406\u903b\u8f91\u5927\u4f5c\u4e1a/paper_reproduction/results/custom/buggy-20261110T015658399552Z",
+  "scope": "one C translation unit; integer division sanitizer; static only",
+  "explicit_user_argument_assumptions": [],
+  "steps": {
+    "compile": {
+      "exit_code": 0,
+      "seconds": 0.424
+    },
+    "verify": {
+      "exit_code": 0,
+      "seconds": 0.192
+    },
+    "disassemble": {
+      "exit_code": 0,
+      "seconds": 0.053
+    },
+    "entry": {
+      "exit_code": 0,
+      "seconds": 0.039
+    },
+    "callgraph": {
+      "exit_code": 0,
+      "seconds": 0.275
+    },
+    "taint": {
+      "exit_code": 0,
+      "seconds": 0.073
+    },
+    "kubo": {
+      "exit_code": 0,
+      "seconds": 0.222
+    },
+    "source-map-0": {
+      "exit_code": 0,
+      "seconds": 0.069
+    }
+  },
+  "analyzer_sha256": "97e2faba35e646b9aab805109d6aed7e0dad12be8530a646132853f65e78ec79",
+  "recognized_entry_text": "is syscall:__x64_sys_demo_average",
+  "confirmed_records": 1,
+  "reports": [
+    {
+      "function": "average_bytes",
+      "source": "buggy.c",
+      "line": 5,
+      "artifact": "source-report-0.txt"
+    }
+  ],
+  "false_records": 0,
+  "unsure_records": 1,
+  "handler_sites": 1,
+  "caller_propagation_observed": true,
+  "artifacts": {
+    "module.bc": "6af795267c312cd54eeaf92f0f5ab7471828c043fda5163041f29bf9d2c5a8fa",
+    "module.ll": "cc62affe951b96e03bed1e5a97fe89da031b8ac1c16a029a45f3b1a937f5be02",
+    "entry.txt": "0c41bb8731eb63b2a62ddce79236b65ba5cd2e826049e8730ddbd779de5b0db4",
+    "cg.txt": "d874cfbb74a0300db72f4c8c10efa76a3ca9e8a44796dfe3cd6b0b8475d5d236",
+    "taint.txt": "f690183770c94cc8c41c0d7c3ab2ffffac9d49d70f40c5bf1f0b85d1a1b5a804",
+    "user.txt": "4d9cb496ada2fe19312aec461e18b05e849a3657b26af7e38b551093bd327404",
+    "result.txt": "4e2d5e61b0b0b8f58f3d2329ae2d8338fce5c6adfc539d30266b0b04f457a503",
+    "source-report-0.txt": "0e1b7e597ef70f5313a5e9ce68fa6bcbec62b4671ec0d2e7e825618fc4e5aa7b"
+  }
+}

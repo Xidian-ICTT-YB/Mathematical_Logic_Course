@@ -1,0 +1,47 @@
+{
+  "status": "complete",
+  "signature": {
+    "command": [
+      "/home/ok/kubo-repro/paper/sound-case/kubo/llvm/bins-9.0/bin/opt",
+      "-load",
+      "/home/ok/kubo-repro/paper/sound-case/sound-recovery-build/KSym/KSym.so",
+      "-KSym",
+      "-kubo-isolate-functions",
+      "-kubo-include-blacklisted",
+      "-kubo-only-functions=/mnt/c/Users/Lenovo/Desktop/Mathematical Logic Course Project/paper_reproduction/results/sound-full/allyes/recovery/roots/controls/interprocedural-negative/__x64_sys_kubo_inter_guarded/unseeded/function.txt",
+      "-kubo-worker-memory-gib=8",
+      "-kubo-function-seconds=120",
+      "-cgf",
+      "/home/ok/kubo-repro/paper/micro/interprocedural-negative/cg.txt",
+      "-outf",
+      "/mnt/c/Users/Lenovo/Desktop/Mathematical Logic Course Project/paper_reproduction/results/sound-full/allyes/recovery/roots/controls/interprocedural-negative/__x64_sys_kubo_inter_guarded/unseeded/result",
+      "-taintf",
+      "/home/ok/kubo-repro/paper/micro/interprocedural-negative/taint.txt",
+      "-usrinputf",
+      "/home/ok/kubo-repro/paper/micro/interprocedural-negative/user.txt",
+      "-entryf",
+      "/home/ok/kubo-repro/paper/micro/interprocedural-negative/entry.txt",
+      "-disable-output",
+      "/home/ok/kubo-repro/paper/micro/interprocedural-negative/module.bc",
+      "-kubo-check-probe-index"
+    ],
+    "plugin_sha256": "3274d50cd2d10413d85e15a51ba47a3455c49c111a4219f4ac73c0b72e28bf52",
+    "inputs": {
+      "module.bc": "8e3fdef39d7464b950a979c83de7509abcf3944d90b71b8779a52023f5d940d4",
+      "cg.txt": "7966e98fce4cf5d5090df10b3b47b3b4f5c3b5ffea090166c8832078a9957130",
+      "taint.txt": "6258a51e462e08abd8f6641adcf335e6179b823ee5b51467c3db826b0f6947d2",
+      "user.txt": "768971dc7f1a64bed0e4ea7cf342087a4e590af3b5041b018d711c349fea6030",
+      "entry.txt": "f9fca17625a0ed43b09a89011ce0d973accd982cc4db61266b5dc9dc6481963d"
+    }
+  },
+  "pid": 2489,
+  "started_utc": "2026-11-12T02:57:16.154749+00:00",
+  "function": "__x64_sys_kubo_inter_guarded",
+  "coordinate": null,
+  "exit_code": 0,
+  "seconds": 0.068,
+  "retained_coordinates": [],
+  "confirmed_records": 0,
+  "caller_timeouts": [],
+  "completed_utc": "2026-11-12T02:57:16.236600+00:00"
+}

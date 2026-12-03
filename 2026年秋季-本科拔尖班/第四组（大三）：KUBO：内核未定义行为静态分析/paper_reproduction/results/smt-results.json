@@ -1,0 +1,131 @@
+{
+  "tool": "independent Z3 source-derived QF_BV model",
+  "z3_version": "4.8.9",
+  "kernel": "Linux 5.2",
+  "driver": "drivers/block/floppy.c",
+  "case": "CVE-2019-14284",
+  "limitations": [
+    "Models parameter guards and exact integer widths on the selected type=0 geometry/format path.",
+    "Device availability, write permission, exclusive open, successful user copies and controller lock, retained geometry and callback scheduling are assumed, not proved by SMT.",
+    "No driver is loaded, no ioctl is issued, no undefined operation is executed.",
+    "These results must not be described as a KUBO automatically generated witness."
+  ],
+  "checks": [
+    {
+      "name": "old-path-sat",
+      "expected": "sat",
+      "result": "sat",
+      "passed": true,
+      "model": {
+        "sect": 4294967040,
+        "rate": 0,
+        "heads": 2,
+        "tracks": 80,
+        "stretch": 0,
+        "fmt_gap": 84,
+        "request_track": 0,
+        "request_head": 0,
+        "drive_tracks": 80
+      },
+      "derived": {
+        "sizecode": 2,
+        "sect_shifted_u32": 4294966272,
+        "quotient_u32": 1073741568,
+        "denominator_u8": 0
+      }
+    },
+    {
+      "name": "old-witness-256-0",
+      "expected": "sat",
+      "result": "sat",
+      "passed": true,
+      "model": {
+        "sect": 256,
+        "rate": 0,
+        "heads": 2,
+        "tracks": 80,
+        "stretch": 0,
+        "fmt_gap": 84,
+        "request_track": 0,
+        "request_head": 0,
+        "drive_tracks": 80
+      },
+      "derived": {
+        "sizecode": 2,
+        "sect_shifted_u32": 1024,
+        "quotient_u32": 256,
+        "denominator_u8": 0
+      }
+    },
+    {
+      "name": "fixed-path-unsat",
+      "expected": "unsat",
+      "result": "unsat",
+      "passed": true
+    },
+    {
+      "name": "local-candidate-1-8",
+      "expected": "sat",
+      "result": "sat",
+      "passed": true,
+      "model": {
+        "sect": 1,
+        "rate": 8,
+        "heads": 2,
+        "tracks": 80,
+        "stretch": 0,
+        "fmt_gap": 84,
+        "request_track": 0,
+        "request_head": 0,
+        "drive_tracks": 80
+      },
+      "derived": {
+        "sizecode": 3,
+        "sect_shifted_u32": 4,
+        "quotient_u32": 0,
+        "denominator_u8": 0
+      }
+    },
+    {
+      "name": "full-path-rejects-1-8",
+      "expected": "unsat",
+      "result": "unsat",
+      "passed": true
+    },
+    {
+      "name": "normal-18-0-no-bug",
+      "expected": "unsat",
+      "result": "unsat",
+      "passed": true
+    },
+    {
+      "name": "normal-18-0-reachable",
+      "expected": "sat",
+      "result": "sat",
+      "passed": true,
+      "model": {
+        "sect": 18,
+        "rate": 0,
+        "heads": 2,
+        "tracks": 80,
+        "stretch": 0,
+        "fmt_gap": 84,
+        "request_track": 0,
+        "request_head": 0,
+        "drive_tracks": 80
+      },
+      "derived": {
+        "sizecode": 2,
+        "sect_shifted_u32": 72,
+        "quotient_u32": 18,
+        "denominator_u8": 18
+      }
+    },
+    {
+      "name": "wrong-width-model-256-0",
+      "expected": "unsat",
+      "result": "unsat",
+      "passed": true
+    }
+  ]
+}

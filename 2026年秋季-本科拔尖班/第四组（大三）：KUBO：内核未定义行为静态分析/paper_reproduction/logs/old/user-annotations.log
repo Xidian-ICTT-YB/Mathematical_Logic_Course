@@ -1,0 +1,1139 @@
+COMMAND: /home/ok/kubo-repro/kubo/llvm/kubo-bins-9.0/build/bin/catch__user /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c -- -c -std=gnu89 -O2 -nostdinc -fshort-wchar -isystem /usr/lib/gcc/x86_64-linux-gnu/11/include -I./arch/x86/include/generated -I./arch/x86/include/generated/uapi -I./drivers/block -I./include -I./include/generated/uapi -I/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include -I/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/uapi -I/home/ok/kubo-repro/paper/linux-5.2/drivers/block -I/home/ok/kubo-repro/paper/linux-5.2/include -I/home/ok/kubo-repro/paper/linux-5.2/include/uapi -include /home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler_types.h -include /home/ok/kubo-repro/paper/linux-5.2/include/linux/kconfig.h -DCONFIG_AS_AVX2=1 -DCONFIG_AS_AVX512=1 -DCONFIG_AS_AVX=1 -DCONFIG_AS_CFI=1 -DCONFIG_AS_CFI_SECTIONS=1 -DCONFIG_AS_CFI_SIGNAL_FRAME=1 -DCONFIG_AS_SHA1_NI=1 -DCONFIG_AS_SHA256_NI=1 -DCONFIG_AS_SSSE3=1 '-DKBUILD_BASENAME="floppy"' '-DKBUILD_MODNAME="floppy"' -D__KERNEL__ /home/ok/kubo-repro/paper/old/built-in_kubo.txt
+/home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:1:9: warning: '__user' macro redefined [-Wmacro-redefined]
+#define __user __attribute__((noderef))
+        ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler_types.h:30:11: note: previous definition is here
+#  define __user
+          ^
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:170:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/module.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/stat.h:19:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/time.h:6:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/seqlock.h:36:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/spinlock.h:51:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/preempt.h:78:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/preempt.h:7:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/thread_info.h:38:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/thread_info.h:53:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/cpufeature.h:5:
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/processor.h:537:17: warning: taking address of packed member 'sp0' of class or structure 'x86_hw_tss' may result in an unaligned pointer value [-Waddress-of-packed-member]
+        this_cpu_write(cpu_tss_rw.x86_tss.sp0, sp0);
+                       ^~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/percpu-defs.h:509:68: note: expanded from macro 'this_cpu_write'
+#define this_cpu_write(pcp, val)        __pcpu_size_call(this_cpu_write_, pcp, val)
+                                                                          ^~~
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/percpu-defs.h:376:22: note: expanded from macro '__pcpu_size_call'
+        __verify_pcpu_ptr(&(variable));                                 \
+                            ^~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/percpu-defs.h:220:47: note: expanded from macro '__verify_pcpu_ptr'
+        const void __percpu *__vpp_verify = (typeof((ptr) + 0))NULL;    \
+                                                     ^~~
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:170:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/module.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/stat.h:19:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/time.h:6:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/seqlock.h:36:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/spinlock.h:51:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/preempt.h:78:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/preempt.h:7:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/thread_info.h:38:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/thread_info.h:53:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/cpufeature.h:5:
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/processor.h:554:30: warning: taking address of packed member 'sp1' of class or structure 'x86_hw_tss' may result in an unaligned pointer value [-Waddress-of-packed-member]
+        return this_cpu_read_stable(cpu_current_top_of_stack);
+                                    ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/processor.h:381:34: note: expanded from macro 'cpu_current_top_of_stack'
+#define cpu_current_top_of_stack cpu_tss_rw.x86_tss.sp1
+                                 ^~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/percpu.h:392:59: note: expanded from macro 'this_cpu_read_stable'
+#define this_cpu_read_stable(var)       percpu_stable_op("mov", var)
+                                                                ^~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/percpu.h:219:16: note: expanded from macro 'percpu_stable_op'
+                    : "p" (&(var)));                    \
+                             ^~~
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:170:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/module.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/stat.h:19:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/time.h:6:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/seqlock.h:36:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/spinlock.h:51:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/preempt.h:78:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/preempt.h:7:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/thread_info.h:38:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/thread_info.h:53:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/cpufeature.h:5:
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/processor.h:554:30: warning: taking address of packed member 'sp1' of class or structure 'x86_hw_tss' may result in an unaligned pointer value [-Waddress-of-packed-member]
+        return this_cpu_read_stable(cpu_current_top_of_stack);
+                                    ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/processor.h:381:34: note: expanded from macro 'cpu_current_top_of_stack'
+#define cpu_current_top_of_stack cpu_tss_rw.x86_tss.sp1
+                                 ^~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/percpu.h:392:59: note: expanded from macro 'this_cpu_read_stable'
+#define this_cpu_read_stable(var)       percpu_stable_op("mov", var)
+                                                                ^~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/percpu.h:224:16: note: expanded from macro 'percpu_stable_op'
+                    : "p" (&(var)));                    \
+                             ^~~
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:170:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/module.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/stat.h:19:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/time.h:6:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/seqlock.h:36:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/spinlock.h:51:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/preempt.h:78:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/preempt.h:7:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/thread_info.h:38:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/thread_info.h:53:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/cpufeature.h:5:
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/processor.h:554:30: warning: taking address of packed member 'sp1' of class or structure 'x86_hw_tss' may result in an unaligned pointer value [-Waddress-of-packed-member]
+        return this_cpu_read_stable(cpu_current_top_of_stack);
+                                    ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/processor.h:381:34: note: expanded from macro 'cpu_current_top_of_stack'
+#define cpu_current_top_of_stack cpu_tss_rw.x86_tss.sp1
+                                 ^~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/percpu.h:392:59: note: expanded from macro 'this_cpu_read_stable'
+#define this_cpu_read_stable(var)       percpu_stable_op("mov", var)
+                                                                ^~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/percpu.h:229:16: note: expanded from macro 'percpu_stable_op'
+                    : "p" (&(var)));                    \
+                             ^~~
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:170:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/module.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/stat.h:19:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/time.h:6:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/seqlock.h:36:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/spinlock.h:51:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/preempt.h:78:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/preempt.h:7:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/thread_info.h:38:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/thread_info.h:53:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/cpufeature.h:5:
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/processor.h:554:30: warning: taking address of packed member 'sp1' of class or structure 'x86_hw_tss' may result in an unaligned pointer value [-Waddress-of-packed-member]
+        return this_cpu_read_stable(cpu_current_top_of_stack);
+                                    ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/processor.h:381:34: note: expanded from macro 'cpu_current_top_of_stack'
+#define cpu_current_top_of_stack cpu_tss_rw.x86_tss.sp1
+                                 ^~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/percpu.h:392:59: note: expanded from macro 'this_cpu_read_stable'
+#define this_cpu_read_stable(var)       percpu_stable_op("mov", var)
+                                                                ^~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/percpu.h:234:16: note: expanded from macro 'percpu_stable_op'
+                    : "p" (&(var)));                    \
+                             ^~~
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:170:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/module.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/stat.h:19:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/time.h:6:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/seqlock.h:36:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/spinlock.h:89:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/spinlock.h:27:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/qspinlock.h:95:
+/home/ok/kubo-repro/paper/linux-5.2/include/asm-generic/qspinlock.h:65:55: warning: passing 'u32 *' (aka 'unsigned int *') to parameter of type 'int *' converts between pointers to integer types with different sign [-Wpointer-sign]
+        return likely(atomic_try_cmpxchg_acquire(&lock->val, &val, _Q_LOCKED_VAL));
+                                                             ^~~~
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler.h:77:40: note: expanded from macro 'likely'
+# define likely(x)      __builtin_expect(!!(x), 1)
+                                            ^
+/home/ok/kubo-repro/paper/linux-5.2/include/asm-generic/atomic-instrumented.h:691:38: note: passing argument to parameter 'old' here
+atomic_try_cmpxchg(atomic_t *v, int *old, int new)
+                                     ^
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:170:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/module.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/stat.h:19:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/time.h:6:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/seqlock.h:36:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/spinlock.h:89:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/spinlock.h:27:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/qspinlock.h:95:
+/home/ok/kubo-repro/paper/linux-5.2/include/asm-generic/qspinlock.h:78:52: warning: passing 'u32 *' (aka 'unsigned int *') to parameter of type 'int *' converts between pointers to integer types with different sign [-Wpointer-sign]
+        if (likely(atomic_try_cmpxchg_acquire(&lock->val, &val, _Q_LOCKED_VAL)))
+                                                          ^~~~
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler.h:77:40: note: expanded from macro 'likely'
+# define likely(x)      __builtin_expect(!!(x), 1)
+                                            ^
+/home/ok/kubo-repro/paper/linux-5.2/include/asm-generic/atomic-instrumented.h:691:38: note: passing argument to parameter 'old' here
+atomic_try_cmpxchg(atomic_t *v, int *old, int new)
+                                     ^
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:170:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/module.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/stat.h:19:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/time.h:6:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/seqlock.h:36:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/spinlock.h:89:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/spinlock.h:43:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/qrwlock.h:6:
+/home/ok/kubo-repro/paper/linux-5.2/include/asm-generic/qrwlock.h:65:56: warning: passing 'u32 *' (aka 'unsigned int *') to parameter of type 'int *' converts between pointers to integer types with different sign [-Wpointer-sign]
+        return likely(atomic_try_cmpxchg_acquire(&lock->cnts, &cnts,
+                                                              ^~~~~
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler.h:77:40: note: expanded from macro 'likely'
+# define likely(x)      __builtin_expect(!!(x), 1)
+                                            ^
+/home/ok/kubo-repro/paper/linux-5.2/include/asm-generic/atomic-instrumented.h:691:38: note: passing argument to parameter 'old' here
+atomic_try_cmpxchg(atomic_t *v, int *old, int new)
+                                     ^
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:170:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/module.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/stat.h:19:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/time.h:6:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/seqlock.h:36:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/spinlock.h:89:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/spinlock.h:43:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/qrwlock.h:6:
+/home/ok/kubo-repro/paper/linux-5.2/include/asm-generic/qrwlock.h:92:53: warning: passing 'u32 *' (aka 'unsigned int *') to parameter of type 'int *' converts between pointers to integer types with different sign [-Wpointer-sign]
+        if (likely(atomic_try_cmpxchg_acquire(&lock->cnts, &cnts, _QW_LOCKED)))
+                                                           ^~~~~
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler.h:77:40: note: expanded from macro 'likely'
+# define likely(x)      __builtin_expect(!!(x), 1)
+                                            ^
+/home/ok/kubo-repro/paper/linux-5.2/include/asm-generic/atomic-instrumented.h:691:38: note: passing argument to parameter 'old' here
+atomic_try_cmpxchg(atomic_t *v, int *old, int new)
+                                     ^
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:178:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/fd.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/compat.h:15:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/socket.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uio.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/crypto/hash.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/crypto.h:21:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uaccess.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:690:
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess_64.h:75:3: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                __get_user_asm_nozero(*(u8 *)dst, (u8 __user *)src,
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:389:15: note: expanded from macro '__get_user_asm_nozero'
+                     : "m" (__m(addr)), "i" (errret), "0" (err))
+                            ^~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:178:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/fd.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/compat.h:15:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/socket.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uio.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/crypto/hash.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/crypto.h:21:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uaccess.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:690:
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess_64.h:81:3: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                __get_user_asm_nozero(*(u16 *)dst, (u16 __user *)src,
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:389:15: note: expanded from macro '__get_user_asm_nozero'
+                     : "m" (__m(addr)), "i" (errret), "0" (err))
+                            ^~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:178:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/fd.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/compat.h:15:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/socket.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uio.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/crypto/hash.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/crypto.h:21:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uaccess.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:690:
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess_64.h:87:3: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                __get_user_asm_nozero(*(u32 *)dst, (u32 __user *)src,
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:389:15: note: expanded from macro '__get_user_asm_nozero'
+                     : "m" (__m(addr)), "i" (errret), "0" (err))
+                            ^~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:178:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/fd.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/compat.h:15:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/socket.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uio.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/crypto/hash.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/crypto.h:21:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uaccess.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:690:
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess_64.h:93:3: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                __get_user_asm_nozero(*(u64 *)dst, (u64 __user *)src,
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:389:15: note: expanded from macro '__get_user_asm_nozero'
+                     : "m" (__m(addr)), "i" (errret), "0" (err))
+                            ^~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:178:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/fd.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/compat.h:15:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/socket.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uio.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/crypto/hash.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/crypto.h:21:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uaccess.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:690:
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess_64.h:99:3: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                __get_user_asm_nozero(*(u64 *)dst, (u64 __user *)src,
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:389:15: note: expanded from macro '__get_user_asm_nozero'
+                     : "m" (__m(addr)), "i" (errret), "0" (err))
+                            ^~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:178:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/fd.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/compat.h:15:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/socket.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uio.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/crypto/hash.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/crypto.h:21:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uaccess.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:690:
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess_64.h:102:4: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                        __get_user_asm_nozero(*(u16 *)(8 + (char *)dst),
+                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:389:15: note: expanded from macro '__get_user_asm_nozero'
+                     : "m" (__m(addr)), "i" (errret), "0" (err))
+                            ^~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:178:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/fd.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/compat.h:15:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/socket.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uio.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/crypto/hash.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/crypto.h:21:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uaccess.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:690:
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess_64.h:109:3: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                __get_user_asm_nozero(*(u64 *)dst, (u64 __user *)src,
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:389:15: note: expanded from macro '__get_user_asm_nozero'
+                     : "m" (__m(addr)), "i" (errret), "0" (err))
+                            ^~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:178:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/fd.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/compat.h:15:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/socket.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uio.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/crypto/hash.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/crypto.h:21:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uaccess.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:690:
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess_64.h:112:4: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                        __get_user_asm_nozero(*(u64 *)(8 + (char *)dst),
+                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:389:15: note: expanded from macro '__get_user_asm_nozero'
+                     : "m" (__m(addr)), "i" (errret), "0" (err))
+                            ^~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:178:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/fd.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/compat.h:15:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/socket.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uio.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/crypto/hash.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/crypto.h:21:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uaccess.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:690:
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess_64.h:132:3: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                __put_user_asm(*(u8 *)src, (u8 __user *)dst,
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:476:11: note: expanded from macro '__put_user_asm'
+        retval = __put_user_failed(x, addr, itype, rtype, ltype, errret);       \
+                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:471:3: note: expanded from macro '__put_user_failed'
+                __put_user_goto(x,addr,itype,rtype,ltype,__puflab);     \
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:465:22: note: expanded from macro '__put_user_goto'
+                : : ltype(x), "m" (__m(addr))                           \
+                ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler_types.h:187:42: note: expanded from macro 'asm_volatile_goto'
+#define asm_volatile_goto(x...) asm goto(x)
+                                         ^
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:178:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/fd.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/compat.h:15:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/socket.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uio.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/crypto/hash.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/crypto.h:21:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uaccess.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:690:
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess_64.h:138:3: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                __put_user_asm(*(u16 *)src, (u16 __user *)dst,
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:476:11: note: expanded from macro '__put_user_asm'
+        retval = __put_user_failed(x, addr, itype, rtype, ltype, errret);       \
+                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:471:3: note: expanded from macro '__put_user_failed'
+                __put_user_goto(x,addr,itype,rtype,ltype,__puflab);     \
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:465:22: note: expanded from macro '__put_user_goto'
+                : : ltype(x), "m" (__m(addr))                           \
+                ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler_types.h:187:42: note: expanded from macro 'asm_volatile_goto'
+#define asm_volatile_goto(x...) asm goto(x)
+                                         ^
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:178:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/fd.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/compat.h:15:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/socket.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uio.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/crypto/hash.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/crypto.h:21:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uaccess.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:690:
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess_64.h:144:3: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                __put_user_asm(*(u32 *)src, (u32 __user *)dst,
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:476:11: note: expanded from macro '__put_user_asm'
+        retval = __put_user_failed(x, addr, itype, rtype, ltype, errret);       \
+                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:471:3: note: expanded from macro '__put_user_failed'
+                __put_user_goto(x,addr,itype,rtype,ltype,__puflab);     \
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:465:22: note: expanded from macro '__put_user_goto'
+                : : ltype(x), "m" (__m(addr))                           \
+                ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler_types.h:187:42: note: expanded from macro 'asm_volatile_goto'
+#define asm_volatile_goto(x...) asm goto(x)
+                                         ^
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:178:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/fd.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/compat.h:15:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/socket.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uio.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/crypto/hash.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/crypto.h:21:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uaccess.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:690:
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess_64.h:150:3: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                __put_user_asm(*(u64 *)src, (u64 __user *)dst,
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:476:11: note: expanded from macro '__put_user_asm'
+        retval = __put_user_failed(x, addr, itype, rtype, ltype, errret);       \
+                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:471:3: note: expanded from macro '__put_user_failed'
+                __put_user_goto(x,addr,itype,rtype,ltype,__puflab);     \
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:465:22: note: expanded from macro '__put_user_goto'
+                : : ltype(x), "m" (__m(addr))                           \
+                ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler_types.h:187:42: note: expanded from macro 'asm_volatile_goto'
+#define asm_volatile_goto(x...) asm goto(x)
+                                         ^
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:178:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/fd.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/compat.h:15:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/socket.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uio.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/crypto/hash.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/crypto.h:21:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uaccess.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:690:
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess_64.h:156:3: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                __put_user_asm(*(u64 *)src, (u64 __user *)dst,
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:476:11: note: expanded from macro '__put_user_asm'
+        retval = __put_user_failed(x, addr, itype, rtype, ltype, errret);       \
+                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:471:3: note: expanded from macro '__put_user_failed'
+                __put_user_goto(x,addr,itype,rtype,ltype,__puflab);     \
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:465:22: note: expanded from macro '__put_user_goto'
+                : : ltype(x), "m" (__m(addr))                           \
+                ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler_types.h:187:42: note: expanded from macro 'asm_volatile_goto'
+#define asm_volatile_goto(x...) asm goto(x)
+                                         ^
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:178:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/fd.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/compat.h:15:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/socket.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uio.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/crypto/hash.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/crypto.h:21:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uaccess.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:690:
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess_64.h:160:4: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                        __put_user_asm(4[(u16 *)src], 4 + (u16 __user *)dst,
+                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:476:11: note: expanded from macro '__put_user_asm'
+        retval = __put_user_failed(x, addr, itype, rtype, ltype, errret);       \
+                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:471:3: note: expanded from macro '__put_user_failed'
+                __put_user_goto(x,addr,itype,rtype,ltype,__puflab);     \
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:465:22: note: expanded from macro '__put_user_goto'
+                : : ltype(x), "m" (__m(addr))                           \
+                ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler_types.h:187:42: note: expanded from macro 'asm_volatile_goto'
+#define asm_volatile_goto(x...) asm goto(x)
+                                         ^
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:178:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/fd.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/compat.h:15:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/socket.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uio.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/crypto/hash.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/crypto.h:21:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uaccess.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:690:
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess_64.h:167:3: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                __put_user_asm(*(u64 *)src, (u64 __user *)dst,
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:476:11: note: expanded from macro '__put_user_asm'
+        retval = __put_user_failed(x, addr, itype, rtype, ltype, errret);       \
+                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:471:3: note: expanded from macro '__put_user_failed'
+                __put_user_goto(x,addr,itype,rtype,ltype,__puflab);     \
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:465:22: note: expanded from macro '__put_user_goto'
+                : : ltype(x), "m" (__m(addr))                           \
+                ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler_types.h:187:42: note: expanded from macro 'asm_volatile_goto'
+#define asm_volatile_goto(x...) asm goto(x)
+                                         ^
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:178:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/fd.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/compat.h:15:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/socket.h:8:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uio.h:10:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/crypto/hash.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/crypto.h:21:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/uaccess.h:11:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:690:
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess_64.h:171:4: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                        __put_user_asm(1[(u64 *)src], 1 + (u64 __user *)dst,
+                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:476:11: note: expanded from macro '__put_user_asm'
+        retval = __put_user_failed(x, addr, itype, rtype, ltype, errret);       \
+                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:471:3: note: expanded from macro '__put_user_failed'
+                __put_user_goto(x,addr,itype,rtype,ltype,__puflab);     \
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:465:22: note: expanded from macro '__put_user_goto'
+                : : ltype(x), "m" (__m(addr))                           \
+                ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler_types.h:187:42: note: expanded from macro 'asm_volatile_goto'
+#define asm_volatile_goto(x...) asm goto(x)
+                                         ^
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:258:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blk-mq.h:5:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blkdev.h:16:
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:555:16: warning: dereferencing uaddr; was declared with a 'noderef' type [-Wnoderef]
+                if (unlikely(__put_user(0, uaddr) != 0))
+                    ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:549:2: note: expanded from macro '__put_user'
+        __put_user_nocheck((__typeof__(*(ptr)))(x), (ptr), sizeof(*(ptr)))
+        ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:430:13: note: expanded from macro '__put_user_nocheck'
+        __typeof__(*(ptr)) __pu_val = (x);                      \
+                   ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler.h:78:42: note: expanded from macro 'unlikely'
+# define unlikely(x)    __builtin_expect(!!(x), 0)
+                                            ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:541:57: note: uaddr declared here
+static inline int fault_in_pages_writeable(char __user *uaddr, int size)
+                                                        ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:555:16: warning: dereferencing uaddr; was declared with a 'noderef' type [-Wnoderef]
+                if (unlikely(__put_user(0, uaddr) != 0))
+                    ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:549:33: note: expanded from macro '__put_user'
+        __put_user_nocheck((__typeof__(*(ptr)))(x), (ptr), sizeof(*(ptr)))
+                                       ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:430:33: note: expanded from macro '__put_user_nocheck'
+        __typeof__(*(ptr)) __pu_val = (x);                      \
+                                       ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler.h:78:42: note: expanded from macro 'unlikely'
+# define unlikely(x)    __builtin_expect(!!(x), 0)
+                                            ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:541:57: note: uaddr declared here
+static inline int fault_in_pages_writeable(char __user *uaddr, int size)
+                                                        ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:555:16: warning: dereferencing uaddr; was declared with a 'noderef' type [-Wnoderef]
+                if (unlikely(__put_user(0, uaddr) != 0))
+                    ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:549:60: note: expanded from macro '__put_user'
+        __put_user_nocheck((__typeof__(*(ptr)))(x), (ptr), sizeof(*(ptr)))
+                                                                  ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:432:13: note: expanded from macro '__put_user_nocheck'
+        __typeof__(size) __pu_size = (size);                    \
+                   ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler.h:78:42: note: expanded from macro 'unlikely'
+# define unlikely(x)    __builtin_expect(!!(x), 0)
+                                            ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:541:57: note: uaddr declared here
+static inline int fault_in_pages_writeable(char __user *uaddr, int size)
+                                                        ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:555:16: warning: dereferencing uaddr; was declared with a 'noderef' type [-Wnoderef]
+                if (unlikely(__put_user(0, uaddr) != 0))
+                    ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:549:60: note: expanded from macro '__put_user'
+        __put_user_nocheck((__typeof__(*(ptr)))(x), (ptr), sizeof(*(ptr)))
+                                                                  ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:432:32: note: expanded from macro '__put_user_nocheck'
+        __typeof__(size) __pu_size = (size);                    \
+                                      ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler.h:78:42: note: expanded from macro 'unlikely'
+# define unlikely(x)    __builtin_expect(!!(x), 0)
+                                            ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:541:57: note: uaddr declared here
+static inline int fault_in_pages_writeable(char __user *uaddr, int size)
+                                                        ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:555:16: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                if (unlikely(__put_user(0, uaddr) != 0))
+                    ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:549:2: note: expanded from macro '__put_user'
+        __put_user_nocheck((__typeof__(*(ptr)))(x), (ptr), sizeof(*(ptr)))
+        ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:434:2: note: expanded from macro '__put_user_nocheck'
+        __put_user_size(__pu_val, __pu_ptr, __pu_size, __pu_label);     \
+        ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:274:3: note: expanded from macro '__put_user_size'
+                __put_user_goto(x, ptr, "b", "b", "iq", label); \
+                ^
+note: (skipping 1 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler_types.h:187:42: note: expanded from macro 'asm_volatile_goto'
+#define asm_volatile_goto(x...) asm goto(x)
+                                         ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler.h:78:42: note: expanded from macro 'unlikely'
+# define unlikely(x)    __builtin_expect(!!(x), 0)
+                                            ^
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:258:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blk-mq.h:5:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blkdev.h:16:
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:555:16: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                if (unlikely(__put_user(0, uaddr) != 0))
+                    ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:549:2: note: expanded from macro '__put_user'
+        __put_user_nocheck((__typeof__(*(ptr)))(x), (ptr), sizeof(*(ptr)))
+        ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:434:2: note: expanded from macro '__put_user_nocheck'
+        __put_user_size(__pu_val, __pu_ptr, __pu_size, __pu_label);     \
+        ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:277:3: note: expanded from macro '__put_user_size'
+                __put_user_goto(x, ptr, "w", "w", "ir", label);         \
+                ^
+note: (skipping 1 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler_types.h:187:42: note: expanded from macro 'asm_volatile_goto'
+#define asm_volatile_goto(x...) asm goto(x)
+                                         ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler.h:78:42: note: expanded from macro 'unlikely'
+# define unlikely(x)    __builtin_expect(!!(x), 0)
+                                            ^
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:258:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blk-mq.h:5:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blkdev.h:16:
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:555:16: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                if (unlikely(__put_user(0, uaddr) != 0))
+                    ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:549:2: note: expanded from macro '__put_user'
+        __put_user_nocheck((__typeof__(*(ptr)))(x), (ptr), sizeof(*(ptr)))
+        ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:434:2: note: expanded from macro '__put_user_nocheck'
+        __put_user_size(__pu_val, __pu_ptr, __pu_size, __pu_label);     \
+        ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:280:3: note: expanded from macro '__put_user_size'
+                __put_user_goto(x, ptr, "l", "k", "ir", label);         \
+                ^
+note: (skipping 1 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler_types.h:187:42: note: expanded from macro 'asm_volatile_goto'
+#define asm_volatile_goto(x...) asm goto(x)
+                                         ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler.h:78:42: note: expanded from macro 'unlikely'
+# define unlikely(x)    __builtin_expect(!!(x), 0)
+                                            ^
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:258:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blk-mq.h:5:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blkdev.h:16:
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:555:16: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                if (unlikely(__put_user(0, uaddr) != 0))
+                    ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:549:2: note: expanded from macro '__put_user'
+        __put_user_nocheck((__typeof__(*(ptr)))(x), (ptr), sizeof(*(ptr)))
+        ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:434:2: note: expanded from macro '__put_user_nocheck'
+        __put_user_size(__pu_val, __pu_ptr, __pu_size, __pu_label);     \
+        ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:283:3: note: expanded from macro '__put_user_size'
+                __put_user_goto_u64(x, ptr, label);                     \
+                ^
+note: (skipping 2 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler_types.h:187:42: note: expanded from macro 'asm_volatile_goto'
+#define asm_volatile_goto(x...) asm goto(x)
+                                         ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler.h:78:42: note: expanded from macro 'unlikely'
+# define unlikely(x)    __builtin_expect(!!(x), 0)
+                                            ^
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:258:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blk-mq.h:5:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blkdev.h:16:
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:563:10: warning: dereferencing end; was declared with a 'noderef' type [-Wnoderef]
+                return __put_user(0, end);
+                       ^~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:549:2: note: expanded from macro '__put_user'
+        __put_user_nocheck((__typeof__(*(ptr)))(x), (ptr), sizeof(*(ptr)))
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:430:13: note: expanded from macro '__put_user_nocheck'
+        __typeof__(*(ptr)) __pu_val = (x);                      \
+                   ^~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:543:15: note: end declared here
+        char __user *end = uaddr + size - 1;
+                     ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:563:10: warning: dereferencing end; was declared with a 'noderef' type [-Wnoderef]
+                return __put_user(0, end);
+                       ^~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:549:33: note: expanded from macro '__put_user'
+        __put_user_nocheck((__typeof__(*(ptr)))(x), (ptr), sizeof(*(ptr)))
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:430:33: note: expanded from macro '__put_user_nocheck'
+        __typeof__(*(ptr)) __pu_val = (x);                      \
+                                       ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:543:15: note: end declared here
+        char __user *end = uaddr + size - 1;
+                     ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:563:10: warning: dereferencing end; was declared with a 'noderef' type [-Wnoderef]
+                return __put_user(0, end);
+                       ^~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:549:60: note: expanded from macro '__put_user'
+        __put_user_nocheck((__typeof__(*(ptr)))(x), (ptr), sizeof(*(ptr)))
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:432:13: note: expanded from macro '__put_user_nocheck'
+        __typeof__(size) __pu_size = (size);                    \
+                   ^~~~
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:543:15: note: end declared here
+        char __user *end = uaddr + size - 1;
+                     ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:563:10: warning: dereferencing end; was declared with a 'noderef' type [-Wnoderef]
+                return __put_user(0, end);
+                       ^~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:549:60: note: expanded from macro '__put_user'
+        __put_user_nocheck((__typeof__(*(ptr)))(x), (ptr), sizeof(*(ptr)))
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:432:32: note: expanded from macro '__put_user_nocheck'
+        __typeof__(size) __pu_size = (size);                    \
+                                      ^~~~
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:543:15: note: end declared here
+        char __user *end = uaddr + size - 1;
+                     ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:563:10: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                return __put_user(0, end);
+                       ^~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:549:2: note: expanded from macro '__put_user'
+        __put_user_nocheck((__typeof__(*(ptr)))(x), (ptr), sizeof(*(ptr)))
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:434:2: note: expanded from macro '__put_user_nocheck'
+        __put_user_size(__pu_val, __pu_ptr, __pu_size, __pu_label);     \
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:274:3: note: expanded from macro '__put_user_size'
+                __put_user_goto(x, ptr, "b", "b", "iq", label); \
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:465:22: note: expanded from macro '__put_user_goto'
+                : : ltype(x), "m" (__m(addr))                           \
+                ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler_types.h:187:42: note: expanded from macro 'asm_volatile_goto'
+#define asm_volatile_goto(x...) asm goto(x)
+                                         ^
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:258:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blk-mq.h:5:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blkdev.h:16:
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:563:10: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                return __put_user(0, end);
+                       ^~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:549:2: note: expanded from macro '__put_user'
+        __put_user_nocheck((__typeof__(*(ptr)))(x), (ptr), sizeof(*(ptr)))
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:434:2: note: expanded from macro '__put_user_nocheck'
+        __put_user_size(__pu_val, __pu_ptr, __pu_size, __pu_label);     \
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:277:3: note: expanded from macro '__put_user_size'
+                __put_user_goto(x, ptr, "w", "w", "ir", label);         \
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:465:22: note: expanded from macro '__put_user_goto'
+                : : ltype(x), "m" (__m(addr))                           \
+                ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler_types.h:187:42: note: expanded from macro 'asm_volatile_goto'
+#define asm_volatile_goto(x...) asm goto(x)
+                                         ^
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:258:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blk-mq.h:5:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blkdev.h:16:
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:563:10: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                return __put_user(0, end);
+                       ^~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:549:2: note: expanded from macro '__put_user'
+        __put_user_nocheck((__typeof__(*(ptr)))(x), (ptr), sizeof(*(ptr)))
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:434:2: note: expanded from macro '__put_user_nocheck'
+        __put_user_size(__pu_val, __pu_ptr, __pu_size, __pu_label);     \
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:280:3: note: expanded from macro '__put_user_size'
+                __put_user_goto(x, ptr, "l", "k", "ir", label);         \
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:465:22: note: expanded from macro '__put_user_goto'
+                : : ltype(x), "m" (__m(addr))                           \
+                ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler_types.h:187:42: note: expanded from macro 'asm_volatile_goto'
+#define asm_volatile_goto(x...) asm goto(x)
+                                         ^
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:258:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blk-mq.h:5:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blkdev.h:16:
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:563:10: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                return __put_user(0, end);
+                       ^~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:549:2: note: expanded from macro '__put_user'
+        __put_user_nocheck((__typeof__(*(ptr)))(x), (ptr), sizeof(*(ptr)))
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:434:2: note: expanded from macro '__put_user_nocheck'
+        __put_user_size(__pu_val, __pu_ptr, __pu_size, __pu_label);     \
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:283:3: note: expanded from macro '__put_user_size'
+                __put_user_goto_u64(x, ptr, label);                     \
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+note: (skipping 1 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:465:22: note: expanded from macro '__put_user_goto'
+                : : ltype(x), "m" (__m(addr))                           \
+                ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler_types.h:187:42: note: expanded from macro 'asm_volatile_goto'
+#define asm_volatile_goto(x...) asm goto(x)
+                                         ^
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:258:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blk-mq.h:5:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blkdev.h:16:
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:580:16: warning: dereferencing uaddr; was declared with a 'noderef' type [-Wnoderef]
+                if (unlikely(__get_user(c, uaddr) != 0))
+                    ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:525:2: note: expanded from macro '__get_user'
+        __get_user_nocheck((x), (ptr), sizeof(*(ptr)))
+        ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:444:12: note: expanded from macro '__get_user_nocheck'
+        __inttype(*(ptr)) __gu_val;                                     \
+                  ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:131:41: note: expanded from macro '__inttype'
+__typeof__(__builtin_choose_expr(sizeof(x) > sizeof(0UL), 0ULL, 0UL))
+                                        ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler.h:78:42: note: expanded from macro 'unlikely'
+# define unlikely(x)    __builtin_expect(!!(x), 0)
+                                            ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:568:62: note: uaddr declared here
+static inline int fault_in_pages_readable(const char __user *uaddr, int size)
+                                                             ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:580:16: warning: dereferencing uaddr; was declared with a 'noderef' type [-Wnoderef]
+                if (unlikely(__get_user(c, uaddr) != 0))
+                    ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:525:40: note: expanded from macro '__get_user'
+        __get_user_nocheck((x), (ptr), sizeof(*(ptr)))
+                                              ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:446:36: note: expanded from macro '__get_user_nocheck'
+        __get_user_size(__gu_val, (ptr), (size), __gu_err, -EFAULT);    \
+                                          ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:348:10: note: expanded from macro '__get_user_size'
+        switch (size) {                                                 \
+                ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler.h:78:42: note: expanded from macro 'unlikely'
+# define unlikely(x)    __builtin_expect(!!(x), 0)
+                                            ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:568:62: note: uaddr declared here
+static inline int fault_in_pages_readable(const char __user *uaddr, int size)
+                                                             ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:580:16: warning: dereferencing uaddr; was declared with a 'noderef' type [-Wnoderef]
+                if (unlikely(__get_user(c, uaddr) != 0))
+                    ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:525:2: note: expanded from macro '__get_user'
+        __get_user_nocheck((x), (ptr), sizeof(*(ptr)))
+        ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:448:28: note: expanded from macro '__get_user_nocheck'
+        (x) = (__force __typeof__(*(ptr)))__gu_val;                     \
+                                  ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler.h:78:42: note: expanded from macro 'unlikely'
+# define unlikely(x)    __builtin_expect(!!(x), 0)
+                                            ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:568:62: note: uaddr declared here
+static inline int fault_in_pages_readable(const char __user *uaddr, int size)
+                                                             ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:580:16: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                if (unlikely(__get_user(c, uaddr) != 0))
+                    ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:525:2: note: expanded from macro '__get_user'
+        __get_user_nocheck((x), (ptr), sizeof(*(ptr)))
+        ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:446:2: note: expanded from macro '__get_user_nocheck'
+        __get_user_size(__gu_val, (ptr), (size), __gu_err, -EFAULT);    \
+        ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:350:3: note: expanded from macro '__get_user_size'
+                __get_user_asm(x, ptr, retval, "b", "b", "=q", errret); \
+                ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:377:15: note: expanded from macro '__get_user_asm'
+                     : "m" (__m(addr)), "i" (errret), "0" (err))
+                            ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler.h:78:42: note: expanded from macro 'unlikely'
+# define unlikely(x)    __builtin_expect(!!(x), 0)
+                                            ^
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:258:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blk-mq.h:5:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blkdev.h:16:
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:580:16: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                if (unlikely(__get_user(c, uaddr) != 0))
+                    ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:525:2: note: expanded from macro '__get_user'
+        __get_user_nocheck((x), (ptr), sizeof(*(ptr)))
+        ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:446:2: note: expanded from macro '__get_user_nocheck'
+        __get_user_size(__gu_val, (ptr), (size), __gu_err, -EFAULT);    \
+        ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:353:3: note: expanded from macro '__get_user_size'
+                __get_user_asm(x, ptr, retval, "w", "w", "=r", errret); \
+                ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:377:15: note: expanded from macro '__get_user_asm'
+                     : "m" (__m(addr)), "i" (errret), "0" (err))
+                            ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler.h:78:42: note: expanded from macro 'unlikely'
+# define unlikely(x)    __builtin_expect(!!(x), 0)
+                                            ^
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:258:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blk-mq.h:5:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blkdev.h:16:
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:580:16: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                if (unlikely(__get_user(c, uaddr) != 0))
+                    ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:525:2: note: expanded from macro '__get_user'
+        __get_user_nocheck((x), (ptr), sizeof(*(ptr)))
+        ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:446:2: note: expanded from macro '__get_user_nocheck'
+        __get_user_size(__gu_val, (ptr), (size), __gu_err, -EFAULT);    \
+        ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:356:3: note: expanded from macro '__get_user_size'
+                __get_user_asm(x, ptr, retval, "l", "k", "=r", errret); \
+                ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:377:15: note: expanded from macro '__get_user_asm'
+                     : "m" (__m(addr)), "i" (errret), "0" (err))
+                            ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler.h:78:42: note: expanded from macro 'unlikely'
+# define unlikely(x)    __builtin_expect(!!(x), 0)
+                                            ^
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:258:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blk-mq.h:5:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blkdev.h:16:
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:580:16: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                if (unlikely(__get_user(c, uaddr) != 0))
+                    ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:525:2: note: expanded from macro '__get_user'
+        __get_user_nocheck((x), (ptr), sizeof(*(ptr)))
+        ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:446:2: note: expanded from macro '__get_user_nocheck'
+        __get_user_size(__gu_val, (ptr), (size), __gu_err, -EFAULT);    \
+        ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:359:3: note: expanded from macro '__get_user_size'
+                __get_user_asm_u64(x, ptr, retval, errret);             \
+                ^
+note: (skipping 1 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:377:15: note: expanded from macro '__get_user_asm'
+                     : "m" (__m(addr)), "i" (errret), "0" (err))
+                            ^
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/compiler.h:78:42: note: expanded from macro 'unlikely'
+# define unlikely(x)    __builtin_expect(!!(x), 0)
+                                            ^
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:258:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blk-mq.h:5:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blkdev.h:16:
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:588:10: warning: dereferencing end; was declared with a 'noderef' type [-Wnoderef]
+                return __get_user(c, end);
+                       ^~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:525:2: note: expanded from macro '__get_user'
+        __get_user_nocheck((x), (ptr), sizeof(*(ptr)))
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:444:12: note: expanded from macro '__get_user_nocheck'
+        __inttype(*(ptr)) __gu_val;                                     \
+        ~~~~~~~~~~^~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:131:41: note: expanded from macro '__inttype'
+__typeof__(__builtin_choose_expr(sizeof(x) > sizeof(0UL), 0ULL, 0UL))
+                                        ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:571:21: note: end declared here
+        const char __user *end = uaddr + size - 1;
+                           ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:588:10: warning: dereferencing end; was declared with a 'noderef' type [-Wnoderef]
+                return __get_user(c, end);
+                       ^~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:525:40: note: expanded from macro '__get_user'
+        __get_user_nocheck((x), (ptr), sizeof(*(ptr)))
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:446:36: note: expanded from macro '__get_user_nocheck'
+        __get_user_size(__gu_val, (ptr), (size), __gu_err, -EFAULT);    \
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:348:10: note: expanded from macro '__get_user_size'
+        switch (size) {                                                 \
+                ^~~~
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:571:21: note: end declared here
+        const char __user *end = uaddr + size - 1;
+                           ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:588:10: warning: dereferencing end; was declared with a 'noderef' type [-Wnoderef]
+                return __get_user(c, end);
+                       ^~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:525:2: note: expanded from macro '__get_user'
+        __get_user_nocheck((x), (ptr), sizeof(*(ptr)))
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:448:28: note: expanded from macro '__get_user_nocheck'
+        (x) = (__force __typeof__(*(ptr)))__gu_val;                     \
+                                  ^~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:571:21: note: end declared here
+        const char __user *end = uaddr + size - 1;
+                           ^
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:588:10: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                return __get_user(c, end);
+                       ^~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:525:2: note: expanded from macro '__get_user'
+        __get_user_nocheck((x), (ptr), sizeof(*(ptr)))
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:446:2: note: expanded from macro '__get_user_nocheck'
+        __get_user_size(__gu_val, (ptr), (size), __gu_err, -EFAULT);    \
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:350:3: note: expanded from macro '__get_user_size'
+                __get_user_asm(x, ptr, retval, "b", "b", "=q", errret); \
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:377:15: note: expanded from macro '__get_user_asm'
+                     : "m" (__m(addr)), "i" (errret), "0" (err))
+                            ^~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:258:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blk-mq.h:5:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blkdev.h:16:
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:588:10: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                return __get_user(c, end);
+                       ^~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:525:2: note: expanded from macro '__get_user'
+        __get_user_nocheck((x), (ptr), sizeof(*(ptr)))
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:446:2: note: expanded from macro '__get_user_nocheck'
+        __get_user_size(__gu_val, (ptr), (size), __gu_err, -EFAULT);    \
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:353:3: note: expanded from macro '__get_user_size'
+                __get_user_asm(x, ptr, retval, "w", "w", "=r", errret); \
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:377:15: note: expanded from macro '__get_user_asm'
+                     : "m" (__m(addr)), "i" (errret), "0" (err))
+                            ^~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:258:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blk-mq.h:5:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blkdev.h:16:
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:588:10: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                return __get_user(c, end);
+                       ^~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:525:2: note: expanded from macro '__get_user'
+        __get_user_nocheck((x), (ptr), sizeof(*(ptr)))
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:446:2: note: expanded from macro '__get_user_nocheck'
+        __get_user_size(__gu_val, (ptr), (size), __gu_err, -EFAULT);    \
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:356:3: note: expanded from macro '__get_user_size'
+                __get_user_asm(x, ptr, retval, "l", "k", "=r", errret); \
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:377:15: note: expanded from macro '__get_user_asm'
+                     : "m" (__m(addr)), "i" (errret), "0" (err))
+                            ^~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:258:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blk-mq.h:5:
+In file included from /home/ok/kubo-repro/paper/linux-5.2/include/linux/blkdev.h:16:
+/home/ok/kubo-repro/paper/linux-5.2/include/linux/pagemap.h:588:10: warning: dereferencing expression marked as 'noderef' [-Wnoderef]
+                return __get_user(c, end);
+                       ^~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:525:2: note: expanded from macro '__get_user'
+        __get_user_nocheck((x), (ptr), sizeof(*(ptr)))
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:446:2: note: expanded from macro '__get_user_nocheck'
+        __get_user_size(__gu_val, (ptr), (size), __gu_err, -EFAULT);    \
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:359:3: note: expanded from macro '__get_user_size'
+                __get_user_asm_u64(x, ptr, retval, errret);             \
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:339:3: note: expanded from macro '__get_user_asm_u64'
+         __get_user_asm(x, ptr, retval, "q", "", "=r", errret)
+         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:377:15: note: expanded from macro '__get_user_asm'
+                     : "m" (__m(addr)), "i" (errret), "0" (err))
+                            ^~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/arch/x86/include/asm/uaccess.h:454:17: note: expanded from macro '__m'
+#define __m(x) (*(struct __large_struct __user *)(x))
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:3755:21: warning: casting to dereferenceable pointer removes 'noderef' attribute [-Wnoderef]
+        if (copy_from_user(arg, &v, sizeof(struct compat_floppy_drive_params)))
+                           ^~~
+/home/ok/kubo-repro/paper/linux-5.2/drivers/block/floppy-user-kubo.c:3791:21: warning: casting to dereferenceable pointer removes 'noderef' attribute [-Wnoderef]
+        if (copy_from_user(arg, &v, sizeof(struct compat_floppy_drive_struct)))
+                           ^~~
+58 warnings generated.

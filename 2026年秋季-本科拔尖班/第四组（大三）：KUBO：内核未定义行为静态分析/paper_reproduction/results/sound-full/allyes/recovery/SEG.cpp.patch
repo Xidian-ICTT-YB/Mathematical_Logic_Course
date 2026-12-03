@@ -1,0 +1,116 @@
+--- sound-batched-pass/KSym/SEG.cpp
++++ sound-recovery-pass/KSym/SEG.cpp
+@@ -1,4 +1,6 @@
+ #include "Project.h"
++cl::opt<bool> REPRO_CHECK_PROBE_INDEX("kubo-check-probe-index", cl::init(false),
++    cl::desc("Compare indexed graph probes to the original sequence scan"));
+ 
+ /* [disabled], to be enabeld after handling page_address
+ #define KSYM_CONFIG_FORCE_ASSERT
+@@ -1663,13 +1665,24 @@
+   assert(cur >= 0);
+   //for(auto traceIt = trace.begin();traceIt != trace.end();traceIt++)
+       //errs()<<"trace:"<<**traceIt<<'\n';
+-  for(seq = cur; seq >= 0; seq--){
+-    if(trace.at(seq) == val){
+-      return true;
+-    }
+-  }
+-
+-  return false;
++  if (traceIndexSize != trace.size()) {
++      tracePositions.clear();
++      for (size_t i = 0; i < trace.size(); ++i) tracePositions[trace[i]].push_back((int)i);
++      traceIndexSize = trace.size();
++  }
++  bool found = false;
++  seq = -1;
++  auto positions = tracePositions.find(val);
++  if (positions != tracePositions.end()) {
++      auto position = std::upper_bound(positions->second.begin(), positions->second.end(), cur);
++      if (position != positions->second.begin()) { seq = *--position; found = true; }
++  }
++  if (REPRO_CHECK_PROBE_INDEX) {
++      int reference = cur;
++      for (; reference >= 0; --reference) if (trace.at(reference) == val) break;
++      if (reference != seq) report_fatal_error("Indexed trace position differs from original scan");
++  }
++  return found;
+ }
+ 
+ // node getter
+@@ -1694,6 +1707,7 @@
+ 
+   SENode *res = buildNode(seq, val);
+   nodes.insert(make_pair(k, res));
++    ++probeRevision;
+   return res;
+ }
+ void SEGraph::push_context(SliceOracle* new_orc) {
+@@ -1724,6 +1738,7 @@
+ 
+     assert(!trace_back.empty());
+     trace.clear();
++    traceIndexSize = (size_t)-1;
+     trace.shrink_to_fit();
+     for(auto trace_it = trace_back.begin(); trace_it != trace_back.end();trace_it++){
+         trace.push_back(*trace_it);
+@@ -1736,8 +1751,10 @@
+         }
+     }
+     nodes.clear();
++    ++probeRevision;
+     for(map<pair<int, Value *>, SENode *>::iterator node_it = nodes_back.begin(); node_it != nodes_back.end();node_it ++){
+         nodes.insert(make_pair(node_it->first,node_it->second));
++    ++probeRevision;
+     }
+ 
+     assert(!conds_back.empty());
+@@ -1805,15 +1822,31 @@
+     }
+ 
+ 
+-    SENode *node;
+     assert(highest_seq != -1);
+-    for(int i = highest_seq; i >= 0; i--){
+-        node = getNodeOrNull(i, val);
+-        if(node != nullptr){
+-            return node;
+-        }
+-    }
+-    return nullptr;
++    if (probeCacheRevision != probeRevision) {
++        probeIndex.clear();
++        for (const auto &entry : nodes)
++            probeIndex[entry.first.second][entry.first.first] = entry.second;
++        probeCacheRevision = probeRevision;
++    }
++    SENode *result = nullptr;
++    auto found = probeIndex.find(val);
++    if (found != probeIndex.end()) {
++        auto position = found->second.upper_bound(highest_seq);
++        if (position != found->second.begin()) {
++            --position;
++            if (position->first >= 0) result = position->second;
++        }
++    }
++    if (REPRO_CHECK_PROBE_INDEX) {
++        SENode *reference = nullptr;
++        for (int i = highest_seq; i >= 0; --i) {
++            reference = getNodeOrNull(i, val);
++            if (reference) break;
++        }
++        if (reference != result) report_fatal_error("Indexed graph probe differs from original scan");
++    }
++    return result;
+ }
+ 
+ SENode *SEGraph::getNodeById(int id) {
+@@ -2570,6 +2603,7 @@
+                 auto key = make_pair(seq,callI);
+                 SENode * specialNode = buildSpecial(seq1,callI);
+                 nodes.insert(make_pair(key,specialNode));
++    ++probeRevision;
+                 //errs() <<str_nodetype(specialNode)<<'\n';
+             }
+             else{
