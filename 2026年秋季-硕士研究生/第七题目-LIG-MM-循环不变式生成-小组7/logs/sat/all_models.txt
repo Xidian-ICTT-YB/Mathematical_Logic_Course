@@ -1,0 +1,4 @@
+模型 1: 选中 {A2}  候选数=1  公式= dlistrep(l, pstPrev)
+模型 2: 选中 {A1, A2}  候选数=2  公式= l == p && dlistrep(p, pstPrev) || dlistrep(l, pstPrev)
+模型 3: 选中 {A0, A2}  候选数=2  公式= exists p_prev, dlseg(l, pstPrev, p_prev, p) * dlistrep(p, p_prev) || dlistrep(l, pstPrev)
+模型 4: 选中 {A0, A1, A2}  候选数=3  公式= exists p_prev, dlseg(l, pstPrev, p_prev, p) * dlistrep(p, p_prev) || l == p && dlistrep(p, pstPrev) || dlistrep(l, pstPrev)

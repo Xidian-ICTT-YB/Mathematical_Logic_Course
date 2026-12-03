@@ -1,0 +1,88 @@
+==========================================================
+ LIG-MM Q7 : PUBLIC BASE MODEL (NOT the official fine-tuned weights)
+ Salesforce/codegen-350M-mono - only demonstrates L1 "text generated"
+ replay saved output: "跑基座模型.bat --offline-from-log"
+==========================================================
+[非官方微调权重 · 公开基座 Salesforce/codegen-350M-mono · 仅演示 LLM 生成候选环节 · 不代表论文模型输出]
+[真实模型输入] 来源：cases/iterator/{spec_def.txt,I0.txt,loop_body.txt,post_assertion.txt}
+[真实模型输入] llm_prompt.txt  1107 bytes  sha256=766482c8a237ecdabc5d31a3f10bfa1234f74ecd5626cb9e5837cf5897806b52
+---------- prompt 全文 ----------
+/* Predicates, verbatim from LIG-MM LiteOS iterator/spec_def.txt */
+struct LOS_DL_LIST {
+    struct LOS_DL_LIST *pstPrev;
+    struct LOS_DL_LIST *pstNext;
+};
+
+/*@ Let dlistrep(l, p) = l == 0 && emp ||
+      exists t, data_at(field_addr(l, pstNext), t) *
+                data_at(field_addr(l, pstPrev), p) *
+                dlistrep(t, l)
+ */
+
+/*@ Let dlseg(x, xp, yp, y) = x == y && xp == yp && emp ||
+      exists z, data_at(field_addr(x, pstNext), z) *
+                data_at(field_addr(x, pstPrev), xp) *
+                dlseg(z, x, yp, y)
+ */
+
+/* Initial symbolic state I[0], verbatim from I0.txt */
+/*@ l == p && dlistrep(p, pstPrev) */
+
+/* Loop body, verbatim from loop_body.txt */
+    while (p) {
+        p = p -> pstNext;
+    }
+
+/* Post-condition, verbatim from post_assertion.txt */
+/*@ Ensure dlistrep(__return, pstPrev) */
+
+/* Complete the loop invariant annotation for this C function. */
+struct LOS_DL_LIST *iter(struct LOS_DL_LIST *l)
+/*@ With pstPrev
+    Require dlistrep(l, pstPrev)
+    Ensure  dlistrep(__return, pstPrev)
+ */
+{
+    struct LOS_DL_LIST *p;
+    p = l;
+    /*@ loop invariant:
+--------------------------------
+[数据集自带参考不变式 · 非模型输出] exists p_prev, dlseg(l, pstPrev, p_prev, p) * dlistrep(p, p_prev)
+[说明] 该参考不变式未放入 prompt；仅作对照，不做自动判等、不给通过结论。
+[加载模型] D:\BaiduSyncdisk\研究生课程\Mathematical_logic_Course\第七题_LIG-MM\model\codegen-350M-mono (local_files_only=True)
+Some weights of the model checkpoint at D:\BaiduSyncdisk\研究生课程\Mathematical_logic_Course\第七题_LIG-MM\model\codegen-350M-mono were not used when initializing CodeGenForCausalLM: ['transformer.h.0.attn.causal_mask', 'transformer.h.1.attn.causal_mask', 'transformer.h.10.attn.causal_mask', 'transformer.h.11.attn.causal_mask', 'transformer.h.12.attn.causal_mask', 'transformer.h.13.attn.causal_mask', 'transformer.h.14.attn.causal_mask', 'transformer.h.15.attn.causal_mask', 'transformer.h.16.attn.causal_mask', 'transformer.h.17.attn.causal_mask', 'transformer.h.18.attn.causal_mask', 'transformer.h.19.attn.causal_mask', 'transformer.h.2.attn.causal_mask', 'transformer.h.3.attn.causal_mask', 'transformer.h.4.attn.causal_mask', 'transformer.h.5.attn.causal_mask', 'transformer.h.6.attn.causal_mask', 'transformer.h.7.attn.causal_mask', 'transformer.h.8.attn.causal_mask', 'transformer.h.9.attn.causal_mask']
+- This IS expected if you are initializing CodeGenForCausalLM from the checkpoint of a model trained on another task or with another architecture (e.g. initializing a BertForSequenceClassification model from a BertForPreTraining model).
+- This IS NOT expected if you are initializing CodeGenForCausalLM from the checkpoint of a model that you expect to be exactly identical (initializing a BertForSequenceClassification model from a BertForSequenceClassification model).
+[加载完成] class=CodeGenForCausalLM dtype=torch.float32 params=356,712,448 耗时=11.1s
+[输入 token 数] 437
+[非官方微调权重 · 公开基座 Salesforce/codegen-350M-mono · 仅演示 LLM 生成候选环节 · 不代表论文模型输出]
+模型目录: D:\BaiduSyncdisk\研究生课程\Mathematical_logic_Course\第七题_LIG-MM\model\codegen-350M-mono
+类名: CodeGenForCausalLM
+dtype: torch.float32
+参数量: 356,712,448
+输入 token 数: 437
+加载耗时: 11.1s
+生成耗时: 8.4s
+max_new_tokens: 80
+do_sample: False
+---------- 模型原始续写（真实输出，未修改）----------
+
+        * pstPrev = pstNext
+        * pstNext = pstPrev + 1
+    */
+    pstPrev = pstNext;
+    pstNext = pstNext + 1;
+    while (p) {
+        p = p->pstNext;
+    }
+}
+
+/*@ Let dlseg(x
+---------------------------------------------------
+[结论边界] 这只是模型生成了文本（L1），不证明正确、不证明通过任何分离逻辑检查。
+[结论边界] 官方微调权重不可用；本输出不接入 invgen.py，不构成端到端复现。
+
+
+[DONE] prompt  -> logs\main\llm_prompt.txt
+[DONE] output  -> logs\main\llm_output.txt
+Press any key to continue . . . 

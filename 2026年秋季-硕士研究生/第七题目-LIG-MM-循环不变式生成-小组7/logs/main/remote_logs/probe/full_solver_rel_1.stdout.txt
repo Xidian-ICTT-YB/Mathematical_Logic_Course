@@ -1,0 +1,43 @@
+Fail to entail
+exists p_prev,
+  dlseg(l, pstPrev, p_prev, p) * dlistrep(p, p_prev)
+
+try entail
+
+l == p && dlistrep(p, pstPrev)
+
+Res
+
+exists __30 __32, l == __30 && p == __32 && emp
+-------------------------
+
+==========================
+Success entail
+l == p && dlistrep(p, pstPrev)
+
+try entail
+
+l == p && dlistrep(p, pstPrev)
+
+Res
+
+exists __36, p == __36 && l == __36 && emp
+-------------------------
+
+==========================
+Fail to entail
+exists __40, p == __40 && dlistrep(l, pstPrev)
+
+try entail
+
+l == p && dlistrep(p, pstPrev)
+
+Res
+
+exists __38 __40, l == __38 && p == __40 && emp
+-------------------------
+
+==========================
+
+End solver
+execution finished 

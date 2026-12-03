@@ -1,0 +1,126 @@
+=== Phase B 本地主案例 2026-11-12 23:13:24 ===
+=== [1] 逐字复制官方数据集 iterator 的真实输入文件 ===
+I0.txt                       30 bytes  first-line: l == p && dlistrep(p, pstPrev)call_func.txt                 0 bytes  first-line: iter.c                      859 bytes  first-line: struct LOS_DL_LIST {
+local_variable.txt            7 bytes  first-line: pstPrevloop_body.txt                49 bytes  first-line:     while (p) {
+post_assertion.txt           27 bytes  first-line: dlistrep(__return, pstPrev)spec_def.txt                494 bytes  first-line: struct LOS_DL_LIST {
+variable_use.txt             71 bytes  first-line: struct LOS_DL_LIST *;
+
+=== [2] 固定候选断言（不是模型生成，不是官方 invgen.py 产出）===
+/*@ exists p_prev, dlseg(l, pstPrev, p_prev, p) * dlistrep(p, p_prev) */
+/*@ l == p && dlistrep(p, pstPrev) */
+/*@ dlistrep(l, pstPrev) */
+
+=== [3] 真跑官方 src/sol_input_gen.py :: concatenate_solver_files ===
+SOL_INPUT_GEN_RC=0
+--- stdout (官方原样) ---
+Solver input file generate successfully!
+--- stderr ---
+--- 生成的 sol_input.txt ---
+struct LOS_DL_LIST {
+    struct LOS_DL_LIST *pstPrev;
+    struct LOS_DL_LIST *pstNext;
+};
+
+/*@ Let dlistrep(l, p) = l == 0 && emp ||
+      exists t, data_at(field_addr(l, pstNext), t) *
+                data_at(field_addr(l, pstPrev), p) *
+                dlistrep(t, l)
+ */
+
+/*@ Let dlseg(x, xp, yp, y) = x == y && xp == yp && emp ||
+      exists z, data_at(field_addr(x, pstNext), z) *
+                data_at(field_addr(x, pstPrev), xp) *
+                dlseg(z, x, yp, y)
+ */
+
+struct LOS_DL_LIST *Invgen(struct LOS_DL_LIST *l, struct LOS_DL_LIST *p)
+/*@ With pstPrev
+ Require emp 
+ Ensure emp 
+ */ 
+{
+
+/*@ exists p_prev, dlseg(l, pstPrev, p_prev, p) * dlistrep(p, p_prev) */
+/*@ l == p && dlistrep(p, pstPrev) */
+/*@ dlistrep(l, pstPrev) */
+
+
+}
+
+=== [4] 真跑官方 symbolic/split.py（把 sol_input.txt 分段成求解器输入）===
+SPLIT_RC=0
+--- stdout (官方原样，前 200 行) ---
+struct LOS_DL_LIST {
+    struct LOS_DL_LIST *pstPrev;
+    struct LOS_DL_LIST *pstNext;
+};
+
+$
+
+/*@ Let dlistrep(l, p) = l == 0 && emp ||
+      exists t, data_at(field_addr(l, pstNext), t) *
+                data_at(field_addr(l, pstPrev), p) *
+                dlistrep(t, l)
+ */
+
+$
+
+/*@ Let dlseg(x, xp, yp, y) = x == y && xp == yp && emp ||
+      exists z, data_at(field_addr(x, pstNext), z) *
+                data_at(field_addr(x, pstPrev), xp) *
+                dlseg(z, x, yp, y)
+ */
+
+$
+
+struct LOS_DL_LIST * Invgen(struct LOS_DL_LIST *,struct LOS_DL_LIST *);
+
+$
+
+struct LOS_DL_LIST * l;
+
+$
+
+struct LOS_DL_LIST * p;
+
+$
+
+struct LOS_DL_LIST * __return;
+
+$
+
+/*@ With pstPrev
+ Require emp 
+ Ensure emp 
+ */
+
+$
+
+{
+
+$
+
+/*@ exists p_prev, dlseg(l, pstPrev, p_prev, p) * dlistrep(p, p_prev) */
+
+$
+
+/*@ l == p && dlistrep(p, pstPrev) */
+
+$
+
+/*@ dlistrep(l, pstPrev) */
+
+$
+
+}
+
+$
+
+--- stderr ---
+已保存分段结果 -> cases/iterator/sol_input_iterator.txt (938 bytes)
+
+=== [5] 本机尝试执行官方 ELF 二进制（如实记录失败）===
+FILE D:/BaiduSyncdisk/研究生课程/Mathematical_logic_Course/第七题_LIG-MM/repo/solver/full_solver MAGIC 7f454c46
+  EXCEPTION OSError: [WinError 193] %1 不是有效的 Win32 应用程序。
+FILE D:/BaiduSyncdisk/研究生课程/Mathematical_logic_Course/第七题_LIG-MM/repo/symbolic/asymexe MAGIC 7f454c46
+  EXCEPTION OSError: [WinError 193] %1 不是有效的 Win32 应用程序。

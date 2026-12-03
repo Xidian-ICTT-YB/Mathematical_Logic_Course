@@ -1,0 +1,198 @@
+# command: D:\BaiduSyncdisk\研究生课程\Mathematical_logic_Course\第七题_LIG-MM\.venv\Scripts\python.exe -u D:\BaiduSyncdisk\研究生课程\Mathematical_logic_Course\第七题_LIG-MM\scripts\run_main.py --remote
+
+============================================================================
+第 0 步：题目、版本与环境（全部来自真实日志）
+============================================================================
+题目：LIG-MM / LLM-SE —— 面向内存操作程序的循环不变式生成
+目标：搭起来、真跑一遍、按日志区分「生成 / 检查 / 验证」三层结论
+
+[仓库版本] logs/clone.log
+  | HEAD is now at b12616b add introduction for dataset organization.
+  | b12616beec4477f8bdee9da8cc2998117835ee14
+
+[本机环境] logs/env_setup.log
+  | Python 3.11.7
+  | VENV_RC=0
+  | Python 3.11.7
+  | z3 4.12.2
+  | torch 2.6.0+cpu
+  | transformers 4.53.2
+
+[服务器独立 conda 环境，不污染公共环境] logs/remote_conda_isolation.log
+  | CONDA_CREATE_RC=0
+  | env python 3.9.23
+  | env z3 4.12.2
+  | PUBLIC_ENVS_DIR_UNCHANGED=YES
+  | BASE_PACKAGES_UNCHANGED=YES
+
+[公开基座权重] logs/model_download.log（标注：非官方微调权重）
+  | [fetch_model] 标注：非官方微调权重 · 公开基座 · 仅演示 LLM 生成候选环节
+  | [fetch_model] 总耗时 165.4 秒
+  |   pytorch_model.bin	797367631 bytes
+  | [fetch_model] pytorch_model.bin = 797367631 bytes; 期望 797367631 bytes; MATCH
+
+============================================================================
+第 1 步：看一个 LiteOS 循环（cases/iterator/iter.c）
+============================================================================
+struct LOS_DL_LIST {
+    struct LOS_DL_LIST *pstPrev;
+    struct LOS_DL_LIST *pstNext;
+};
+
+/*@ Let dlistrep(l, p) = l == 0 && emp ||
+      exists t, data_at(field_addr(l, pstNext), t) *
+                data_at(field_addr(l, pstPrev), p) *
+                dlistrep(t, l)
+ */
+
+/*@ Let dlseg(x, xp, yp, y) = x == y && xp == yp && emp ||
+      exists z, data_at(field_addr(x, pstNext), z) *
+                data_at(field_addr(x, pstPrev), xp) *
+                dlseg(z, x, yp, y)
+ */
+
+struct LOS_DL_LIST *iter(struct LOS_DL_LIST *l)
+/*@ With pstPrev
+    Require dlistrep(l, pstPrev)
+    Ensure  dlistrep(__return, pstPrev)
+ */
+{
+    struct LOS_DL_LIST *p;
+    p = l;
+    /*@ exists p_prev,
+          dlseg(l, pstPrev, p_prev, p) *
+          dlistrep(p, p_prev)
+     */
+    while (p) {
+        p = p->pstNext;
+    }
+    return l;
+}
+
+[讲稿要点] while (p) { p = p->pstNext; } 每次走到 while 判断那行，
+           「循环不变式」就是那一刻都成立的那句话。
+           数据集给的参考不变式是：exists p_prev, dlseg(l, pstPrev, p_prev, p) * dlistrep(p, p_prev)
+           意思是：l 到 p 已经走过的一段链表段，接上 p 往后剩下的整段双向链表。
+
+============================================================================
+第 2 步：候选断言 —— 【固定候选演示】，不是模型生成
+============================================================================
+/*@ exists p_prev, dlseg(l, pstPrev, p_prev, p) * dlistrep(p, p_prev) */
+/*@ l == p && dlistrep(p, pstPrev) */
+/*@ dlistrep(l, pstPrev) */
+来源：iter.c 参考不变式 / I0.txt 初始状态 / 函数前置条件。
+
+============================================================================
+第 3 步：本机链条 —— 官方纯 Python 输入构造真跑
+============================================================================
+Solver input file generate successfully!
+[OK] iterator: sol_input.txt + sol_input_iterator.txt (872 bytes)
+[固定候选演示] cases/append/assertions.txt 三行来自 app.c 注释 / I0.txt / Require
+Solver input file generate successfully!
+[OK] append: sol_input.txt + sol_input_append.txt (1060 bytes)
+[固定候选演示] cases/reverse/assertions.txt 三行来自 rev.c 注释 / I0.txt / Require
+Solver input file generate successfully!
+[OK] reverse: sol_input.txt + sol_input_reverse.txt (921 bytes)
+
+[真实关系探针] 候选数 = 3（来自 cases/iterator/assertions.txt）
+  A0: /*@ exists p_prev, dlseg(l, pstPrev, p_prev, p) * dlistrep(p, p_prev) */
+  A1: /*@ l == p && dlistrep(p, pstPrev) */
+  A2: /*@ dlistrep(l, pstPrev) */
+Solver input file generate successfully!
+[OK] rel_0: sol_input.txt + sol_input_rel_0.txt (949 bytes)
+Solver input file generate successfully!
+[OK] rel_1: sol_input.txt + sol_input_rel_1.txt (914 bytes)
+Solver input file generate successfully!
+[OK] rel_2: sol_input.txt + sol_input_rel_2.txt (904 bytes)
+[说明] 关系来自 full_solver 的 Success entail / Fail to entail，非人工指定
+BUILD_CASES_RC=0
+
+--- 官方 split.py 分段结果（cases/iterator/sol_input_iterator.txt，872 bytes）末尾的候选断言 ---
+  | $
+  | /*@ Let dlistrep(l, p) = l == 0 && emp ||
+  | $
+  | /*@ Let dlseg(x, xp, yp, y) = x == y && xp == yp && emp ||
+  | $
+  | $
+  | $
+  | $
+  | $
+  | /*@ With pstPrev
+  | $
+  | $
+  | /*@ exists p_prev, dlseg(l, pstPrev, p_prev, p) * dlistrep(p, p_prev) */
+  | $
+  | /*@ l == p && dlistrep(p, pstPrev) */
+  | $
+  | /*@ dlistrep(l, pstPrev) */
+  | $
+  | $
+
+[本机 ELF 限制] logs/main/local_chain.log
+  | FILE D:/BaiduSyncdisk/研究生课程/Mathematical_logic_Course/第七题_LIG-MM/repo/solver/full_solver MAGIC 7f454c46
+  |   EXCEPTION OSError: [WinError 193] %1 不是有效的 Win32 应用程序。
+  | FILE D:/BaiduSyncdisk/研究生课程/Mathematical_logic_Course/第七题_LIG-MM/repo/symbolic/asymexe MAGIC 7f454c46
+  |   EXCEPTION OSError: [WinError 193] %1 不是有效的 Win32 应用程序。
+
+============================================================================
+第 4 步：现场连 xd-zzf 服务器重跑求解器（--remote）
+============================================================================
+[上传求解器输入] scp -q ... 
+[远端执行] bash run_probe.sh
+FULL_SOLVER_iterator_RC=0 SUCCESS=1 FAIL=1 BYTES=499
+FULL_SOLVER_reverse_RC=0 SUCCESS=1 FAIL=1 BYTES=661
+FULL_SOLVER_append_RC=0 SUCCESS=0 FAIL=2 BYTES=807
+FULL_SOLVER_rel_0_RC=0 SUCCESS=2 FAIL=1 BYTES=765
+FULL_SOLVER_rel_1_RC=0 SUCCESS=1 FAIL=2 BYTES=673
+FULL_SOLVER_rel_2_RC=0 SUCCESS=3 FAIL=0 BYTES=721
+--- 每个探针的判定顺序（供 SAT 脚本解析）---
+### rel_0
+1:Success entail
+16:Success entail
+30:Fail to entail
+### rel_1
+1:Fail to entail
+15:Success entail
+28:Fail to entail
+### rel_2
+1:Success entail
+15:Success entail
+28:Success entail
+[stderr] ** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+REMOTE_RC=0
+[回传完成] 原始 stdout/stderr 已写入 logs/main/remote_logs/probe/
+
+============================================================================
+第 5 步：把验证器输出翻译成人话（主案例）
+============================================================================
+引用：logs/main/remote_logs/probe/full_solver_iterator.stdout.txt
+验证器实际检查的是【两条蕴含】：
+  (1) A1  l == p && dlistrep(p, pstPrev)
+      能否推出 A0  exists __24, dlseg(l,pstPrev,__24,p) * dlistrep(p,__24)
+      -> 日志：Success entail，残差 Res 是 ... l == __37 && emp
+         含义：p == l 时，dlseg 退化成空段，前半段为空、后半段就是整条链表。
+  (2) A2  dlistrep(l, pstPrev) 能否推出 A0
+      -> 日志：Fail to entail，残差仍是 dlistrep(l, pstPrev) 本身
+         含义：光说「有一条链表」推不出「已经走到 p 这里」这个位置信息。
+
+[结论边界] 这是断言之间的关系检查，不是对 iter.c 程序规约的验证。
+
+============================================================================
+第 6 步：三层结论自动判定（只解析真实日志）
+============================================================================
+[生成] D:\BaiduSyncdisk\研究生课程\Mathematical_logic_Course\第七题_LIG-MM\logs\conclusions.auto.md
+  L1 模型生成了候选               -> 部分成立
+  L2 候选通过某项检查              -> 部分成立
+  L3 程序规约已验证               -> 未成立
+  [限制] 官方未修改 ELF 二进制在服务器 Ubuntu 18.04 / glibc 2.27 上缺 GLIBC_2.28 / GLIBC_2.29...
+  [限制] 服务器缺 gcc -m32 32 位头文件与 /usr/local/lib/compcert；无 sudo 权限，未安装；full_solv...
+  [限制] 本机 Windows 无法执行 ELF64 的 full_solver / asymexe（WinError 193），因此求解器部分必须放...
+  [限制] 官方 MEGA 微调权重链接失效，无法复现论文模型；用公开基座 Salesforce/codegen-350M-mono 只演示 L1 环节...
+CHECK_CONCLUSIONS_RC=0
+完整取证表：logs/conclusions.auto.md
+
+主案例演示结束。SAT 候选选择请单独运行：跑SAT演示.bat
+
+# EXIT_CODE=0

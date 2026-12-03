@@ -1,0 +1,247 @@
+=== glibc 兼容尝试（重跑，去掉 LD_LIBRARY_PATH）2026-11-12 23:22:25 ===
+Warning: Permanently added '10.195.32.64' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+Warning: Permanently added '10.195.32.64' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+DEB_SIZE=2720364 bytes
+=== 解包（不安装到系统）===
+DPKG_DEB_RC=0
+=== 解包出的运行库 ===
+lrwxrwxrwx 1 zzf zzf 10 May 26  2025 /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 -> ld-2.31.so
+lrwxrwxrwx 1 zzf zzf 12 May 26  2025 /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libc.so.6 -> libc-2.31.so
+lrwxrwxrwx 1 zzf zzf 13 May 26  2025 /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libdl.so.2 -> libdl-2.31.so
+lrwxrwxrwx 1 zzf zzf 12 May 26  2025 /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libm.so.6 -> libm-2.31.so
+lrwxrwxrwx 1 zzf zzf 18 May 26  2025 /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libpthread.so.0 -> libpthread-2.31.so
+
+=== [标注改动] 仅对副本做 patchelf；官方原二进制不动 ===
+[full_solver.glibc231] interpreter: /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+[full_solver.glibc231] rpath:       /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu
+[full_solver.glibc231] ldd:
+	linux-vdso.so.1 (0x00007ffd7e589000)
+	libm.so.6 => /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libm.so.6 (0x00007fcc07976000)
+	libdl.so.2 => /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libdl.so.2 (0x00007fcc07970000)
+	libpthread.so.0 => /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libpthread.so.0 (0x00007fcc0794d000)
+	libc.so.6 => /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libc.so.6 (0x00007fcc06db4000)
+	/home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 => /lib64/ld-linux-x86-64.so.2 (0x00007fcc0789e000)
+[full_solver.glibc231] 官方原文件 sha256（应与副本不同）: ca5f5bd24b926daa59e66caa333af0e5f31f57462a4022a48a6b50a96711716a
+[key_solver.glibc231] interpreter: /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+[key_solver.glibc231] rpath:       /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu
+[key_solver.glibc231] ldd:
+	linux-vdso.so.1 (0x00007ffd39d9c000)
+	libm.so.6 => /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libm.so.6 (0x00007f742b79b000)
+	libdl.so.2 => /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libdl.so.2 (0x00007f742b795000)
+	libpthread.so.0 => /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f742b772000)
+	libc.so.6 => /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libc.so.6 (0x00007f742abd9000)
+	/home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 => /lib64/ld-linux-x86-64.so.2 (0x00007f742b6c3000)
+[key_solver.glibc231] 官方原文件 sha256（应与副本不同）: 5c628a5d64d9cf5a5a8fe6c224125c505850142b48db6f5f07766be203e882ae
+[asymexe.glibc231] interpreter: /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+[asymexe.glibc231] ldd:
+	linux-vdso.so.1 (0x00007ffdbe4e6000)
+	libm.so.6 => /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libm.so.6 (0x00007f1b0e94b000)
+	libdl.so.2 => /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libdl.so.2 (0x00007f1b0e945000)
+	libpthread.so.0 => /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f1b0e922000)
+	libc.so.6 => /home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/libc.so.6 (0x00007f1b0dd87000)
+	/home/zzf/cjw/LIG-MM/glibc/root/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 => /lib64/ld-linux-x86-64.so.2 (0x00007f1b0e873000)
+
+=== [1] 兼容副本 + 官方自带示例 sol_input.txt → full_solver ===
+GLIBC_FULL_SOLVER_OFFICIAL_RC=0
+--- stdout ---
+Success entail
+!(t == 0) && x == t &&
+data_at(field_addr(t, tail), u) * listrep(u) * listrep(y)
+
+try entail
+
+!(x == 0) &&
+data_at(field_addr(t, tail), u) * lseg(x, t) * listrep(y) *
+listrep(u)
+
+Res
+
+exists __39 __41,
+  !(t == 0) && x == t && u == __39 && y == __41 && emp
+-------------------------
+
+==========================
+Success entail
+exists __t0,
+  !(x == 0) && !(t == 0) &&
+  data_at(field_addr(__t0, tail), t) * lseg(x, __t0) *
+  listrep(y) * data_at(field_addr(t, tail), u) *
+  listrep(u)
+
+try entail
+
+!(x == 0) &&
+data_at(field_addr(t, tail), u) * lseg(x, t) * listrep(y) *
+listrep(u)
+
+Res
+
+exists __48 __50,
+  !(x == 0) && !(t == 0) && y == __48 && u == __50 && emp
+-------------------------
+
+==========================
+
+End solver
+execution finished --- stderr ---
+
+=== [2] 兼容副本 + 主案例（固定候选 + 官方 split.py 分段结果）→ full_solver ===
+GLIBC_FULL_SOLVER_ITERATOR_RC=0
+--- stdout ---
+Success entail
+l == p && dlistrep(p, pstPrev)
+
+try entail
+
+exists __24,
+  dlseg(l, pstPrev, __24, p) * dlistrep(p, __24)
+
+Res
+
+exists __32, p == __32 && l == __32 && emp
+-------------------------
+
+==========================
+Fail to entail
+exists __36, p == __36 && dlistrep(l, pstPrev)
+
+try entail
+
+exists __24,
+  dlseg(l, pstPrev, __24, p) * dlistrep(p, __24)
+
+Res
+
+exists __36, p == __36 && dlistrep(l, pstPrev)
+-------------------------
+
+==========================
+
+End solver
+execution finished --- stderr ---
+
+=== [3] 兼容副本 + 官方符号执行示例 sym_input.txt → asymexe ===
+GLIBC_ASYMEXE_OFFICIAL_RC=1
+--- stdout ---
+fail in Inv entail
+exists __t,
+  !(t == 0) && !(x == 0) &&
+  data_at(field_addr(__t, tail), t) * lseg(x, __t) *
+  listrep(y) * data_at(field_addr(t, tail), u) *
+  listrep(u)
+
+try entail
+
+!(x == 0) &&
+data_at(field_addr(t, tail), u) * lseg(x, t) * listrep(y) *
+listrep(u)
+-------------------------
+--- stderr ---
+
+=== 新增日志清单 ===
+-rw-rw-r-- 1 zzf zzf     0 Nov 12 23:22 glibc_asymexe_official.stderr.txt
+-rw-rw-r-- 1 zzf zzf   297 Nov 12 23:22 glibc_asymexe_official.stdout.txt
+-rw-rw-r-- 1 zzf zzf     0 Nov 12 23:22 glibc_full_solver_iterator.stderr.txt
+-rw-rw-r-- 1 zzf zzf   499 Nov 12 23:22 glibc_full_solver_iterator.stdout.txt
+-rw-rw-r-- 1 zzf zzf     0 Nov 12 23:22 glibc_full_solver_official.stderr.txt
+-rw-rw-r-- 1 zzf zzf   763 Nov 12 23:22 glibc_full_solver_official.stdout.txt
+GLIBC_COMPAT_RC=0
+Warning: Permanently added '10.195.32.64' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+=== 回传后的关键日志 ===
+--- glibc_full_solver_official.stdout.txt (763 bytes) ---
+Success entail
+!(t == 0) && x == t &&
+data_at(field_addr(t, tail), u) * listrep(u) * listrep(y)
+
+try entail
+
+!(x == 0) &&
+data_at(field_addr(t, tail), u) * lseg(x, t) * listrep(y) *
+listrep(u)
+
+Res
+
+exists __39 __41,
+  !(t == 0) && x == t && u == __39 && y == __41 && emp
+-------------------------
+
+==========================
+Success entail
+exists __t0,
+  !(x == 0) && !(t == 0) &&
+  data_at(field_addr(__t0, tail), t) * lseg(x, __t0) *
+  listrep(y) * data_at(field_addr(t, tail), u) *
+  listrep(u)
+
+try entail
+
+!(x == 0) &&
+data_at(field_addr(t, tail), u) * lseg(x, t) * listrep(y) *
+listrep(u)
+
+Res
+
+exists __48 __50,
+  !(x == 0) && !(t == 0) && y == __48 && u == __50 && emp
+-------------------------
+
+==========================
+
+End solver
+execution finished --- glibc_full_solver_official.stderr.txt (0 bytes) ---
+--- glibc_full_solver_iterator.stdout.txt (499 bytes) ---
+Success entail
+l == p && dlistrep(p, pstPrev)
+
+try entail
+
+exists __24,
+  dlseg(l, pstPrev, __24, p) * dlistrep(p, __24)
+
+Res
+
+exists __32, p == __32 && l == __32 && emp
+-------------------------
+
+==========================
+Fail to entail
+exists __36, p == __36 && dlistrep(l, pstPrev)
+
+try entail
+
+exists __24,
+  dlseg(l, pstPrev, __24, p) * dlistrep(p, __24)
+
+Res
+
+exists __36, p == __36 && dlistrep(l, pstPrev)
+-------------------------
+
+==========================
+
+End solver
+execution finished --- glibc_full_solver_iterator.stderr.txt (0 bytes) ---
+--- glibc_asymexe_official.stdout.txt (297 bytes) ---
+fail in Inv entail
+exists __t,
+  !(t == 0) && !(x == 0) &&
+  data_at(field_addr(__t, tail), t) * lseg(x, __t) *
+  listrep(y) * data_at(field_addr(t, tail), u) *
+  listrep(u)
+
+try entail
+
+!(x == 0) &&
+data_at(field_addr(t, tail), u) * lseg(x, t) * listrep(y) *
+listrep(u)
+-------------------------
+--- glibc_asymexe_official.stderr.txt (0 bytes) ---

@@ -1,0 +1,26 @@
+[非官方微调权重 · 公开基座 Salesforce/codegen-350M-mono · 仅演示 LLM 生成候选环节 · 不代表论文模型输出]
+模型目录: D:\BaiduSyncdisk\研究生课程\Mathematical_logic_Course\第七题_LIG-MM\model\codegen-350M-mono
+类名: CodeGenForCausalLM
+dtype: torch.float32
+参数量: 356,712,448
+输入 token 数: 437
+加载耗时: 9.1s
+生成耗时: 7.9s
+max_new_tokens: 80
+do_sample: False
+---------- 模型原始续写（真实输出，未修改）----------
+
+        * pstPrev = pstNext
+        * pstNext = pstPrev + 1
+    */
+    pstPrev = pstNext;
+    pstNext = pstNext + 1;
+    while (p) {
+        p = p->pstNext;
+    }
+}
+
+/*@ Let dlseg(x
+---------------------------------------------------
+[结论边界] 这只是模型生成了文本（L1），不证明正确、不证明通过任何分离逻辑检查。
+[结论边界] 官方微调权重不可用；本输出不接入 invgen.py，不构成端到端复现。

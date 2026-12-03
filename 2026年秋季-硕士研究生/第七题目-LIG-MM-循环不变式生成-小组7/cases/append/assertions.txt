@@ -1,0 +1,3 @@
+/*@ dlistrep(y, 0) * dlistrep(u, t) * dlseg(x, 0, t->pstPrev, t) */
+/*@ x != 0 && x == t && data_at(field_addr(x , pstNext), u) * data_at(field_addr(x , pstPrev), 0) * dlistrep(u, x) * dlistrep(y, 0) */
+/*@ dlistrep(x, 0) * dlistrep(y, 0) */

@@ -1,0 +1,41 @@
+Fail to entail
+!(t == 0) && x == t &&
+data_at(field_addr(t, pstNext), u) *
+data_at(field_addr(t, pstPrev), 0) * dlistrep(u, t) *
+dlistrep(y, 0)
+
+try entail
+
+exists __37,
+  data_at(field_addr(t, pstPrev), __37) * dlistrep(y, 0) *
+  dlistrep(u, t) * dlseg(x, 0, __37, t)
+
+Res
+
+exists __45,
+  !(t == 0) && x == t && y == __45 &&
+  data_at(field_addr(t, pstNext), u)
+-------------------------
+
+==========================
+Fail to entail
+exists __51 __53,
+  t == __51 && u == __53 &&
+  dlistrep(x, 0) * dlistrep(y, 0)
+
+try entail
+
+exists __37,
+  data_at(field_addr(t, pstPrev), __37) * dlistrep(y, 0) *
+  dlistrep(u, t) * dlseg(x, 0, __37, t)
+
+Res
+
+exists __49 __51 __53,
+  y == __49 && t == __51 && u == __53 && dlistrep(x, 0)
+-------------------------
+
+==========================
+
+End solver
+execution finished 

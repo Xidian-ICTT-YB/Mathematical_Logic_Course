@@ -1,0 +1,126 @@
+# command: D:\BaiduSyncdisk\研究生课程\Mathematical_logic_Course\第七题_LIG-MM\.venv\Scripts\python.exe -u D:\BaiduSyncdisk\研究生课程\Mathematical_logic_Course\第七题_LIG-MM\scripts\sat_choose.py
+【独立演示 · 我们补写的复现】候选=固定候选演示；蕴含关系=full_solver 真实输出；Z3 只负责在已知关系上做布尔选择。
+
+==============================================================================
+第 0 步：核对论文附录 A.2 与官方 src/invgen.py
+==============================================================================
+官方文件：D:\BaiduSyncdisk\研究生课程\Mathematical_logic_Course\第七题_LIG-MM\repo\src\invgen.py  共 749 行
+[源码取证] inv_choose 出现 1 次：[(21, 'def inv_choose(nodes, edge, name):')]
+[结论] 只有函数定义，没有任何调用 -> 主流程根本没走 SAT 选择
+[源码取证] 主流程直接采用 LLM 新断言：[(727, 'inv = new_assertion')]
+[源码取证] Optimize / minimize / Sum / AtMost / PbEq 命中：无
+[源码取证] inv_choose() 内部是 Solver() + check()，只取任一 sat 模型
+[结论] 官方代码【没有】最小化候选数量；论文文字说「最小集合」，
+        但公式 C_i -> ⋁P_j 本身不含基数目标。修正版由我们补写。
+
+==============================================================================
+第 1 步：候选断言（固定候选演示，非 LLM 生成）
+==============================================================================
+  A0 : exists p_prev, dlseg(l, pstPrev, p_prev, p) * dlistrep(p, p_prev)
+  A1 : l == p && dlistrep(p, pstPrev)
+  A2 : dlistrep(l, pstPrev)
+来源：cases/iterator/assertions.txt（第 1 行取自 iter.c 参考不变式，第 2 行取自 I0.txt，第 3 行取自函数前置条件）
+
+==============================================================================
+第 2 步：已知的蕴含关系 —— 由分离逻辑检查给出
+==============================================================================
+真实日志：logs/main/remote_logs/probe/full_solver_rel_{0,1,2}.stdout.txt
+（在服务器用【标注改动】的 full_solver.glibc231 副本跑出，关系非人工指定）
+  rel_0（目标 A0）: A0⊨A0=T, A1⊨A0=T, A2⊨A0=F
+  rel_1（目标 A1）: A0⊨A1=F, A1⊨A1=T, A2⊨A1=F
+  rel_2（目标 A2）: A0⊨A2=T, A1⊨A2=T, A2⊨A2=T
+
+关系矩阵  A_i ⊨ A_j ?   (行=A_i, 列=A_j, T=Success entail, F=Fail to entail)
+          A0    A1    A2
+    A0    T     F     T
+    A1    T     T     T
+    A2    F     F     T
+
+【视频要点】这一步是分离逻辑求解器做的：它判断「一个断言能不能推出另一个」。
+            没有它，下面的 Z3 就没有任何事实可用。
+
+==============================================================================
+第 3 步：论文附录 A.2 的 S_i 与 Z3 布尔约束
+==============================================================================
+  S_0 = { A_j | A_0 ⊨ A_j } = {A0, A2}
+  S_1 = { A_j | A_1 ⊨ A_j } = {A0, A1, A2}
+  S_2 = { A_j | A_2 ⊨ A_j } = {A2}
+
+布尔变量：C_i = 第 i 个状态必须被覆盖（Cover Point）；P_i = 是否选中断言 A_i（Pick Point）
+
+【标注·我们补写】官方只在 son 图里的结点上加 OR 约束；本独立演示没有跑
+符号执行、没有 son 图，所以给全部 3 个候选都加 OR 约束，让覆盖条件可见。
+
+Z3 约束（忠实复现官方 inv_choose() 的三类 edge 编码）：
+  SINGLE    cA0 -> And(And(cA0, cA1), cA2)
+  OR        cA0 -> Implies(cA0, Or(Or(False, pA0), pA2))
+  OR        cA1 -> Implies(cA1, Or(Or(Or(False, pA0), pA1), pA2))
+  OR        cA2 -> Implies(cA2, Or(False, pA2))
+  AND       pA0 -> Implies(pA0, And(True, cA0))
+
+  SINGLE 把所有 Cover Point 强制为真；OR 是 C_i -> ⋁_{A_j∈S_i} P_j；
+  AND 边把 Pick Point 连回 Cover Point（本演示只有 I_new 一条）。
+
+  【讲给人听的版本】（同一组约束，去掉 z3 的 False/True 起手式）
+    SINGLE: C_A0 = C_A1 = C_A2 = 真
+    OR    : C_A0 → ( P_A0 ∨ P_A2 )
+    OR    : C_A1 → ( P_A0 ∨ P_A1 ∨ P_A2 )
+    OR    : C_A2 → ( P_A2 )
+    AND   : P_A0 → C_A0
+
+  【标注】上面的约束是我们按官方三类 edge 编码【复现/补写】的，
+          不是官方主流程实际跑出来的 edges（inv_choose 从未被调用）。
+
+==============================================================================
+第 4 步：用官方写法 Solver().check() 取任一 sat 模型
+==============================================================================
+check() = sat
+被选中的 Pick Point：A2
+组成的公式：dlistrep(l, pstPrev)
+
+==============================================================================
+第 5 步：枚举全部 sat 模型 —— 检验官方是否「最小化」
+==============================================================================
+  模型 1: 选中 {A2}  候选数=1  公式= dlistrep(l, pstPrev)
+  模型 2: 选中 {A1, A2}  候选数=2  公式= l == p && dlistrep(p, pstPrev) || dlistrep(l, pstPrev)
+  模型 3: 选中 {A0, A2}  候选数=2  公式= exists p_prev, dlseg(l, pstPrev, p_prev, p) * dlistrep(p, p_prev) || dlistrep(l, pstPrev)
+  模型 4: 选中 {A0, A1, A2}  候选数=3  公式= exists p_prev, dlseg(l, pstPrev, p_prev, p) * dlistrep(p, p_prev) || l == p && dlistrep(p, pstPrev) || dlistrep(l, pstPrev)
+
+sat 模型总数=4，出现的候选数=[1, 2, 3]
+[结论·实测] 同一个约束下既存在较小解也存在较大解，
+            Solver().check() 只给其中一个 -> 官方编码【不】最小化候选数量。
+
+==============================================================================
+第 6 步（修正版 · 我们补写，非官方原有行为）：Optimize 最小化
+==============================================================================
+最小化目标：minimize( Sum( If(P_i, 1, 0) ) )   <- 官方 invgen.py 中没有这行
+optimize.check() = sat
+最小候选数 = 1
+被选中的候选：A2
+组成的公式：dlistrep(l, pstPrev)
+[注意] 最小解是语义最弱的断言；这也说明「少」不等于「好」，
+       论文算法还需 Cover/Pick Point 与符号执行图共同约束，本演示只复现选择步。
+
+==============================================================================
+第 7 步（实测）：直接调用官方 inv_choose() 会发生什么
+==============================================================================
+[实测] 用本演示的 edges / nodes / name 调用官方函数（未改动其源码）
+[实测] NameError: name 'edges' is not defined
+[原因] 签名是 def inv_choose(nodes, edge, name)，函数体却写 for edge in edges:
+       edges 是未定义的全局名字 -> 该函数单独调用就崩。
+[实测·绕过参数名 bug 后] 返回：'dlistrep(l, pstPrev)\n'
+[说明] 官方用 model[node_vars[...]] == True 判断，得到的是 z3 表达式：
+       (BoolVal(True) == True) 的类型是 BoolRef，不是 Python bool。
+       本次实测 if 仍判为真、返回 'dlistrep(l, pstPrev)'，与第 4 步的 SAT 解（只选 A2）一致；
+       说明它依赖 z3py 的隐式简化，写法不稳健，但【不是】本次运行的失败原因。
+       （参考：Bool('x') == True -> BoolRef）
+
+==============================================================================
+总结（视频口播用）
+==============================================================================
+1) 分离逻辑检查负责判断断言之间的关系；Z3 在这一步根据已知关系选择候选。
+2) 官方 inv_choose() 只在 src/invgen.py 第 21 行定义，从未被主流程调用。
+3) 官方用 Solver() 取任一 sat 模型，没有最小化；修正版 Optimize 是我们补写的。
+4) 本演示是独立演示：固定候选 + 真实关系日志 + 补写的编码，不等于端到端复现。
+
+# EXIT_CODE=0
