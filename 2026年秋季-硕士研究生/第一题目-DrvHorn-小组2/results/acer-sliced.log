@@ -1,0 +1,15 @@
+$ z3 -smt2 models/acer-sliced.smt2
+Z3 version 5.3.3 - 64 bit
+Darwin 25.4.0 arm64
+UTC: 2026-11-23T08:59:09+00:00
+Exit: 0; elapsed: 0.006 s
+
+[stdout]
+sat
+(let ((a!1 (forall ((A Bool) (B Bool))
+             (! (=> (not (= (and B A) A)) query!0) :weight 0))))
+  (mp ((_ hyper-res 0 0) (asserted a!1) query!0)
+      (asserted (=> query!0 false))
+      false))
+
+[stderr]

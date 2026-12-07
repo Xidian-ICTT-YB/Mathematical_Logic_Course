@@ -1,0 +1,21 @@
+$ z3 -smt2 models/edma-before.smt2
+Z3 version 5.3.3 - 64 bit
+Darwin 25.4.0 arm64
+UTC: 2026-11-23T08:59:09+00:00
+Exit: 0; elapsed: 0.034 s
+
+[stdout]
+sat
+(let ((a!1 (forall ((A Int))
+             (! (=> (and (Scan A) (not (= A 0))) query!0) :weight 0)))
+      (a!2 (forall ((A Int) (B Int))
+             (! (=> (and (Scan B) (= A (+ 1 B))) (Scan A)) :weight 0))))
+(let ((a!3 ((_ hyper-res 0 0 0 1)
+             (asserted a!2)
+             ((_ hyper-res 0 0) (asserted (Scan 0)) (Scan 0))
+             (Scan 1))))
+  (mp ((_ hyper-res 0 0 0 1) (asserted a!1) a!3 query!0)
+      (asserted (=> query!0 false))
+      false)))
+
+[stderr]

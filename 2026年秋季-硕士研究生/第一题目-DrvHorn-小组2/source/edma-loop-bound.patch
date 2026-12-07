@@ -1,0 +1,35 @@
+From 0ab433180eb29bc69f9327e84028d878fb4670c5 Mon Sep 17 00:00:00 2001
+From: Joe Hattori <joe@pf.is.s.u-tokyo.ac.jp>
+Date: Thu, 19 Dec 2024 11:05:06 +0900
+Subject: [PATCH] dmaengine: ti: edma: make the loop condition simpler in
+ edma_probe()
+
+When i == ecc->num_tc, the edma_probe() calls
+of_parse_phandle_with_fixed_args() and breaks from the loop regardless
+of the return value. Since neither the returned value nor the output
+argument tc_args is used, set i < ecc->num_tc as the loop condition.
+
+Signed-off-by: Joe Hattori <joe@pf.is.s.u-tokyo.ac.jp>
+Link: https://lore.kernel.org/r/20241219020507.1983124-2-joe@pf.is.s.u-tokyo.ac.jp
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
+---
+ drivers/dma/ti/edma.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/dma/ti/edma.c b/drivers/dma/ti/edma.c
+index 343e986e66e7ce..08f6c67d381e67 100644
+--- a/drivers/dma/ti/edma.c
++++ b/drivers/dma/ti/edma.c
+@@ -2460,10 +2460,10 @@ static int edma_probe(struct platform_device *pdev)
+ 			goto err_reg1;
+ 		}
+ 
+-		for (i = 0;; i++) {
++		for (i = 0; i < ecc->num_tc; i++) {
+ 			ret = of_parse_phandle_with_fixed_args(node, "ti,tptcs",
+ 							       1, i, &tc_args);
+-			if (ret || i == ecc->num_tc)
++			if (ret)
+ 				break;
+ 
+ 			ecc->tc_list[i].node = tc_args.np;
