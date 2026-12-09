@@ -1,0 +1,33 @@
+UTC start 2026-11-23T09:46:56Z
+$ timeout 500 sea kernel --platform-driver=edma_driver --out-ll=/evidence/edma_driver.preprocessed.ll --oll=/evidence/edma_driver.ll -o /evidence/edma_driver.smt2 /drvhorn/simple_kernel.bc
+/drvhorn/build/run/bin/seapp -o /tmp/sea-7msizycf/simple_kernel.pp.bc --simplifycfg-sink-common=false --kernel --kernel-out-dir=outpp --kernel-out-ll=/evidence/edma_driver.preprocessed.ll --platform-driver=edma_driver --strip-extern=false --promote-assumptions=false --kill-vaarg=true --ignore-def-verifier-fn=false --horn-keep-arith-overflow=false --promote-nondet-undef=true --horn-replace-loops-with-nd-funcs=false /drvhorn/simple_kernel.bc
+parsed the module
+TODO: kmem_cache_alloc: global variable not found
+TODO: getKmemCacheSize: unhandled function
+TODO: getKmemCacheSize: unhandled function
+TODO: getKmemCacheSize: unhandled function
+TODO: getKmemCacheSize: unhandled function
+TODO: getKmemCacheSize: unhandled function
+TODO: getKmemCacheSize: unhandled function
+TODO: getKmemCacheSize: unhandled function
+TODO: getKmemCacheSize: unhandled function
+TODO: getKmemCacheSize: unhandled function
+TODO: getKmemCacheSize: unhandled function
+TODO: getKmemCacheSize: unhandled function
+TODO: getKmemCacheSize: unhandled function
+TODO: kmem_cache_alloc: global variable not found
+TODO: getKmemCacheSize: unhandled function
+TODO: getKmemCacheSize: unhandled function
+TODO: getKmemCacheSize: unhandled function
+TODO: getKmemCacheSize: unhandled function
+else @kmem_cache_init.boot_kmem_cache_node = internal global %struct.kmem_cache.2042 zeroinitializer, section ".init.data", align 8
+Total number of inline asm instructions: 0
+Module verification Ok
+/drvhorn/build/run/bin/seapp --simplifycfg-sink-common=false -o /tmp/sea-7msizycf/simple_kernel.pp.ms.bc --horn-mixed-sem --ms-reduce-main /tmp/sea-7msizycf/simple_kernel.pp.bc
+parsed the module
+/drvhorn/build/run/bin/seaopt -f -o /tmp/sea-7msizycf/simple_kernel.pp.ms.ul.bc -loop-simplify -fake-latch-exit -sea-loop-unroll /tmp/sea-7msizycf/simple_kernel.pp.ms.bc
+/drvhorn/build/run/bin/seaopt -f --simplifycfg-sink-common=false -o /tmp/sea-7msizycf/simple_kernel.pp.ms.ul.o.bc -O3 --seaopt-enable-indvar=false --seaopt-enable-loop-idiom=false --unroll-threshold=150 --unroll-allow-partial=false --unroll-partial-threshold=0 --vectorize-slp=false /tmp/sea-7msizycf/simple_kernel.pp.ms.ul.bc
+/drvhorn/build/run/bin/seahorn --keep-shadows=true --sea-dsa=ci --horn-solve -oll /evidence/edma_driver.ll -horn-inter-proc -horn-sem-lvl=mem --horn-step=large -o /evidence/edma_driver.smt2 /tmp/sea-7msizycf/simple_kernel.pp.ms.ul.o.bc
+sat
+Exit code 0
+UTC end 2026-11-23T09:47:07Z
