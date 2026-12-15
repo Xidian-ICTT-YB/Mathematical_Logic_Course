@@ -1,0 +1,550 @@
+/home/dev/hgfs/gx/experiment_vstte16/supplements-vstte/CPAchecker/scripts/cpa.sh -heap 4736M -noout -sv-comp16--k-induction -timelimit 900s -stats -64 -spec /home/dev/hgfs/gx/experiment_vstte16/tasks/T020/ALL.prp /home/dev/hgfs/gx/experiment_vstte16/tasks/T020/program.c
+
+
+--------------------------------------------------------------------------------
+
+
+Running CPAchecker with Java heap of size 4736M.
+Running CPAchecker with default stack size (1024k). Specify a larger value with -stack if needed.
+Running CPAchecker with the following extra VM options:  -Djava.io.tmpdir=/tmp/BenchExec_run_y3dww7na/tmp
+Using the following resource limits: CPU-time limit of 900s (ResourceLimitChecker.fromConfiguration, INFO)
+
+CPAchecker 1.6.1-svn 23022 (OpenJDK 64-Bit Server VM 1.8.0_514) started (CPAchecker.run, INFO)
+
+line 4215: Dead code detected: Goto: case_1 (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 4218: Dead code detected: Goto: case_2 (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 4221: Dead code detected: Goto: case_4 (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 4227: Dead code detected: Goto: switch_default (CFACreationUtils.addEdgeToCFA, INFO)
+
+Dead code detected: Label switch_default is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label case_4 is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label case_1 is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label case_2 is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+line 5738: Dead code detected: Goto: case_1 (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 5741: Dead code detected: Goto: case_2 (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 5744: Dead code detected: Goto: case_4 (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 5750: Dead code detected: Goto: switch_default (CFACreationUtils.addEdgeToCFA, INFO)
+
+Dead code detected: Label switch_default is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label case_4 is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label case_1 is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label case_2 is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label switch_break is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+line 15306: Dead code detected: return (0); (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 15929: Dead code detected: return (0); (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 16071: Dead code detected: return (0); (CFACreationUtils.addEdgeToCFA, INFO)
+
+Dead code detected: Label switch_break is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Inline assembler ignored, analysis is probably unsound! (CFABuilder.createCFA, WARNING)
+
+line 4944: Function pointer *__cil_tmp11 with type void (*)(struct us_data *, int) is called, but no possible target functions were found. (CFunctionPointerResolver.replaceFunctionPointerCall, WARNING)
+
+line 4895: Function pointer *__cil_tmp10 with type void (*)(struct us_data *, int) is called, but no possible target functions were found. (CFunctionPointerResolver.replaceFunctionPointerCall, WARNING)
+
+The following configuration options were specified but are not used:
+ properties 
+ (CPAchecker.printConfigurationWarnings, WARNING)
+
+Starting analysis ... (CPAchecker.runAlgorithm, INFO)
+
+Using the following resource limits: CPU-time limit of 900s (Parallel analysis 2:ResourceLimitChecker.fromConfiguration, INFO)
+
+Using the following resource limits: CPU-time limit of 900s (Parallel analysis 1:ResourceLimitChecker.fromConfiguration, INFO)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (Parallel analysis 1:PredicateCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+Using predicate analysis with MathSAT5 version 5.3.12 (fd820dac73f2) (Aug  8 2016 11:12:19, gmp 5.1.3, gcc 5.3.0, 64-bit). (Parallel analysis 1:PredicateCPA:PredicateCPA.<init>, INFO)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (Parallel analysis 1:AssumptionStorageCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (Parallel analysis 1:ValueAnalysisCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+line 8650: Ignoring call via function pointer device_reset::__cil_tmp11 for which no suitable target was found in line: result = (*__cil_tmp11)(us); (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from device_reset to device_reset (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8650: Ignoring call via function pointer device_reset::__cil_tmp11 for which no suitable target was found in line: result = (*__cil_tmp11)(us); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from device_reset to device_reset (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 5644: Ignoring call via function pointer usb_stor_control_thread::__cil_tmp143 for which no suitable target was found in line: (*__cil_tmp143)(__cil_tmp146, us); (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 5679: Ignoring call via function pointer usb_stor_control_thread::__cil_tmp162 for which no suitable target was found in line: (*__cil_tmp162)(__cil_tmp165); (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 5644: Ignoring call via function pointer usb_stor_control_thread::__cil_tmp143 for which no suitable target was found in line: (*__cil_tmp143)(__cil_tmp146, us); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 5679: Ignoring call via function pointer usb_stor_control_thread::__cil_tmp162 for which no suitable target was found in line: (*__cil_tmp162)(__cil_tmp165); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 6691: Ignoring call via function pointer usb_stor_release_resources::__cil_tmp14 for which no suitable target was found in line: (*__cil_tmp14)(__cil_tmp17); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from usb_stor_release_resources to eucr_disconnect (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 6691: Ignoring call via function pointer usb_stor_release_resources::__cil_tmp14 for which no suitable target was found in line: (*__cil_tmp14)(__cil_tmp17); (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from usb_stor_release_resources to eucr_disconnect (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 11700: Ignoring call via function pointer ENE_stor_invoke_transport::__cil_tmp74 for which no suitable target was found in line: (*__cil_tmp74)(us); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from ENE_stor_invoke_transport to device_reset (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from ENE_stor_invoke_transport to usb_stor_control_thread (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 11700: Ignoring call via function pointer ENE_stor_invoke_transport::__cil_tmp74 for which no suitable target was found in line: (*__cil_tmp74)(us); (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from ENE_stor_invoke_transport to device_reset (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from ENE_stor_invoke_transport to usb_stor_control_thread (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 4944: Ignoring call via function pointer eucr_resume::__cil_tmp11 for which no suitable target was found in line: (*__cil_tmp11)(us, 1); (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 4944: Ignoring call via function pointer eucr_resume::__cil_tmp11 for which no suitable target was found in line: (*__cil_tmp11)(us, 1); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 11156: Ignoring call via function pointer usb_stor_invoke_transport::__cil_tmp19 for which no suitable target was found in line: result = (*__cil_tmp19)(srb, us); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 11282: Ignoring call via function pointer usb_stor_invoke_transport::__cil_tmp68 for which no suitable target was found in line: temp_result = (*__cil_tmp68)(__cil_tmp71, us); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 11444: Ignoring call via function pointer usb_stor_invoke_transport::__cil_tmp145 for which no suitable target was found in line: (*__cil_tmp145)(us); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from usb_stor_invoke_transport to device_reset (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from usb_stor_invoke_transport to usb_stor_control_thread (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8446: Ignoring call via function pointer queuecommand_lck::done for which no suitable target was found in line: (*done)(srb); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from eucr_disconnect to release_everything (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 11156: Ignoring call via function pointer usb_stor_invoke_transport::__cil_tmp19 for which no suitable target was found in line: result = (*__cil_tmp19)(srb, us); (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 11282: Ignoring call via function pointer usb_stor_invoke_transport::__cil_tmp68 for which no suitable target was found in line: temp_result = (*__cil_tmp68)(__cil_tmp71, us); (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 11444: Ignoring call via function pointer usb_stor_invoke_transport::__cil_tmp145 for which no suitable target was found in line: (*__cil_tmp145)(us); (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from usb_stor_invoke_transport to device_reset (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from usb_stor_invoke_transport to usb_stor_control_thread (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8446: Ignoring call via function pointer queuecommand_lck::done for which no suitable target was found in line: (*done)(srb); (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 5632: Ignoring call via function pointer usb_stor_control_thread::__cil_tmp137 for which no suitable target was found in line: (*__cil_tmp137)(__cil_tmp140, us); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from eucr_disconnect to release_everything (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 5632: Ignoring call via function pointer usb_stor_control_thread::__cil_tmp137 for which no suitable target was found in line: (*__cil_tmp137)(__cil_tmp140, us); (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (Parallel analysis 1:InductionStepCase:PredicateCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+Using predicate analysis with MathSAT5 version 5.3.12 (fd820dac73f2) (Aug  8 2016 11:12:19, gmp 5.1.3, gcc 5.3.0, 64-bit). (Parallel analysis 1:InductionStepCase:PredicateCPA:PredicateCPA.<init>, INFO)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (Parallel analysis 1:InductionStepCase:AssumptionStorageCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (Parallel analysis 1:InductionStepCase:ValueAnalysisCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+line 8650: Ignoring call via function pointer device_reset::__cil_tmp11 for which no suitable target was found in line: result = (*__cil_tmp11)(us); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from device_reset to device_reset (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 5644: Ignoring call via function pointer usb_stor_control_thread::__cil_tmp143 for which no suitable target was found in line: (*__cil_tmp143)(__cil_tmp146, us); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 5679: Ignoring call via function pointer usb_stor_control_thread::__cil_tmp162 for which no suitable target was found in line: (*__cil_tmp162)(__cil_tmp165); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 6691: Ignoring call via function pointer usb_stor_release_resources::__cil_tmp14 for which no suitable target was found in line: (*__cil_tmp14)(__cil_tmp17); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from usb_stor_release_resources to eucr_disconnect (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 11700: Ignoring call via function pointer ENE_stor_invoke_transport::__cil_tmp74 for which no suitable target was found in line: (*__cil_tmp74)(us); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from ENE_stor_invoke_transport to device_reset (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from ENE_stor_invoke_transport to usb_stor_control_thread (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 4944: Ignoring call via function pointer eucr_resume::__cil_tmp11 for which no suitable target was found in line: (*__cil_tmp11)(us, 1); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8650: Ignoring call via function pointer device_reset::__cil_tmp11 for which no suitable target was found in line: result = (*__cil_tmp11)(us); (Parallel analysis 2:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Recursion detected, aborting. To ignore recursion, add -skipRecursion to the command line. (Parallel analysis 2:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, INFO)
+
+Warning: Analysis not completed due to recursion (line 8650: Unsupported feature (recursion): result = device_reset(us); (line was originally pointer call(device_reset) result = (*__cil_tmp11)(us);)) (CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 11156: Ignoring call via function pointer usb_stor_invoke_transport::__cil_tmp19 for which no suitable target was found in line: result = (*__cil_tmp19)(srb, us); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 11282: Ignoring call via function pointer usb_stor_invoke_transport::__cil_tmp68 for which no suitable target was found in line: temp_result = (*__cil_tmp68)(__cil_tmp71, us); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 11444: Ignoring call via function pointer usb_stor_invoke_transport::__cil_tmp145 for which no suitable target was found in line: (*__cil_tmp145)(us); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from usb_stor_invoke_transport to device_reset (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from usb_stor_invoke_transport to usb_stor_control_thread (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8446: Ignoring call via function pointer queuecommand_lck::done for which no suitable target was found in line: (*done)(srb); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from eucr_disconnect to release_everything (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 5632: Ignoring call via function pointer usb_stor_control_thread::__cil_tmp137 for which no suitable target was found in line: (*__cil_tmp137)(__cil_tmp140, us); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8650: Ignoring call via function pointer device_reset::__cil_tmp11 for which no suitable target was found in line: result = (*__cil_tmp11)(us); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from device_reset to device_reset (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 5644: Ignoring call via function pointer usb_stor_control_thread::__cil_tmp143 for which no suitable target was found in line: (*__cil_tmp143)(__cil_tmp146, us); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 5679: Ignoring call via function pointer usb_stor_control_thread::__cil_tmp162 for which no suitable target was found in line: (*__cil_tmp162)(__cil_tmp165); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 6691: Ignoring call via function pointer usb_stor_release_resources::__cil_tmp14 for which no suitable target was found in line: (*__cil_tmp14)(__cil_tmp17); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from usb_stor_release_resources to eucr_disconnect (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 11700: Ignoring call via function pointer ENE_stor_invoke_transport::__cil_tmp74 for which no suitable target was found in line: (*__cil_tmp74)(us); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from ENE_stor_invoke_transport to device_reset (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from ENE_stor_invoke_transport to usb_stor_control_thread (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 4944: Ignoring call via function pointer eucr_resume::__cil_tmp11 for which no suitable target was found in line: (*__cil_tmp11)(us, 1); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 11156: Ignoring call via function pointer usb_stor_invoke_transport::__cil_tmp19 for which no suitable target was found in line: result = (*__cil_tmp19)(srb, us); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 11282: Ignoring call via function pointer usb_stor_invoke_transport::__cil_tmp68 for which no suitable target was found in line: temp_result = (*__cil_tmp68)(__cil_tmp71, us); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 11444: Ignoring call via function pointer usb_stor_invoke_transport::__cil_tmp145 for which no suitable target was found in line: (*__cil_tmp145)(us); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from usb_stor_invoke_transport to device_reset (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from usb_stor_invoke_transport to usb_stor_control_thread (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8446: Ignoring call via function pointer queuecommand_lck::done for which no suitable target was found in line: (*done)(srb); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from eucr_disconnect to release_everything (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 5632: Ignoring call via function pointer usb_stor_control_thread::__cil_tmp137 for which no suitable target was found in line: (*__cil_tmp137)(__cil_tmp140, us); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8650: Ignoring call via function pointer device_reset::__cil_tmp11 for which no suitable target was found in line: result = (*__cil_tmp11)(us); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from device_reset to device_reset (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 5644: Ignoring call via function pointer usb_stor_control_thread::__cil_tmp143 for which no suitable target was found in line: (*__cil_tmp143)(__cil_tmp146, us); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 5679: Ignoring call via function pointer usb_stor_control_thread::__cil_tmp162 for which no suitable target was found in line: (*__cil_tmp162)(__cil_tmp165); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 6691: Ignoring call via function pointer usb_stor_release_resources::__cil_tmp14 for which no suitable target was found in line: (*__cil_tmp14)(__cil_tmp17); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from usb_stor_release_resources to eucr_disconnect (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 11700: Ignoring call via function pointer ENE_stor_invoke_transport::__cil_tmp74 for which no suitable target was found in line: (*__cil_tmp74)(us); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from ENE_stor_invoke_transport to device_reset (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from ENE_stor_invoke_transport to usb_stor_control_thread (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 4944: Ignoring call via function pointer eucr_resume::__cil_tmp11 for which no suitable target was found in line: (*__cil_tmp11)(us, 1); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 11156: Ignoring call via function pointer usb_stor_invoke_transport::__cil_tmp19 for which no suitable target was found in line: result = (*__cil_tmp19)(srb, us); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 11282: Ignoring call via function pointer usb_stor_invoke_transport::__cil_tmp68 for which no suitable target was found in line: temp_result = (*__cil_tmp68)(__cil_tmp71, us); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 11444: Ignoring call via function pointer usb_stor_invoke_transport::__cil_tmp145 for which no suitable target was found in line: (*__cil_tmp145)(us); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from usb_stor_invoke_transport to device_reset (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from usb_stor_invoke_transport to usb_stor_control_thread (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8446: Ignoring call via function pointer queuecommand_lck::done for which no suitable target was found in line: (*done)(srb); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from eucr_disconnect to release_everything (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 5632: Ignoring call via function pointer usb_stor_control_thread::__cil_tmp137 for which no suitable target was found in line: (*__cil_tmp137)(__cil_tmp140, us); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Creating formula for program (Parallel analysis 1:AbstractBMCAlgorithm.run, INFO)
+
+Assuming external function ldv_initialize to be a constant function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function blk_queue_max_hw_sectors to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function blk_queue_update_dma_alignment to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function usb_lock_device_for_reset to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function usb_reset_device to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+line 8650: Ignoring call via function pointer device_reset::__cil_tmp11 for which no suitable target was found in line: result = (*__cil_tmp11)(us); (Parallel analysis 1:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8650: Ignoring function call through function pointer *__cil_tmp11: result = (*__cil_tmp11)(us); (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, WARNING)
+
+Assuming external function dev_get_drvdata to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function _raw_spin_lock_irq to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function scsi_report_bus_reset to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function _raw_spin_unlock_irq to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function usb_unlink_urb to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function usb_sg_cancel to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function wait_for_completion to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function wait_for_completion_interruptible to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function kthread_should_stop to be a constant function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function schedule to be a constant function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function __init_waitqueue_head to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function usb_submit_urb to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function wait_for_completion_interruptible_timeout to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function usb_kill_urb to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function prepare_to_wait to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function schedule_timeout to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function finish_wait to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function usb_reset_endpoint to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function set_freezable to be a constant function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function freezing_slow_path to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function __might_sleep to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function scsi_scan_host to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function complete_and_exit to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Starting satisfiability check... (Parallel analysis 1:AbstractBMCAlgorithm.boundedModelCheck, INFO)
+
+Warning: Analysis interrupted (AbstractFuture.get, WARNING)
+
+Shutdown requested (The JVM is shutting down, probably because Ctrl+C was pressed.), waiting for termination. (ForceTerminationOnShutdown$1.shutdownRequested, WARNING)
+
+Parallel Algorithm statistics
+-----------------------------
+Number of algorithms used:        2
+
+
+Statistics for: config/invariantGeneration-no-out.properties
+============================================================
+
+AutomatonAnalysis (SVCOMP) statistics
+-------------------------------------
+Number of states:                                  1
+Total time for successor computation:                  0.279s
+Automaton transfers with branching:                0
+Automaton transfer successors:                         2242 (count: 2242, min: 1, max: 1, avg: 1.00) [1 x 2242]
+
+CPA algorithm statistics
+------------------------
+Number of iterations:            412
+Max size of waitlist:            18
+Average size of waitlist:        10
+Number of computed successors:   482
+Max successors for one state:    2
+Number of times merged:          58
+Number of times stopped:         60
+Number of times breaked:         0
+
+Total time for CPA algorithm:         1.140s (Max:     1.140s)
+  Time for choose from waitlist:      0.001s
+  Time for precision adjustment:      0.006s
+  Time for transfer relation:         0.969s
+  Time for merge operator:            0.128s
+  Time for stop operator:             0.031s
+  Time for adding to reached set:     0.004s
+
+
+Statistics for: config/induction-noAI/sv-comp16--k-induction-noAI.properties
+============================================================================
+
+PredicateCPA statistics
+-----------------------
+Number of abstractions:            8 (0% of all post computations)
+  Times abstraction was reused:    0
+  Because of function entry/exit:  0 (0%)
+  Because of loop head:            0 (0%)
+  Because of join nodes:           0 (0%)
+  Because of threshold:            0 (0%)
+  Because of target state:         8 (100%)
+  Times precision was empty:       8 (100%)
+  Times precision was {false}:     0 (0%)
+  Times result was cached:         0 (0%)
+  Times cartesian abs was used:    0 (0%)
+  Times boolean abs was used:      0 (0%)
+  Times result was 'false':        0 (0%)
+Number of strengthen sat checks:   0
+Number of coverage checks:         342
+  BDD entailment checks:           0
+Number of SMT sat checks:          0
+  trivial:                         0
+  cached:                          0
+
+Max ABE block size:                       1378
+Number of predicates discovered:          0
+
+
+Time for post operator:                  1.439s
+  Time for path formula creation:        1.427s
+Time for strengthen operator:            0.019s
+Time for prec operator:                  0.010s
+  Time for abstraction:                  0.002s (Max:     0.002s, Count: 8)
+    Solving time:                        0.000s (Max:     0.000s)
+    Model enumeration time:              0.000s
+    Time for BDD construction:           0.000s (Max:     0.000s)
+Time for merge operator:                 0.857s
+Time for coverage check:                 0.001s
+Total time for SMT solver (w/o itp):     0.000s
+
+
+PrecisionBootstrap statistics
+-----------------------------
+Init. function predicates:                         0
+Init. global predicates:                           0
+Init. location predicates:                         0
+
+Invariant Generation statistics
+-------------------------------
+
+Bounds CPA statistics
+---------------------
+Bound k:                                           1
+Maximum loop iteration reached:                    2
+
+
+ValueAnalysisCPA statistics
+---------------------------
+Number of variables:                                 165689 (count: 7247, min: 0, max: 50, avg: 22.86)
+Number of global variables:                           76313 (count: 7247, min: 0, max: 12, avg: 10.53)
+
+ValueAnalysisPrecisionAdjustment statistics
+-------------------------------------------
+Number of abstraction computations:                    7417
+Total time for liveness abstraction:                   0.000s
+Total time for abstraction computation:                0.051s
+Total time for path thresholds:                        0.000s
+Number of tracked memory locations:                133
+
+ValueAnalysisTransferRelation statistics
+----------------------------------------
+Number of Assumptions:                                  424
+Number of deterministic Assumptions:                     46
+Level of Determinism:                              11%
+
+ConstraintsStrengthenOperator statistics
+----------------------------------------
+Total time for strengthening by ConstraintsCPA:     0.000s
+Replaced symbolic expressions: 0
+
+AutomatonAnalysis (SVCOMP) statistics
+-------------------------------------
+Number of states:                                  1
+Total time for successor computation:                  0.014s
+Automaton transfers with branching:                0
+Automaton transfer successors:                         7417 (count: 7425, min: 0, max: 1, avg: 1.00) [0 x 8, 1 x 7417]
+
+CPA algorithm statistics
+------------------------
+Number of iterations:            7247
+Max size of waitlist:            18
+Average size of waitlist:        10
+Number of computed successors:   7417
+Max successors for one state:    2
+Number of times merged:          171
+Number of times stopped:         171
+Number of times breaked:         0
+
+Total time for CPA algorithm:         2.901s (Max:     2.901s)
+  Time for choose from waitlist:      0.004s
+  Time for precision adjustment:      0.155s
+  Time for transfer relation:         1.772s
+  Time for merge operator:            0.890s
+  Time for stop operator:             0.017s
+  Time for adding to reached set:     0.022s
+
+BMC algorithm statistics
+------------------------
+Time for BMC formula creation:           2.902s
+Time for final sat check:              791.800s
+
+Counterexample-Check Algorithm statistics
+-----------------------------------------
+Number of counterexample checks:    0
+
+
+Other statistics
+================
+
+Code Coverage
+-----------------------------
+  Function coverage:      0.006
+  Visited lines:          0
+  Total lines:            12381
+  Line coverage:          0.000
+  Visited conditions:     0
+  Total conditions:       1234
+  Condition coverage:     0.000
+
+CPAchecker general statistics
+-----------------------------
+Number of program locations:     13966
+Number of CFA edges:             15364
+Number of relevant variables:    4439
+Number of functions:             179
+Number of loops:                 39
+Size of reached set:             1
+  Number of reached locations:   1 (0%)
+    Avg states per location:     1
+    Max states per location:     1 (at node N4509)
+  Number of reached functions:   1 (1%)
+  Number of partitions:          1
+    Avg size of partitions:      1
+    Max size of partitions:      1
+  Number of target states:       0
+  Size of final wait list        1
+
+Time for analysis setup:          3.156s
+  Time for loading CPAs:          0.233s
+  Time for loading parser:        0.268s
+  Time for CFA construction:      2.586s
+    Time for parsing file(s):     0.628s
+    Time for AST to CFA:          0.939s
+    Time for CFA sanity check:    0.370s
+    Time for post-processing:     0.617s
+      Time for var class.:        0.334s
+Time for Analysis:              851.855s
+CPU time for analysis:          894.210s
+Total time for CPAchecker:      855.023s
+Total CPU time for CPAchecker:  899.660s
+Time for statistics:              3.036s
+
+Time for Garbage Collector:      28.075s (in 73 runs)
+Garbage Collector(s) used:    PS MarkSweep, PS Scavenge
+Used heap memory:               2321MB (  2214 MiB) max;   1174MB (  1120 MiB) avg;   2882MB (  2748 MiB) peak
+Used non-heap memory:             43MB (    41 MiB) max;     42MB (    40 MiB) avg;     48MB (    46 MiB) peak
+Used in PS Old Gen pool:        1041MB (   993 MiB) max;    602MB (   574 MiB) avg;   1218MB (  1162 MiB) peak
+Allocated heap memory:          2626MB (  2504 MiB) max;   2113MB (  2015 MiB) avg
+Allocated non-heap memory:        44MB (    42 MiB) max;     44MB (    42 MiB) avg
+Total process virtual memory:   9079MB (  8659 MiB) max;   9002MB (  8585 MiB) avg
+
+Verification result: UNKNOWN, incomplete analysis.
+More details about the verification run can be found in the directory "./output".

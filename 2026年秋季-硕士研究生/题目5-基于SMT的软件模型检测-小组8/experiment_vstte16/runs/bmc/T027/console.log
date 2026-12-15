@@ -1,0 +1,243 @@
+/home/dev/hgfs/gx/experiment_vstte16/supplements-vstte/CPAchecker/scripts/cpa.sh -heap 4736M -noout -bmc -setprop solver.solver=MATHSAT5 -setprop cpa.predicate.encodeBitvectorAs=BITVECTOR -setprop cpa.predicate.encodeFloatAs=FLOAT -setprop analysis.checkCounterexamples=true -setprop counterexample.checker=CBMC -setprop cpa.bounds.maxLoopIterationsUpperBound=0 -setprop cpa.bounds.maxLoopIterations=1 -setprop cpa.bounds.maxLoopIterationAdjusterFactory=INCREMENT -timelimit 900s -stats -64 -spec /home/dev/hgfs/gx/experiment_vstte16/tasks/T027/ALL.prp /home/dev/hgfs/gx/experiment_vstte16/tasks/T027/program.c
+
+
+--------------------------------------------------------------------------------
+
+
+Running CPAchecker with Java heap of size 4736M.
+Running CPAchecker with default stack size (1024k). Specify a larger value with -stack if needed.
+Running CPAchecker with the following extra VM options:  -Djava.io.tmpdir=/tmp/BenchExec_run_rpy4ewh_/tmp
+Using the following resource limits: CPU-time limit of 900s (ResourceLimitChecker.fromConfiguration, INFO)
+
+CPAchecker 1.6.1-svn 23022 (OpenJDK 64-Bit Server VM 1.8.0_514) started (CPAchecker.run, INFO)
+
+Dead code detected: Label switch_break is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label switch_break is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+line 5907: Function pointer *__cil_tmp16 with type int (*)(struct mxl111sf_state *, u8 , u8 *) is called, but no possible target functions were found. (CFunctionPointerResolver.replaceFunctionPointerCall, WARNING)
+
+line 5966: Function pointer *__cil_tmp20 with type int (*)(struct mxl111sf_state *, u8 , u8 ) is called, but no possible target functions were found. (CFunctionPointerResolver.replaceFunctionPointerCall, WARNING)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (PredicateCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+Using predicate analysis with MathSAT5 version 5.3.12 (fd820dac73f2) (Aug  8 2016 11:12:19, gmp 5.1.3, gcc 5.3.0, 64-bit). (PredicateCPA:PredicateCPA.<init>, INFO)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (AssumptionStorageCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (ValueAnalysisCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+The following configuration options were specified but are not used:
+ counterexample.checker.config 
+ (CPAchecker.printConfigurationWarnings, WARNING)
+
+Starting analysis ... (CPAchecker.runAlgorithm, INFO)
+
+line 5907: Ignoring call via function pointer mxl111sf_demod_read_reg::__cil_tmp16 for which no suitable target was found in line: tmp = (*__cil_tmp16)(__cil_tmp17, __cil_tmp19, data); (TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 7557: Ignoring call via function pointer mxl111sf_demod_get_frontend::__cil_tmp39 for which no suitable target was found in line: (*__cil_tmp39)(fe, __cil_tmp42); (TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 7532: Ignoring call via function pointer mxl111sf_demod_get_frontend::__cil_tmp23 for which no suitable target was found in line: (*__cil_tmp23)(fe, __cil_tmp26); (TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 5966: Ignoring call via function pointer mxl111sf_demod_write_reg::__cil_tmp20 for which no suitable target was found in line: tmp = (*__cil_tmp20)(__cil_tmp21, __cil_tmp23, __cil_tmp25); (TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 6016: Ignoring call via function pointer mxl111sf_demod_program_regs::__cil_tmp19 for which no suitable target was found in line: tmp = (*__cil_tmp19)(__cil_tmp20, ctrl_reg_info); (TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 6754: Ignoring call via function pointer mxl111sf_demod_set_frontend::__cil_tmp81 for which no suitable target was found in line: ret = (*__cil_tmp81)(fe); (TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Recursion detected, aborting. To ignore recursion, add -skipRecursion to the command line. (TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, INFO)
+
+Recursion detected. Defaulting to selecting all locations as potential target locations. (TargetLocationProvider:TargetLocationProviderImpl.tryGetAutomatonTargetLocations, INFO)
+
+line 5907: Ignoring call via function pointer mxl111sf_demod_read_reg::__cil_tmp16 for which no suitable target was found in line: tmp = (*__cil_tmp16)(__cil_tmp17, __cil_tmp19, data); (TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 7557: Ignoring call via function pointer mxl111sf_demod_get_frontend::__cil_tmp39 for which no suitable target was found in line: (*__cil_tmp39)(fe, __cil_tmp42); (TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 7532: Ignoring call via function pointer mxl111sf_demod_get_frontend::__cil_tmp23 for which no suitable target was found in line: (*__cil_tmp23)(fe, __cil_tmp26); (TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 5966: Ignoring call via function pointer mxl111sf_demod_write_reg::__cil_tmp20 for which no suitable target was found in line: tmp = (*__cil_tmp20)(__cil_tmp21, __cil_tmp23, __cil_tmp25); (TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 6016: Ignoring call via function pointer mxl111sf_demod_program_regs::__cil_tmp19 for which no suitable target was found in line: tmp = (*__cil_tmp19)(__cil_tmp20, ctrl_reg_info); (TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 6754: Ignoring call via function pointer mxl111sf_demod_set_frontend::__cil_tmp81 for which no suitable target was found in line: ret = (*__cil_tmp81)(fe); (TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Recursion detected, aborting. To ignore recursion, add -skipRecursion to the command line. (TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, INFO)
+
+Recursion detected. Defaulting to selecting all locations as potential target locations. (TargetLocationProvider:TargetLocationProviderImpl.tryGetAutomatonTargetLocations, INFO)
+
+Creating formula for program (AbstractBMCAlgorithm.run, INFO)
+
+Assuming external function ldv_initialize to be a constant function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function ldv_check_final_state to be a constant function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+line 5907: Ignoring call via function pointer mxl111sf_demod_read_reg::__cil_tmp16 for which no suitable target was found in line: tmp = (*__cil_tmp16)(__cil_tmp17, __cil_tmp19, data); (FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 5907: Ignoring function call through function pointer *__cil_tmp16: tmp = (*__cil_tmp16)(__cil_tmp17, __cil_tmp19, data); (PredicateCPA:ExpressionToFormulaVisitor.visit, WARNING)
+
+line 7532: Ignoring call via function pointer mxl111sf_demod_get_frontend::__cil_tmp23 for which no suitable target was found in line: (*__cil_tmp23)(fe, __cil_tmp26); (FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 7532: Ignoring function call through function pointer *__cil_tmp23: (*__cil_tmp23)(fe, __cil_tmp26); (PredicateCPA:ExpressionToFormulaVisitor.visit, WARNING)
+
+line 7557: Ignoring call via function pointer mxl111sf_demod_get_frontend::__cil_tmp39 for which no suitable target was found in line: (*__cil_tmp39)(fe, __cil_tmp42); (FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 7557: Ignoring function call through function pointer *__cil_tmp39: (*__cil_tmp39)(fe, __cil_tmp42); (PredicateCPA:ExpressionToFormulaVisitor.visit, WARNING)
+
+line 6754: Ignoring call via function pointer mxl111sf_demod_set_frontend::__cil_tmp81 for which no suitable target was found in line: ret = (*__cil_tmp81)(fe); (FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 6754: Ignoring function call through function pointer *__cil_tmp81: ret = (*__cil_tmp81)(fe); (PredicateCPA:ExpressionToFormulaVisitor.visit, WARNING)
+
+Recursion detected, aborting. To ignore recursion, add -skipRecursion to the command line. (CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, INFO)
+
+Error: line 6754: Unsupported feature (recursion): ret = mxl111sf_demod_set_frontend(fe); (line was originally pointer call(mxl111sf_demod_set_frontend) ret = (*__cil_tmp81)(fe);) (CallstackTransferRelation.getAbstractSuccessorsForEdge, SEVERE)
+
+PredicateCPA statistics
+-----------------------
+Number of abstractions:            0 (0% of all post computations)
+Number of strengthen sat checks:   0
+Number of coverage checks:         556
+  BDD entailment checks:           0
+Number of SMT sat checks:          0
+  trivial:                         0
+  cached:                          0
+
+Max ABE block size:                       0
+Number of predicates discovered:          0
+
+
+Time for post operator:                  0.864s
+  Time for path formula creation:        0.852s
+Time for strengthen operator:            0.011s
+Time for prec operator:                  0.008s
+Time for merge operator:                 0.265s
+Time for coverage check:                 0.000s
+Total time for SMT solver (w/o itp):     0.000s
+
+
+PrecisionBootstrap statistics
+-----------------------------
+Init. function predicates:                         0
+Init. global predicates:                           0
+Init. location predicates:                         0
+
+Invariant Generation statistics
+-------------------------------
+
+Bounds CPA statistics
+---------------------
+Bound k:                                           1
+Maximum loop iteration reached:                    1
+
+
+ValueAnalysisCPA statistics
+---------------------------
+Number of variables:                                  67506 (count: 5659, min: 0, max: 48, avg: 11.93)
+Number of global variables:                           14137 (count: 5659, min: 0, max: 3, avg: 2.50)
+
+ValueAnalysisPrecisionAdjustment statistics
+-------------------------------------------
+Number of abstraction computations:                    5936
+Total time for liveness abstraction:                   0.000s
+Total time for abstraction computation:                0.069s
+Total time for path thresholds:                        0.000s
+Number of tracked memory locations:                126
+
+ValueAnalysisTransferRelation statistics
+----------------------------------------
+Number of Assumptions:                                  570
+Number of deterministic Assumptions:                      2
+Level of Determinism:                              0%
+
+ConstraintsStrengthenOperator statistics
+----------------------------------------
+Total time for strengthening by ConstraintsCPA:     0.000s
+Replaced symbolic expressions: 0
+
+AutomatonAnalysis (SVCOMP) statistics
+-------------------------------------
+Number of states:                                  1
+Total time for successor computation:                  0.008s
+Automaton transfers with branching:                0
+Automaton transfer successors:                         5936 (count: 5936, min: 1, max: 1, avg: 1.00) [1 x 5936]
+
+CPA algorithm statistics
+------------------------
+Number of iterations:            5654
+Max size of waitlist:            15
+Average size of waitlist:        7
+Number of computed successors:   5936
+Max successors for one state:    2
+Number of times merged:          278
+Number of times stopped:         278
+Number of times breaked:         0
+
+Total time for CPA algorithm:         1.681s (Max:     1.681s)
+  Time for choose from waitlist:      0.007s
+  Time for precision adjustment:      0.155s
+  Time for transfer relation:         1.149s
+  Time for merge operator:            0.298s
+  Time for stop operator:             0.010s
+  Time for adding to reached set:     0.024s
+
+BMC algorithm statistics
+------------------------
+Time for BMC formula creation:           1.755s
+
+Counterexample-Check Algorithm statistics
+-----------------------------------------
+Number of counterexample checks:    0
+
+Code Coverage
+-----------------------------
+  Function coverage:      0.513
+  Visited lines:          2060
+  Total lines:            2318
+  Line coverage:          0.889
+  Visited conditions:     215
+  Total conditions:       262
+  Condition coverage:     0.821
+
+CPAchecker general statistics
+-----------------------------
+Number of program locations:     2649
+Number of CFA edges:             2813
+Number of relevant variables:    545
+Number of functions:             39
+Number of loops:                 1
+Size of reached set:             5659
+  Number of reached locations:   2303 (87%)
+    Avg states per location:     2
+    Max states per location:     48 (at node N0)
+  Number of reached functions:   20 (51%)
+  Number of partitions:          5659
+    Avg size of partitions:      1
+    Max size of partitions:      1
+  Number of target states:       0
+  Size of final wait list        6
+
+Time for analysis setup:          2.524s
+  Time for loading CPAs:          0.719s
+  Time for loading parser:        0.275s
+  Time for CFA construction:      1.426s
+    Time for parsing file(s):     0.477s
+    Time for AST to CFA:          0.440s
+    Time for CFA sanity check:    0.078s
+    Time for post-processing:     0.371s
+      Time for var class.:        0.179s
+Time for Analysis:                2.041s
+CPU time for analysis:            3.650s
+Total time for CPAchecker:        4.573s
+Total CPU time for CPAchecker:    7.440s
+Time for statistics:              0.122s
+
+Time for Garbage Collector:       0.146s (in 8 runs)
+Garbage Collector(s) used:    PS MarkSweep, PS Scavenge
+Used heap memory:                181MB (   173 MiB) max;     66MB (    62 MiB) avg;    193MB (   184 MiB) peak
+Used non-heap memory:             35MB (    34 MiB) max;     28MB (    27 MiB) avg;     36MB (    34 MiB) peak
+Used in PS Old Gen pool:          22MB (    21 MiB) max;     16MB (    15 MiB) avg;     28MB (    26 MiB) peak
+Allocated heap memory:           286MB (   273 MiB) max;    182MB (   174 MiB) avg
+Allocated non-heap memory:        37MB (    35 MiB) max;     30MB (    28 MiB) avg
+Total process virtual memory:   7454MB (  7109 MiB) max;   7443MB (  7098 MiB) avg
+
+Verification result: UNKNOWN, incomplete analysis.
+More details about the verification run can be found in the directory "./output".

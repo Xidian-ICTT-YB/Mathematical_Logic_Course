@@ -1,0 +1,57 @@
+Running as unit: run-r0e2519012735437e89e1baf34094fa6b.scope; invocation ID: 453ab6d4ae084919934e0a655c275b6e
+2026-11-25 16:30:50,593 - INFO - Unable to find pqos_wrapper, please install it for cache allocation and monitoring if your CPU supports Intel RDT (cf. https://gitlab.com/sosy-lab/software/pqos-wrapper).
+
+executing run set 'impact'     (40 files)
+16:30:50   T001/T001.yml           true                         5.41    3.95
+16:30:54   T002/T002.yml           true                         5.68    4.38
+16:30:59   T003/T003.yml           true                        13.34   10.77
+16:31:10   T004/T004.yml           true                         3.12    2.88
+16:31:13   T005/T005.yml           true                         2.91    6.64
+16:31:19   T006/T006.yml           true                         2.84    2.55
+16:31:22   T007/T007.yml           true                         3.54    2.98
+16:31:25   T008/T008.yml           true                         4.52    3.47
+16:31:29   T009/T009.yml           true                         4.74    3.65
+16:31:32   T010/T010.yml           true                         4.45    3.74
+16:31:36   T011/T011.yml           true                         6.82    5.60
+16:31:42   T012/T012.yml           true                         4.97    3.85
+16:31:46   T013/T013.yml           true                         3.50    3.15
+16:31:49   T014/T014.yml           ERROR (recursion)           13.59    7.83
+16:31:57   T015/T015.yml           OUT OF MEMORY              100.31  184.16
+16:35:02   T016/T016.yml           false                        8.68    6.06
+16:35:08   T017/T017.yml           ERROR (recursion)           21.33   13.75
+16:35:22   T018/T018.yml           OUT OF MEMORY              230.13  531.76
+16:44:14   T019/T019.yml           false                       17.73   14.89
+16:44:29   T020/T020.yml           TIMEOUT                    911.67  906.44
+16:59:36   T021/T021.yml           TIMEOUT                    901.62  887.76
+17:14:23   T022/T022.yml           ERROR (recursion)            6.76    4.66
+17:14:28   T023/T023.yml           TIMEOUT                    901.88  886.40
+17:29:15   T024/T024.yml           true                         3.70    3.04
+17:29:18   T025/T025.yml           true                         5.76    8.35
+17:29:26   T026/T026.yml           true                         4.36    3.47
+17:29:30   T027/T027.yml           ERROR (recursion)            6.78    4.59
+17:29:35   T028/T028.yml           ERROR (recursion)           19.51   14.56
+17:29:49   T029/T029.yml           true                         3.50    2.95
+17:29:52   T030/T030.yml           true                         3.28    2.83
+17:29:55   T031/T031.yml           true                         4.54    3.58
+17:29:59   T032/T032.yml           true                         5.40    4.16
+17:30:03   T033/T033.yml           true                         6.92    5.57
+17:30:09   T034/T034.yml           true                         6.19    4.65
+17:30:14   T035/T035.yml           true                         4.89    3.92
+17:30:18   T036/T036.yml           true                         4.98    3.61
+17:30:22   T037/T037.yml           true                         3.63    2.88
+17:30:25   T038/T038.yml           true                         3.73    3.02
+17:30:28   T039/T039.yml           true                         4.17    7.17
+17:30:35   T040/T040.yml           true                         3.65    6.82
+
+Statistics:             40 Files
+  correct:              30
+    correct true:       28
+    correct false:       2
+  incorrect:             0
+    incorrect true:      0
+    incorrect false:     0
+  unknown:              10
+  Score:                58 (max: 70)
+
+In order to get HTML and CSV tables, run
+../../tools/benchexec-current/bin/table-generator /home/dev/hgfs/gx/experiment_vstte16/raw/formal/impact/impact.2026-11-25_16-30-50.results.impact.xml.bz2

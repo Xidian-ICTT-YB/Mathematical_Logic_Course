@@ -1,0 +1,59 @@
+Running as unit: run-r76dde5f9b93146368621755471d2237c.scope; invocation ID: 66cf67231e0a4945be3d08c3653141b5
+2026-11-25 15:38:27,658 - INFO - Unable to find pqos_wrapper, please install it for cache allocation and monitoring if your CPU supports Intel RDT (cf. https://gitlab.com/sosy-lab/software/pqos-wrapper).
+
+executing run set 'predicate'     (40 files)
+15:38:27   T001/T001.yml           true                         4.99    3.88
+15:38:31   T002/T002.yml           true                         5.65    4.39
+15:38:36   T003/T003.yml           true                        13.92   11.19
+15:38:47   T004/T004.yml           true                         3.61    3.14
+15:38:50   T005/T005.yml           true                         2.96    6.77
+15:38:57   T006/T006.yml           true                         2.92    2.67
+15:39:00   T007/T007.yml           true                         3.54    3.05
+15:39:03   T008/T008.yml           true                         4.42    7.31
+15:39:11   T009/T009.yml           true                         3.99    3.07
+15:39:14   T010/T010.yml           true                         3.85    3.32
+15:39:17   T011/T011.yml           true                         6.30    5.13
+15:39:22   T012/T012.yml           true                         4.97    3.92
+15:39:26   T013/T013.yml           true                         3.49    3.15
+15:39:30   T014/T014.yml           ERROR (recursion)           13.13    7.69
+15:39:38   T015/T015.yml           2026-11-25 15:40:37,489 - WARNING - System has swapped during benchmarking. Benchmark results are unreliable!
+OUT OF MEMORY               48.39   58.84
+15:40:37   T016/T016.yml           false                        8.51    6.03
+15:40:43   T017/T017.yml           ERROR (recursion)           22.39   14.50
+15:40:58   T018/T018.yml           OUT OF MEMORY              147.72  222.95
+15:44:41   T019/T019.yml           false                       17.35   14.78
+15:44:56   T020/T020.yml           TIMEOUT                    911.67  906.66
+16:00:03   T021/T021.yml           TIMEOUT                    901.79  888.32
+16:14:52   T022/T022.yml           ERROR (recursion)            6.84    4.75
+16:14:56   T023/T023.yml           TIMEOUT                    903.96  870.02
+16:29:27   T024/T024.yml           true                         4.17    3.41
+16:29:30   T025/T025.yml           true                         6.40    4.82
+16:29:35   T026/T026.yml           true                         4.86    3.85
+16:29:39   T027/T027.yml           ERROR (recursion)            5.94    8.09
+16:29:47   T028/T028.yml           ERROR (recursion)           17.74   13.19
+16:30:01   T029/T029.yml           true                         3.19    2.71
+16:30:03   T030/T030.yml           true                         3.28    2.77
+16:30:06   T031/T031.yml           true                         4.70    3.74
+16:30:10   T032/T032.yml           true                         5.42    4.30
+16:30:15   T033/T033.yml           true                         6.81    5.49
+16:30:20   T034/T034.yml           true                         6.05    4.73
+16:30:25   T035/T035.yml           true                         4.75    3.95
+16:30:29   T036/T036.yml           true                         5.42    3.83
+16:30:33   T037/T037.yml           true                         4.26    3.29
+16:30:36   T038/T038.yml           true                         3.93    3.01
+16:30:40   T039/T039.yml           true                         4.57    3.49
+16:30:43   T040/T040.yml           true                         4.26    3.23
+2026-11-25 16:30:47,166 - WARNING - System has swapped during benchmarking. Benchmark results are unreliable!
+
+Statistics:             40 Files
+  correct:              30
+    correct true:       28
+    correct false:       2
+  incorrect:             0
+    incorrect true:      0
+    incorrect false:     0
+  unknown:              10
+  Score:                58 (max: 70)
+
+In order to get HTML and CSV tables, run
+../../tools/benchexec-current/bin/table-generator /home/dev/hgfs/gx/experiment_vstte16/raw/formal/predicate/predicate.2026-11-25_15-38-27.results.predicate.xml.bz2

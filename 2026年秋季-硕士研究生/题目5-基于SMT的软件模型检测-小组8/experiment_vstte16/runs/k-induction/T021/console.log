@@ -1,0 +1,409 @@
+/home/dev/hgfs/gx/experiment_vstte16/supplements-vstte/CPAchecker/scripts/cpa.sh -heap 4736M -noout -sv-comp16--k-induction -timelimit 900s -stats -64 -spec /home/dev/hgfs/gx/experiment_vstte16/tasks/T021/ALL.prp /home/dev/hgfs/gx/experiment_vstte16/tasks/T021/program.c
+
+
+--------------------------------------------------------------------------------
+
+
+Running CPAchecker with Java heap of size 4736M.
+Running CPAchecker with default stack size (1024k). Specify a larger value with -stack if needed.
+Running CPAchecker with the following extra VM options:  -Djava.io.tmpdir=/tmp/BenchExec_run_4abtmgr4/tmp
+Using the following resource limits: CPU-time limit of 900s (ResourceLimitChecker.fromConfiguration, INFO)
+
+CPAchecker 1.6.1-svn 23022 (OpenJDK 64-Bit Server VM 1.8.0_514) started (CPAchecker.run, INFO)
+
+line 3832: Dead code detected: Goto: case_1 (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 3835: Dead code detected: Goto: case_2 (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 3838: Dead code detected: Goto: case_4 (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 3844: Dead code detected: Goto: switch_default (CFACreationUtils.addEdgeToCFA, INFO)
+
+Dead code detected: Label switch_default is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label case_4 is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label case_1 is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label case_2 is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+line 6633: Dead code detected: Goto: while_break (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 6666: Dead code detected: Goto: while_break___0 (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 6706: Dead code detected: Goto: while_break___1 (CFACreationUtils.addEdgeToCFA, INFO)
+
+Dead code detected: Label while_break is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+line 9896: Dead code detected: Goto: case_1 (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 9899: Dead code detected: Goto: case_2 (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 9905: Dead code detected: Goto: case_8 (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 9908: Dead code detected: Goto: switch_default (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 9945: Dead code detected: Goto: switch_break (CFACreationUtils.addEdgeToCFA, INFO)
+
+Dead code detected: Label case_8 is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label switch_break is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label switch_default is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label case_1 is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label case_2 is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Inline assembler ignored, analysis is probably unsound! (CFABuilder.createCFA, WARNING)
+
+The following configuration options were specified but are not used:
+ properties 
+ (CPAchecker.printConfigurationWarnings, WARNING)
+
+Starting analysis ... (CPAchecker.runAlgorithm, INFO)
+
+Using the following resource limits: CPU-time limit of 900s (Parallel analysis 2:ResourceLimitChecker.fromConfiguration, INFO)
+
+Using the following resource limits: CPU-time limit of 900s (Parallel analysis 1:ResourceLimitChecker.fromConfiguration, INFO)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (Parallel analysis 1:PredicateCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+Using predicate analysis with MathSAT5 version 5.3.12 (fd820dac73f2) (Aug  8 2016 11:12:19, gmp 5.1.3, gcc 5.3.0, 64-bit). (Parallel analysis 1:PredicateCPA:PredicateCPA.<init>, INFO)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (Parallel analysis 1:AssumptionStorageCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (Parallel analysis 1:ValueAnalysisCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+line 14122: Ignoring call via function pointer atyfb_reboot_notify::__cil_tmp20 for which no suitable target was found in line: (*__cil_tmp20)(__cil_tmp21, __cil_tmp25); (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 14122: Ignoring call via function pointer atyfb_reboot_notify::__cil_tmp20 for which no suitable target was found in line: (*__cil_tmp20)(__cil_tmp21, __cil_tmp25); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8538: Ignoring call via function pointer atyfb_set_par::__cil_tmp28 for which no suitable target was found in line: err = (*__cil_tmp28)(__cil_tmp29, pixclock, __cil_tmp32, __cil_tmp35); (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8538: Ignoring call via function pointer atyfb_set_par::__cil_tmp28 for which no suitable target was found in line: err = (*__cil_tmp28)(__cil_tmp29, pixclock, __cil_tmp32, __cil_tmp35); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8619: Ignoring call via function pointer atyfb_set_par::__cil_tmp74 for which no suitable target was found in line: (*__cil_tmp74)(__cil_tmp75, __cil_tmp79, __cil_tmp82, __cil_tmp85); (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8632: Ignoring call via function pointer atyfb_set_par::__cil_tmp92 for which no suitable target was found in line: (*__cil_tmp92)(__cil_tmp93, __cil_tmp97); (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8619: Ignoring call via function pointer atyfb_set_par::__cil_tmp74 for which no suitable target was found in line: (*__cil_tmp74)(__cil_tmp75, __cil_tmp79, __cil_tmp82, __cil_tmp85); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8632: Ignoring call via function pointer atyfb_set_par::__cil_tmp92 for which no suitable target was found in line: (*__cil_tmp92)(__cil_tmp93, __cil_tmp97); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 10112: Ignoring call via function pointer aty_resume_chip::__cil_tmp22 for which no suitable target was found in line: (*__cil_tmp22)(__cil_tmp23, __cil_tmp26); (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 10112: Ignoring call via function pointer aty_resume_chip::__cil_tmp22 for which no suitable target was found in line: (*__cil_tmp22)(__cil_tmp23, __cil_tmp26); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8988: Ignoring call via function pointer atyfb_check_var::__cil_tmp33 for which no suitable target was found in line: err = (*__cil_tmp33)(__cil_tmp34, pixclock, __cil_tmp37, &pll___0); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 9026: Ignoring call via function pointer atyfb_check_var::__cil_tmp56 for which no suitable target was found in line: *((__u32 *)__cil_tmp49) = (*__cil_tmp56)(__cil_tmp57, __cil_tmp58); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8988: Ignoring call via function pointer atyfb_check_var::__cil_tmp33 for which no suitable target was found in line: err = (*__cil_tmp33)(__cil_tmp34, pixclock, __cil_tmp37, &pll___0); (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 12563: Ignoring call via function pointer aty_init::__cil_tmp626 for which no suitable target was found in line: (*__cil_tmp626)(__cil_tmp627, __cil_tmp631); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 9026: Ignoring call via function pointer atyfb_check_var::__cil_tmp56 for which no suitable target was found in line: *((__u32 *)__cil_tmp49) = (*__cil_tmp56)(__cil_tmp57, __cil_tmp58); (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 12563: Ignoring call via function pointer aty_init::__cil_tmp626 for which no suitable target was found in line: (*__cil_tmp626)(__cil_tmp627, __cil_tmp631); (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from atyfb_check_var to atyfb_pci_probe (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from atyfb_check_var to atyfb_check_var (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from atyfb_check_var to atyfb_pci_probe (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from atyfb_check_var to atyfb_check_var (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 4254: Ignoring call via function pointer backlight_update_status::__cil_tmp18 for which no suitable target was found in line: (*__cil_tmp18)(bd); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 4254: Ignoring call via function pointer backlight_update_status::__cil_tmp18 for which no suitable target was found in line: (*__cil_tmp18)(bd); (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 12162: Ignoring call via function pointer aty_init::__cil_tmp439 for which no suitable target was found in line: (*__cil_tmp439)(__cil_tmp440, __cil_tmp443); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 12162: Ignoring call via function pointer aty_init::__cil_tmp439 for which no suitable target was found in line: (*__cil_tmp439)(__cil_tmp440, __cil_tmp443); (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 12137: Ignoring call via function pointer aty_init::__cil_tmp423 for which no suitable target was found in line: (*__cil_tmp423)(__cil_tmp424, __cil_tmp427); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from aty_init to atyfb_pci_probe (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 12137: Ignoring call via function pointer aty_init::__cil_tmp423 for which no suitable target was found in line: (*__cil_tmp423)(__cil_tmp424, __cil_tmp427); (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from aty_init to atyfb_pci_probe (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 11676: Ignoring call via function pointer aty_init::__cil_tmp198 for which no suitable target was found in line: (*__cil_tmp198)(__cil_tmp199, __cil_tmp202); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 11676: Ignoring call via function pointer aty_init::__cil_tmp198 for which no suitable target was found in line: (*__cil_tmp198)(__cil_tmp199, __cil_tmp202); (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from aty_init to atyfb_check_var (Parallel analysis 2:InvariantsCPA:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from aty_init to atyfb_check_var (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (Parallel analysis 1:InductionStepCase:PredicateCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+Using predicate analysis with MathSAT5 version 5.3.12 (fd820dac73f2) (Aug  8 2016 11:12:19, gmp 5.1.3, gcc 5.3.0, 64-bit). (Parallel analysis 1:InductionStepCase:PredicateCPA:PredicateCPA.<init>, INFO)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (Parallel analysis 1:InductionStepCase:AssumptionStorageCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (Parallel analysis 1:InductionStepCase:ValueAnalysisCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+line 14122: Ignoring call via function pointer atyfb_reboot_notify::__cil_tmp20 for which no suitable target was found in line: (*__cil_tmp20)(__cil_tmp21, __cil_tmp25); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8538: Ignoring call via function pointer atyfb_set_par::__cil_tmp28 for which no suitable target was found in line: err = (*__cil_tmp28)(__cil_tmp29, pixclock, __cil_tmp32, __cil_tmp35); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8619: Ignoring call via function pointer atyfb_set_par::__cil_tmp74 for which no suitable target was found in line: (*__cil_tmp74)(__cil_tmp75, __cil_tmp79, __cil_tmp82, __cil_tmp85); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8632: Ignoring call via function pointer atyfb_set_par::__cil_tmp92 for which no suitable target was found in line: (*__cil_tmp92)(__cil_tmp93, __cil_tmp97); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 10112: Ignoring call via function pointer aty_resume_chip::__cil_tmp22 for which no suitable target was found in line: (*__cil_tmp22)(__cil_tmp23, __cil_tmp26); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8988: Ignoring call via function pointer atyfb_check_var::__cil_tmp33 for which no suitable target was found in line: err = (*__cil_tmp33)(__cil_tmp34, pixclock, __cil_tmp37, &pll___0); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 9026: Ignoring call via function pointer atyfb_check_var::__cil_tmp56 for which no suitable target was found in line: *((__u32 *)__cil_tmp49) = (*__cil_tmp56)(__cil_tmp57, __cil_tmp58); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 12563: Ignoring call via function pointer aty_init::__cil_tmp626 for which no suitable target was found in line: (*__cil_tmp626)(__cil_tmp627, __cil_tmp631); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from atyfb_check_var to atyfb_pci_probe (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from atyfb_check_var to atyfb_check_var (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 4254: Ignoring call via function pointer backlight_update_status::__cil_tmp18 for which no suitable target was found in line: (*__cil_tmp18)(bd); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 12162: Ignoring call via function pointer aty_init::__cil_tmp439 for which no suitable target was found in line: (*__cil_tmp439)(__cil_tmp440, __cil_tmp443); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 12137: Ignoring call via function pointer aty_init::__cil_tmp423 for which no suitable target was found in line: (*__cil_tmp423)(__cil_tmp424, __cil_tmp427); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from aty_init to atyfb_pci_probe (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 11676: Ignoring call via function pointer aty_init::__cil_tmp198 for which no suitable target was found in line: (*__cil_tmp198)(__cil_tmp199, __cil_tmp202); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from aty_init to atyfb_check_var (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 14122: Ignoring call via function pointer atyfb_reboot_notify::__cil_tmp20 for which no suitable target was found in line: (*__cil_tmp20)(__cil_tmp21, __cil_tmp25); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8538: Ignoring call via function pointer atyfb_set_par::__cil_tmp28 for which no suitable target was found in line: err = (*__cil_tmp28)(__cil_tmp29, pixclock, __cil_tmp32, __cil_tmp35); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8619: Ignoring call via function pointer atyfb_set_par::__cil_tmp74 for which no suitable target was found in line: (*__cil_tmp74)(__cil_tmp75, __cil_tmp79, __cil_tmp82, __cil_tmp85); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8632: Ignoring call via function pointer atyfb_set_par::__cil_tmp92 for which no suitable target was found in line: (*__cil_tmp92)(__cil_tmp93, __cil_tmp97); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 10112: Ignoring call via function pointer aty_resume_chip::__cil_tmp22 for which no suitable target was found in line: (*__cil_tmp22)(__cil_tmp23, __cil_tmp26); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8988: Ignoring call via function pointer atyfb_check_var::__cil_tmp33 for which no suitable target was found in line: err = (*__cil_tmp33)(__cil_tmp34, pixclock, __cil_tmp37, &pll___0); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 9026: Ignoring call via function pointer atyfb_check_var::__cil_tmp56 for which no suitable target was found in line: *((__u32 *)__cil_tmp49) = (*__cil_tmp56)(__cil_tmp57, __cil_tmp58); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 12563: Ignoring call via function pointer aty_init::__cil_tmp626 for which no suitable target was found in line: (*__cil_tmp626)(__cil_tmp627, __cil_tmp631); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from atyfb_check_var to atyfb_pci_probe (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from atyfb_check_var to atyfb_check_var (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 4254: Ignoring call via function pointer backlight_update_status::__cil_tmp18 for which no suitable target was found in line: (*__cil_tmp18)(bd); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 12162: Ignoring call via function pointer aty_init::__cil_tmp439 for which no suitable target was found in line: (*__cil_tmp439)(__cil_tmp440, __cil_tmp443); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 12137: Ignoring call via function pointer aty_init::__cil_tmp423 for which no suitable target was found in line: (*__cil_tmp423)(__cil_tmp424, __cil_tmp427); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from aty_init to atyfb_pci_probe (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 11676: Ignoring call via function pointer aty_init::__cil_tmp198 for which no suitable target was found in line: (*__cil_tmp198)(__cil_tmp199, __cil_tmp202); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from aty_init to atyfb_check_var (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 10112: Ignoring call via function pointer aty_resume_chip::__cil_tmp22 for which no suitable target was found in line: (*__cil_tmp22)(__cil_tmp23, __cil_tmp26); (Parallel analysis 2:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8538: Ignoring call via function pointer atyfb_set_par::__cil_tmp28 for which no suitable target was found in line: err = (*__cil_tmp28)(__cil_tmp29, pixclock, __cil_tmp32, __cil_tmp35); (Parallel analysis 2:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 14122: Ignoring call via function pointer atyfb_reboot_notify::__cil_tmp20 for which no suitable target was found in line: (*__cil_tmp20)(__cil_tmp21, __cil_tmp25); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8538: Ignoring call via function pointer atyfb_set_par::__cil_tmp28 for which no suitable target was found in line: err = (*__cil_tmp28)(__cil_tmp29, pixclock, __cil_tmp32, __cil_tmp35); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8619: Ignoring call via function pointer atyfb_set_par::__cil_tmp74 for which no suitable target was found in line: (*__cil_tmp74)(__cil_tmp75, __cil_tmp79, __cil_tmp82, __cil_tmp85); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8632: Ignoring call via function pointer atyfb_set_par::__cil_tmp92 for which no suitable target was found in line: (*__cil_tmp92)(__cil_tmp93, __cil_tmp97); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 10112: Ignoring call via function pointer aty_resume_chip::__cil_tmp22 for which no suitable target was found in line: (*__cil_tmp22)(__cil_tmp23, __cil_tmp26); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8988: Ignoring call via function pointer atyfb_check_var::__cil_tmp33 for which no suitable target was found in line: err = (*__cil_tmp33)(__cil_tmp34, pixclock, __cil_tmp37, &pll___0); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 9026: Ignoring call via function pointer atyfb_check_var::__cil_tmp56 for which no suitable target was found in line: *((__u32 *)__cil_tmp49) = (*__cil_tmp56)(__cil_tmp57, __cil_tmp58); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 12563: Ignoring call via function pointer aty_init::__cil_tmp626 for which no suitable target was found in line: (*__cil_tmp626)(__cil_tmp627, __cil_tmp631); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from atyfb_check_var to atyfb_pci_probe (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from atyfb_check_var to atyfb_check_var (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 4254: Ignoring call via function pointer backlight_update_status::__cil_tmp18 for which no suitable target was found in line: (*__cil_tmp18)(bd); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 12162: Ignoring call via function pointer aty_init::__cil_tmp439 for which no suitable target was found in line: (*__cil_tmp439)(__cil_tmp440, __cil_tmp443); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 12137: Ignoring call via function pointer aty_init::__cil_tmp423 for which no suitable target was found in line: (*__cil_tmp423)(__cil_tmp424, __cil_tmp427); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from aty_init to atyfb_pci_probe (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 11676: Ignoring call via function pointer aty_init::__cil_tmp198 for which no suitable target was found in line: (*__cil_tmp198)(__cil_tmp199, __cil_tmp202); (Parallel analysis 1:TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Skipping recursive function call from aty_init to atyfb_check_var (Parallel analysis 1:TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Creating formula for program (Parallel analysis 1:AbstractBMCAlgorithm.run, INFO)
+
+Assuming external function ldv_initialize to be a constant function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function __pci_register_driver to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function dmi_check_system to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function register_reboot_notifier to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function _raw_spin_lock to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function __wake_up to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function _raw_spin_unlock to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function dev_get_drvdata to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function console_lock to be a constant function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+line 10112: Ignoring call via function pointer aty_resume_chip::__cil_tmp22 for which no suitable target was found in line: (*__cil_tmp22)(__cil_tmp23, __cil_tmp26); (Parallel analysis 1:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 10112: Ignoring function call through function pointer *__cil_tmp22: (*__cil_tmp22)(__cil_tmp23, __cil_tmp26); (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, WARNING)
+
+Assuming external function ___udelay to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function cfb_imageblit to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function cfb_copyarea to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function cfb_fillrect to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+line 8538: Ignoring call via function pointer atyfb_set_par::__cil_tmp28 for which no suitable target was found in line: err = (*__cil_tmp28)(__cil_tmp29, pixclock, __cil_tmp32, __cil_tmp35); (Parallel analysis 1:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8538: Ignoring function call through function pointer *__cil_tmp28: err = (*__cil_tmp28)(__cil_tmp29, pixclock, __cil_tmp32, __cil_tmp35); (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, WARNING)
+
+line 8619: Ignoring call via function pointer atyfb_set_par::__cil_tmp74 for which no suitable target was found in line: (*__cil_tmp74)(__cil_tmp75, __cil_tmp79, __cil_tmp82, __cil_tmp85); (Parallel analysis 1:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8619: Ignoring function call through function pointer *__cil_tmp74: (*__cil_tmp74)(__cil_tmp75, __cil_tmp79, __cil_tmp82, __cil_tmp85); (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, WARNING)
+
+line 8632: Ignoring call via function pointer atyfb_set_par::__cil_tmp92 for which no suitable target was found in line: (*__cil_tmp92)(__cil_tmp93, __cil_tmp97); (Parallel analysis 1:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8632: Ignoring function call through function pointer *__cil_tmp92: (*__cil_tmp92)(__cil_tmp93, __cil_tmp97); (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, WARNING)
+
+Assuming external function fb_set_suspend to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function console_unlock to be a constant function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function pci_save_state to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function pci_set_power_state to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function pci_enable_device to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function __request_region to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function framebuffer_alloc to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function ioremap_nocache to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function iounmap to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function dev_set_drvdata to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function __init_waitqueue_head to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function __raw_spin_lock_init to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+line 11676: Ignoring call via function pointer aty_init::__cil_tmp198 for which no suitable target was found in line: (*__cil_tmp198)(__cil_tmp199, __cil_tmp202); (Parallel analysis 1:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 11676: Ignoring function call through function pointer *__cil_tmp198: (*__cil_tmp198)(__cil_tmp199, __cil_tmp202); (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, WARNING)
+
+line 12137: Ignoring call via function pointer aty_init::__cil_tmp423 for which no suitable target was found in line: (*__cil_tmp423)(__cil_tmp424, __cil_tmp427); (Parallel analysis 1:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 12137: Ignoring function call through function pointer *__cil_tmp423: (*__cil_tmp423)(__cil_tmp424, __cil_tmp427); (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, WARNING)
+
+Assuming external function __release_region to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function framebuffer_release to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function memset to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function request_threaded_irq to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function _raw_spin_lock_irq to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function _raw_spin_unlock_irq to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+line 8988: Ignoring call via function pointer atyfb_check_var::__cil_tmp33 for which no suitable target was found in line: err = (*__cil_tmp33)(__cil_tmp34, pixclock, __cil_tmp37, &pll___0); (Parallel analysis 1:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8988: Ignoring function call through function pointer *__cil_tmp33: err = (*__cil_tmp33)(__cil_tmp34, pixclock, __cil_tmp37, &pll___0); (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, WARNING)
+
+line 9026: Ignoring call via function pointer atyfb_check_var::__cil_tmp56 for which no suitable target was found in line: *((__u32 *)__cil_tmp49) = (*__cil_tmp56)(__cil_tmp57, __cil_tmp58); (Parallel analysis 1:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 9026: Ignoring function call through function pointer *__cil_tmp56: *((__u32 *)__cil_tmp49) = (*__cil_tmp56)(__cil_tmp57, __cil_tmp58); (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, WARNING)
+
+line 9026: Return type of function atyfb_check_var is int, but result is used as type u32 : *((__u32 *)__cil_tmp49) = atyfb_check_var(__cil_tmp57, __cil_tmp58); (Parallel analysis 1:PredicateCPA:CtoFormulaConverter.getReturnType, WARNING)
+
+Assuming external function atyfb_check_var to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Skipping recursive function call from atyfb_check_var to atyfb_check_var (Parallel analysis 1:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 12162: Ignoring call via function pointer aty_init::__cil_tmp439 for which no suitable target was found in line: (*__cil_tmp439)(__cil_tmp440, __cil_tmp443); (Parallel analysis 1:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 12162: Ignoring function call through function pointer *__cil_tmp439: (*__cil_tmp439)(__cil_tmp440, __cil_tmp443); (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, WARNING)
+
+Assuming external function mtrr_add to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function mtrr_del to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function fb_find_mode to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Analysis was terminated (Parallel analysis 2:ParallelAlgorithm.runParallelAnalysis, INFO)
+
+Warning: Analysis interrupted (AbstractFuture.get, WARNING)
+
+Shutdown requested (The CPU-time limit of 900s has elapsed.), waiting for termination. (ForceTerminationOnShutdown$1.shutdownRequested, WARNING)
+
+Parallel Algorithm statistics
+Analysis was terminated (Parallel analysis 1:ParallelAlgorithm.runParallelAnalysis, INFO)
+
+-----------------------------
+Number of algorithms used:        2
+
+
+Statistics for: config/invariantGeneration-no-out.properties
+============================================================
+
+AutomatonAnalysis (SVCOMP) statistics
+-------------------------------------
+Number of states:                                  1
+Total time for successor computation:                  1.153s
+  Time for transition matches:                         0.564s
+  Time for transition assertions:                      0.000s
+  Time for transition actions:                         0.000s
+Automaton transfers with branching:                0
+Automaton transfer successors:                       555300 (count: 555300, min: 1, max: 1, avg: 1.00) [1 x 555300]
+
+CPA algorithm statistics
+------------------------
+Number of iterations:            248647
+Max size of waitlist:            125
+Average size of waitlist:        121
+Number of computed successors:   281869
+Max successors for one state:    2
+Number of times merged:          252255
+Number of times stopped:         278676
+Number of times breaked:         0
+
+Total time for CPA algorithm:       441.878s (Max:   441.878s)
+  Time for choose from waitlist:      0.255s
+  Time for precision adjustment:      1.678s
+  Time for transfer relation:       147.160s
+  Time for merge operator:          240.378s
+  Time for stop operator:            51.284s
+  Time for adding to reached set:     0.018s
+
+
+Statistics for: config/induction-noAI/sv-comp16--k-induction-noAI.properties
+============================================================================
