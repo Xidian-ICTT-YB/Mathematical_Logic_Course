@@ -1,0 +1,1521 @@
+/drvhorn/build/run/bin/seapp -o /tmp/sea-1s19qtme/simple_kernel.pp.bc --simplifycfg-sink-common=false --kernel --kernel-out-dir=/results/wmi --kernel-out-ll=/results/wmi/wmi.ll --platform-driver=acpi_wmi_driver --strip-extern=false --promote-assumptions=false --kill-vaarg=true --ignore-def-verifier-fn=false --horn-keep-arith-overflow=false --promote-nondet-undef=true --horn-replace-loops-with-nd-funcs=false -log cex /drvhorn/simple_kernel.bc
+parsed the module
+TODO: kmem_cache_alloc: global variable not found
+TODO: getKmemCacheSize: unhandled function
+TODO: getKmemCacheSize: unhandled function
+TODO: getKmemCacheSize: unhandled function
+TODO: getKmemCacheSize: unhandled function
+TODO: getKmemCacheSize: unhandled function
+TODO: getKmemCacheSize: unhandled function
+TODO: getKmemCacheSize: unhandled function
+TODO: getKmemCacheSize: unhandled function
+TODO: getKmemCacheSize: unhandled function
+TODO: getKmemCacheSize: unhandled function
+TODO: getKmemCacheSize: unhandled function
+TODO: getKmemCacheSize: unhandled function
+TODO: kmem_cache_alloc: global variable not found
+TODO: getKmemCacheSize: unhandled function
+TODO: getKmemCacheSize: unhandled function
+TODO: getKmemCacheSize: unhandled function
+TODO: getKmemCacheSize: unhandled function
+else @kmem_cache_init.boot_kmem_cache_node = internal global %struct.kmem_cache.2042 zeroinitializer, section ".init.data", align 8
+Total number of inline asm instructions: 0
+Module verification Ok
+/drvhorn/build/run/bin/seapp --simplifycfg-sink-common=false -o /tmp/sea-1s19qtme/simple_kernel.pp.ms.bc --horn-mixed-sem --ms-reduce-main /tmp/sea-1s19qtme/simple_kernel.pp.bc
+parsed the module
+/drvhorn/build/run/bin/seaopt -f -o /tmp/sea-1s19qtme/simple_kernel.pp.ms.ul.bc -loop-simplify -fake-latch-exit -sea-loop-unroll /tmp/sea-1s19qtme/simple_kernel.pp.ms.bc
+/drvhorn/build/run/bin/seaopt -f --simplifycfg-sink-common=false -o /tmp/sea-1s19qtme/simple_kernel.pp.ms.ul.o.bc -O3 --seaopt-enable-indvar=false --seaopt-enable-loop-idiom=false --unroll-threshold=150 --unroll-allow-partial=false --unroll-partial-threshold=0 --vectorize-slp=false /tmp/sea-1s19qtme/simple_kernel.pp.ms.ul.bc
+/drvhorn/build/run/bin/seahorn --keep-shadows=true --sea-dsa=ci --horn-solve -horn-cex-pass -horn-cex=/results/wmi/wmi-cex.xml -horn-inter-proc -horn-sem-lvl=mem --horn-step=large -log cex /tmp/sea-1s19qtme/simple_kernel.pp.ms.ul.o.bc
+WARNING: initializing DSA node due to memset()
+WARNING: initializing DSA node due to memset()
+WARNING: initializing DSA node due to memset()
+WARNING: initializing DSA node due to memset()
+TRACE BEGIN
+_54 C
+_54 C
+acpi_wmi_probe.exit.i.split C
+TRACE END
+WARNING: initializing DSA node due to memset()
+BMC: sat
+Validated CEX by BMC engine.
+Begin trace 
+entry: 
+  %sm144 = call i32 @shadow.mem.arg.init(i32 2, i8* null), !shadow.mem !12, !shadow.mem.def !12
+  %sm144 const-array(INT, 0)
+[0m  %sm145 const-array(INT, 0)
+[0m  %sm146 main@%sm146_0
+[0m  %sm147 main@%sm147_0
+[0m  %sm148 const-array(INT, 37)
+[0m  %sm149 = call i32 @shadow.mem.arg.init(i32 1, i8* null), !shadow.mem !12, !shadow.mem.def !12
+  %sm149 const-array(INT, 0)
+[0m  %sm150 = call i32 @shadow.mem.arg.init(i32 0, i8* null), !shadow.mem !12, !shadow.mem.def !12
+  %sm150 const-array(INT, 0)
+[0m  %sm151 const-array(INT, 38)
+[0m  %sm152 = call i32 @shadow.mem.arg.init(i32 954, i8* null), !shadow.mem !12, !shadow.mem.def !12
+  %sm152 const-array(INT, 0)
+[0m  %sm153 const-array(INT, 3)
+[0m  %sm154 const-array(INT, -20)
+[0m  %sm155 const-array(INT, 0)
+[0m  %sm = call i32 @shadow.mem.global.init(i32 0, i32 %sm150, i8* getelementptr inbounds ([11 x i8], [11 x i8]* @.str.32.11154, i32 0, i32 0)), !shadow.mem !12, !shadow.mem.def !2
+  %sm const-array(INT, 0)
+[0m  %sm1 = call i32 @shadow.mem.global.init(i32 1, i32 %sm149, i8* getelementptr inbounds ([8 x i8], [8 x i8]* @.str.63.11146, i32 0, i32 0)), !shadow.mem !12, !shadow.mem.def !3
+  %sm1 const-array(INT, 0)
+[0m  %sm2 = call i32 @shadow.mem.global.init(i32 2, i32 %sm144, i8* bitcast ([256 x %custom.7]* @drvhorn.storage.custom.7 to i8*)), !shadow.mem !12, !shadow.mem.def !4
+  %sm2 const-array(INT, 0)
+[0m  %sm3 = call i32 @shadow.mem.global.init(i32 2, i32 %sm2, i8* bitcast (%struct.list_head* @wmi_block_list to i8*)), !shadow.mem !12, !shadow.mem.def !0
+  %sm3 const-array(INT, 0)
+[0m  %sm4 = call i32 @shadow.mem.global.init(i32 954, i32 %sm152, i8* bitcast (%struct.class.22961* @wmi_bus_class to i8*)), !shadow.mem !12, !shadow.mem.def !1
+  %sm4 const-array(INT, 0)
+[0m  %loop.bound = call i64 @verifier.nondet.sym.bound()
+  %loop.bound 256
+[0m  %_0 = icmp eq i64 %loop.bound, 256
+  %_0 true
+[0m  call void @verifier.assume(i1 %_0)
+  %sm5 = call i32 @shadow.mem.store(i32 2, i32 %sm3, i8* null), !shadow.mem !12, !shadow.mem.def !0
+  %sm5 const-array(INT, 36)
+[0m  store %struct.list_head { %struct.list_head* @wmi_block_list, %struct.list_head* @wmi_block_list }, %struct.list_head* @wmi_block_list, align 8
+  % main@  store %struct.list_head { %struct.list_head* @wmi_block_list, %struct.list_head* @wmi_block_list }, %struct.list_head* @wmi_block_list, align 8
+[0m  %sm6 = call i32 @shadow.mem.store(i32 954, i32 %sm4, i8* null), !shadow.mem !12, !shadow.mem.def !1
+  %sm6 const-array(INT, 0)
+[0m  store %struct.class.22961 { i8* getelementptr inbounds ([8 x i8], [8 x i8]* @.str.63.11146, i32 0, i32 0), %struct.attribute_group.22941** null, %struct.attribute_group.22941** null, i32 (%struct.device.22962*, %struct.kobj_uevent_env*)* null, i8* (%struct.device.22962*, i16*)* null, void (%struct.class.22961*)* null, void (%struct.device.22962*)* null, i32 (%struct.device.22962*)* null, %struct.kobj_ns_type_operations.8256* null, i8* (%struct.device.22962*)* null, void (%struct.device.22962*, %struct.atomic_t*, %struct.atomic_t*)* null, %struct.dev_pm_ops.22951* null }, %struct.class.22961* @wmi_bus_class, align 8
+  % main@  store %struct.class.22961 { i8* getelementptr inbounds ([8 x i8], [8 x i8]* @.str.63.11146, i32 0, i32 0), %struct.attribute_group.22941** null, %struct.attribute_group.22941** null, i32 (%struct.device.22962*, %struct.kobj_uevent_env*)* null, i8* (%struct.device.22962*, i16*)* null, void (%struct.class.22961*)* null, void (%struct.device.22962*)* null, i32 (%struct.device.22962*)* null, %struct.kobj_ns_type_operations.8256* null, i8* (%struct.device.22962*)* null, void (%struct.device.22962*, %struct.atomic_t*, %struct.atomic_t*)* null, %struct.dev_pm_ops.22951* null }, %struct.class.22961* @wmi_bus_class, align 8
+[0m  call void @shadow.mem.load(i32 1050, i32 %sm148, i8* null), !shadow.mem !12, !shadow.mem.use !3
+  %drvhorn.index.custom.7 = alloca i64, align 8, !sea.dsa.allocsite !3
+  %drvhorn.index.custom.7 39
+[0m  %sm7 = call i32 @shadow.mem.store(i32 1050, i32 %sm148, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm7 store(const-array(INT, 37), 39, 0)
+[0m  store i64 0, i64* %drvhorn.index.custom.7, align 8
+  % main@  store i64 0, i64* %drvhorn.index.custom.7, align 8
+[0m  call void @shadow.mem.load(i32 1058, i32 %sm151, i8* null), !shadow.mem !12, !shadow.mem.use !3
+  %drvhorn.target_index.custom.7 = alloca i64, align 8, !sea.dsa.allocsite !3
+  %drvhorn.target_index.custom.7 7720
+[0m  %sm8 = call i32 @shadow.mem.store(i32 1058, i32 %sm151, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm8 store(const-array(INT, 38), 7720, -1)
+[0m  store i64 -1, i64* %drvhorn.target_index.custom.7, align 8
+  % main@  store i64 -1, i64* %drvhorn.target_index.custom.7, align 8
+[0m  call void @shadow.mem.load(i32 1066, i32 %sm145, i8* null), !shadow.mem !12, !shadow.mem.use !13
+  %_1 = alloca %struct.platform_device.22967, align 8, !sea.dsa.allocsite !13
+  %_1 1
+[0m  call void @shadow.mem.load(i32 1898, i32 %sm146, i8* null), !shadow.mem !12, !shadow.mem.use !14
+  %_2 = alloca [4096 x i8], align 1, !sea.dsa.allocsite !14
+  %_2 1
+[0m  call void @shadow.mem.load(i32 1899, i32 %sm147, i8* null), !shadow.mem !12, !shadow.mem.use !15
+  %_3 = alloca %struct.device_node.493, align 8, !sea.dsa.allocsite !15
+  %_3 1
+[0m  %_4 = bitcast %struct.platform_device.22967* %_1 to i8*
+  %_4 1
+[0m  call void @llvm.lifetime.start.p0i8(i64 832, i8* nonnull %_4)
+  %_5 = getelementptr inbounds [4096 x i8], [4096 x i8]* %_2, i64 0, i64 0
+  %_5 1
+[0m  call void @llvm.lifetime.start.p0i8(i64 4096, i8* nonnull %_5)
+  %_6 = bitcast %struct.device_node.493* %_3 to i8*
+  %_6 1
+[0m  call void @llvm.lifetime.start.p0i8(i64 216, i8* nonnull %_6)
+  %_7 = getelementptr inbounds %struct.list_head, %struct.list_head* @wmi_block_list, i64 0, i32 0
+  %_7 48
+[0m  %sm9 = call i32 @shadow.mem.store(i32 2, i32 %sm5, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm9 store(const-array(INT, 36), 48, 48)
+[0m  store %struct.list_head* @wmi_block_list, %struct.list_head** %_7, align 8
+  % main@  store %struct.list_head* @wmi_block_list, %struct.list_head** %_7, align 8
+[0m  %_8 = getelementptr inbounds %struct.list_head, %struct.list_head* @wmi_block_list, i64 0, i32 1
+  %_8 56
+[0m  %sm10 = call i32 @shadow.mem.store(i32 2, i32 %sm9, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm10 store(store(const-array(INT, 36), 48, 48), 56, 48)
+[0m  store %struct.list_head* @wmi_block_list, %struct.list_head** %_8, align 8
+  % main@  store %struct.list_head* @wmi_block_list, %struct.list_head** %_8, align 8
+[0m  %_9 = getelementptr inbounds [8 x i8], [8 x i8]* @.str.63.11146, i64 0, i64 0
+  %_9 0
+[0m  %_10 = getelementptr inbounds %struct.class.22961, %struct.class.22961* @wmi_bus_class, i64 0, i32 0
+  %_10 0
+[0m  %sm11 = call i32 @shadow.mem.store(i32 954, i32 %sm6, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm11 const-array(INT, 0)
+[0m  store i8* %_9, i8** %_10, align 8
+  % main@  store i8* %_9, i8** %_10, align 8
+[0m  %_11 = getelementptr inbounds %struct.class.22961, %struct.class.22961* @wmi_bus_class, i64 0, i32 1
+  %_11 8
+[0m  %_12 = bitcast %struct.attribute_group.22941*** %_11 to i8*
+  %_12 8
+[0m  %sm12 = call i32 @shadow.mem.store(i32 954, i32 %sm11, i8* null), !shadow.mem !12, !shadow.mem.def !16
+  %sm12 const-array(INT, 0)
+[0m  call void @llvm.memset.p0i8.i64(i8* noundef align 8 dereferenceable(88) %_12, i8 0, i64 88, i1 false)
+  %sm13 = call i32 @shadow.mem.store(i32 1050, i32 %sm7, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm13 store(const-array(INT, 37), 39, 0)
+[0m  store i64 0, i64* %drvhorn.index.custom.7, align 8
+  % main@  store i64 0, i64* %drvhorn.index.custom.7, align 8
+[0m  %sm14 = call i32 @shadow.mem.store(i32 1058, i32 %sm8, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm14 store(const-array(INT, 38), 7720, -1)
+[0m  store i64 -1, i64* %drvhorn.target_index.custom.7, align 8
+  % main@  store i64 -1, i64* %drvhorn.target_index.custom.7, align 8
+[0m  %_13 = tail call %struct.platform_device.22967 @verifier.nondet.2()
+  %.fca.0.extract.i = extractvalue %struct.platform_device.22967 %_13, 0
+  %.fca.0.extract.i 0
+[0m  %.fca.0.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 0
+  %.fca.0.gep.i 1
+[0m  %sm15 = call i32 @shadow.mem.store(i32 1066, i32 %sm145, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm15 const-array(INT, 0)
+[0m  store i8* %.fca.0.extract.i, i8** %.fca.0.gep.i, align 8
+  % main@  store i8* %.fca.0.extract.i, i8** %.fca.0.gep.i, align 8
+[0m  %.fca.1.extract.i = extractvalue %struct.platform_device.22967 %_13, 1
+  %.fca.1.extract.i 0
+[0m  %.fca.1.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 1
+  %.fca.1.gep.i 9
+[0m  %sm16 = call i32 @shadow.mem.store(i32 1066, i32 %sm15, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm16 const-array(INT, 0)
+[0m  store i32 %.fca.1.extract.i, i32* %.fca.1.gep.i, align 8
+  % main@  store i32 %.fca.1.extract.i, i32* %.fca.1.gep.i, align 8
+[0m  %.fca.2.extract.i = extractvalue %struct.platform_device.22967 %_13, 2
+  %.fca.2.extract.i 0
+[0m  %.fca.2.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 2
+  %.fca.2.gep.i 13
+[0m  %sm17 = call i32 @shadow.mem.store(i32 1066, i32 %sm16, i8* null), !shadow.mem !12, !shadow.mem.def !18
+  %sm17 const-array(INT, 0)
+[0m  store i8 %.fca.2.extract.i, i8* %.fca.2.gep.i, align 4
+  % main@  store i8 %.fca.2.extract.i, i8* %.fca.2.gep.i, align 4
+[0m  %.fca.3.0.0.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 0, 0
+  %.fca.3.0.0.extract.i 0
+[0m  %.fca.3.0.0.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 0, i32 0
+  %.fca.3.0.0.gep.i 17
+[0m  %sm18 = call i32 @shadow.mem.store(i32 1066, i32 %sm17, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm18 const-array(INT, 0)
+[0m  store i8* %.fca.3.0.0.extract.i, i8** %.fca.3.0.0.gep.i, align 8
+  % main@  store i8* %.fca.3.0.0.extract.i, i8** %.fca.3.0.0.gep.i, align 8
+[0m  %.fca.3.0.1.0.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 0, 1, 0
+  %.fca.3.0.1.0.extract.i 0
+[0m  %.fca.3.0.1.0.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 0, i32 1, i32 0
+  %.fca.3.0.1.0.gep.i 25
+[0m  %sm19 = call i32 @shadow.mem.store(i32 1066, i32 %sm18, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm19 const-array(INT, 0)
+[0m  store %struct.list_head* %.fca.3.0.1.0.extract.i, %struct.list_head** %.fca.3.0.1.0.gep.i, align 8
+  % main@  store %struct.list_head* %.fca.3.0.1.0.extract.i, %struct.list_head** %.fca.3.0.1.0.gep.i, align 8
+[0m  %.fca.3.0.1.1.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 0, 1, 1
+  %.fca.3.0.1.1.extract.i 0
+[0m  %.fca.3.0.1.1.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 0, i32 1, i32 1
+  %.fca.3.0.1.1.gep.i 33
+[0m  %sm20 = call i32 @shadow.mem.store(i32 1066, i32 %sm19, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm20 const-array(INT, 0)
+[0m  store %struct.list_head* %.fca.3.0.1.1.extract.i, %struct.list_head** %.fca.3.0.1.1.gep.i, align 8
+  % main@  store %struct.list_head* %.fca.3.0.1.1.extract.i, %struct.list_head** %.fca.3.0.1.1.gep.i, align 8
+[0m  %.fca.3.0.2.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 0, 2
+  %.fca.3.0.2.extract.i 0
+[0m  %.fca.3.0.2.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 0, i32 2
+  %.fca.3.0.2.gep.i 41
+[0m  %sm21 = call i32 @shadow.mem.store(i32 1066, i32 %sm20, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm21 const-array(INT, 0)
+[0m  store %struct.kobject.22943* %.fca.3.0.2.extract.i, %struct.kobject.22943** %.fca.3.0.2.gep.i, align 8
+  % main@  store %struct.kobject.22943* %.fca.3.0.2.extract.i, %struct.kobject.22943** %.fca.3.0.2.gep.i, align 8
+[0m  %.fca.3.0.3.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 0, 3
+  %.fca.3.0.3.extract.i 0
+[0m  %.fca.3.0.3.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 0, i32 3
+  %.fca.3.0.3.gep.i 49
+[0m  %sm22 = call i32 @shadow.mem.store(i32 1066, i32 %sm21, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm22 const-array(INT, 0)
+[0m  store %struct.kset.22594* %.fca.3.0.3.extract.i, %struct.kset.22594** %.fca.3.0.3.gep.i, align 8
+  % main@  store %struct.kset.22594* %.fca.3.0.3.extract.i, %struct.kset.22594** %.fca.3.0.3.gep.i, align 8
+[0m  %.fca.3.0.4.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 0, 4
+  %.fca.3.0.4.extract.i 0
+[0m  %.fca.3.0.4.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 0, i32 4
+  %.fca.3.0.4.gep.i 57
+[0m  %sm23 = call i32 @shadow.mem.store(i32 1066, i32 %sm22, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm23 const-array(INT, 0)
+[0m  store %struct.kobj_type.22942* %.fca.3.0.4.extract.i, %struct.kobj_type.22942** %.fca.3.0.4.gep.i, align 8
+  % main@  store %struct.kobj_type.22942* %.fca.3.0.4.extract.i, %struct.kobj_type.22942** %.fca.3.0.4.gep.i, align 8
+[0m  %.fca.3.0.5.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 0, 5
+  %.fca.3.0.5.extract.i 0
+[0m  %.fca.3.0.5.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 0, i32 5
+  %.fca.3.0.5.gep.i 65
+[0m  %sm24 = call i32 @shadow.mem.store(i32 1066, i32 %sm23, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm24 const-array(INT, 0)
+[0m  store %struct.kernfs_node.2983* %.fca.3.0.5.extract.i, %struct.kernfs_node.2983** %.fca.3.0.5.gep.i, align 8
+  % main@  store %struct.kernfs_node.2983* %.fca.3.0.5.extract.i, %struct.kernfs_node.2983** %.fca.3.0.5.gep.i, align 8
+[0m  %.fca.3.0.6.0.0.0.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 0, 6, 0, 0, 0
+  %.fca.3.0.6.0.0.0.extract.i 0
+[0m  %.fca.3.0.6.0.0.0.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 0, i32 6, i32 0, i32 0, i32 0
+  %.fca.3.0.6.0.0.0.gep.i 73
+[0m  %sm25 = call i32 @shadow.mem.store(i32 1066, i32 %sm24, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm25 const-array(INT, 0)
+[0m  store i32 %.fca.3.0.6.0.0.0.extract.i, i32* %.fca.3.0.6.0.0.0.gep.i, align 8
+  % main@  store i32 %.fca.3.0.6.0.0.0.extract.i, i32* %.fca.3.0.6.0.0.0.gep.i, align 8
+[0m  %.fca.3.0.6.1.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 0, 6, 1
+  %.fca.3.0.6.1.extract.i 0
+[0m  %.fca.3.0.6.1.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 0, i32 6, i32 1
+  %.fca.3.0.6.1.gep.i 77
+[0m  %sm26 = call i32 @shadow.mem.store(i32 1066, i32 %sm25, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm26 const-array(INT, 0)
+[0m  store i32 %.fca.3.0.6.1.extract.i, i32* %.fca.3.0.6.1.gep.i, align 4
+  % main@  store i32 %.fca.3.0.6.1.extract.i, i32* %.fca.3.0.6.1.gep.i, align 4
+[0m  %.fca.3.0.7.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 0, 7
+  %.fca.3.0.7.extract.i 0
+[0m  %.fca.3.0.7.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 0, i32 7
+  %.fca.3.0.7.gep.i 81
+[0m  %sm27 = call i32 @shadow.mem.store(i32 1066, i32 %sm26, i8* null), !shadow.mem !12, !shadow.mem.def !18
+  %sm27 const-array(INT, 0)
+[0m  store i8 %.fca.3.0.7.extract.i, i8* %.fca.3.0.7.gep.i, align 8
+  % main@  store i8 %.fca.3.0.7.extract.i, i8* %.fca.3.0.7.gep.i, align 8
+[0m  %.fca.3.1.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 1
+  %.fca.3.1.extract.i 0
+[0m  %.fca.3.1.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 1
+  %.fca.3.1.gep.i 89
+[0m  %sm28 = call i32 @shadow.mem.store(i32 1066, i32 %sm27, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm28 const-array(INT, 0)
+[0m  store %struct.device.22962* %.fca.3.1.extract.i, %struct.device.22962** %.fca.3.1.gep.i, align 8
+  % main@  store %struct.device.22962* %.fca.3.1.extract.i, %struct.device.22962** %.fca.3.1.gep.i, align 8
+[0m  %.fca.3.2.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 2
+  %.fca.3.2.extract.i 0
+[0m  %.fca.3.2.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 2
+  %.fca.3.2.gep.i 97
+[0m  %sm29 = call i32 @shadow.mem.store(i32 1066, i32 %sm28, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm29 const-array(INT, 0)
+[0m  store %struct.device_private* %.fca.3.2.extract.i, %struct.device_private** %.fca.3.2.gep.i, align 8
+  % main@  store %struct.device_private* %.fca.3.2.extract.i, %struct.device_private** %.fca.3.2.gep.i, align 8
+[0m  %.fca.3.3.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 3
+  %.fca.3.3.extract.i 0
+[0m  %.fca.3.3.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 3
+  %.fca.3.3.gep.i 105
+[0m  %sm30 = call i32 @shadow.mem.store(i32 1066, i32 %sm29, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm30 const-array(INT, 0)
+[0m  store i8* %.fca.3.3.extract.i, i8** %.fca.3.3.gep.i, align 8
+  % main@  store i8* %.fca.3.3.extract.i, i8** %.fca.3.3.gep.i, align 8
+[0m  %.fca.3.4.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 4
+  %.fca.3.4.extract.i 0
+[0m  %.fca.3.4.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 4
+  %.fca.3.4.gep.i 113
+[0m  %sm31 = call i32 @shadow.mem.store(i32 1066, i32 %sm30, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm31 const-array(INT, 0)
+[0m  store %struct.device_type.22952* %.fca.3.4.extract.i, %struct.device_type.22952** %.fca.3.4.gep.i, align 8
+  % main@  store %struct.device_type.22952* %.fca.3.4.extract.i, %struct.device_type.22952** %.fca.3.4.gep.i, align 8
+[0m  %.fca.3.5.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 5
+  %.fca.3.5.extract.i 0
+[0m  %.fca.3.5.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 5
+  %.fca.3.5.gep.i 121
+[0m  %sm32 = call i32 @shadow.mem.store(i32 1066, i32 %sm31, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm32 const-array(INT, 0)
+[0m  store %struct.bus_type.22963* %.fca.3.5.extract.i, %struct.bus_type.22963** %.fca.3.5.gep.i, align 8
+  % main@  store %struct.bus_type.22963* %.fca.3.5.extract.i, %struct.bus_type.22963** %.fca.3.5.gep.i, align 8
+[0m  %.fca.3.6.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 6
+  %.fca.3.6.extract.i 0
+[0m  %.fca.3.6.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 6
+  %.fca.3.6.gep.i 129
+[0m  %sm33 = call i32 @shadow.mem.store(i32 1066, i32 %sm32, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm33 const-array(INT, 0)
+[0m  store %struct.device_driver.22953* %.fca.3.6.extract.i, %struct.device_driver.22953** %.fca.3.6.gep.i, align 8
+  % main@  store %struct.device_driver.22953* %.fca.3.6.extract.i, %struct.device_driver.22953** %.fca.3.6.gep.i, align 8
+[0m  %.fca.3.7.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 7
+  %.fca.3.7.extract.i 0
+[0m  %.fca.3.7.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 7
+  %.fca.3.7.gep.i 137
+[0m  %sm34 = call i32 @shadow.mem.store(i32 1066, i32 %sm33, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm34 const-array(INT, 0)
+[0m  store i8* %.fca.3.7.extract.i, i8** %.fca.3.7.gep.i, align 8
+  % main@  store i8* %.fca.3.7.extract.i, i8** %.fca.3.7.gep.i, align 8
+[0m  %.fca.3.8.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 8
+  %.fca.3.8.extract.i 0
+[0m  %.fca.3.8.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 8
+  %.fca.3.8.gep.i 145
+[0m  %sm35 = call i32 @shadow.mem.store(i32 1066, i32 %sm34, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm35 const-array(INT, 0)
+[0m  store i8* %.fca.3.8.extract.i, i8** %.fca.3.8.gep.i, align 8
+  % main@  store i8* %.fca.3.8.extract.i, i8** %.fca.3.8.gep.i, align 8
+[0m  %.fca.3.9.0.0.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 9, 0, 0
+  %.fca.3.9.0.0.extract.i 0
+[0m  %.fca.3.9.0.0.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 9, i32 0, i32 0
+  %.fca.3.9.0.0.gep.i 153
+[0m  %sm36 = call i32 @shadow.mem.store(i32 1066, i32 %sm35, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm36 const-array(INT, 0)
+[0m  store i64 %.fca.3.9.0.0.extract.i, i64* %.fca.3.9.0.0.gep.i, align 8
+  % main@  store i64 %.fca.3.9.0.0.extract.i, i64* %.fca.3.9.0.0.gep.i, align 8
+[0m  %.fca.3.9.1.0.0.0.0.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 9, 1, 0, 0, 0, 0
+  %.fca.3.9.1.0.0.0.0.extract.i 0
+[0m  %.fca.3.9.1.0.0.0.0.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 9, i32 1, i32 0, i32 0, i32 0, i32 0
+  %.fca.3.9.1.0.0.0.0.gep.i 161
+[0m  %sm37 = call i32 @shadow.mem.store(i32 1066, i32 %sm36, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm37 const-array(INT, 0)
+[0m  store i32 %.fca.3.9.1.0.0.0.0.extract.i, i32* %.fca.3.9.1.0.0.0.0.gep.i, align 8
+  % main@  store i32 %.fca.3.9.1.0.0.0.0.extract.i, i32* %.fca.3.9.1.0.0.0.0.gep.i, align 8
+[0m  %.fca.3.9.2.0.0.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 9, 2, 0, 0
+  %.fca.3.9.2.0.0.extract.i 0
+[0m  %.fca.3.9.2.0.0.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 9, i32 2, i32 0, i32 0
+  %.fca.3.9.2.0.0.gep.i 165
+[0m  %sm38 = call i32 @shadow.mem.store(i32 1066, i32 %sm37, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm38 const-array(INT, 0)
+[0m  store i32 %.fca.3.9.2.0.0.extract.i, i32* %.fca.3.9.2.0.0.gep.i, align 4
+  % main@  store i32 %.fca.3.9.2.0.0.extract.i, i32* %.fca.3.9.2.0.0.gep.i, align 4
+[0m  %.fca.3.9.3.0.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 9, 3, 0
+  %.fca.3.9.3.0.extract.i 0
+[0m  %.fca.3.9.3.0.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 9, i32 3, i32 0
+  %.fca.3.9.3.0.gep.i 169
+[0m  %sm39 = call i32 @shadow.mem.store(i32 1066, i32 %sm38, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm39 const-array(INT, 0)
+[0m  store %struct.list_head* %.fca.3.9.3.0.extract.i, %struct.list_head** %.fca.3.9.3.0.gep.i, align 8
+  % main@  store %struct.list_head* %.fca.3.9.3.0.extract.i, %struct.list_head** %.fca.3.9.3.0.gep.i, align 8
+[0m  %.fca.3.9.3.1.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 9, 3, 1
+  %.fca.3.9.3.1.extract.i 0
+[0m  %.fca.3.9.3.1.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 9, i32 3, i32 1
+  %.fca.3.9.3.1.gep.i 177
+[0m  %sm40 = call i32 @shadow.mem.store(i32 1066, i32 %sm39, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm40 const-array(INT, 0)
+[0m  store %struct.list_head* %.fca.3.9.3.1.extract.i, %struct.list_head** %.fca.3.9.3.1.gep.i, align 8
+  % main@  store %struct.list_head* %.fca.3.9.3.1.extract.i, %struct.list_head** %.fca.3.9.3.1.gep.i, align 8
+[0m  %.fca.3.10.0.0.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 10, 0, 0
+  %.fca.3.10.0.0.extract.i 0
+[0m  %.fca.3.10.0.0.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 10, i32 0, i32 0
+  %.fca.3.10.0.0.gep.i 185
+[0m  %sm41 = call i32 @shadow.mem.store(i32 1066, i32 %sm40, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm41 const-array(INT, 0)
+[0m  store %struct.list_head* %.fca.3.10.0.0.extract.i, %struct.list_head** %.fca.3.10.0.0.gep.i, align 8
+  % main@  store %struct.list_head* %.fca.3.10.0.0.extract.i, %struct.list_head** %.fca.3.10.0.0.gep.i, align 8
+[0m  %.fca.3.10.0.1.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 10, 0, 1
+  %.fca.3.10.0.1.extract.i 0
+[0m  %.fca.3.10.0.1.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 10, i32 0, i32 1
+  %.fca.3.10.0.1.gep.i 193
+[0m  %sm42 = call i32 @shadow.mem.store(i32 1066, i32 %sm41, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm42 const-array(INT, 0)
+[0m  store %struct.list_head* %.fca.3.10.0.1.extract.i, %struct.list_head** %.fca.3.10.0.1.gep.i, align 8
+  % main@  store %struct.list_head* %.fca.3.10.0.1.extract.i, %struct.list_head** %.fca.3.10.0.1.gep.i, align 8
+[0m  %.fca.3.10.1.0.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 10, 1, 0
+  %.fca.3.10.1.0.extract.i 0
+[0m  %.fca.3.10.1.0.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 10, i32 1, i32 0
+  %.fca.3.10.1.0.gep.i 201
+[0m  %sm43 = call i32 @shadow.mem.store(i32 1066, i32 %sm42, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm43 const-array(INT, 0)
+[0m  store %struct.list_head* %.fca.3.10.1.0.extract.i, %struct.list_head** %.fca.3.10.1.0.gep.i, align 8
+  % main@  store %struct.list_head* %.fca.3.10.1.0.extract.i, %struct.list_head** %.fca.3.10.1.0.gep.i, align 8
+[0m  %.fca.3.10.1.1.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 10, 1, 1
+  %.fca.3.10.1.1.extract.i 0
+[0m  %.fca.3.10.1.1.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 10, i32 1, i32 1
+  %.fca.3.10.1.1.gep.i 209
+[0m  %sm44 = call i32 @shadow.mem.store(i32 1066, i32 %sm43, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm44 const-array(INT, 0)
+[0m  store %struct.list_head* %.fca.3.10.1.1.extract.i, %struct.list_head** %.fca.3.10.1.1.gep.i, align 8
+  % main@  store %struct.list_head* %.fca.3.10.1.1.extract.i, %struct.list_head** %.fca.3.10.1.1.gep.i, align 8
+[0m  %.fca.3.10.2.0.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 10, 2, 0
+  %.fca.3.10.2.0.extract.i 0
+[0m  %.fca.3.10.2.0.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 10, i32 2, i32 0
+  %.fca.3.10.2.0.gep.i 217
+[0m  %sm45 = call i32 @shadow.mem.store(i32 1066, i32 %sm44, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm45 const-array(INT, 0)
+[0m  store %struct.list_head* %.fca.3.10.2.0.extract.i, %struct.list_head** %.fca.3.10.2.0.gep.i, align 8
+  % main@  store %struct.list_head* %.fca.3.10.2.0.extract.i, %struct.list_head** %.fca.3.10.2.0.gep.i, align 8
+[0m  %.fca.3.10.2.1.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 10, 2, 1
+  %.fca.3.10.2.1.extract.i 0
+[0m  %.fca.3.10.2.1.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 10, i32 2, i32 1
+  %.fca.3.10.2.1.gep.i 225
+[0m  %sm46 = call i32 @shadow.mem.store(i32 1066, i32 %sm45, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm46 const-array(INT, 0)
+[0m  store %struct.list_head* %.fca.3.10.2.1.extract.i, %struct.list_head** %.fca.3.10.2.1.gep.i, align 8
+  % main@  store %struct.list_head* %.fca.3.10.2.1.extract.i, %struct.list_head** %.fca.3.10.2.1.gep.i, align 8
+[0m  %.fca.3.10.3.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 10, 3
+  %.fca.3.10.3.extract.i 0
+[0m  %.fca.3.10.3.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 10, i32 3
+  %.fca.3.10.3.gep.i 233
+[0m  %sm47 = call i32 @shadow.mem.store(i32 1066, i32 %sm46, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm47 const-array(INT, 0)
+[0m  store i32 %.fca.3.10.3.extract.i, i32* %.fca.3.10.3.gep.i, align 8
+  % main@  store i32 %.fca.3.10.3.extract.i, i32* %.fca.3.10.3.gep.i, align 8
+[0m  %.fca.3.11.0.0.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 0, 0
+  %.fca.3.11.0.0.extract.i 0
+[0m  %.fca.3.11.0.0.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 0, i32 0
+  %.fca.3.11.0.0.gep.i 241
+[0m  %sm48 = call i32 @shadow.mem.store(i32 1066, i32 %sm47, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm48 const-array(INT, 0)
+[0m  store i32 %.fca.3.11.0.0.extract.i, i32* %.fca.3.11.0.0.gep.i, align 8
+  % main@  store i32 %.fca.3.11.0.0.extract.i, i32* %.fca.3.11.0.0.gep.i, align 8
+[0m  %.fca.3.11.1.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 1
+  %.fca.3.11.1.gep.i 245
+[0m  %.fca.3.11.2.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 2
+  %.fca.3.11.2.extract.i 0
+[0m  %.fca.3.11.2.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 2
+  %.fca.3.11.2.gep.i 249
+[0m  %sm49 = call i32 @shadow.mem.store(i32 1066, i32 %sm48, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm49 const-array(INT, 0)
+[0m  store i32 %.fca.3.11.2.extract.i, i32* %.fca.3.11.2.gep.i, align 8
+  % main@  store i32 %.fca.3.11.2.extract.i, i32* %.fca.3.11.2.gep.i, align 8
+[0m  %.fca.3.11.3.0.0.0.0.0.0.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 3, 0, 0, 0, 0, 0, 0
+  %.fca.3.11.3.0.0.0.0.0.0.extract.i 0
+[0m  %.fca.3.11.3.0.0.0.0.0.0.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 3, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0
+  %.fca.3.11.3.0.0.0.0.0.0.gep.i 253
+[0m  %sm50 = call i32 @shadow.mem.store(i32 1066, i32 %sm49, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm50 const-array(INT, 0)
+[0m  store i32 %.fca.3.11.3.0.0.0.0.0.0.extract.i, i32* %.fca.3.11.3.0.0.0.0.0.0.gep.i, align 4
+  % main@  store i32 %.fca.3.11.3.0.0.0.0.0.0.extract.i, i32* %.fca.3.11.3.0.0.0.0.0.0.gep.i, align 4
+[0m  %.fca.3.11.4.0.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 4, 0
+  %.fca.3.11.4.0.extract.i 0
+[0m  %.fca.3.11.4.0.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 4, i32 0
+  %.fca.3.11.4.0.gep.i 257
+[0m  %sm51 = call i32 @shadow.mem.store(i32 1066, i32 %sm50, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm51 const-array(INT, 0)
+[0m  store %struct.list_head* %.fca.3.11.4.0.extract.i, %struct.list_head** %.fca.3.11.4.0.gep.i, align 8
+  % main@  store %struct.list_head* %.fca.3.11.4.0.extract.i, %struct.list_head** %.fca.3.11.4.0.gep.i, align 8
+[0m  %.fca.3.11.4.1.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 4, 1
+  %.fca.3.11.4.1.extract.i 0
+[0m  %.fca.3.11.4.1.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 4, i32 1
+  %.fca.3.11.4.1.gep.i 265
+[0m  %sm52 = call i32 @shadow.mem.store(i32 1066, i32 %sm51, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm52 const-array(INT, 0)
+[0m  store %struct.list_head* %.fca.3.11.4.1.extract.i, %struct.list_head** %.fca.3.11.4.1.gep.i, align 8
+  % main@  store %struct.list_head* %.fca.3.11.4.1.extract.i, %struct.list_head** %.fca.3.11.4.1.gep.i, align 8
+[0m  %.fca.3.11.5.0.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 5, 0
+  %.fca.3.11.5.0.extract.i 0
+[0m  %.fca.3.11.5.0.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 5, i32 0
+  %.fca.3.11.5.0.gep.i 273
+[0m  %sm53 = call i32 @shadow.mem.store(i32 1066, i32 %sm52, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm53 const-array(INT, 0)
+[0m  store i32 %.fca.3.11.5.0.extract.i, i32* %.fca.3.11.5.0.gep.i, align 8
+  % main@  store i32 %.fca.3.11.5.0.extract.i, i32* %.fca.3.11.5.0.gep.i, align 8
+[0m  %.fca.3.11.5.1.0.0.0.0.0.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 5, 1, 0, 0, 0, 0, 0
+  %.fca.3.11.5.1.0.0.0.0.0.extract.i 0
+[0m  %.fca.3.11.5.1.0.0.0.0.0.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 5, i32 1, i32 0, i32 0, i32 0, i32 0, i32 0
+  %.fca.3.11.5.1.0.0.0.0.0.gep.i 281
+[0m  %sm54 = call i32 @shadow.mem.store(i32 1066, i32 %sm53, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm54 const-array(INT, 0)
+[0m  store i32 %.fca.3.11.5.1.0.0.0.0.0.extract.i, i32* %.fca.3.11.5.1.0.0.0.0.0.gep.i, align 8
+  % main@  store i32 %.fca.3.11.5.1.0.0.0.0.0.extract.i, i32* %.fca.3.11.5.1.0.0.0.0.0.gep.i, align 8
+[0m  %.fca.3.11.5.1.1.0.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 5, 1, 1, 0
+  %.fca.3.11.5.1.1.0.extract.i 0
+[0m  %.fca.3.11.5.1.1.0.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 5, i32 1, i32 1, i32 0
+  %.fca.3.11.5.1.1.0.gep.i 289
+[0m  %sm55 = call i32 @shadow.mem.store(i32 1066, i32 %sm54, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm55 const-array(INT, 0)
+[0m  store %struct.list_head* %.fca.3.11.5.1.1.0.extract.i, %struct.list_head** %.fca.3.11.5.1.1.0.gep.i, align 8
+  % main@  store %struct.list_head* %.fca.3.11.5.1.1.0.extract.i, %struct.list_head** %.fca.3.11.5.1.1.0.gep.i, align 8
+[0m  %.fca.3.11.5.1.1.1.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 5, 1, 1, 1
+  %.fca.3.11.5.1.1.1.extract.i 0
+[0m  %.fca.3.11.5.1.1.1.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 5, i32 1, i32 1, i32 1
+  %.fca.3.11.5.1.1.1.gep.i 297
+[0m  %sm56 = call i32 @shadow.mem.store(i32 1066, i32 %sm55, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm56 const-array(INT, 0)
+[0m  store %struct.list_head* %.fca.3.11.5.1.1.1.extract.i, %struct.list_head** %.fca.3.11.5.1.1.1.gep.i, align 8
+  % main@  store %struct.list_head* %.fca.3.11.5.1.1.1.extract.i, %struct.list_head** %.fca.3.11.5.1.1.1.gep.i, align 8
+[0m  %.fca.3.11.6.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 6
+  %.fca.3.11.6.extract.i 0
+[0m  %.fca.3.11.6.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 6
+  %.fca.3.11.6.gep.i 305
+[0m  %sm57 = call i32 @shadow.mem.store(i32 1066, i32 %sm56, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm57 const-array(INT, 0)
+[0m  store %struct.wakeup_source.22954* %.fca.3.11.6.extract.i, %struct.wakeup_source.22954** %.fca.3.11.6.gep.i, align 8
+  % main@  store %struct.wakeup_source.22954* %.fca.3.11.6.extract.i, %struct.wakeup_source.22954** %.fca.3.11.6.gep.i, align 8
+[0m  %.fca.3.11.7.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 7
+  %.fca.3.11.7.extract.i 0
+[0m  %.fca.3.11.7.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 7
+  %.fca.3.11.7.gep.i 313
+[0m  %sm58 = call i32 @shadow.mem.store(i32 1066, i32 %sm57, i8* null), !shadow.mem !12, !shadow.mem.def !18
+  %sm58 const-array(INT, 0)
+[0m  store i8 %.fca.3.11.7.extract.i, i8* %.fca.3.11.7.gep.i, align 8
+  % main@  store i8 %.fca.3.11.7.extract.i, i8* %.fca.3.11.7.gep.i, align 8
+[0m  %.fca.3.11.8.0.0.0.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 8, 0, 0, 0
+  %.fca.3.11.8.0.0.0.extract.i 0
+[0m  %.fca.3.11.8.0.0.0.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 8, i32 0, i32 0, i32 0
+  %.fca.3.11.8.0.0.0.gep.i 321
+[0m  %sm59 = call i32 @shadow.mem.store(i32 1066, i32 %sm58, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm59 const-array(INT, 0)
+[0m  store i64 %.fca.3.11.8.0.0.0.extract.i, i64* %.fca.3.11.8.0.0.0.gep.i, align 8
+  % main@  store i64 %.fca.3.11.8.0.0.0.extract.i, i64* %.fca.3.11.8.0.0.0.gep.i, align 8
+[0m  %.fca.3.11.8.0.0.1.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 8, 0, 0, 1
+  %.fca.3.11.8.0.0.1.extract.i 0
+[0m  %.fca.3.11.8.0.0.1.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 8, i32 0, i32 0, i32 1
+  %.fca.3.11.8.0.0.1.gep.i 329
+[0m  %sm60 = call i32 @shadow.mem.store(i32 1066, i32 %sm59, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm60 const-array(INT, 0)
+[0m  store %struct.rb_node* %.fca.3.11.8.0.0.1.extract.i, %struct.rb_node** %.fca.3.11.8.0.0.1.gep.i, align 8
+  % main@  store %struct.rb_node* %.fca.3.11.8.0.0.1.extract.i, %struct.rb_node** %.fca.3.11.8.0.0.1.gep.i, align 8
+[0m  %.fca.3.11.8.0.0.2.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 8, 0, 0, 2
+  %.fca.3.11.8.0.0.2.extract.i 0
+[0m  %.fca.3.11.8.0.0.2.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 8, i32 0, i32 0, i32 2
+  %.fca.3.11.8.0.0.2.gep.i 337
+[0m  %sm61 = call i32 @shadow.mem.store(i32 1066, i32 %sm60, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm61 const-array(INT, 0)
+[0m  store %struct.rb_node* %.fca.3.11.8.0.0.2.extract.i, %struct.rb_node** %.fca.3.11.8.0.0.2.gep.i, align 8
+  % main@  store %struct.rb_node* %.fca.3.11.8.0.0.2.extract.i, %struct.rb_node** %.fca.3.11.8.0.0.2.gep.i, align 8
+[0m  %.fca.3.11.8.0.1.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 8, 0, 1
+  %.fca.3.11.8.0.1.extract.i 0
+[0m  %.fca.3.11.8.0.1.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 8, i32 0, i32 1
+  %.fca.3.11.8.0.1.gep.i 345
+[0m  %sm62 = call i32 @shadow.mem.store(i32 1066, i32 %sm61, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm62 const-array(INT, 0)
+[0m  store i64 %.fca.3.11.8.0.1.extract.i, i64* %.fca.3.11.8.0.1.gep.i, align 8
+  % main@  store i64 %.fca.3.11.8.0.1.extract.i, i64* %.fca.3.11.8.0.1.gep.i, align 8
+[0m  %.fca.3.11.8.1.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 8, 1
+  %.fca.3.11.8.1.extract.i 0
+[0m  %.fca.3.11.8.1.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 8, i32 1
+  %.fca.3.11.8.1.gep.i 353
+[0m  %sm63 = call i32 @shadow.mem.store(i32 1066, i32 %sm62, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm63 const-array(INT, 0)
+[0m  store i64 %.fca.3.11.8.1.extract.i, i64* %.fca.3.11.8.1.gep.i, align 8
+  % main@  store i64 %.fca.3.11.8.1.extract.i, i64* %.fca.3.11.8.1.gep.i, align 8
+[0m  %.fca.3.11.8.2.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 8, 2
+  %.fca.3.11.8.2.extract.i 0
+[0m  %.fca.3.11.8.2.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 8, i32 2
+  %.fca.3.11.8.2.gep.i 361
+[0m  %sm64 = call i32 @shadow.mem.store(i32 1066, i32 %sm63, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm64 const-array(INT, 0)
+[0m  store i32 (%struct.hrtimer*)* %.fca.3.11.8.2.extract.i, i32 (%struct.hrtimer*)** %.fca.3.11.8.2.gep.i, align 8
+  % main@  store i32 (%struct.hrtimer*)* %.fca.3.11.8.2.extract.i, i32 (%struct.hrtimer*)** %.fca.3.11.8.2.gep.i, align 8
+[0m  %.fca.3.11.8.3.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 8, 3
+  %.fca.3.11.8.3.extract.i 0
+[0m  %.fca.3.11.8.3.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 8, i32 3
+  %.fca.3.11.8.3.gep.i 369
+[0m  %sm65 = call i32 @shadow.mem.store(i32 1066, i32 %sm64, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm65 const-array(INT, 0)
+[0m  store %struct.hrtimer_clock_base* %.fca.3.11.8.3.extract.i, %struct.hrtimer_clock_base** %.fca.3.11.8.3.gep.i, align 8
+  % main@  store %struct.hrtimer_clock_base* %.fca.3.11.8.3.extract.i, %struct.hrtimer_clock_base** %.fca.3.11.8.3.gep.i, align 8
+[0m  %.fca.3.11.8.4.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 8, 4
+  %.fca.3.11.8.4.extract.i 0
+[0m  %.fca.3.11.8.4.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 8, i32 4
+  %.fca.3.11.8.4.gep.i 377
+[0m  %sm66 = call i32 @shadow.mem.store(i32 1066, i32 %sm65, i8* null), !shadow.mem !12, !shadow.mem.def !18
+  %sm66 const-array(INT, 0)
+[0m  store i8 %.fca.3.11.8.4.extract.i, i8* %.fca.3.11.8.4.gep.i, align 8
+  % main@  store i8 %.fca.3.11.8.4.extract.i, i8* %.fca.3.11.8.4.gep.i, align 8
+[0m  %.fca.3.11.8.5.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 8, 5
+  %.fca.3.11.8.5.extract.i 0
+[0m  %.fca.3.11.8.5.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 8, i32 5
+  %.fca.3.11.8.5.gep.i 378
+[0m  %sm67 = call i32 @shadow.mem.store(i32 1066, i32 %sm66, i8* null), !shadow.mem !12, !shadow.mem.def !18
+  %sm67 const-array(INT, 0)
+[0m  store i8 %.fca.3.11.8.5.extract.i, i8* %.fca.3.11.8.5.gep.i, align 1
+  % main@  store i8 %.fca.3.11.8.5.extract.i, i8* %.fca.3.11.8.5.gep.i, align 1
+[0m  %.fca.3.11.8.6.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 8, 6
+  %.fca.3.11.8.6.extract.i 0
+[0m  %.fca.3.11.8.6.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 8, i32 6
+  %.fca.3.11.8.6.gep.i 379
+[0m  %sm68 = call i32 @shadow.mem.store(i32 1066, i32 %sm67, i8* null), !shadow.mem !12, !shadow.mem.def !18
+  %sm68 const-array(INT, 0)
+[0m  store i8 %.fca.3.11.8.6.extract.i, i8* %.fca.3.11.8.6.gep.i, align 2
+  % main@  store i8 %.fca.3.11.8.6.extract.i, i8* %.fca.3.11.8.6.gep.i, align 2
+[0m  %.fca.3.11.8.7.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 8, 7
+  %.fca.3.11.8.7.extract.i 0
+[0m  %.fca.3.11.8.7.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 8, i32 7
+  %.fca.3.11.8.7.gep.i 380
+[0m  %sm69 = call i32 @shadow.mem.store(i32 1066, i32 %sm68, i8* null), !shadow.mem !12, !shadow.mem.def !18
+  %sm69 const-array(INT, 0)
+[0m  store i8 %.fca.3.11.8.7.extract.i, i8* %.fca.3.11.8.7.gep.i, align 1
+  % main@  store i8 %.fca.3.11.8.7.extract.i, i8* %.fca.3.11.8.7.gep.i, align 1
+[0m  %.fca.3.11.9.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 9
+  %.fca.3.11.9.extract.i 0
+[0m  %.fca.3.11.9.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 9
+  %.fca.3.11.9.gep.i 385
+[0m  %sm70 = call i32 @shadow.mem.store(i32 1066, i32 %sm69, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm70 const-array(INT, 0)
+[0m  store i64 %.fca.3.11.9.extract.i, i64* %.fca.3.11.9.gep.i, align 8
+  % main@  store i64 %.fca.3.11.9.extract.i, i64* %.fca.3.11.9.gep.i, align 8
+[0m  %.fca.3.11.10.0.0.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 10, 0, 0
+  %.fca.3.11.10.0.0.extract.i 0
+[0m  %.fca.3.11.10.0.0.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 10, i32 0, i32 0
+  %.fca.3.11.10.0.0.gep.i 393
+[0m  %sm71 = call i32 @shadow.mem.store(i32 1066, i32 %sm70, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm71 const-array(INT, 0)
+[0m  store i64 %.fca.3.11.10.0.0.extract.i, i64* %.fca.3.11.10.0.0.gep.i, align 8
+  % main@  store i64 %.fca.3.11.10.0.0.extract.i, i64* %.fca.3.11.10.0.0.gep.i, align 8
+[0m  %.fca.3.11.10.1.0.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 10, 1, 0
+  %.fca.3.11.10.1.0.extract.i 0
+[0m  %.fca.3.11.10.1.0.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 10, i32 1, i32 0
+  %.fca.3.11.10.1.0.gep.i 401
+[0m  %sm72 = call i32 @shadow.mem.store(i32 1066, i32 %sm71, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm72 const-array(INT, 0)
+[0m  store %struct.list_head* %.fca.3.11.10.1.0.extract.i, %struct.list_head** %.fca.3.11.10.1.0.gep.i, align 8
+  % main@  store %struct.list_head* %.fca.3.11.10.1.0.extract.i, %struct.list_head** %.fca.3.11.10.1.0.gep.i, align 8
+[0m  %.fca.3.11.10.1.1.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 10, 1, 1
+  %.fca.3.11.10.1.1.extract.i 0
+[0m  %.fca.3.11.10.1.1.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 10, i32 1, i32 1
+  %.fca.3.11.10.1.1.gep.i 409
+[0m  %sm73 = call i32 @shadow.mem.store(i32 1066, i32 %sm72, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm73 const-array(INT, 0)
+[0m  store %struct.list_head* %.fca.3.11.10.1.1.extract.i, %struct.list_head** %.fca.3.11.10.1.1.gep.i, align 8
+  % main@  store %struct.list_head* %.fca.3.11.10.1.1.extract.i, %struct.list_head** %.fca.3.11.10.1.1.gep.i, align 8
+[0m  %.fca.3.11.10.2.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 10, 2
+  %.fca.3.11.10.2.extract.i 0
+[0m  %.fca.3.11.10.2.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 10, i32 2
+  %.fca.3.11.10.2.gep.i 417
+[0m  %sm74 = call i32 @shadow.mem.store(i32 1066, i32 %sm73, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm74 const-array(INT, 0)
+[0m  store void (%struct.work_struct*)* %.fca.3.11.10.2.extract.i, void (%struct.work_struct*)** %.fca.3.11.10.2.gep.i, align 8
+  % main@  store void (%struct.work_struct*)* %.fca.3.11.10.2.extract.i, void (%struct.work_struct*)** %.fca.3.11.10.2.gep.i, align 8
+[0m  %.fca.3.11.11.0.0.0.0.0.0.0.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 11, 0, 0, 0, 0, 0, 0, 0
+  %.fca.3.11.11.0.0.0.0.0.0.0.extract.i 0
+[0m  %.fca.3.11.11.0.0.0.0.0.0.0.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 11, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0
+  %.fca.3.11.11.0.0.0.0.0.0.0.gep.i 425
+[0m  %sm75 = call i32 @shadow.mem.store(i32 1066, i32 %sm74, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm75 const-array(INT, 0)
+[0m  store i32 %.fca.3.11.11.0.0.0.0.0.0.0.extract.i, i32* %.fca.3.11.11.0.0.0.0.0.0.0.gep.i, align 8
+  % main@  store i32 %.fca.3.11.11.0.0.0.0.0.0.0.extract.i, i32* %.fca.3.11.11.0.0.0.0.0.0.0.gep.i, align 8
+[0m  %.fca.3.11.11.1.0.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 11, 1, 0
+  %.fca.3.11.11.1.0.extract.i 0
+[0m  %.fca.3.11.11.1.0.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 11, i32 1, i32 0
+  %.fca.3.11.11.1.0.gep.i 433
+[0m  %sm76 = call i32 @shadow.mem.store(i32 1066, i32 %sm75, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm76 const-array(INT, 0)
+[0m  store %struct.list_head* %.fca.3.11.11.1.0.extract.i, %struct.list_head** %.fca.3.11.11.1.0.gep.i, align 8
+  % main@  store %struct.list_head* %.fca.3.11.11.1.0.extract.i, %struct.list_head** %.fca.3.11.11.1.0.gep.i, align 8
+[0m  %.fca.3.11.11.1.1.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 11, 1, 1
+  %.fca.3.11.11.1.1.extract.i 0
+[0m  %.fca.3.11.11.1.1.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 11, i32 1, i32 1
+  %.fca.3.11.11.1.1.gep.i 441
+[0m  %sm77 = call i32 @shadow.mem.store(i32 1066, i32 %sm76, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm77 const-array(INT, 0)
+[0m  store %struct.list_head* %.fca.3.11.11.1.1.extract.i, %struct.list_head** %.fca.3.11.11.1.1.gep.i, align 8
+  % main@  store %struct.list_head* %.fca.3.11.11.1.1.extract.i, %struct.list_head** %.fca.3.11.11.1.1.gep.i, align 8
+[0m  %.fca.3.11.12.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 12
+  %.fca.3.11.12.extract.i 0
+[0m  %.fca.3.11.12.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 12
+  %.fca.3.11.12.gep.i 449
+[0m  %sm78 = call i32 @shadow.mem.store(i32 1066, i32 %sm77, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm78 const-array(INT, 0)
+[0m  store %struct.wake_irq* %.fca.3.11.12.extract.i, %struct.wake_irq** %.fca.3.11.12.gep.i, align 8
+  % main@  store %struct.wake_irq* %.fca.3.11.12.extract.i, %struct.wake_irq** %.fca.3.11.12.gep.i, align 8
+[0m  %.fca.3.11.13.0.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 13, 0
+  %.fca.3.11.13.0.extract.i 0
+[0m  %.fca.3.11.13.0.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 13, i32 0
+  %.fca.3.11.13.0.gep.i 457
+[0m  %sm79 = call i32 @shadow.mem.store(i32 1066, i32 %sm78, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm79 const-array(INT, 0)
+[0m  store i32 %.fca.3.11.13.0.extract.i, i32* %.fca.3.11.13.0.gep.i, align 8
+  % main@  store i32 %.fca.3.11.13.0.extract.i, i32* %.fca.3.11.13.0.gep.i, align 8
+[0m  %.fca.3.11.14.0.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 14, 0
+  %.fca.3.11.14.0.extract.i 0
+[0m  %.fca.3.11.14.0.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 14, i32 0
+  %.fca.3.11.14.0.gep.i 461
+[0m  %sm80 = call i32 @shadow.mem.store(i32 1066, i32 %sm79, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm80 const-array(INT, 0)
+[0m  store i32 %.fca.3.11.14.0.extract.i, i32* %.fca.3.11.14.0.gep.i, align 4
+  % main@  store i32 %.fca.3.11.14.0.extract.i, i32* %.fca.3.11.14.0.gep.i, align 4
+[0m  %.fca.3.11.15.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 15
+  %.fca.3.11.15.extract.i 0
+[0m  %.fca.3.11.15.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 15
+  %.fca.3.11.15.gep.i 465
+[0m  %sm81 = call i32 @shadow.mem.store(i32 1066, i32 %sm80, i8* null), !shadow.mem !12, !shadow.mem.def !19
+  %sm81 const-array(INT, 0)
+[0m  store i16 %.fca.3.11.15.extract.i, i16* %.fca.3.11.15.gep.i, align 8
+  % main@  store i16 %.fca.3.11.15.extract.i, i16* %.fca.3.11.15.gep.i, align 8
+[0m  %.fca.3.11.16.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 16
+  %.fca.3.11.16.extract.i 0
+[0m  %.fca.3.11.16.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 16
+  %.fca.3.11.16.gep.i 469
+[0m  %sm82 = call i32 @shadow.mem.store(i32 1066, i32 %sm81, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm82 const-array(INT, 0)
+[0m  store i32 %.fca.3.11.16.extract.i, i32* %.fca.3.11.16.gep.i, align 4
+  % main@  store i32 %.fca.3.11.16.extract.i, i32* %.fca.3.11.16.gep.i, align 4
+[0m  %.fca.3.11.17.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 17
+  %.fca.3.11.17.extract.i 0
+[0m  %.fca.3.11.17.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 17
+  %.fca.3.11.17.gep.i 473
+[0m  %sm83 = call i32 @shadow.mem.store(i32 1066, i32 %sm82, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm83 const-array(INT, 0)
+[0m  store i32 %.fca.3.11.17.extract.i, i32* %.fca.3.11.17.gep.i, align 8
+  % main@  store i32 %.fca.3.11.17.extract.i, i32* %.fca.3.11.17.gep.i, align 8
+[0m  %.fca.3.11.18.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 18
+  %.fca.3.11.18.extract.i 0
+[0m  %.fca.3.11.18.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 18
+  %.fca.3.11.18.gep.i 477
+[0m  %sm84 = call i32 @shadow.mem.store(i32 1066, i32 %sm83, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm84 const-array(INT, 0)
+[0m  store i32 %.fca.3.11.18.extract.i, i32* %.fca.3.11.18.gep.i, align 4
+  % main@  store i32 %.fca.3.11.18.extract.i, i32* %.fca.3.11.18.gep.i, align 4
+[0m  %.fca.3.11.19.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 19
+  %.fca.3.11.19.extract.i 0
+[0m  %.fca.3.11.19.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 19
+  %.fca.3.11.19.gep.i 481
+[0m  %sm85 = call i32 @shadow.mem.store(i32 1066, i32 %sm84, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm85 const-array(INT, 0)
+[0m  store i32 %.fca.3.11.19.extract.i, i32* %.fca.3.11.19.gep.i, align 8
+  % main@  store i32 %.fca.3.11.19.extract.i, i32* %.fca.3.11.19.gep.i, align 8
+[0m  %.fca.3.11.20.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 20
+  %.fca.3.11.20.extract.i 0
+[0m  %.fca.3.11.20.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 20
+  %.fca.3.11.20.gep.i 485
+[0m  %sm86 = call i32 @shadow.mem.store(i32 1066, i32 %sm85, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm86 const-array(INT, 0)
+[0m  store i32 %.fca.3.11.20.extract.i, i32* %.fca.3.11.20.gep.i, align 4
+  % main@  store i32 %.fca.3.11.20.extract.i, i32* %.fca.3.11.20.gep.i, align 4
+[0m  %.fca.3.11.21.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 21
+  %.fca.3.11.21.extract.i 0
+[0m  %.fca.3.11.21.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 21
+  %.fca.3.11.21.gep.i 489
+[0m  %sm87 = call i32 @shadow.mem.store(i32 1066, i32 %sm86, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm87 const-array(INT, 0)
+[0m  store i32 %.fca.3.11.21.extract.i, i32* %.fca.3.11.21.gep.i, align 8
+  % main@  store i32 %.fca.3.11.21.extract.i, i32* %.fca.3.11.21.gep.i, align 8
+[0m  %.fca.3.11.22.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 22
+  %.fca.3.11.22.extract.i 0
+[0m  %.fca.3.11.22.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 22
+  %.fca.3.11.22.gep.i 497
+[0m  %sm88 = call i32 @shadow.mem.store(i32 1066, i32 %sm87, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm88 const-array(INT, 0)
+[0m  store i64 %.fca.3.11.22.extract.i, i64* %.fca.3.11.22.gep.i, align 8
+  % main@  store i64 %.fca.3.11.22.extract.i, i64* %.fca.3.11.22.gep.i, align 8
+[0m  %.fca.3.11.23.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 23
+  %.fca.3.11.23.extract.i 0
+[0m  %.fca.3.11.23.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 23
+  %.fca.3.11.23.gep.i 505
+[0m  %sm89 = call i32 @shadow.mem.store(i32 1066, i32 %sm88, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm89 const-array(INT, 0)
+[0m  store i64 %.fca.3.11.23.extract.i, i64* %.fca.3.11.23.gep.i, align 8
+  % main@  store i64 %.fca.3.11.23.extract.i, i64* %.fca.3.11.23.gep.i, align 8
+[0m  %.fca.3.11.24.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 24
+  %.fca.3.11.24.extract.i 0
+[0m  %.fca.3.11.24.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 24
+  %.fca.3.11.24.gep.i 513
+[0m  %sm90 = call i32 @shadow.mem.store(i32 1066, i32 %sm89, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm90 const-array(INT, 0)
+[0m  store i64 %.fca.3.11.24.extract.i, i64* %.fca.3.11.24.gep.i, align 8
+  % main@  store i64 %.fca.3.11.24.extract.i, i64* %.fca.3.11.24.gep.i, align 8
+[0m  %.fca.3.11.25.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 25
+  %.fca.3.11.25.extract.i 0
+[0m  %.fca.3.11.25.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 25
+  %.fca.3.11.25.gep.i 521
+[0m  %sm91 = call i32 @shadow.mem.store(i32 1066, i32 %sm90, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm91 const-array(INT, 0)
+[0m  store i64 %.fca.3.11.25.extract.i, i64* %.fca.3.11.25.gep.i, align 8
+  % main@  store i64 %.fca.3.11.25.extract.i, i64* %.fca.3.11.25.gep.i, align 8
+[0m  %.fca.3.11.26.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 26
+  %.fca.3.11.26.extract.i 0
+[0m  %.fca.3.11.26.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 26
+  %.fca.3.11.26.gep.i 529
+[0m  %sm92 = call i32 @shadow.mem.store(i32 1066, i32 %sm91, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm92 const-array(INT, 0)
+[0m  store %struct.pm_subsys_data.8695* %.fca.3.11.26.extract.i, %struct.pm_subsys_data.8695** %.fca.3.11.26.gep.i, align 8
+  % main@  store %struct.pm_subsys_data.8695* %.fca.3.11.26.extract.i, %struct.pm_subsys_data.8695** %.fca.3.11.26.gep.i, align 8
+[0m  %.fca.3.11.27.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 27
+  %.fca.3.11.27.extract.i 0
+[0m  %.fca.3.11.27.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 27
+  %.fca.3.11.27.gep.i 537
+[0m  %sm93 = call i32 @shadow.mem.store(i32 1066, i32 %sm92, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm93 const-array(INT, 0)
+[0m  store void (%struct.device.22962*, i32)* %.fca.3.11.27.extract.i, void (%struct.device.22962*, i32)** %.fca.3.11.27.gep.i, align 8
+  % main@  store void (%struct.device.22962*, i32)* %.fca.3.11.27.extract.i, void (%struct.device.22962*, i32)** %.fca.3.11.27.gep.i, align 8
+[0m  %.fca.3.11.28.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 11, 28
+  %.fca.3.11.28.extract.i 0
+[0m  %.fca.3.11.28.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 11, i32 28
+  %.fca.3.11.28.gep.i 545
+[0m  %sm94 = call i32 @shadow.mem.store(i32 1066, i32 %sm93, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm94 const-array(INT, 0)
+[0m  store %struct.dev_pm_qos.8499* %.fca.3.11.28.extract.i, %struct.dev_pm_qos.8499** %.fca.3.11.28.gep.i, align 8
+  % main@  store %struct.dev_pm_qos.8499* %.fca.3.11.28.extract.i, %struct.dev_pm_qos.8499** %.fca.3.11.28.gep.i, align 8
+[0m  %.fca.3.12.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 12
+  %.fca.3.12.extract.i 0
+[0m  %.fca.3.12.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 12
+  %.fca.3.12.gep.i 553
+[0m  %sm95 = call i32 @shadow.mem.store(i32 1066, i32 %sm94, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm95 const-array(INT, 0)
+[0m  store %struct.dev_pm_domain.22956* %.fca.3.12.extract.i, %struct.dev_pm_domain.22956** %.fca.3.12.gep.i, align 8
+  % main@  store %struct.dev_pm_domain.22956* %.fca.3.12.extract.i, %struct.dev_pm_domain.22956** %.fca.3.12.gep.i, align 8
+[0m  %.fca.3.13.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 13
+  %.fca.3.13.extract.i 0
+[0m  %.fca.3.13.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 13
+  %.fca.3.13.gep.i 561
+[0m  %sm96 = call i32 @shadow.mem.store(i32 1066, i32 %sm95, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm96 const-array(INT, 0)
+[0m  store %struct.em_perf_domain* %.fca.3.13.extract.i, %struct.em_perf_domain** %.fca.3.13.gep.i, align 8
+  % main@  store %struct.em_perf_domain* %.fca.3.13.extract.i, %struct.em_perf_domain** %.fca.3.13.gep.i, align 8
+[0m  %.fca.3.14.0.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 14, 0
+  %.fca.3.14.0.extract.i 0
+[0m  %.fca.3.14.0.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 14, i32 0
+  %.fca.3.14.0.gep.i 569
+[0m  %sm97 = call i32 @shadow.mem.store(i32 1066, i32 %sm96, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm97 const-array(INT, 0)
+[0m  store %struct.irq_domain.509* %.fca.3.14.0.extract.i, %struct.irq_domain.509** %.fca.3.14.0.gep.i, align 8
+  % main@  store %struct.irq_domain.509* %.fca.3.14.0.extract.i, %struct.irq_domain.509** %.fca.3.14.0.gep.i, align 8
+[0m  %.fca.3.14.1.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 14, 1
+  %.fca.3.14.1.extract.i 0
+[0m  %.fca.3.14.1.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 14, i32 1
+  %.fca.3.14.1.gep.i 577
+[0m  %sm98 = call i32 @shadow.mem.store(i32 1066, i32 %sm97, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm98 const-array(INT, 0)
+[0m  store %struct.msi_device_data.8635* %.fca.3.14.1.extract.i, %struct.msi_device_data.8635** %.fca.3.14.1.gep.i, align 8
+  % main@  store %struct.msi_device_data.8635* %.fca.3.14.1.extract.i, %struct.msi_device_data.8635** %.fca.3.14.1.gep.i, align 8
+[0m  %.fca.3.15.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 15
+  %.fca.3.15.extract.i 0
+[0m  %.fca.3.15.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 15
+  %.fca.3.15.gep.i 585
+[0m  %sm99 = call i32 @shadow.mem.store(i32 1066, i32 %sm98, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm99 const-array(INT, 0)
+[0m  store %struct.dma_map_ops.8529* %.fca.3.15.extract.i, %struct.dma_map_ops.8529** %.fca.3.15.gep.i, align 8
+  % main@  store %struct.dma_map_ops.8529* %.fca.3.15.extract.i, %struct.dma_map_ops.8529** %.fca.3.15.gep.i, align 8
+[0m  %.fca.3.16.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 16
+  %.fca.3.16.extract.i 0
+[0m  %.fca.3.16.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 16
+  %.fca.3.16.gep.i 593
+[0m  %sm100 = call i32 @shadow.mem.store(i32 1066, i32 %sm99, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm100 const-array(INT, 0)
+[0m  store i64* %.fca.3.16.extract.i, i64** %.fca.3.16.gep.i, align 8
+  % main@  store i64* %.fca.3.16.extract.i, i64** %.fca.3.16.gep.i, align 8
+[0m  %.fca.3.17.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 17
+  %.fca.3.17.extract.i 0
+[0m  %.fca.3.17.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 17
+  %.fca.3.17.gep.i 601
+[0m  %sm101 = call i32 @shadow.mem.store(i32 1066, i32 %sm100, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm101 const-array(INT, 0)
+[0m  store i64 %.fca.3.17.extract.i, i64* %.fca.3.17.gep.i, align 8
+  % main@  store i64 %.fca.3.17.extract.i, i64* %.fca.3.17.gep.i, align 8
+[0m  %.fca.3.18.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 18
+  %.fca.3.18.extract.i 0
+[0m  %.fca.3.18.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 18
+  %.fca.3.18.gep.i 609
+[0m  %sm102 = call i32 @shadow.mem.store(i32 1066, i32 %sm101, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm102 const-array(INT, 0)
+[0m  store i64 %.fca.3.18.extract.i, i64* %.fca.3.18.gep.i, align 8
+  % main@  store i64 %.fca.3.18.extract.i, i64* %.fca.3.18.gep.i, align 8
+[0m  %.fca.3.19.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 19
+  %.fca.3.19.extract.i 0
+[0m  %.fca.3.19.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 19
+  %.fca.3.19.gep.i 617
+[0m  %sm103 = call i32 @shadow.mem.store(i32 1066, i32 %sm102, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm103 const-array(INT, 0)
+[0m  store %struct.sched_info* %.fca.3.19.extract.i, %struct.sched_info** %.fca.3.19.gep.i, align 8
+  % main@  store %struct.sched_info* %.fca.3.19.extract.i, %struct.sched_info** %.fca.3.19.gep.i, align 8
+[0m  %.fca.3.20.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 20
+  %.fca.3.20.extract.i 0
+[0m  %.fca.3.20.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 20
+  %.fca.3.20.gep.i 625
+[0m  %sm104 = call i32 @shadow.mem.store(i32 1066, i32 %sm103, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm104 const-array(INT, 0)
+[0m  store %struct.device_dma_parameters* %.fca.3.20.extract.i, %struct.device_dma_parameters** %.fca.3.20.gep.i, align 8
+  % main@  store %struct.device_dma_parameters* %.fca.3.20.extract.i, %struct.device_dma_parameters** %.fca.3.20.gep.i, align 8
+[0m  %.fca.3.21.0.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 21, 0
+  %.fca.3.21.0.extract.i 0
+[0m  %.fca.3.21.0.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 21, i32 0
+  %.fca.3.21.0.gep.i 633
+[0m  %sm105 = call i32 @shadow.mem.store(i32 1066, i32 %sm104, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm105 const-array(INT, 0)
+[0m  store %struct.list_head* %.fca.3.21.0.extract.i, %struct.list_head** %.fca.3.21.0.gep.i, align 8
+  % main@  store %struct.list_head* %.fca.3.21.0.extract.i, %struct.list_head** %.fca.3.21.0.gep.i, align 8
+[0m  %.fca.3.21.1.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 21, 1
+  %.fca.3.21.1.extract.i 0
+[0m  %.fca.3.21.1.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 21, i32 1
+  %.fca.3.21.1.gep.i 641
+[0m  %sm106 = call i32 @shadow.mem.store(i32 1066, i32 %sm105, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm106 const-array(INT, 0)
+[0m  store %struct.list_head* %.fca.3.21.1.extract.i, %struct.list_head** %.fca.3.21.1.gep.i, align 8
+  % main@  store %struct.list_head* %.fca.3.21.1.extract.i, %struct.list_head** %.fca.3.21.1.gep.i, align 8
+[0m  %.fca.3.22.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 22
+  %.fca.3.22.extract.i 0
+[0m  %.fca.3.22.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 22
+  %.fca.3.22.gep.i 649
+[0m  %sm107 = call i32 @shadow.mem.store(i32 1066, i32 %sm106, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm107 const-array(INT, 0)
+[0m  store %struct.dma_coherent_mem* %.fca.3.22.extract.i, %struct.dma_coherent_mem** %.fca.3.22.gep.i, align 8
+  % main@  store %struct.dma_coherent_mem* %.fca.3.22.extract.i, %struct.dma_coherent_mem** %.fca.3.22.gep.i, align 8
+[0m  %.fca.3.23.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 23
+  %.fca.3.23.extract.i 0
+[0m  %.fca.3.23.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 23
+  %.fca.3.23.gep.i 657
+[0m  %sm108 = call i32 @shadow.mem.store(i32 1066, i32 %sm107, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm108 const-array(INT, 0)
+[0m  store %struct.io_tlb_mem.8575* %.fca.3.23.extract.i, %struct.io_tlb_mem.8575** %.fca.3.23.gep.i, align 8
+  % main@  store %struct.io_tlb_mem.8575* %.fca.3.23.extract.i, %struct.io_tlb_mem.8575** %.fca.3.23.gep.i, align 8
+[0m  %.fca.3.25.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 25
+  %.fca.3.25.gep.i 665
+[0m  %.fca.3.26.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 26
+  %.fca.3.26.extract.i 17
+[0m  %.fca.3.26.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 26
+  %.fca.3.26.gep.i 673
+[0m  %sm109 = call i32 @shadow.mem.store(i32 1066, i32 %sm108, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm109 store(const-array(INT, 0), 673, 17)
+[0m  store %struct.fwnode_handle.22960* %.fca.3.26.extract.i, %struct.fwnode_handle.22960** %.fca.3.26.gep.i, align 8
+  % main@  store %struct.fwnode_handle.22960* %.fca.3.26.extract.i, %struct.fwnode_handle.22960** %.fca.3.26.gep.i, align 8
+[0m  %.fca.3.27.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 27
+  %.fca.3.27.extract.i 0
+[0m  %.fca.3.27.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 27
+  %.fca.3.27.gep.i 681
+[0m  %sm110 = call i32 @shadow.mem.store(i32 1066, i32 %sm109, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm110 store(store(const-array(INT, 0), 673, 17), 681, 0)
+[0m  store i32 %.fca.3.27.extract.i, i32* %.fca.3.27.gep.i, align 8
+  % main@  store i32 %.fca.3.27.extract.i, i32* %.fca.3.27.gep.i, align 8
+[0m  %.fca.3.28.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 28
+  %.fca.3.28.extract.i 0
+[0m  %.fca.3.28.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 28
+  %.fca.3.28.gep.i 685
+[0m  %sm111 = call i32 @shadow.mem.store(i32 1066, i32 %sm110, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm111 store(store(store(const-array(INT, 0), 673, 17), 681, 0), 685, 0)
+[0m  store i32 %.fca.3.28.extract.i, i32* %.fca.3.28.gep.i, align 4
+  % main@  store i32 %.fca.3.28.extract.i, i32* %.fca.3.28.gep.i, align 4
+[0m  %.fca.3.29.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 29
+  %.fca.3.29.extract.i 0
+[0m  %.fca.3.29.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 29
+  %.fca.3.29.gep.i 689
+[0m  %sm112 = call i32 @shadow.mem.store(i32 1066, i32 %sm111, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm112 store(store(store(store(const-array(INT, 0), 673, 17), 681, 0), 685, 0), 689, 0)
+[0m  store i32 %.fca.3.29.extract.i, i32* %.fca.3.29.gep.i, align 8
+  % main@  store i32 %.fca.3.29.extract.i, i32* %.fca.3.29.gep.i, align 8
+[0m  %.fca.3.30.0.0.0.0.0.0.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 30, 0, 0, 0, 0, 0, 0
+  %.fca.3.30.0.0.0.0.0.0.extract.i 0
+[0m  %.fca.3.30.0.0.0.0.0.0.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 30, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0
+  %.fca.3.30.0.0.0.0.0.0.gep.i 693
+[0m  %sm113 = call i32 @shadow.mem.store(i32 1066, i32 %sm112, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm113 store(store(store(store(store(const-array(INT, 0), 673, 17), 681, 0), 685, 0), 689, 0), 693, 0)
+[0m  store i32 %.fca.3.30.0.0.0.0.0.0.extract.i, i32* %.fca.3.30.0.0.0.0.0.0.gep.i, align 4
+  % main@  store i32 %.fca.3.30.0.0.0.0.0.0.extract.i, i32* %.fca.3.30.0.0.0.0.0.0.gep.i, align 4
+[0m  %.fca.3.31.0.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 31, 0
+  %.fca.3.31.0.extract.i 0
+[0m  %.fca.3.31.0.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 31, i32 0
+  %.fca.3.31.0.gep.i 697
+[0m  %sm114 = call i32 @shadow.mem.store(i32 1066, i32 %sm113, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm114 store(store(store(store(store(store(const-array(INT, 0), 673, 17), 681, 0), 685, 0), 689, 0), 693, 0), 697, 0)
+[0m  store %struct.list_head* %.fca.3.31.0.extract.i, %struct.list_head** %.fca.3.31.0.gep.i, align 8
+  % main@  store %struct.list_head* %.fca.3.31.0.extract.i, %struct.list_head** %.fca.3.31.0.gep.i, align 8
+[0m  %.fca.3.31.1.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 31, 1
+  %.fca.3.31.1.extract.i 0
+[0m  %.fca.3.31.1.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 31, i32 1
+  %.fca.3.31.1.gep.i 705
+[0m  %sm115 = call i32 @shadow.mem.store(i32 1066, i32 %sm114, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm115 store(store(store(store(store(store(store(const-array(INT, 0), 673, 17), 681, 0), 685, 0), 689, 0), 693, 0), 697, 0), 705, 0)
+[0m  store %struct.list_head* %.fca.3.31.1.extract.i, %struct.list_head** %.fca.3.31.1.gep.i, align 8
+  % main@  store %struct.list_head* %.fca.3.31.1.extract.i, %struct.list_head** %.fca.3.31.1.gep.i, align 8
+[0m  %.fca.3.32.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 32
+  %.fca.3.32.extract.i 0
+[0m  %.fca.3.32.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 32
+  %.fca.3.32.gep.i 713
+[0m  %sm116 = call i32 @shadow.mem.store(i32 1066, i32 %sm115, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm116 store(store(store(store(store(store(store(store(const-array(INT, 0), 673, 17), 681, 0), 685, 0), 689, 0), 693, 0), 697, 0), 705, 0), 713, 0)
+[0m  store %struct.class.22961* %.fca.3.32.extract.i, %struct.class.22961** %.fca.3.32.gep.i, align 8
+  % main@  store %struct.class.22961* %.fca.3.32.extract.i, %struct.class.22961** %.fca.3.32.gep.i, align 8
+[0m  %.fca.3.33.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 33
+  %.fca.3.33.extract.i 0
+[0m  %.fca.3.33.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 33
+  %.fca.3.33.gep.i 721
+[0m  %sm117 = call i32 @shadow.mem.store(i32 1066, i32 %sm116, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm117 store(store(store(store(store(store(store(store(store(const-array(INT, 0), 673, 17), 681, 0), 685, 0), 689, 0), 693, 0), 697, 0), 705, 0), 713, 0), 721, 0)
+[0m  store %struct.attribute_group.22941** %.fca.3.33.extract.i, %struct.attribute_group.22941*** %.fca.3.33.gep.i, align 8
+  % main@  store %struct.attribute_group.22941** %.fca.3.33.extract.i, %struct.attribute_group.22941*** %.fca.3.33.gep.i, align 8
+[0m  %.fca.3.34.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 34
+  %.fca.3.34.extract.i 0
+[0m  %.fca.3.34.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 34
+  %.fca.3.34.gep.i 729
+[0m  %sm118 = call i32 @shadow.mem.store(i32 1066, i32 %sm117, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm118 store(store(store(store(store(store(store(store(store(store(const-array(INT, 0), 673, 17), 681, 0), 685, 0), 689, 0), 693, 0), 697, 0), 705, 0), 713, 0), 721, 0), 729, 0)
+[0m  store void (%struct.device.22962*)* %.fca.3.34.extract.i, void (%struct.device.22962*)** %.fca.3.34.gep.i, align 8
+  % main@  store void (%struct.device.22962*)* %.fca.3.34.extract.i, void (%struct.device.22962*)** %.fca.3.34.gep.i, align 8
+[0m  %.fca.3.35.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 35
+  %.fca.3.35.extract.i 0
+[0m  %.fca.3.35.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 35
+  %.fca.3.35.gep.i 737
+[0m  %sm119 = call i32 @shadow.mem.store(i32 1066, i32 %sm118, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm119 store(store(store(store(store(store(store(store(store(store(store(const-array(INT, 0), 673, 17), 681, 0), 685, 0), 689, 0), 693, 0), 697, 0), 705, 0), 713, 0), 721, 0), 729, 0), 737, 0)
+[0m  store %struct.iommu_group* %.fca.3.35.extract.i, %struct.iommu_group** %.fca.3.35.gep.i, align 8
+  % main@  store %struct.iommu_group* %.fca.3.35.extract.i, %struct.iommu_group** %.fca.3.35.gep.i, align 8
+[0m  %.fca.3.36.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 36
+  %.fca.3.36.extract.i 0
+[0m  %.fca.3.36.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 36
+  %.fca.3.36.gep.i 745
+[0m  %sm120 = call i32 @shadow.mem.store(i32 1066, i32 %sm119, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm120 store(store(store(store(store(store(store(store(store(store(store(store(const-array(INT, 0), 673, 17), 681, 0), 685, 0), 689, 0), 693, 0), 697, 0), 705, 0), 713, 0), 721, 0), 729, 0), 737, 0), 745, 0)
+[0m  store %struct.dev_iommu.8607* %.fca.3.36.extract.i, %struct.dev_iommu.8607** %.fca.3.36.gep.i, align 8
+  % main@  store %struct.dev_iommu.8607* %.fca.3.36.extract.i, %struct.dev_iommu.8607** %.fca.3.36.gep.i, align 8
+[0m  %.fca.3.37.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 37
+  %.fca.3.37.extract.i 0
+[0m  %.fca.3.37.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 37
+  %.fca.3.37.gep.i 753
+[0m  %sm121 = call i32 @shadow.mem.store(i32 1066, i32 %sm120, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm121 store(store(store(store(store(store(store(store(store(store(store(store(store(const-array(INT, 0), 673, 17), 681, 0), 685, 0), 689, 0), 693, 0), 697, 0), 705, 0), 713, 0), 721, 0), 729, 0), 737, 0), 745, 0), 753, 0)
+[0m  store %struct.device_physical_location* %.fca.3.37.extract.i, %struct.device_physical_location** %.fca.3.37.gep.i, align 8
+  % main@  store %struct.device_physical_location* %.fca.3.37.extract.i, %struct.device_physical_location** %.fca.3.37.gep.i, align 8
+[0m  %.fca.3.38.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 38
+  %.fca.3.38.extract.i 0
+[0m  %.fca.3.38.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 38
+  %.fca.3.38.gep.i 761
+[0m  %sm122 = call i32 @shadow.mem.store(i32 1066, i32 %sm121, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm122 store(store(store(store(store(store(store(store(store(store(store(store(store(store(const-array(INT, 0), 673, 17), 681, 0), 685, 0), 689, 0), 693, 0), 697, 0), 705, 0), 713, 0), 721, 0), 729, 0), 737, 0), 745, 0), 753, 0), 761, 0)
+[0m  store i32 %.fca.3.38.extract.i, i32* %.fca.3.38.gep.i, align 8
+  % main@  store i32 %.fca.3.38.extract.i, i32* %.fca.3.38.gep.i, align 8
+[0m  %.fca.3.39.extract.i = extractvalue %struct.platform_device.22967 %_13, 3, 39
+  %.fca.3.39.extract.i 0
+[0m  %.fca.3.39.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3, i32 39
+  %.fca.3.39.gep.i 765
+[0m  %sm123 = call i32 @shadow.mem.store(i32 1066, i32 %sm122, i8* null), !shadow.mem !12, !shadow.mem.def !18
+  %sm123 store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(const-array(INT, 0), 673, 17), 681, 0), 685, 0), 689, 0), 693, 0), 697, 0), 705, 0), 713, 0), 721, 0), 729, 0), 737, 0), 745, 0), 753, 0), 761, 0), 765, 0)
+[0m  store i8 %.fca.3.39.extract.i, i8* %.fca.3.39.gep.i, align 4
+  % main@  store i8 %.fca.3.39.extract.i, i8* %.fca.3.39.gep.i, align 4
+[0m  %.fca.4.extract.i = extractvalue %struct.platform_device.22967 %_13, 4
+  %.fca.4.extract.i 0
+[0m  %.fca.4.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 4
+  %.fca.4.gep.i 769
+[0m  %sm124 = call i32 @shadow.mem.store(i32 1066, i32 %sm123, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm124 store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(const-array(INT, 0), 673, 17), 681, 0), 685, 0), 689, 0), 693, 0), 697, 0), 705, 0), 713, 0), 721, 0), 729, 0), 737, 0), 745, 0), 753, 0), 761, 0), 765, 0), 769, 0)
+[0m  store i64 %.fca.4.extract.i, i64* %.fca.4.gep.i, align 8
+  % main@  store i64 %.fca.4.extract.i, i64* %.fca.4.gep.i, align 8
+[0m  %.fca.5.0.extract.i = extractvalue %struct.platform_device.22967 %_13, 5, 0
+  %.fca.5.0.extract.i 0
+[0m  %.fca.5.0.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 5, i32 0
+  %.fca.5.0.gep.i 777
+[0m  %sm125 = call i32 @shadow.mem.store(i32 1066, i32 %sm124, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm125 store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(const-array(INT, 0), 673, 17), 681, 0), 685, 0), 689, 0), 693, 0), 697, 0), 705, 0), 713, 0), 721, 0), 729, 0), 737, 0), 745, 0), 753, 0), 761, 0), 765, 0), 769, 0), 777, 0)
+[0m  store i32 %.fca.5.0.extract.i, i32* %.fca.5.0.gep.i, align 8
+  % main@  store i32 %.fca.5.0.extract.i, i32* %.fca.5.0.gep.i, align 8
+[0m  %.fca.5.1.extract.i = extractvalue %struct.platform_device.22967 %_13, 5, 1
+  %.fca.5.1.extract.i 0
+[0m  %.fca.5.1.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 5, i32 1
+  %.fca.5.1.gep.i 781
+[0m  %sm126 = call i32 @shadow.mem.store(i32 1066, i32 %sm125, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm126 store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(const-array(INT, 0), 673, 17), 681, 0), 685, 0), 689, 0), 693, 0), 697, 0), 705, 0), 713, 0), 721, 0), 729, 0), 737, 0), 745, 0), 753, 0), 761, 0), 765, 0), 769, 0), 777, 0), 781, 0)
+[0m  store i32 %.fca.5.1.extract.i, i32* %.fca.5.1.gep.i, align 4
+  % main@  store i32 %.fca.5.1.extract.i, i32* %.fca.5.1.gep.i, align 4
+[0m  %.fca.5.2.extract.i = extractvalue %struct.platform_device.22967 %_13, 5, 2
+  %.fca.5.2.extract.i 0
+[0m  %.fca.5.2.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 5, i32 2
+  %.fca.5.2.gep.i 785
+[0m  %sm127 = call i32 @shadow.mem.store(i32 1066, i32 %sm126, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm127 store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(const-array(INT, 0), 673, 17), 681, 0), 685, 0), 689, 0), 693, 0), 697, 0), 705, 0), 713, 0), 721, 0), 729, 0), 737, 0), 745, 0), 753, 0), 761, 0), 765, 0), 769, 0), 777, 0), 781, 0), 785, 0)
+[0m  store i64 %.fca.5.2.extract.i, i64* %.fca.5.2.gep.i, align 8
+  % main@  store i64 %.fca.5.2.extract.i, i64* %.fca.5.2.gep.i, align 8
+[0m  %.fca.6.extract.i = extractvalue %struct.platform_device.22967 %_13, 6
+  %.fca.6.extract.i 0
+[0m  %.fca.6.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 6
+  %.fca.6.gep.i 793
+[0m  %sm128 = call i32 @shadow.mem.store(i32 1066, i32 %sm127, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm128 store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(const-array(INT, 0), 673, 17), 681, 0), 685, 0), 689, 0), 693, 0), 697, 0), 705, 0), 713, 0), 721, 0), 729, 0), 737, 0), 745, 0), 753, 0), 761, 0), 765, 0), 769, 0), 777, 0), 781, 0), 785, 0), 793, 0)
+[0m  store i32 %.fca.6.extract.i, i32* %.fca.6.gep.i, align 8
+  % main@  store i32 %.fca.6.extract.i, i32* %.fca.6.gep.i, align 8
+[0m  %.fca.7.extract.i = extractvalue %struct.platform_device.22967 %_13, 7
+  %.fca.7.extract.i 0
+[0m  %.fca.7.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 7
+  %.fca.7.gep.i 801
+[0m  %sm129 = call i32 @shadow.mem.store(i32 1066, i32 %sm128, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm129 store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(const-array(INT, 0), 673, 17), 681, 0), 685, 0), 689, 0), 693, 0), 697, 0), 705, 0), 713, 0), 721, 0), 729, 0), 737, 0), 745, 0), 753, 0), 761, 0), 765, 0), 769, 0), 777, 0), 781, 0), 785, 0), 793, 0), 801, 0)
+[0m  store %struct.resource* %.fca.7.extract.i, %struct.resource** %.fca.7.gep.i, align 8
+  % main@  store %struct.resource* %.fca.7.extract.i, %struct.resource** %.fca.7.gep.i, align 8
+[0m  %.fca.8.extract.i = extractvalue %struct.platform_device.22967 %_13, 8
+  %.fca.8.extract.i 0
+[0m  %.fca.8.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 8
+  %.fca.8.gep.i 809
+[0m  %sm130 = call i32 @shadow.mem.store(i32 1066, i32 %sm129, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm130 store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(const-array(INT, 0), 673, 17), 681, 0), 685, 0), 689, 0), 693, 0), 697, 0), 705, 0), 713, 0), 721, 0), 729, 0), 737, 0), 745, 0), 753, 0), 761, 0), 765, 0), 769, 0), 777, 0), 781, 0), 785, 0), 793, 0), 801, 0), 809, 0)
+[0m  store %struct.platform_device_id* %.fca.8.extract.i, %struct.platform_device_id** %.fca.8.gep.i, align 8
+  % main@  store %struct.platform_device_id* %.fca.8.extract.i, %struct.platform_device_id** %.fca.8.gep.i, align 8
+[0m  %.fca.9.extract.i = extractvalue %struct.platform_device.22967 %_13, 9
+  %.fca.9.extract.i 0
+[0m  %.fca.9.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 9
+  %.fca.9.gep.i 817
+[0m  %sm131 = call i32 @shadow.mem.store(i32 1066, i32 %sm130, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm131 store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(const-array(INT, 0), 673, 17), 681, 0), 685, 0), 689, 0), 693, 0), 697, 0), 705, 0), 713, 0), 721, 0), 729, 0), 737, 0), 745, 0), 753, 0), 761, 0), 765, 0), 769, 0), 777, 0), 781, 0), 785, 0), 793, 0), 801, 0), 809, 0), 817, 0)
+[0m  store i8* %.fca.9.extract.i, i8** %.fca.9.gep.i, align 8
+  % main@  store i8* %.fca.9.extract.i, i8** %.fca.9.gep.i, align 8
+[0m  %.fca.10.extract.i = extractvalue %struct.platform_device.22967 %_13, 10
+  %.fca.10.extract.i 0
+[0m  %.fca.10.gep.i = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 10
+  %.fca.10.gep.i 825
+[0m  %sm132 = call i32 @shadow.mem.store(i32 1066, i32 %sm131, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm132 store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(const-array(INT, 0), 673, 17), 681, 0), 685, 0), 689, 0), 693, 0), 697, 0), 705, 0), 713, 0), 721, 0), 729, 0), 737, 0), 745, 0), 753, 0), 761, 0), 765, 0), 769, 0), 777, 0), 781, 0), 785, 0), 793, 0), 801, 0), 809, 0), 817, 0), 825, 0)
+[0m  store %struct.mfd_cell* %.fca.10.extract.i, %struct.mfd_cell** %.fca.10.gep.i, align 8
+  % main@  store %struct.mfd_cell* %.fca.10.extract.i, %struct.mfd_cell** %.fca.10.gep.i, align 8
+[0m  %sm133 = call i32 @shadow.mem.store(i32 1066, i32 %sm132, i8* null), !shadow.mem !12, !shadow.mem.def !19
+  %sm133 store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(const-array(INT, 0), 673, 17), 681, 0), 685, 0), 689, 0), 693, 0), 697, 0), 705, 0), 713, 0), 721, 0), 729, 0), 737, 0), 745, 0), 753, 0), 761, 0), 765, 0), 769, 0), 777, 0), 781, 0), 785, 0), 793, 0), 801, 0), 809, 0), 817, 0), 825, 0), 245, 0)
+[0m  store i16 0, i16* %.fca.3.11.1.gep.i, align 4
+  % main@  store i16 0, i16* %.fca.3.11.1.gep.i, align 4
+[0m  %sm134 = call i32 @shadow.mem.store(i32 1066, i32 %sm133, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm134 store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(const-array(INT, 0), 673, 17), 681, 0), 685, 0), 689, 0), 693, 0), 697, 0), 705, 0), 713, 0), 721, 0), 729, 0), 737, 0), 745, 0), 753, 0), 761, 0), 765, 0), 769, 0), 777, 0), 781, 0), 785, 0), 793, 0), 801, 0), 809, 0), 817, 0), 825, 0), 245, 0), 73, 1)
+[0m  store i32 1, i32* %.fca.3.0.6.0.0.0.gep.i, align 8
+  % main@  store i32 1, i32* %.fca.3.0.6.0.0.0.gep.i, align 8
+[0m  %sm135 = call i32 @shadow.mem.store(i32 1066, i32 %sm134, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm135 store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(const-array(INT, 0), 673, 17), 681, 0), 685, 0), 689, 0), 693, 0), 697, 0), 705, 0), 713, 0), 721, 0), 729, 0), 737, 0), 745, 0), 753, 0), 761, 0), 765, 0), 769, 0), 777, 0), 781, 0), 785, 0), 793, 0), 801, 0), 809, 0), 817, 0), 825, 0), 245, 0), 73, 1), 145, 1)
+[0m  store i8* %_5, i8** %.fca.3.8.gep.i, align 8
+  % main@  store i8* %_5, i8** %.fca.3.8.gep.i, align 8
+[0m  %sm136 = call i32 @shadow.mem.store(i32 1066, i32 %sm135, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm136 store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(store(const-array(INT, 0), 673, 17), 681, 0), 685, 0), 689, 0), 693, 0), 697, 0), 705, 0), 713, 0), 721, 0), 729, 0), 737, 0), 745, 0), 753, 0), 761, 0), 765, 0), 769, 0), 777, 0), 781, 0), 785, 0), 793, 0), 801, 0), 809, 0), 817, 0), 825, 0), 245, 0), 73, 1), 145, 1), 665, 1)
+[0m  store %struct.device_node.493* %_3, %struct.device_node.493** %.fca.3.25.gep.i, align 8
+  % main@  store %struct.device_node.493* %_3, %struct.device_node.493** %.fca.3.25.gep.i, align 8
+[0m  %_14 = call %union.acpi_object* @verifier.nondet.0() #10
+  %_14 1
+[0m  %_15 = call %union.acpi_object* @verifier.nondet.0() #10
+  %_15 0
+[0m  %_16 = call %union.acpi_object* @verifier.nondet.0() #10
+  %_16 1
+[0m  %_17 = getelementptr inbounds %struct.platform_device.22967, %struct.platform_device.22967* %_1, i64 0, i32 3
+  %_17 17
+[0m  call void @shadow.mem.load(i32 1066, i32 %sm109, i8* null), !shadow.mem !12, !shadow.mem.use !3
+  %_18 = load %struct.fwnode_handle.22960*, %struct.fwnode_handle.22960** %.fca.3.26.gep.i, align 8
+  %_18 17
+[0m  %_19 = call i1 @verifier.nondetvalue.1() #10
+  %_19 true
+[0m  %_20 = getelementptr %struct.fwnode_handle.22960, %struct.fwnode_handle.22960* %_18, i64 -1, i32 4, i32 1
+  %_20 1
+[0m  %_21 = bitcast %struct.list_head** %_20 to %struct.acpi_device.23039*
+  %_21 1
+[0m  %_22 = call i1 @verifier.nondetvalue.1() #10
+  %_22 true
+[0m  %_23 = and i1 %_19, %_22
+  %_23 true
+[0m  %_24 = icmp eq %struct.list_head** %_20, null
+  %_24 false
+[0m  call void @verifier.assume.not(i1 %_24) #10
+  br i1 %_23, label %_25, label %acpi_wmi_probe.exit.i
+  % main@  br i1 %_23, label %_25, label %acpi_wmi_probe.exit.i
+[0m_25: 
+  %_26 = call i1 @verifier.nondetvalue.1() #10
+  %_26 true
+[0m  br i1 %_26, label %_27, label %acpi_wmi_probe.exit.i
+  % main@  br i1 %_26, label %_27, label %acpi_wmi_probe.exit.i
+[0m_27: 
+  %_28 = call i1 @verifier.nondetvalue.1() #10
+  %_28 true
+[0m  br i1 %_28, label %_29, label %acpi_wmi_probe.exit.i
+  % main@  br i1 %_28, label %_29, label %acpi_wmi_probe.exit.i
+[0m_29: 
+  call void @shadow.mem.load(i32 1066, i32 %sm30, i8* null), !shadow.mem !12, !shadow.mem.use !3
+  %_30 = load i8*, i8** %.fca.3.3.gep.i, align 8
+  %_30 0
+[0m  %_31 = icmp eq i8* %_30, null
+  %_31 true
+[0m  %_32 = getelementptr inbounds %struct.device.22962, %struct.device.22962* %_17, i64 0, i32 0, i32 0
+  %_32 17
+[0m  call void @shadow.mem.load(i32 1066, i32 %sm18, i8* null), !shadow.mem !12, !shadow.mem.use !3
+  %_33 = load i8*, i8** %_32, align 8
+  %_33 0
+[0m  %_34 = select i1 %_31, i8* %_33, i8* %_30
+  %_34 0
+[0m  %_35 = bitcast %struct.device.22962* %_17 to %struct.device.189*
+  %_35 17
+[0m  %_36 = bitcast %struct.class.22961* @wmi_bus_class to %struct.class.312*
+  %_36 0
+[0m  %_37 = getelementptr inbounds [11 x i8], [11 x i8]* @.str.32.11154, i64 0, i64 0
+  %_37 0
+[0m  %_38 = call %struct.device.189* (%struct.class.312*, %struct.device.189*, i32, i8*, i8*, ...) @device_create(%struct.class.312* noundef nonnull %_36, %struct.device.189* noundef %_35, i32 noundef 0, i8* noundef null, i8* noundef %_37, i8* noundef %_34) #11
+  %_38 1
+[0m  %_39 = icmp eq %struct.device.189* %_38, null
+  %_39 false
+[0m  br i1 %_39, label %acpi_wmi_probe.exit.i, label %_40
+  % main@  br i1 %_39, label %acpi_wmi_probe.exit.i, label %_40
+[0m_40: 
+  %_41 = call i1 @verifier.nondetvalue.1() #10
+  %_41 true
+[0m  %.not.i.i = xor i1 %_41, true
+  %.not.i.i false
+[0m  %_42 = icmp eq %union.acpi_object* %_16, null
+  %_42 false
+[0m  %or.cond7.i.i = select i1 %.not.i.i, i1 true, i1 %_42
+  %or.cond7.i.i false
+[0m  br i1 %or.cond7.i.i, label %_144, label %_43
+  % main@  br i1 %or.cond7.i.i, label %_144, label %_43
+[0m_43: 
+  %_44 = getelementptr %union.acpi_object, %union.acpi_object* %_15, i64 0, i32 0, i32 0
+  %_44 0
+[0m  call void @shadow.mem.load(i32 1900, i32 %sm153, i8* null), !shadow.mem !12, !shadow.mem.use !17
+  %_45 = load i32, i32* %_44, align 8
+  %_45 3
+[0m  %_46 = icmp eq i32 %_45, 3
+  %_46 true
+[0m  br i1 %_46, label %_47, label %_144
+  % main@  br i1 %_46, label %_47, label %_144
+[0m_47: 
+  %_48 = getelementptr inbounds %union.acpi_object, %union.acpi_object* %_14, i64 0, i32 0, i32 1
+  %_48 5
+[0m  call void @shadow.mem.load(i32 1904, i32 %sm154, i8* null), !shadow.mem !12, !shadow.mem.use !17
+  %_49 = load i32, i32* %_48, align 4
+  %_49 -20
+[0m  %_50 = icmp ult i32 %_49, 20
+  %_50 false
+[0m  br i1 %_50, label %.loopexit6, label %_51
+  % main@  br i1 %_50, label %.loopexit6, label %_51
+[0m_51: 
+  %_52 = udiv i32 %_49, 20
+  %_52 -1
+[0m  %_53 = zext i32 %_52 to i64
+  %_53 -1
+[0m  br label %_54
+  % main@  br label %_54
+[0m_54: 
+  %shadow.mem.1058.0 = phi i32 [ %sm14, %_51 ], [ %shadow.mem.1058.2, %.loopexit5 ], !shadow.mem !12, !shadow.mem.phi !12
+  %shadow.mem.1058.0 store(const-array(INT, 38), 7720, -1)
+[0m  %shadow.mem.1050.0 = phi i32 [ %sm13, %_51 ], [ %shadow.mem.1050.1, %.loopexit5 ], !shadow.mem !12, !shadow.mem.phi !12
+  %shadow.mem.1050.0 store(const-array(INT, 37), 39, 0)
+[0m  %shadow.mem.2.0 = phi i32 [ %sm10, %_51 ], [ %shadow.mem.2.1, %.loopexit5 ], !shadow.mem !12, !shadow.mem.phi !12
+  %shadow.mem.2.0 store(store(const-array(INT, 36), 48, 48), 56, 48)
+[0m  %_55 = phi i64 [ 0, %_51 ], [ %_115, %.loopexit5 ]
+  %_55 0
+[0m  %_56 = phi i32 [ 0, %_51 ], [ %_114, %.loopexit5 ]
+  %_56 0
+[0m  %_57 = call i1 @verifier.nondetvalue.1() #10
+  %_57 true
+[0m  br i1 %_57, label %.loopexit4, label %.preheader3
+  % main@  br i1 %_57, label %.loopexit4, label %.preheader3
+[0m.loopexit4: 
+  %_69 = call i1 @nd.int1() #10
+  %_69 true
+[0m  call void @shadow.mem.load(i32 1050, i32 %shadow.mem.1050.0, i8* null), !shadow.mem !12, !shadow.mem.use !3
+  %_70 = load i64, i64* %drvhorn.index.custom.7, align 8
+  %_70 0
+[0m  %_71 = icmp ult i64 %_70, %loop.bound
+  %_71 true
+[0m  %_72 = and i1 %_69, %_71
+  %_72 true
+[0m  br i1 %_72, label %body.i.i.i, label %.loopexit6
+  % main@  br i1 %_72, label %body.i.i.i, label %.loopexit6
+[0mbody.i.i.i: 
+  %_73 = getelementptr inbounds [256 x %custom.7], [256 x %custom.7]* @drvhorn.storage.custom.7, i64 0, i64 %_70
+  %_73 1
+[0m  %_74 = getelementptr inbounds [256 x %custom.7], [256 x %custom.7]* @drvhorn.storage.custom.7, i64 0, i64 %_70, i32 0, i32 0, i32 6, i32 0, i32 0, i32 0
+  %_74 57
+[0m  %sm137 = call i32 @shadow.mem.store(i32 2, i32 %shadow.mem.2.0, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm137 store(store(store(const-array(INT, 36), 48, 48), 56, 48), 57, 1)
+[0m  store i32 1, i32* %_74, align 8
+  % main@  store i32 1, i32* %_74, align 8
+[0m  %_75 = add nuw nsw i64 %_70, 1
+  %_75 1
+[0m  %sm138 = call i32 @shadow.mem.store(i32 1050, i32 %shadow.mem.1050.0, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm138 store(const-array(INT, 37), 39, 1)
+[0m  store i64 %_75, i64* %drvhorn.index.custom.7, align 8
+  % main@  store i64 %_75, i64* %drvhorn.index.custom.7, align 8
+[0m  %_76 = call i1 @nd.int1() #10
+  %_76 true
+[0m  br i1 %_76, label %body.i.i.i.i, label %drvhorn.gen.custom.7.exit.i.i
+  % main@  br i1 %_76, label %body.i.i.i.i, label %drvhorn.gen.custom.7.exit.i.i
+[0mbody.i.i.i.i: 
+  %sm139 = call i32 @shadow.mem.store(i32 1058, i32 %shadow.mem.1058.0, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm139 store(const-array(INT, 38), 7720, 0)
+[0m  store i64 %_70, i64* %drvhorn.target_index.custom.7, align 8
+  % main@  store i64 %_70, i64* %drvhorn.target_index.custom.7, align 8
+[0m  br label %drvhorn.gen.custom.7.exit.i.i
+  % main@  br label %drvhorn.gen.custom.7.exit.i.i
+[0mdrvhorn.gen.custom.7.exit.i.i: 
+  %shadow.mem.1058.1 = phi i32 [ %sm139, %body.i.i.i.i ], [ %shadow.mem.1058.0, %body.i.i.i ], !shadow.mem !12, !shadow.mem.phi !12
+  %shadow.mem.1058.1 store(const-array(INT, 38), 7720, 0)
+[0m  %_77 = icmp eq %custom.7* %_73, null
+  %_77 false
+[0m  br i1 %_77, label %.loopexit6, label %_78
+  % main@  br i1 %_77, label %.loopexit6, label %_78
+[0m_78: 
+  %_79 = getelementptr inbounds [256 x %custom.7], [256 x %custom.7]* @drvhorn.storage.custom.7, i64 0, i64 %_70, i32 1, i64 43
+  %_79 796
+[0m  call void @shadow.mem.load(i32 2, i32 %sm137, i8* null), !shadow.mem !12, !shadow.mem.use !18
+  %_80 = load i8, i8* %_79, align 1
+  %_80 36
+[0m  %_81 = zext i8 %_80 to i64
+  %_81 36
+[0m  %_82 = and i64 %_81, 8
+  %_82 0
+[0m  %_83 = icmp eq i64 %_82, 0
+  %_83 true
+[0m  %_84 = and i64 %_81, 2
+  %_84 0
+[0m  %_85 = icmp eq i64 %_84, 0
+  %_85 true
+[0m  %or.cond.i.i = and i1 %_83, %_85
+  %or.cond.i.i true
+[0m  br i1 %or.cond.i.i, label %NodeBlock.i.i, label %_92
+  % main@  br i1 %or.cond.i.i, label %NodeBlock.i.i, label %_92
+[0mNodeBlock.i.i: 
+  %_86 = call i32 @verifier.nondetvalue.2() #10
+  %_86 0
+[0m  %Pivot.i.i = icmp slt i32 %_86, 5
+  %Pivot.i.i true
+[0m  br i1 %Pivot.i.i, label %LeafBlock.i.i, label %LeafBlock8.i.i
+  % main@  br i1 %Pivot.i.i, label %LeafBlock.i.i, label %LeafBlock8.i.i
+[0mLeafBlock.i.i: 
+  %SwitchLeaf.i.i = icmp eq i32 %_86, 0
+  %SwitchLeaf.i.i true
+[0m  br i1 %SwitchLeaf.i.i, label %_87, label %NewDefault.i.i
+  % main@  br i1 %SwitchLeaf.i.i, label %_87, label %NewDefault.i.i
+[0m_87: 
+  %savedstack.i.i = call i8* @llvm.stacksave() #10
+  %savedstack.i.i main@%savedstack.i.i
+[0m  %alloc.cond.i.i.i = call i1 @nd.int1() #10
+  %alloc.cond.i.i.i main@%alloc.cond.i.i.i_0
+[0m  call void @llvm.stackrestore(i8* %savedstack.i.i) #10
+  %_88 = call i1 @verifier.nondetvalue.1() #10
+  %_88 true
+[0m  br i1 %_88, label %_89, label %.loopexit5
+  % main@  br i1 %_88, label %_89, label %.loopexit5
+[0m_89: 
+  %savedstack11.i.i = call i8* @llvm.stacksave() #10
+  %savedstack11.i.i main@%savedstack11.i.i
+[0m  %alloc.cond.i10.i.i = call i1 @nd.int1() #10
+  %alloc.cond.i10.i.i main@%alloc.cond.i10.i.i_0
+[0m  call void @llvm.stackrestore(i8* %savedstack11.i.i) #10
+  %_90 = call i1 @verifier.nondetvalue.1() #10
+  %_90 true
+[0m  br i1 %_90, label %_91, label %_92
+  % main@  br i1 %_90, label %_91, label %_92
+[0m_91: 
+  %savedstack13.i.i = call i8* @llvm.stacksave() #10
+  %savedstack13.i.i main@%savedstack13.i.i
+[0m  %alloc.cond.i12.i.i = call i1 @nd.int1() #10
+  %alloc.cond.i12.i.i main@%alloc.cond.i12.i.i_0
+[0m  call void @llvm.stackrestore(i8* %savedstack13.i.i) #10
+  br label %_92
+  % main@  br label %_92
+[0m_92: 
+  %_93 = call i1 @verifier.nondetvalue.1() #10
+  %_93 true
+[0m  br i1 %_93, label %.loopexit2, label %.preheader1
+  % main@  br i1 %_93, label %.loopexit2, label %.preheader1
+[0m.loopexit2: 
+  call void @shadow.mem.load(i32 2, i32 %sm137, i8* null), !shadow.mem !12, !shadow.mem.use !17
+  %_95 = load i32, i32* %_74, align 8
+  %_95 1
+[0m  %_96 = add i32 %_95, 1
+  %_96 2
+[0m  %sm140 = call i32 @shadow.mem.store(i32 2, i32 %sm137, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm140 store(store(store(const-array(INT, 36), 48, 48), 56, 48), 57, 2)
+[0m  store i32 %_96, i32* %_74, align 8
+  % main@  store i32 %_96, i32* %_74, align 8
+[0m  %_97 = getelementptr inbounds [256 x %custom.7], [256 x %custom.7]* @drvhorn.storage.custom.7, i64 0, i64 %_70, i32 1, i64 8
+  %_97 761
+[0m  %_98 = bitcast %struct.list_head** getelementptr inbounds (%struct.list_head, %struct.list_head* @wmi_block_list, i64 0, i32 1) to i8**
+  %_98 59
+[0m  %sm141 = call i32 @shadow.mem.store(i32 2, i32 %sm140, i8* null), !shadow.mem !12, !shadow.mem.def !3
+  %sm141 store(store(store(store(const-array(INT, 36), 48, 48), 56, 48), 57, 2), 59, 761)
+[0m  store i8* %_97, i8** %_98, align 8
+  % main@  store i8* %_97, i8** %_98, align 8
+[0m  %_99 = call i1 @nd.int1() #10
+  %_99 main@%_99_0
+[0m  %_100 = call i1 @verifier.nondetvalue.1() #10
+  %_100 true
+[0m  br i1 %_100, label %_101, label %drvhorn.drvhorn.drvhorn.wmi_dev_release.exit.i.i, !prof !23
+  % main@  br i1 %_100, label %_101, label %drvhorn.drvhorn.drvhorn.wmi_dev_release.exit.i.i, !prof !23
+[0m_101: 
+  %_102 = call i1 @nd.int1() #10
+  %_102 main@%_102_0
+[0m  br label %drvhorn.drvhorn.drvhorn.wmi_dev_release.exit.i.i
+  % main@  br label %drvhorn.drvhorn.drvhorn.wmi_dev_release.exit.i.i
+[0mdrvhorn.drvhorn.drvhorn.wmi_dev_release.exit.i.i: 
+  %_103 = load volatile i64, i64* null, align 4294967296
+  %_103 main@%_103_0
+[0m  %_104 = call i1 @nd.int1() #10
+  %_104 main@%_104_0
+[0m  %_105 = call i1 @verifier.nondetvalue.1() #10
+  %_105 true
+[0m  br i1 %_105, label %_106, label %drvhorn.drvhorn.drvhorn.wmi_dev_release.exit14.i.i, !prof !23
+  % main@  br i1 %_105, label %_106, label %drvhorn.drvhorn.drvhorn.wmi_dev_release.exit14.i.i, !prof !23
+[0m_106: 
+  %_107 = call i1 @nd.int1() #10
+  %_107 main@%_107_0
+[0m  br label %drvhorn.drvhorn.drvhorn.wmi_dev_release.exit14.i.i
+  % main@  br label %drvhorn.drvhorn.drvhorn.wmi_dev_release.exit14.i.i
+[0mdrvhorn.drvhorn.drvhorn.wmi_dev_release.exit14.i.i: 
+  %_108 = load volatile i64, i64* null, align 4294967296
+  %_108 main@%_108_0
+[0m  %_109 = call i1 @nd.int1() #10
+  %_109 main@%_109_0
+[0m  %_110 = call i1 @verifier.nondetvalue.1() #10
+  %_110 true
+[0m  br i1 %_110, label %_111, label %drvhorn.drvhorn.drvhorn.wmi_dev_release.exit15.i.i, !prof !23
+  % main@  br i1 %_110, label %_111, label %drvhorn.drvhorn.drvhorn.wmi_dev_release.exit15.i.i, !prof !23
+[0m_111: 
+  %_112 = call i1 @nd.int1() #10
+  %_112 main@%_112_0
+[0m  br label %drvhorn.drvhorn.drvhorn.wmi_dev_release.exit15.i.i
+  % main@  br label %drvhorn.drvhorn.drvhorn.wmi_dev_release.exit15.i.i
+[0mdrvhorn.drvhorn.drvhorn.wmi_dev_release.exit15.i.i: 
+  %_113 = load volatile i64, i64* null, align 4294967296
+  %_113 main@%_113_0
+[0m  br label %.loopexit5
+  % main@  br label %.loopexit5
+[0m.loopexit5: 
+  %shadow.mem.1058.2 = phi i32 [ %shadow.mem.1058.1, %drvhorn.drvhorn.drvhorn.wmi_dev_release.exit15.i.i ], [ %shadow.mem.1058.1, %_87 ], [ %shadow.mem.1058.1, %NewDefault.i.i ], [ %shadow.mem.1058.1, %LeafBlock8.i.i ], [ %shadow.mem.1058.0, %_65 ], !shadow.mem !12, !shadow.mem.phi !12
+  %shadow.mem.1058.2 store(const-array(INT, 38), 7720, 0)
+[0m  %shadow.mem.1050.1 = phi i32 [ %sm138, %drvhorn.drvhorn.drvhorn.wmi_dev_release.exit15.i.i ], [ %sm138, %_87 ], [ %sm138, %NewDefault.i.i ], [ %sm138, %LeafBlock8.i.i ], [ %shadow.mem.1050.0, %_65 ], !shadow.mem !12, !shadow.mem.phi !12
+  %shadow.mem.1050.1 store(const-array(INT, 37), 39, 1)
+[0m  %shadow.mem.2.1 = phi i32 [ %sm141, %drvhorn.drvhorn.drvhorn.wmi_dev_release.exit15.i.i ], [ %sm137, %_87 ], [ %sm137, %NewDefault.i.i ], [ %sm137, %LeafBlock8.i.i ], [ %shadow.mem.2.0, %_65 ], !shadow.mem !12, !shadow.mem.phi !12
+  %shadow.mem.2.1 store(store(store(store(const-array(INT, 36), 48, 48), 56, 48), 57, 2), 59, 761)
+[0m  %_114 = phi i32 [ -2, %LeafBlock8.i.i ], [ -5, %NewDefault.i.i ], [ -5, %_87 ], [ 0, %drvhorn.drvhorn.drvhorn.wmi_dev_release.exit15.i.i ], [ %_56, %_65 ]
+  %_114 0
+[0m  %_115 = add nuw nsw i64 %_55, 1
+  %_115 1
+[0m  %_116 = icmp eq i64 %_115, %_53
+  %_116 false
+[0m  br i1 %_116, label %.loopexit6, label %_54, !llvm.loop !24
+  % main@  br i1 %_116, label %.loopexit6, label %_54, !llvm.loop !24
+[0m_54: 
+  %shadow.mem.1058.0 = phi i32 [ %sm14, %_51 ], [ %shadow.mem.1058.2, %.loopexit5 ], !shadow.mem !12, !shadow.mem.phi !12
+  %shadow.mem.1058.0 store(const-array(INT, 38), 7720, 0)
+[0m  %shadow.mem.1050.0 = phi i32 [ %sm13, %_51 ], [ %shadow.mem.1050.1, %.loopexit5 ], !shadow.mem !12, !shadow.mem.phi !12
+  %shadow.mem.1050.0 store(const-array(INT, 37), 39, 1)
+[0m  %shadow.mem.2.0 = phi i32 [ %sm10, %_51 ], [ %shadow.mem.2.1, %.loopexit5 ], !shadow.mem !12, !shadow.mem.phi !12
+  %shadow.mem.2.0 store(store(store(store(const-array(INT, 36), 59, 761), 57, 2), 56, 48), 48, 48)
+[0m  %_55 = phi i64 [ 0, %_51 ], [ %_115, %.loopexit5 ]
+  %_55 1
+[0m  %_56 = phi i32 [ 0, %_51 ], [ %_114, %.loopexit5 ]
+  %_56 0
+[0m  %_57 = call i1 @verifier.nondetvalue.1() #10
+  %_57 true
+[0m  br i1 %_57, label %.loopexit4, label %.preheader3
+  % main@  br i1 %_57, label %.loopexit4, label %.preheader3
+[0m.loopexit4: 
+  %_69 = call i1 @nd.int1() #10
+  %_69 false
+[0m  call void @shadow.mem.load(i32 1050, i32 %shadow.mem.1050.0, i8* null), !shadow.mem !12, !shadow.mem.use !3
+  %_70 = load i64, i64* %drvhorn.index.custom.7, align 8
+  %_70 1
+[0m  %_71 = icmp ult i64 %_70, %loop.bound
+  %_71 true
+[0m  %_72 = and i1 %_69, %_71
+  %_72 false
+[0m  br i1 %_72, label %body.i.i.i, label %.loopexit6
+  % main@  br i1 %_72, label %body.i.i.i, label %.loopexit6
+[0m.loopexit6: 
+  %shadow.mem.1058.3 = phi i32 [ %sm14, %_47 ], [ %shadow.mem.1058.1, %drvhorn.gen.custom.7.exit.i.i ], [ %shadow.mem.1058.2, %.loopexit5 ], [ %shadow.mem.1058.0, %.loopexit4 ], !shadow.mem !12, !shadow.mem.phi !12
+  %shadow.mem.1058.3 store(const-array(INT, 38), 7720, 0)
+[0m  %shadow.mem.2.2 = phi i32 [ %sm10, %_47 ], [ %sm137, %drvhorn.gen.custom.7.exit.i.i ], [ %shadow.mem.2.1, %.loopexit5 ], [ %shadow.mem.2.0, %.loopexit4 ], !shadow.mem !12, !shadow.mem.phi !12
+  %shadow.mem.2.2 store(store(store(store(const-array(INT, 36), 48, 48), 56, 48), 57, 2), 59, 761)
+[0m  %_117 = phi i32 [ 0, %_47 ], [ -12, %drvhorn.gen.custom.7.exit.i.i ], [ %_114, %.loopexit5 ], [ -12, %.loopexit4 ]
+  %_117 -12
+[0m  %_118 = bitcast %struct.list_head* @wmi_block_list to i8**
+  %_118 48
+[0m  call void @shadow.mem.load(i32 2, i32 %shadow.mem.2.2, i8* null), !shadow.mem !12, !shadow.mem.use !3
+  %_119 = load i8*, i8** %_118, align 8
+  %_119 48
+[0m  %_120 = call i1 @verifier.nondetvalue.1() #10
+  %_120 true
+[0m  br i1 %_120, label %.loopexit, label %.preheader
+  % main@  br i1 %_120, label %.loopexit, label %.preheader
+[0m.loopexit: 
+  %shadow.mem.2.5 = phi i32 [ %shadow.mem.2.2, %.loopexit6 ], [ %shadow.mem.2.4, %put_device.exit.i.i ], !shadow.mem !12, !shadow.mem.phi !12
+  %shadow.mem.2.5 store(store(store(store(const-array(INT, 36), 48, 48), 56, 48), 57, 2), 59, 761)
+[0m  %_142 = phi i32 [ %_117, %.loopexit6 ], [ %_140, %put_device.exit.i.i ]
+  %_142 -12
+[0m  %_143 = icmp eq i32 %_142, 0
+  %_143 false
+[0m  br i1 %_143, label %acpi_wmi_probe.exit.i, label %_144
+  % main@  br i1 %_143, label %acpi_wmi_probe.exit.i, label %_144
+[0m_144: 
+  %shadow.mem.1058.4 = phi i32 [ %sm14, %_40 ], [ %shadow.mem.1058.3, %.loopexit ], [ %sm14, %_43 ], !shadow.mem !12, !shadow.mem.phi !12
+  %shadow.mem.1058.4 store(const-array(INT, 38), 7720, 0)
+[0m  %shadow.mem.2.6 = phi i32 [ %sm10, %_40 ], [ %shadow.mem.2.5, %.loopexit ], [ %sm10, %_43 ], !shadow.mem !12, !shadow.mem.phi !12
+  %shadow.mem.2.6 store(store(store(store(const-array(INT, 36), 48, 48), 56, 48), 57, 2), 59, 761)
+[0m  %_145 = phi i32 [ %_142, %.loopexit ], [ -6, %_40 ], [ -6, %_43 ]
+  %_145 -12
+[0m  %_146 = getelementptr inbounds %struct.device.189, %struct.device.189* %_38, i64 0, i32 0, i32 6, i32 0, i32 0, i32 0
+  %_146 57
+[0m  call void @shadow.mem.load(i32 1912, i32 %sm155, i8* null), !shadow.mem !12, !shadow.mem.use !17
+  %_147 = load i32, i32* %_146, align 4
+  %_147 0
+[0m  %_148 = add i32 %_147, -1
+  %_148 -1
+[0m  %sm143 = call i32 @shadow.mem.store(i32 1912, i32 %sm155, i8* null), !shadow.mem !12, !shadow.mem.def !17
+  %sm143 store(const-array(INT, 0), 57, -1)
+[0m  store i32 %_148, i32* %_146, align 4
+  % main@  store i32 %_148, i32* %_146, align 4
+[0m  br label %acpi_wmi_probe.exit.i
+  % main@  br label %acpi_wmi_probe.exit.i
+[0macpi_wmi_probe.exit.i: 
+  %shadow.mem.1058.5 = phi i32 [ %sm14, %_29 ], [ %shadow.mem.1058.4, %_144 ], [ %shadow.mem.1058.3, %.loopexit ], [ %sm14, %_27 ], [ %sm14, %_25 ], [ %sm14, %entry ], !shadow.mem !12, !shadow.mem.phi !12
+  %shadow.mem.1058.5 store(const-array(INT, 38), 7720, 0)
+[0m  %shadow.mem.2.7 = phi i32 [ %sm10, %_29 ], [ %shadow.mem.2.6, %_144 ], [ %shadow.mem.2.5, %.loopexit ], [ %sm10, %_27 ], [ %sm10, %_25 ], [ %sm10, %entry ], !shadow.mem !12, !shadow.mem.phi !12
+  %shadow.mem.2.7 store(store(store(store(const-array(INT, 36), 48, 48), 56, 48), 57, 2), 59, 761)
+[0m  %_149 = phi i32 [ 0, %.loopexit ], [ -19, %entry ], [ -19, %_25 ], [ -19, %_27 ], [ -19, %_29 ], [ %_145, %_144 ]
+  %_149 -12
+[0m  %_150 = icmp eq i32 %_149, 0
+  %_150 false
+[0m  call void @verifier.assume.not(i1 %_150)
+  call void @shadow.mem.load(i32 1058, i32 %shadow.mem.1058.5, i8* null), !shadow.mem !12, !shadow.mem.use !3
+  %_151 = load i64, i64* %drvhorn.target_index.custom.7, align 8
+  %_151 0
+[0m  %.not.i.i.i = icmp eq i64 %_151, -1
+  %.not.i.i.i false
+[0m  call void @verifier.assume.not(i1 %.not.i.i.i)
+  %_152 = getelementptr inbounds [256 x %custom.7], [256 x %custom.7]* @drvhorn.storage.custom.7, i64 0, i64 %_151, i32 0, i32 0, i32 6, i32 0, i32 0, i32 0
+  %_152 57
+[0m  call void @shadow.mem.load(i32 2, i32 %shadow.mem.2.7, i8* null), !shadow.mem !12, !shadow.mem.use !17
+  %_153 = load i32, i32* %_152, align 8
+  %_153 2
+[0m  %_154 = icmp eq i32 %_153, 1
+  %_154 false
+[0m  call void @verifier.assume.not(i1 %_154)
+  call void @seahorn.fail()
+  br label %acpi_wmi_probe.exit.i.split
+  % main@  br label %acpi_wmi_probe.exit.i.split
+[0macpi_wmi_probe.exit.i.split: 
+  call void @shadow.mem.in(i32 2, i32 %sm144, i32 0, i8* null), !shadow.mem !12, !shadow.mem.use !12
+  call void @shadow.mem.out(i32 2, i32 %shadow.mem.2.7, i32 0, i8* null), !shadow.mem !12, !shadow.mem.use !12
+  call void @shadow.mem.in(i32 954, i32 %sm152, i32 1, i8* null), !shadow.mem !12, !shadow.mem.use !12
+  call void @shadow.mem.out(i32 954, i32 %sm12, i32 1, i8* null), !shadow.mem !12, !shadow.mem.use !12
+  ret i32 42
+End trace
+sat
