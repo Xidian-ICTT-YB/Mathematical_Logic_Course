@@ -1,0 +1,272 @@
+Running CPAchecker with Java heap of size 1500M.
+Running CPAchecker with default stack size (1024k). Specify a larger value with -stack if needed.
+Using the following resource limits: CPU-time limit of 900s (ResourceLimitChecker.fromConfiguration, INFO)
+
+CPAchecker 1.6.1-svn 23022 (OpenJDK 64-Bit Server VM 1.8.0_514) started (CPAchecker.run, INFO)
+
+line 1848: Dead code detected: __asm__  ("movb %%gs:%P1,%0": "=q" (pfo_ret__): "p" (& current_task)); (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 1851: Dead code detected: __asm__  ("movw %%gs:%P1,%0": "=r" (pfo_ret__): "p" (& current_task)); (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 1854: Dead code detected: __asm__  ("movl %%gs:%P1,%0": "=r" (pfo_ret__): "p" (& current_task)); (CFACreationUtils.addEdgeToCFA, INFO)
+
+none: Dead code detected: switch (8UL) {
+  case 1UL: 
+  __asm__  ("movb %%gs:%P1,%0": "=q" (pfo_ret__): "p" (& current_task));
+  goto ldv_3067;
+  case 2UL: 
+  __asm__  ("movw %%gs:%P1,%0": "=r" (pfo_ret__): "p" (& current_task));
+  goto ldv_3067;
+  case 4UL: 
+  __asm__  ("movl %%gs:%P1,%0": "=r" (pfo_ret__): "p" (& current_task));
+  goto ldv_3067;
+  case 8UL: 
+  __asm__  ("movq %%gs:%P1,%0": "=r" (pfo_ret__): "p" (& current_task));
+  goto ldv_3067;
+  default: 
+  __bad_percpu_size();
+  } (CFACreationUtils.addEdgeToCFA, INFO)
+
+Inline assembler ignored, analysis is probably unsound! (CFABuilder.createCFA, WARNING)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (PredicateCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+Using predicate analysis with MathSAT5 version 5.3.12 (fd820dac73f2) (Aug  8 2016 11:12:19, gmp 5.1.3, gcc 5.3.0, 64-bit) and JFactory 1.21. (PredicateCPA:PredicateCPA.<init>, INFO)
+
+Using refinement for predicate analysis with PredicateAbstractionRefinementStrategy strategy. (PredicateCPA:PredicateCPARefiner.<init>, INFO)
+
+The following configuration options were specified but are not used:
+ counterexample.checker.config 
+ (CPAchecker.printConfigurationWarnings, WARNING)
+
+Starting analysis ... (CPAchecker.runAlgorithm, INFO)
+
+Assuming external function ldv_initialize to be a constant function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function ldv_probe_2 to be a constant function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function ldv_release_2 to be a constant function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function torture_random to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function __udelay to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function __const_udelay to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function _raw_spin_unlock to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function _raw_spin_lock to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function ldv_probe_3 to be a constant function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function ldv_release_3 to be a constant function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function torture_init_begin to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+line 2548: Ignoring function call through function pointer *(cur_ops->init): (*(cur_ops->init))(); (PredicateCPA:ExpressionToFormulaVisitor.visit, WARNING)
+
+Assuming external function _raw_spin_unlock_irqrestore to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function torture_cleanup to be a constant function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function _torture_stop_kthread to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function torture_onoff_failures to be a constant function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function __bitmap_weight to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function torture_init_end to be a constant function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function ldv_check_final_state to be a constant function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function ldv_probe_1 to be a constant function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function ldv_release_1 to be a constant function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+timeout: sending signal TERM to command ‘taskset’
+Shutdown requested (The JVM is shutting down, probably because Ctrl+C was pressed.), waiting for termination. (ForceTerminationOnShutdown$1.shutdownRequested, WARNING)
+
+Warning: Analysis interrupted (The JVM is shutting down, probably because Ctrl+C was pressed.) (ShutdownNotifier.shutdownIfNecessary, WARNING)
+
+PredicateCPA statistics
+-----------------------
+Number of abstractions:            91 (3% of all post computations)
+  Times abstraction was reused:    0
+  Because of function entry/exit:  0 (0%)
+  Because of loop head:            81 (89%)
+  Because of join nodes:           0 (0%)
+  Because of threshold:            0 (0%)
+  Because of target state:         10 (11%)
+  Times precision was empty:       25 (27%)
+  Times precision was {false}:     0 (0%)
+  Times result was cached:         9 (10%)
+  Times cartesian abs was used:    0 (0%)
+  Times boolean abs was used:      57 (63%)
+  Times result was 'false':        25 (27%)
+Number of strengthen sat checks:   0
+Number of coverage checks:         324
+  BDD entailment checks:           34
+Number of SMT sat checks:          0
+  trivial:                         0
+  cached:                          0
+
+Max ABE block size:                       94
+Number of predicates discovered:          3
+Number of abstraction locations:          0
+Max number of predicates per location:    0
+Avg number of predicates per location:    0
+Total predicates per abstraction:         57
+Max number of predicates per abstraction: 1
+Avg number of predicates per abstraction: 1.00
+Number of irrelevant predicates:          0 (0%)
+Number of preds handled by boolean abs:   57 (100%)
+  Total number of models for allsat:      33
+  Max number of models for allsat:        1
+  Avg number of models for allsat:        0.58
+
+Number of path formula cache hits:   1198 (34%)
+
+Time for post operator:                  0.359s
+  Time for path formula creation:        0.352s
+    Actual computation:                  0.346s
+Time for strengthen operator:            0.005s
+Time for prec operator:                 53.471s
+  Time for abstraction:                 53.457s (Max:    27.340s, Count: 91)
+    Boolean abstraction:                52.582s
+    Solving time:                       42.254s (Max:    27.161s)
+    Model enumeration time:             10.663s
+    Time for BDD construction:           0.005s (Max:     0.001s)
+Time for merge operator:                 0.057s
+Time for coverage check:                 0.004s
+  Time for BDD entailment checks:        0.004s
+Total time for SMT solver (w/o itp):    52.918s
+
+Number of BDD nodes:                               202
+Size of BDD node table:                            69929
+Size of BDD cache:                                 6991
+Size of BDD node cleanup queue:                          12 (count: 429, min: 0, max: 12, avg: 0.03)
+Time for BDD node cleanup:                             0.002s
+Time for BDD garbage collection:                       0.000s (in 0 runs)
+
+PrecisionBootstrap statistics
+-----------------------------
+Init. function predicates:                         0
+Init. global predicates:                           0
+Init. location predicates:                         0
+
+Invariant Generation statistics
+-------------------------------
+
+AutomatonAnalysis (SVCOMP) statistics
+-------------------------------------
+Number of states:                                  1
+Total time for successor computation:                  0.020s
+Automaton transfers with branching:                0
+Automaton transfer successors:                         3445 (count: 3445, min: 1, max: 1, avg: 1.00) [1 x 3445]
+
+CPA algorithm statistics
+------------------------
+Number of iterations:            1713
+Max size of waitlist:            23
+Average size of waitlist:        13
+Number of computed successors:   1936
+Max successors for one state:    2
+Number of times merged:          145
+Number of times stopped:         179
+Number of times breaked:         1
+
+Total time for CPA algorithm:        54.105s (Max:    53.699s)
+  Time for choose from waitlist:      0.007s
+  Time for precision adjustment:     53.524s
+  Time for transfer relation:         0.453s
+  Time for merge operator:            0.073s
+  Time for stop operator:             0.014s
+  Time for adding to reached set:     0.009s
+
+Static Predicate Refiner statistics
+-----------------------------------
+Number of predicates found statically:                    3 (count: 1, min: 3, max: 3, avg: 3.00)
+
+Total time for static refinement:                      0.092s
+  Time for path feasibility check:                     0.071s
+  Time for predicate extraction from CFA:              0.008s
+  Time for ARG update:                                 0.012s
+
+Predicate-Abstraction Refiner statistics
+----------------------------------------
+Number of predicate refinements:                   0
+
+CEGAR algorithm statistics
+--------------------------
+Number of refinements:                1
+Number of successful refinements:     1
+Number of failed refinements:         0
+Max. size of reached set before ref.: 495
+Max. size of reached set after ref.:  1
+Avg. size of reached set before ref.: 495.00
+Avg. size of reached set after ref.:  1.00
+
+Total time for CEGAR algorithm:      54.204s
+Time for refinements:                 0.099s
+Average time for refinement:          0.099s
+Max time for refinement:              0.099s
+
+Counterexample-Check Algorithm statistics
+-----------------------------------------
+Number of counterexample checks:    0
+
+Code Coverage
+-----------------------------
+  Function coverage:      0.674
+  Visited lines:          777
+  Total lines:            973
+  Line coverage:          0.799
+  Visited conditions:     160
+  Total conditions:       256
+  Condition coverage:     0.625
+
+CPAchecker general statistics
+-----------------------------
+Number of program locations:     1370
+Number of CFA edges:             1513
+Number of relevant variables:    144
+Number of functions:             46
+Number of loops:                 12
+Size of reached set:             1238
+  Number of reached locations:   434 (32%)
+    Avg states per location:     2
+    Max states per location:     23 (at node N393)
+  Number of reached functions:   31 (67%)
+  Number of partitions:          1238
+    Avg size of partitions:      1
+    Max size of partitions:      1
+  Number of target states:       0
+  Size of final wait list        1
+
+Time for analysis setup:          1.515s
+  Time for loading CPAs:          0.394s
+  Time for loading parser:        0.255s
+  Time for CFA construction:      0.804s
+    Time for parsing file(s):     0.222s
+    Time for AST to CFA:          0.302s
+    Time for CFA sanity check:    0.044s
+    Time for post-processing:     0.203s
+      Time for var class.:        0.112s
+    Time for CFA export:          0.245s
+Time for Analysis:               54.204s
+CPU time for analysis:           55.500s
+Total time for CPAchecker:       55.722s
+Total CPU time for CPAchecker:   58.430s
+Time for statistics:              0.109s
+
+Time for Garbage Collector:       0.119s (in 9 runs)
+Garbage Collector(s) used:    PS MarkSweep, PS Scavenge
+Used heap memory:                 90MB (    86 MiB) max;     51MB (    49 MiB) avg;     98MB (    94 MiB) peak
+Used non-heap memory:             40MB (    38 MiB) max;     39MB (    37 MiB) avg;     40MB (    38 MiB) peak
+Used in PS Old Gen pool:          14MB (    14 MiB) max;     14MB (    13 MiB) avg;     17MB (    16 MiB) peak
+Allocated heap memory:           128MB (   122 MiB) max;    126MB (   120 MiB) avg
+Allocated non-heap memory:        41MB (    39 MiB) max;     40MB (    38 MiB) avg
+Total process virtual memory:   4463MB (  4257 MiB) max;   4223MB (  4027 MiB) avg
+
+Verification result: UNKNOWN, incomplete analysis.
+More details about the verification run can be found in the directory "/tmp/vstte-run-nzdmcs3x/output".

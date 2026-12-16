@@ -1,0 +1,20 @@
+line 2173:	N599 -{int tmp;}-> N600
+line 2179:	N603 -{ldv_initialize();}-> N604
+line 2180:	N604 -{ldv_handler_precall();}-> N605
+line 2181:	N605 -{driver_ni_670x_init_module()}-> N323
+line 1877:	N326 -{retval = comedi_driver_register(&driver_ni_670x);}-> N327
+line 1878:	N327 -{[!(retval < 0)]}-> N330
+line 2182:	N606 -{[!(tmp != 0)]}-> N609
+line 2204:	N632 -{tmp___1 = __VERIFIER_nondet_int();}-> N633
+line 2205:	N633 -{[!(tmp___1 != 0)]}-> N636
+line 2211:	N634 -{ldv_handler_precall();}-> N638
+line 2212:	N638 -{driver_ni_670x_cleanup_module()}-> N336
+line 1893:	N337 -{pci_unregister_driver(&driver_ni_670x_pci_driver);}-> N338
+line 1894:	N338 -{comedi_driver_unregister(&driver_ni_670x);}-> N339
+line 2214:	N640 -{ldv_check_final_state()}-> N653
+line 2244:	N657 -{tmp = ldv_module_license();}-> N658
+line 2245:	N658 -{[tmp == 1]}-> N660
+line 2250:	N659 -{tmp___0 = ldv_module_author();}-> N663
+line 2251:	N663 -{[!(tmp___0 == 1)]}-> N666
+line 2254:	N666 -{ldv_error()}-> N644
+line 2223:	N646 -{__VERIFIER_error();}-> N647

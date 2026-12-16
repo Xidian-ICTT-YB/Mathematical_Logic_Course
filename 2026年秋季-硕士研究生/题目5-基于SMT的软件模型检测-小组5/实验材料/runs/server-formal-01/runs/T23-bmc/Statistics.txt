@@ -1,0 +1,94 @@
+PredicateCPA statistics
+-----------------------
+Number of abstractions:            0 (0% of all post computations)
+Number of strengthen sat checks:   0
+Number of coverage checks:         7456
+  BDD entailment checks:           0
+Number of SMT sat checks:          0
+  trivial:                         0
+  cached:                          0
+
+Max ABE block size:                       0
+Number of predicates discovered:          0
+
+
+Time for post operator:                  3.696s
+  Time for path formula creation:        3.669s
+Time for strengthen operator:            0.135s
+Time for prec operator:                  0.103s
+Time for merge operator:                 0.629s
+Time for coverage check:                 0.001s
+Total time for SMT solver (w/o itp):     0.000s
+
+
+PrecisionBootstrap statistics
+-----------------------------
+Init. function predicates:                         0
+Init. global predicates:                           0
+Init. location predicates:                         0
+
+Invariant Generation statistics
+-------------------------------
+
+Bounds CPA statistics
+---------------------
+Bound k:                                           101
+Maximum loop iteration reached:                    102
+
+
+ValueAnalysisCPA statistics
+---------------------------
+Number of variables:                                2884499 (count: 109318, min: 0, max: 33, avg: 26.39)
+Number of global variables:                         2281665 (count: 109318, min: 0, max: 22, avg: 20.87)
+
+ValueAnalysisPrecisionAdjustment statistics
+-------------------------------------------
+Number of abstraction computations:                  123251
+Total time for liveness abstraction:                   0.000s
+Total time for abstraction computation:                0.731s
+Total time for path thresholds:                        0.000s
+Number of tracked memory locations:                49
+
+ValueAnalysisTransferRelation statistics
+----------------------------------------
+Number of Assumptions:                                20524
+Number of deterministic Assumptions:                  11642
+Level of Determinism:                              57%
+
+ConstraintsStrengthenOperator statistics
+----------------------------------------
+Total time for strengthening by ConstraintsCPA:     0.000s
+Replaced symbolic expressions: 0
+
+AutomatonAnalysis (SVCOMP) statistics
+-------------------------------------
+Number of states:                                  1
+Total time for successor computation:                  0.116s
+Automaton transfers with branching:                0
+Automaton transfer successors:                       123252 (count: 123252, min: 1, max: 1, avg: 1.00) [1 x 123252]
+
+CPA algorithm statistics
+------------------------
+Number of iterations:            129722
+Max size of waitlist:            201
+Average size of waitlist:        34
+Number of computed successors:   123252
+Max successors for one state:    2
+Number of times merged:          3728
+Number of times stopped:         3728
+Number of times breaked:         0
+
+Total time for CPA algorithm:        10.422s (Max:     1.083s)
+  Time for choose from waitlist:      0.063s
+  Time for precision adjustment:      3.051s
+  Time for transfer relation:         5.727s
+  Time for merge operator:            0.912s
+  Time for stop operator:             0.115s
+  Time for adding to reached set:     0.203s
+
+BMC algorithm statistics
+------------------------
+Time for BMC formula creation:          22.109s
+Time for final sat check:                0.002s
+Time for bounding assertions check:     29.400s
+

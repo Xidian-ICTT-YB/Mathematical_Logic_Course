@@ -1,0 +1,201 @@
+line 4129:	N1697 -{int ldv_retval_5 = 0;}-> N1698
+line 4130:	N1698 -{int ldv_retval_4 = 0;}-> N1699
+line 4459:	N1705 -{int INTERF_STATE = 0;}-> N1706
+line 4462:	N1708 -{struct urb *usb_urb = 0;}-> N1709
+line 4463:	N1709 -{struct usb_device *usb_dev = 0;}-> N1710
+line 4464:	N1710 -{int dev_counter = 0;}-> N1711
+line 4179:	N559 -{ldv_zalloc(32UL)}-> N124
+line 3595:	N128 -{tmp___0 = __VERIFIER_nondet_int();}-> N129
+line 3596:	N129 -{[!(tmp___0 != 0)]}-> N132
+line 3599:	N132 -{tmp = calloc(1UL, size);}-> N134
+line 3600:	N134 -{p = tmp;}-> N135
+line 3601:	N135 -{[((unsigned long)p) != ((unsigned long)((void *)0))]}-> N136
+line 4181:	N561 -{ldv_zalloc(8UL)}-> N124
+line 3595:	N128 -{tmp___0 = __VERIFIER_nondet_int();}-> N129
+line 3596:	N129 -{[!(tmp___0 != 0)]}-> N132
+line 3599:	N132 -{tmp = calloc(1UL, size);}-> N134
+line 3600:	N134 -{p = tmp;}-> N135
+line 3601:	N135 -{[((unsigned long)p) != ((unsigned long)((void *)0))]}-> N136
+line 4189:	N569 -{ldv_zalloc(1UL)}-> N124
+line 3595:	N128 -{tmp___0 = __VERIFIER_nondet_int();}-> N129
+line 3596:	N129 -{[!(tmp___0 != 0)]}-> N132
+line 3599:	N132 -{tmp = calloc(1UL, size);}-> N134
+line 3600:	N134 -{p = tmp;}-> N135
+line 3601:	N135 -{[((unsigned long)p) != ((unsigned long)((void *)0))]}-> N136
+line 4191:	N571 -{ldv_initialize();}-> N572
+line 4192:	N572 -{memset((void *)(&ldvarg0), 0, 4UL);}-> N573
+line 4195:	N575 -{ldv_state_variable_0 = 1;}-> N576
+line 4196:	N576 -{ldv_state_variable_2 = 0;}-> N577
+lines 4197-4198:	N577 -{Label: ldv_26531}-> N578
+line 4198:	N578 -{tmp___5 = __VERIFIER_nondet_int();}-> N579
+line 4318:	N659 -{[tmp___5 == 2]}-> N699
+line 4319:	N699 -{[!(ldv_state_variable_2 != 0)]}-> N703
+line 4372:	N751 -{Goto: ldv_26531}-> N578
+line 4198:	N578 -{tmp___5 = __VERIFIER_nondet_int();}-> N579
+line 4318:	N659 -{[tmp___5 == 2]}-> N699
+line 4319:	N699 -{[!(ldv_state_variable_2 != 0)]}-> N703
+line 4372:	N751 -{Goto: ldv_26531}-> N578
+line 4198:	N578 -{tmp___5 = __VERIFIER_nondet_int();}-> N579
+line 4318:	N659 -{[tmp___5 == 2]}-> N699
+line 4319:	N699 -{[ldv_state_variable_2 != 0]}-> N702
+line 4320:	N702 -{tmp___8 = __VERIFIER_nondet_int();}-> N704
+line 4347:	N726 -{[tmp___8 == 3]}-> N733
+line 4348:	N733 -{[ldv_state_variable_2 == 1]}-> N736
+line 4349:	N736 -{idmouse_open(idmouse_fops_group1, idmouse_fops_group2)}-> N330
+line 3906:	N333 -{int result;}-> N334
+line 3908:	N335 -{void *tmp___0;}-> N336
+line 3911:	N336 -{iminor((const struct inode *)inode)}-> N73
+line 3912:	N337 -{interface = usb_find_interface(&idmouse_driver, (int)tmp);}-> N338
+line 3913:	N338 -{[!(((unsigned long)interface) == ((unsigned long)((struct usb_interface *)0)))]}-> N341
+line 3918:	N339 -{mutex_lock_nested(&open_disc_mutex, 0U);}-> N343
+line 3919:	N343 -{ldv_usb_get_intfdata_2(interface)}-> N764
+line 4392:	N766 -{ldv_usb_get_intfdata()}-> N808
+line 3920:	N344 -{dev = (struct usb_idmouse *)tmp___0;}-> N345
+line 3921:	N345 -{[!(((unsigned long)dev) == ((unsigned long)((struct usb_idmouse *)0)))]}-> N348
+line 3927:	N346 -{mutex_lock_nested(&(dev->lock), 0U);}-> N351
+line 3928:	N351 -{mutex_unlock(&open_disc_mutex);}-> N352
+line 3929:	N352 -{[!((dev->open) != 0)]}-> N355
+line 3932:	N355 -{ldv_usb_autopm_get_interface_3(interface)}-> N770
+line 4401:	N772 -{ldv_get_interface(ldv_func_arg1)}-> N937
+line 4653:	N939 -{int tmp;}-> N940
+line 4656:	N940 -{ldv_undef_int()}-> N139
+line 4657:	N941 -{res = tmp;}-> N942
+line 4658:	N942 -{[res <= 0]}-> N944
+line 4663:	N943 -{[!(res == 0)]}-> N949
+line 3933:	N357 -{[!(result != 0)]}-> N360
+line 3938:	N358 -{idmouse_create_image(dev)}-> N176
+line 3732:	N190 -{int tmp___7;}-> N191
+line 3738:	N194 -{__len = 15UL;}-> N195
+line 3739:	N195 -{[!(__len > 63UL)]}-> N198
+line 3746:	N196 -{bytes_read = 15;}-> N203
+line 3747:	N203 -{__create_pipe(dev->udev, 0U)}-> N93
+lines 3748-3749:	N204 -{result = usb_control_msg(dev->udev, tmp | 2147483648U, 34, 66, 0, 0, (void *)0, 0, 1000);}-> N205
+line 3750:	N205 -{[!(result < 0)]}-> N208
+line 3755:	N206 -{__create_pipe(dev->udev, 0U)}-> N93
+lines 3756-3757:	N210 -{result = usb_control_msg(dev->udev, tmp___0 | 2147483648U, 35, 66, 1, 0, (void *)0, 0, 1000);}-> N211
+line 3758:	N211 -{[!(result < 0)]}-> N214
+line 3763:	N212 -{__create_pipe(dev->udev, 0U)}-> N93
+lines 3764-3765:	N216 -{result = usb_control_msg(dev->udev, tmp___1 | 2147483648U, 33, 66, 0, 0, (void *)0, 0, 1000);}-> N217
+line 3766:	N217 -{[!(result < 0)]}-> N220
+line 3771:	N218 -{__create_pipe(dev->udev, 0U)}-> N93
+lines 3772-3773:	N222 -{result = usb_control_msg(dev->udev, tmp___2 | 2147483648U, 33, 66, 0, 0, (void *)0, 0, 1000);}-> N223
+line 3774:	N223 -{[!(result < 0)]}-> N226
+line 3779:	N224 -{__create_pipe(dev->udev, 0U)}-> N93
+lines 3780-3781:	N228 -{result = usb_control_msg(dev->udev, tmp___3 | 2147483648U, 32, 66, 0, 0, (void *)0, 0, 1000);}-> N229
+line 3782:	N229 -{[!(result < 0)]}-> N232
+line 3787:	N230 -{__create_pipe(dev->udev, 0U)}-> N93
+lines 3788-3789:	N234 -{result = usb_control_msg(dev->udev, tmp___4 | 2147483648U, 32, 66, 0, 0, (void *)0, 0, 1000);}-> N235
+line 3790:	N235 -{[!(result < 0)]}-> N238
+line 3821:	N265 -{[((unsigned int)bytes_read) <= 65039U]}-> N267
+line 3822:	N267 -{Goto: ldv_26400}-> N241
+line 3797:	N243 -{__create_pipe(dev->udev, __CPAchecker_TMP_2)}-> N93
+lines 3798-3799:	N246 -{result = usb_bulk_msg(dev->udev, tmp___5 | 3221225600U, __CPAchecker_TMP_3 + ((unsigned long)bytes_read), __CPAchecker_TMP_4, &bulk_read, 5000);}-> N247
+line 3800:	N247 -{[!(result < 0)]}-> N250
+line 3811:	N248 -{get_current()}-> N40
+line 3812:	N257 -{signal_pending(tmp___6)}-> N85
+line 3504:	N88 -{test_tsk_thread_flag(p, 2)}-> N78
+line 3494:	N81 -{test_ti_thread_flag(__CPAchecker_TMP_0, flag)}-> N67
+line 3469:	N69 -{variable_test_bit((long)flag, (const volatile unsigned long *)(&(ti->flags)))}-> N34
+line 3505:	N89 -{ldv__builtin_expect(tmp != 0, 0L)}-> N167
+line 3813:	N258 -{[tmp___7 != 0]}-> N260
+line 3828:	N271 -{__create_pipe(dev->udev, 0U)}-> N93
+line 3829:	N272 -{usb_control_msg(dev->udev, tmp___8 | 2147483648U, 34, 66, 0, 0, (void *)0, 0, 1000);}-> N273
+line 3830:	N273 -{bytes_read = 239;}-> N274
+line 3840:	N283 -{[((unsigned int)bytes_read) <= 65039U]}-> N285
+line 3841:	N285 -{Goto: ldv_26402}-> N276
+line 3833:	N277 -{[((unsigned int)(*((dev->bulk_in_buffer) + ((unsigned long)bytes_read)))) != 0U]}-> N279
+line 3939:	N362 -{[result != 0]}-> N364
+line 3949:	N370 -{mutex_unlock(&(dev->lock));}-> N371
+line 4350:	N738 -{[!(ldv_retval_5 == 0)]}-> N741
+line 4372:	N751 -{Goto: ldv_26531}-> N578
+line 4198:	N578 -{tmp___5 = __VERIFIER_nondet_int();}-> N579
+line 4318:	N659 -{[tmp___5 == 2]}-> N699
+line 4319:	N699 -{[ldv_state_variable_2 != 0]}-> N702
+line 4320:	N702 -{tmp___8 = __VERIFIER_nondet_int();}-> N704
+line 4347:	N726 -{[tmp___8 == 3]}-> N733
+line 4348:	N733 -{[ldv_state_variable_2 == 1]}-> N736
+line 4349:	N736 -{idmouse_open(idmouse_fops_group1, idmouse_fops_group2)}-> N330
+line 3906:	N333 -{int result;}-> N334
+line 3908:	N335 -{void *tmp___0;}-> N336
+line 3911:	N336 -{iminor((const struct inode *)inode)}-> N73
+line 3912:	N337 -{interface = usb_find_interface(&idmouse_driver, (int)tmp);}-> N338
+line 3913:	N338 -{[!(((unsigned long)interface) == ((unsigned long)((struct usb_interface *)0)))]}-> N341
+line 3918:	N339 -{mutex_lock_nested(&open_disc_mutex, 0U);}-> N343
+line 3919:	N343 -{ldv_usb_get_intfdata_2(interface)}-> N764
+line 4392:	N766 -{ldv_usb_get_intfdata()}-> N808
+line 3920:	N344 -{dev = (struct usb_idmouse *)tmp___0;}-> N345
+line 3921:	N345 -{[!(((unsigned long)dev) == ((unsigned long)((struct usb_idmouse *)0)))]}-> N348
+line 3927:	N346 -{mutex_lock_nested(&(dev->lock), 0U);}-> N351
+line 3928:	N351 -{mutex_unlock(&open_disc_mutex);}-> N352
+line 3929:	N352 -{[!((dev->open) != 0)]}-> N355
+line 3932:	N355 -{ldv_usb_autopm_get_interface_3(interface)}-> N770
+line 4401:	N772 -{ldv_get_interface(ldv_func_arg1)}-> N937
+line 4653:	N939 -{int tmp;}-> N940
+line 4656:	N940 -{ldv_undef_int()}-> N139
+line 4657:	N941 -{res = tmp;}-> N942
+line 4658:	N942 -{[res <= 0]}-> N944
+line 4663:	N943 -{[!(res == 0)]}-> N949
+line 3933:	N357 -{[!(result != 0)]}-> N360
+line 3938:	N358 -{idmouse_create_image(dev)}-> N176
+line 3738:	N194 -{__len = 15UL;}-> N195
+line 3739:	N195 -{[!(__len > 63UL)]}-> N198
+line 3747:	N203 -{__create_pipe(dev->udev, 0U)}-> N93
+lines 3748-3749:	N204 -{result = usb_control_msg(dev->udev, tmp | 2147483648U, 34, 66, 0, 0, (void *)0, 0, 1000);}-> N205
+line 3750:	N205 -{[!(result < 0)]}-> N208
+line 3755:	N206 -{__create_pipe(dev->udev, 0U)}-> N93
+lines 3756-3757:	N210 -{result = usb_control_msg(dev->udev, tmp___0 | 2147483648U, 35, 66, 1, 0, (void *)0, 0, 1000);}-> N211
+line 3758:	N211 -{[!(result < 0)]}-> N214
+line 3763:	N212 -{__create_pipe(dev->udev, 0U)}-> N93
+lines 3764-3765:	N216 -{result = usb_control_msg(dev->udev, tmp___1 | 2147483648U, 33, 66, 0, 0, (void *)0, 0, 1000);}-> N217
+line 3766:	N217 -{[!(result < 0)]}-> N220
+line 3771:	N218 -{__create_pipe(dev->udev, 0U)}-> N93
+lines 3772-3773:	N222 -{result = usb_control_msg(dev->udev, tmp___2 | 2147483648U, 33, 66, 0, 0, (void *)0, 0, 1000);}-> N223
+line 3774:	N223 -{[!(result < 0)]}-> N226
+line 3779:	N224 -{__create_pipe(dev->udev, 0U)}-> N93
+lines 3780-3781:	N228 -{result = usb_control_msg(dev->udev, tmp___3 | 2147483648U, 32, 66, 0, 0, (void *)0, 0, 1000);}-> N229
+line 3782:	N229 -{[!(result < 0)]}-> N232
+line 3787:	N230 -{__create_pipe(dev->udev, 0U)}-> N93
+lines 3788-3789:	N234 -{result = usb_control_msg(dev->udev, tmp___4 | 2147483648U, 32, 66, 0, 0, (void *)0, 0, 1000);}-> N235
+line 3790:	N235 -{[result < 0]}-> N237
+line 3828:	N271 -{__create_pipe(dev->udev, 0U)}-> N93
+line 3829:	N272 -{usb_control_msg(dev->udev, tmp___8 | 2147483648U, 34, 66, 0, 0, (void *)0, 0, 1000);}-> N273
+line 3830:	N273 -{bytes_read = 239;}-> N274
+line 3840:	N283 -{[((unsigned int)bytes_read) <= 65039U]}-> N285
+line 3841:	N285 -{Goto: ldv_26402}-> N276
+line 3833:	N277 -{[!(((unsigned int)(*((dev->bulk_in_buffer) + ((unsigned long)bytes_read)))) != 0U)]}-> N280
+line 3838:	N278 -{bytes_read = bytes_read + 225;}-> N282
+line 3840:	N283 -{[((unsigned int)bytes_read) <= 65039U]}-> N285
+line 3841:	N285 -{Goto: ldv_26402}-> N276
+line 3833:	N277 -{[!(((unsigned int)(*((dev->bulk_in_buffer) + ((unsigned long)bytes_read)))) != 0U)]}-> N280
+line 3838:	N278 -{bytes_read = bytes_read + 225;}-> N282
+line 3840:	N283 -{[((unsigned int)bytes_read) <= 65039U]}-> N285
+line 3841:	N285 -{Goto: ldv_26402}-> N276
+line 3833:	N277 -{[((unsigned int)(*((dev->bulk_in_buffer) + ((unsigned long)bytes_read)))) != 0U]}-> N279
+line 3939:	N362 -{[result != 0]}-> N364
+line 3949:	N370 -{mutex_unlock(&(dev->lock));}-> N371
+line 4350:	N738 -{[!(ldv_retval_5 == 0)]}-> N741
+line 4372:	N751 -{Goto: ldv_26531}-> N578
+line 4198:	N578 -{tmp___5 = __VERIFIER_nondet_int();}-> N579
+line 4277:	N584 -{[tmp___5 == 1]}-> N658
+line 4278:	N658 -{[ldv_state_variable_0 != 0]}-> N661
+line 4279:	N661 -{tmp___7 = __VERIFIER_nondet_int();}-> N663
+line 4290:	N668 -{[tmp___7 == 1]}-> N677
+line 4291:	N677 -{[ldv_state_variable_0 == 1]}-> N680
+line 4292:	N680 -{idmouse_driver_init()}-> N513
+line 4114:	N515 -{ldv_usb_register_driver_9(&idmouse_driver, &__this_module, "idmouse")}-> N786
+line 4434:	N793 -{ldv_usb_driver_1()}-> N524
+line 4140:	N526 -{ldv_zalloc(1520UL)}-> N124
+line 3595:	N128 -{tmp___0 = __VERIFIER_nondet_int();}-> N129
+line 3596:	N129 -{[!(tmp___0 != 0)]}-> N132
+line 3599:	N132 -{tmp = calloc(1UL, size);}-> N134
+line 3600:	N134 -{p = tmp;}-> N135
+line 3601:	N135 -{[((unsigned long)p) != ((unsigned long)((void *)0))]}-> N136
+line 4293:	N682 -{[!(ldv_retval_4 == 0)]}-> N685
+line 4300:	N683 -{[ldv_retval_4 != 0]}-> N690
+line 4374:	N754 -{ldv_check_final_state()}-> N987
+line 4725:	N988 -{[((unsigned long)usb_urb) == ((unsigned long)((struct urb *)0))]}-> N990
+line 4730:	N989 -{[((unsigned long)usb_dev) == ((unsigned long)((struct usb_device *)0))]}-> N994
+line 4735:	N993 -{[dev_counter == 0]}-> N998
+line 4740:	N997 -{[!(INTERF_STATE == 0)]}-> N1003
+line 4743:	N1003 -{ldv_error()}-> N157
+line 3639:	N159 -{__VERIFIER_error();}-> N160

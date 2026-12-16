@@ -1,0 +1,54 @@
+line 1351:	N658 -{int ldv_count_1 = 0;}-> N659
+line 1352:	N659 -{int ldv_count_2 = 0;}-> N660
+line 1362:	N661 -{int ldv_call_dev_attr_of_sensor_device_attribute = 0;}-> N662
+line 1192:	N279 -{int tmp;}-> N280
+line 1197:	N282 -{ldv_s_s3c_hwmon_driver_platform_driver = 0;}-> N283
+line 1199:	N284 -{ldv_initialize()}-> N419
+line 1200:	N285 -{ldv_handler_precall();}-> N286
+line 1201:	N286 -{s3c_hwmon_init()}-> N264
+line 1202:	N287 -{[!(tmp != 0)]}-> N290
+line 1240:	N326 -{tmp___1 = __VERIFIER_nondet_int();}-> N327
+line 1241:	N327 -{[tmp___1 != 0]}-> N329
+line 1242:	N329 -{Goto: ldv_9952}-> N293
+line 1209:	N294 -{tmp___0 = __VERIFIER_nondet_int();}-> N295
+line 1211:	N296 -{[tmp___0 == 0]}-> N299
+line 1212:	N299 -{[ldv_s_s3c_hwmon_driver_platform_driver == 0]}-> N302
+line 1213:	N302 -{s3c_hwmon_probe(var_group1)}-> N131
+line 1017:	N136 -{void *tmp;}-> N137
+line 1020:	N139 -{long tmp___1;}-> N140
+line 1022:	N141 -{long tmp___3;}-> N142
+line 1026:	N143 -{pdata = (struct s3c_hwmon_pdata *)(dev->dev.platform_data);}-> N144
+line 1027:	N144 -{ret = 0;}-> N145
+line 1028:	N145 -{[!(((unsigned long)pdata) == ((unsigned long)((struct s3c_hwmon_pdata *)0)))]}-> N148
+line 1034:	N146 -{kzalloc(800U, 208U)}-> N7
+line 840:	N9 -{kmalloc(size, flags | 32768U)}-> N1
+line 1035:	N151 -{hwmon = (struct s3c_hwmon *)tmp;}-> N152
+line 1036:	N152 -{[!(((unsigned long)hwmon) == ((unsigned long)((struct s3c_hwmon *)0)))]}-> N155
+line 1042:	N153 -{platform_set_drvdata(dev, (void *)hwmon)}-> N19
+line 862:	N20 -{dev_set_drvdata(&(pdev->dev), data);}-> N21
+line 1043:	N158 -{__mutex_init(&(hwmon->lock), "&hwmon->lock", &__key);}-> N159
+line 1045:	N161 -{IS_ERR(__CPAchecker_TMP_0)}-> N346
+line 1269:	N348 -{ldv_is_err(ptr)}-> N373
+line 1046:	N162 -{[!(tmp___1 != 0L)]}-> N165
+line 1054:	N163 -{s3c_hwmon_add_raw(&(dev->dev))}-> N37
+line 1055:	N171 -{[!(ret != 0)]}-> N174
+line 1061:	N177 -{IS_ERR(__CPAchecker_TMP_2)}-> N346
+line 1269:	N348 -{ldv_is_err(ptr)}-> N373
+line 1062:	N178 -{[!(tmp___3 != 0L)]}-> N181
+line 1070:	N179 -{i = 0;}-> N187
+line 1115:	N224 -{[((unsigned int)i) <= 7U]}-> N226
+line 1116:	N226 -{Goto: ldv_9893}-> N189
+line 1073:	N190 -{cfg = (pdata->in)[i];}-> N191
+line 1074:	N191 -{[!(((unsigned long)cfg) == ((unsigned long)((struct s3c_hwmon_chcfg *)0)))]}-> N194
+line 1079:	N192 -{[(cfg->mult) > 65535U]}-> N197
+lines 1080-1081:	N197 -{dev_warn((const struct device *)(&(dev->dev)), "channel %d multiplier too large\n", i);}-> N199
+line 1085:	N196 -{[!((cfg->div) == 0U)]}-> N202
+lines 1091-1092:	N200 -{s3c_hwmon_create_attr(&(dev->dev), (pdata->in)[i], ((struct s3c_hwmon_attr *)(&(hwmon->attrs))) + ((unsigned int)i), i)}-> N91
+line 968:	N94 -{snprintf((char *)(&(attrs->in_name)), 12U, "in%d_input", channel);}-> N95
+line 974:	N100 -{ldv_device_create_file_5(dev, (const struct device_attribute *)(&(attr->dev_attr)))}-> N352
+line 1278:	N354 -{ldv_device_create_file_dev_attr_of_sensor_device_attribute(ldv_func_arg2)}-> N406
+line 1368:	N407 -{[ldv_call_dev_attr_of_sensor_device_attribute == 0]}-> N409
+line 1369:	N409 -{ldv_count_2 = ldv_count_2 + 1;}-> N411
+line 1371:	N412 -{[!(ldv_count_1 >= ldv_count_2)]}-> N415
+line 1374:	N415 -{ldv_error()}-> N364
+line 1297:	N366 -{__VERIFIER_error();}-> N367

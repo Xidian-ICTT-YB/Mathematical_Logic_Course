@@ -1,0 +1,363 @@
+Running CPAchecker with Java heap of size 1500M.
+Running CPAchecker with default stack size (1024k). Specify a larger value with -stack if needed.
+Using the following resource limits: CPU-time limit of 900s (ResourceLimitChecker.fromConfiguration, INFO)
+
+CPAchecker 1.6.1-svn 23022 (OpenJDK 64-Bit Server VM 1.8.0_514) started (CPAchecker.run, INFO)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (PredicateCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+Using predicate analysis with MathSAT5 version 5.3.12 (fd820dac73f2) (Aug  8 2016 11:12:19, gmp 5.1.3, gcc 5.3.0, 64-bit) and JFactory 1.21. (PredicateCPA:PredicateCPA.<init>, INFO)
+
+Using refinement for predicate analysis with PredicateAbstractionRefinementStrategy strategy. (PredicateCPA:PredicateCPARefiner.<init>, INFO)
+
+The following configuration options were specified but are not used:
+ counterexample.checker.config 
+ (CPAchecker.printConfigurationWarnings, WARNING)
+
+Starting analysis ... (CPAchecker.runAlgorithm, INFO)
+
+Assuming external function ldv_initialize to be a constant function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function iio_trigger_unregister to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function free_irq to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function put_device to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function platform_get_resource to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function iio_trigger_alloc to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function request_threaded_irq to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function iio_trigger_register to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function dev_err to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function __platform_driver_register to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function platform_driver_unregister to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function iio_trigger_poll to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Error path found, starting counterexample check with CBMC. (CounterexampleCheckAlgorithm.checkCounterexample, INFO)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <command-line>: warning: "__STDC_VERSION__" redefined (ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <built-in>: note: this is the location of the previous definition (ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <command-line>: warning: "__STDC_VERSION__" redefined (ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <built-in>: note: this is the location of the previous definition (ProcessExecutor.handleErrorOutput, WARNING)
+
+CBMC returned successfully, but printed warnings, ignoring the result. Please check the log above! (CBMCChecker.checkCounterexample, WARNING)
+
+Warning: Counterexample found, but feasibility could not be verified (Counterexample could not be analyzed: CBMC could not verify the program (CBMC exit code was 10)!) (CBMCChecker.checkCounterexample, WARNING)
+
+Infeasible counterexample found, but could not remove it from the ARG. Therefore, we cannot prove safety. (ExceptionHandlingAlgorithm.handleExceptionWithErrorPath, WARNING)
+
+Error path found, starting counterexample check with CBMC. (CounterexampleCheckAlgorithm.checkCounterexample, INFO)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <command-line>: warning: "__STDC_VERSION__" redefined (ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <built-in>: note: this is the location of the previous definition (ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <command-line>: warning: "__STDC_VERSION__" redefined (ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <built-in>: note: this is the location of the previous definition (ProcessExecutor.handleErrorOutput, WARNING)
+
+CBMC returned successfully, but printed warnings, ignoring the result. Please check the log above! (CBMCChecker.checkCounterexample, WARNING)
+
+Warning: Counterexample found, but feasibility could not be verified (Counterexample could not be analyzed: CBMC could not verify the program (CBMC exit code was 10)!) (CBMCChecker.checkCounterexample, WARNING)
+
+Another infeasible counterexample found which could not be removed from the ARG. (ExceptionHandlingAlgorithm.handleExceptionWithErrorPath, INFO)
+
+Error path found, starting counterexample check with CBMC. (CounterexampleCheckAlgorithm.checkCounterexample, INFO)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <command-line>: warning: "__STDC_VERSION__" redefined (ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <built-in>: note: this is the location of the previous definition (ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <command-line>: warning: "__STDC_VERSION__" redefined (ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <built-in>: note: this is the location of the previous definition (ProcessExecutor.handleErrorOutput, WARNING)
+
+CBMC returned successfully, but printed warnings, ignoring the result. Please check the log above! (CBMCChecker.checkCounterexample, WARNING)
+
+Warning: Counterexample found, but feasibility could not be verified (Counterexample could not be analyzed: CBMC could not verify the program (CBMC exit code was 0)!) (CBMCChecker.checkCounterexample, WARNING)
+
+Another infeasible counterexample found which could not be removed from the ARG. (ExceptionHandlingAlgorithm.handleExceptionWithErrorPath, INFO)
+
+Error path found, starting counterexample check with CBMC. (CounterexampleCheckAlgorithm.checkCounterexample, INFO)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <command-line>: warning: "__STDC_VERSION__" redefined (ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <built-in>: note: this is the location of the previous definition (ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <command-line>: warning: "__STDC_VERSION__" redefined (ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <built-in>: note: this is the location of the previous definition (ProcessExecutor.handleErrorOutput, WARNING)
+
+CBMC returned successfully, but printed warnings, ignoring the result. Please check the log above! (CBMCChecker.checkCounterexample, WARNING)
+
+Warning: Counterexample found, but feasibility could not be verified (Counterexample could not be analyzed: CBMC could not verify the program (CBMC exit code was 0)!) (CBMCChecker.checkCounterexample, WARNING)
+
+Another infeasible counterexample found which could not be removed from the ARG. (ExceptionHandlingAlgorithm.handleExceptionWithErrorPath, INFO)
+
+Error path found, starting counterexample check with CBMC. (CounterexampleCheckAlgorithm.checkCounterexample, INFO)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <command-line>: warning: "__STDC_VERSION__" redefined (ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <built-in>: note: this is the location of the previous definition (ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <command-line>: warning: "__STDC_VERSION__" redefined (ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <built-in>: note: this is the location of the previous definition (ProcessExecutor.handleErrorOutput, WARNING)
+
+CBMC returned successfully, but printed warnings, ignoring the result. Please check the log above! (CBMCChecker.checkCounterexample, WARNING)
+
+Warning: Counterexample found, but feasibility could not be verified (Counterexample could not be analyzed: CBMC could not verify the program (CBMC exit code was 10)!) (CBMCChecker.checkCounterexample, WARNING)
+
+Another infeasible counterexample found which could not be removed from the ARG. (ExceptionHandlingAlgorithm.handleExceptionWithErrorPath, INFO)
+
+Error path found, starting counterexample check with CBMC. (CounterexampleCheckAlgorithm.checkCounterexample, INFO)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <command-line>: warning: "__STDC_VERSION__" redefined (ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <built-in>: note: this is the location of the previous definition (ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <command-line>: warning: "__STDC_VERSION__" redefined (ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <built-in>: note: this is the location of the previous definition (ProcessExecutor.handleErrorOutput, WARNING)
+
+CBMC returned successfully, but printed warnings, ignoring the result. Please check the log above! (CBMCChecker.checkCounterexample, WARNING)
+
+Warning: Counterexample found, but feasibility could not be verified (Counterexample could not be analyzed: CBMC could not verify the program (CBMC exit code was 0)!) (CBMCChecker.checkCounterexample, WARNING)
+
+Another infeasible counterexample found which could not be removed from the ARG. (ExceptionHandlingAlgorithm.handleExceptionWithErrorPath, INFO)
+
+Error path found, starting counterexample check with CBMC. (CounterexampleCheckAlgorithm.checkCounterexample, INFO)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <command-line>: warning: "__STDC_VERSION__" redefined (ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <built-in>: note: this is the location of the previous definition (ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <command-line>: warning: "__STDC_VERSION__" redefined (ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <built-in>: note: this is the location of the previous definition (ProcessExecutor.handleErrorOutput, WARNING)
+
+timeout: sending signal TERM to command ‘taskset’
+Exit code from /data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc was 15 (ProcessExecutor.handleExitCode, WARNING)
+
+Shutdown requested (The JVM is shutting down, probably because Ctrl+C was pressed.), waiting for termination. (ForceTerminationOnShutdown$1.shutdownRequested, WARNING)
+
+Killing /data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc due to user interrupt (ProcessExecutor.join, WARNING)
+
+Warning: Analysis interrupted (AbstractFuture.get, WARNING)
+
+PredicateCPA statistics
+-----------------------
+Number of abstractions:            171 (2% of all post computations)
+  Times abstraction was reused:    0
+  Because of function entry/exit:  0 (0%)
+  Because of loop head:            131 (77%)
+  Because of join nodes:           0 (0%)
+  Because of threshold:            0 (0%)
+  Because of target state:         40 (23%)
+  Times precision was empty:       6 (4%)
+  Times precision was {false}:     0 (0%)
+  Times result was cached:         35 (20%)
+  Times cartesian abs was used:    0 (0%)
+  Times boolean abs was used:      130 (76%)
+  Times result was 'false':        63 (37%)
+Number of strengthen sat checks:   0
+Number of coverage checks:         1312
+  BDD entailment checks:           54
+Number of SMT sat checks:          0
+  trivial:                         0
+  cached:                          0
+
+Max ABE block size:                       105
+Number of predicates discovered:          13
+Number of abstraction locations:          2
+Max number of predicates per location:    12
+Avg number of predicates per location:    7
+Total predicates per abstraction:         384
+Max number of predicates per abstraction: 12
+Avg number of predicates per abstraction: 2.95
+Number of irrelevant predicates:          38 (10%)
+Number of preds handled by boolean abs:   346 (90%)
+  Total number of models for allsat:      92
+  Max number of models for allsat:        10
+  Avg number of models for allsat:        0.71
+
+Number of path formula cache hits:   10380 (76%)
+
+Time for post operator:                  0.390s
+  Time for path formula creation:        0.386s
+    Actual computation:                  0.408s
+Time for strengthen operator:            0.011s
+Time for prec operator:                  5.633s
+  Time for abstraction:                  5.610s (Max:     1.483s, Count: 171)
+    Boolean abstraction:                 5.147s
+    Solving time:                        2.354s (Max:     0.460s)
+    Model enumeration time:              2.758s
+    Time for BDD construction:           0.015s (Max:     0.002s)
+Time for merge operator:                 0.105s
+Time for coverage check:                 0.002s
+  Time for BDD entailment checks:        0.002s
+Total time for SMT solver (w/o itp):     5.112s
+
+Number of BDD nodes:                               576
+Size of BDD node table:                            69929
+Size of BDD cache:                                 6991
+Size of BDD node cleanup queue:                         518 (count: 860, min: 0, max: 296, avg: 0.60)
+Time for BDD node cleanup:                             0.003s
+Time for BDD garbage collection:                       0.000s (in 0 runs)
+
+PrecisionBootstrap statistics
+-----------------------------
+Init. function predicates:                         0
+Init. global predicates:                           0
+Init. location predicates:                         0
+
+Invariant Generation statistics
+-------------------------------
+
+AutomatonAnalysis (SVCOMP) statistics
+-------------------------------------
+Number of states:                                  1
+Total time for successor computation:                  0.030s
+Automaton transfers with branching:                0
+Automaton transfer successors:                         7870 (count: 7870, min: 1, max: 1, avg: 1.00) [1 x 7870]
+
+CPA algorithm statistics
+------------------------
+Number of iterations:            4914
+Max size of waitlist:            15
+Average size of waitlist:        7
+Number of computed successors:   5698
+Max successors for one state:    2
+Number of times merged:          629
+Number of times stopped:         670
+Number of times breaked:         12
+
+Total time for CPA algorithm:         6.462s (Max:     1.571s)
+  Time for choose from waitlist:      0.010s
+  Time for precision adjustment:      5.691s
+  Time for transfer relation:         0.550s
+  Time for merge operator:            0.130s
+  Time for stop operator:             0.023s
+  Time for adding to reached set:     0.023s
+
+Static Predicate Refiner statistics
+-----------------------------------
+Number of predicates found statically:                    2 (count: 1, min: 2, max: 2, avg: 2.00)
+
+Total time for static refinement:                      0.036s
+  Time for path feasibility check:                     0.024s
+  Time for predicate extraction from CFA:              0.006s
+  Time for ARG update:                                 0.004s
+
+Predicate-Abstraction Refiner statistics
+----------------------------------------
+Number of predicate refinements:                   11
+Avg. length of target path (in blocks):                  39 (count: 11, min: 2, max: 5, avg: 3.55)
+Number of infeasible sliced prefixes:                     0 (count: 0, min: 0, max: 0, avg: 0.00)
+
+Time for refinement:                                  11.408s
+  Counterexample analysis:                            10.654s (Max:     2.010s, Calls: 12)
+    Refinement sat check:                              6.762s
+    Interpolant computation:                           0.000s
+  Path-formulas extraction:                            0.000s
+  Error path post-processing:                          0.726s
+  Predicate creation:                                  0.003s
+  Precision update:                                    0.002s
+  ARG update:                                          0.039s
+
+Length of refined path (in blocks):                      14 (count: 4, min: 2, max: 5, avg: 3.50)
+Number of affected states:                               10 (count: 4, min: 1, max: 4, avg: 2.50)
+Length (states) of path with itp 'true':                  0 (count: 4, min: 0, max: 0, avg: 0.00)
+Length (states) of path with itp non-trivial itp:        10 (count: 4, min: 1, max: 4, avg: 2.50)
+Length (states) of path with itp 'false':                 0 (count: 4, min: 0, max: 0, avg: 0.00)
+Different non-trivial interpolants along paths:           6 (count: 4, min: 0, max: 3, avg: 1.50)
+Equal non-trivial interpolants along paths:               0 (count: 4, min: 0, max: 0, avg: 0.00)
+Number of refs with location-based cutoff:                0
+
+CEGAR algorithm statistics
+--------------------------
+Number of refinements:                12
+Number of successful refinements:     5
+Number of failed refinements:         0
+Max. size of reached set before ref.: 1656
+Max. size of reached set after ref.:  3
+Avg. size of reached set before ref.: 942.83
+Avg. size of reached set after ref.:  2.60
+
+Total time for CEGAR algorithm:      17.939s
+Time for refinements:                11.477s
+Average time for refinement:          0.956s
+Max time for refinement:              2.104s
+
+Counterexample-Check Algorithm statistics
+-----------------------------------------
+Number of counterexample checks:    7
+Number of infeasible paths:         0 (0%)
+Time for counterexample checks:        39.801s
+Time for running CBMC:                 39.524s
+
+Code Coverage
+-----------------------------
+  Function coverage:      0.673
+  Visited lines:          793
+  Total lines:            862
+  Line coverage:          0.920
+  Visited conditions:     107
+  Total conditions:       132
+  Condition coverage:     0.811
+
+CPAchecker general statistics
+-----------------------------
+Number of program locations:     1122
+Number of CFA edges:             1174
+Number of relevant variables:    136
+Number of functions:             49
+Number of loops:                 3
+Size of reached set:             1367
+  Number of reached locations:   321 (29%)
+    Avg states per location:     4
+    Max states per location:     18 (at node N76)
+  Number of reached functions:   33 (67%)
+  Number of partitions:          1365
+    Avg size of partitions:      1
+    Max size of partitions:      3 (with key [N367 (before line 3200), Function main called from node N357, stack depth 1 [11dee337], stack [main]])
+  Number of target states:       1
+  Size of final wait list        11
+
+Time for analysis setup:          1.714s
+  Time for loading CPAs:          0.484s
+  Time for loading parser:        0.368s
+  Time for CFA construction:      0.800s
+    Time for parsing file(s):     0.280s
+    Time for AST to CFA:          0.247s
+    Time for CFA sanity check:    0.031s
+    Time for post-processing:     0.181s
+      Time for var class.:        0.090s
+    Time for CFA export:          0.217s
+Time for Analysis:               57.755s
+CPU time for analysis:           21.780s
+Total time for CPAchecker:       59.473s
+Total CPU time for CPAchecker:   24.980s
+Time for statistics:              0.864s
+
+Time for Garbage Collector:       0.174s (in 11 runs)
+Garbage Collector(s) used:    PS MarkSweep, PS Scavenge
+Used heap memory:                160MB (   152 MiB) max;     99MB (    94 MiB) avg;    216MB (   206 MiB) peak
+Used non-heap memory:             38MB (    36 MiB) max;     37MB (    35 MiB) avg;     42MB (    40 MiB) peak
+Used in PS Old Gen pool:          17MB (    16 MiB) max;     16MB (    15 MiB) avg;     18MB (    17 MiB) peak
+Allocated heap memory:           257MB (   245 MiB) max;    213MB (   203 MiB) avg
+Allocated non-heap memory:        39MB (    37 MiB) max;     39MB (    37 MiB) avg
+Total process virtual memory:   4337MB (  4136 MiB) max;   4273MB (  4075 MiB) avg
+
+Verification result: UNKNOWN, incomplete analysis.
+More details about the verification run can be found in the directory "/tmp/vstte-run-t17hau6o/output".
