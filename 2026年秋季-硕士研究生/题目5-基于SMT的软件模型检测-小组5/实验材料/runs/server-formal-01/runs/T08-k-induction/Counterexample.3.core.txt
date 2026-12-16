@@ -1,0 +1,83 @@
+line 1354:	N661 -{int ldv_count_1 = 0;}-> N662
+line 1355:	N662 -{int ldv_count_2 = 0;}-> N663
+line 1365:	N663 -{int ldv_call_dev_attr_of_sensor_device_attribute = 0;}-> N664
+line 1195:	N281 -{int tmp;}-> N282
+line 1200:	N284 -{ldv_s_s3c_hwmon_driver_platform_driver = 0;}-> N285
+line 1202:	N286 -{ldv_initialize()}-> N421
+line 1203:	N287 -{ldv_handler_precall();}-> N288
+line 1204:	N288 -{s3c_hwmon_init()}-> N266
+line 1205:	N289 -{[!(tmp != 0)]}-> N292
+line 1243:	N328 -{tmp___1 = __VERIFIER_nondet_int();}-> N329
+line 1244:	N329 -{[tmp___1 != 0]}-> N331
+line 1245:	N331 -{Goto: ldv_9952}-> N295
+line 1212:	N296 -{tmp___0 = __VERIFIER_nondet_int();}-> N297
+line 1214:	N298 -{[!(tmp___0 == 0)]}-> N302
+line 1229:	N302 -{[!(tmp___0 == 1)]}-> N316
+line 1243:	N328 -{tmp___1 = __VERIFIER_nondet_int();}-> N329
+line 1244:	N329 -{[tmp___1 != 0]}-> N331
+line 1245:	N331 -{Goto: ldv_9952}-> N295
+line 1212:	N296 -{tmp___0 = __VERIFIER_nondet_int();}-> N297
+line 1214:	N298 -{[tmp___0 == 0]}-> N301
+line 1215:	N301 -{[ldv_s_s3c_hwmon_driver_platform_driver == 0]}-> N304
+line 1216:	N304 -{s3c_hwmon_probe(var_group1)}-> N133
+line 1020:	N138 -{void *tmp;}-> N139
+line 1023:	N141 -{long tmp___1;}-> N142
+line 1025:	N143 -{long tmp___3;}-> N144
+line 1029:	N145 -{pdata = (struct s3c_hwmon_pdata *)(dev->dev.platform_data);}-> N146
+line 1030:	N146 -{ret = 0;}-> N147
+line 1031:	N147 -{[!(((unsigned long)pdata) == ((unsigned long)((struct s3c_hwmon_pdata *)0)))]}-> N150
+line 1037:	N148 -{kzalloc(800U, 208U)}-> N7
+line 841:	N9 -{kmalloc(size, flags | 32768U)}-> N1
+line 1038:	N153 -{hwmon = (struct s3c_hwmon *)tmp;}-> N154
+line 1039:	N154 -{[!(((unsigned long)hwmon) == ((unsigned long)((struct s3c_hwmon *)0)))]}-> N157
+line 1045:	N155 -{platform_set_drvdata(dev, (void *)hwmon)}-> N19
+line 863:	N20 -{dev_set_drvdata(&(pdev->dev), data);}-> N21
+line 1046:	N160 -{__mutex_init(&(hwmon->lock), "&hwmon->lock", &__key);}-> N161
+line 1048:	N163 -{IS_ERR(__CPAchecker_TMP_0)}-> N348
+line 1272:	N350 -{ldv_is_err(ptr)}-> N375
+line 1049:	N164 -{[!(tmp___1 != 0L)]}-> N167
+line 1057:	N165 -{s3c_hwmon_add_raw(&(dev->dev))}-> N37
+line 1058:	N173 -{[!(ret != 0)]}-> N176
+line 1064:	N179 -{IS_ERR(__CPAchecker_TMP_2)}-> N348
+line 1272:	N350 -{ldv_is_err(ptr)}-> N375
+line 1065:	N180 -{[!(tmp___3 != 0L)]}-> N183
+line 1073:	N181 -{i = 0;}-> N189
+line 1118:	N226 -{[((unsigned int)i) <= 7U]}-> N228
+line 1119:	N228 -{Goto: ldv_9893}-> N191
+line 1076:	N192 -{cfg = (pdata->in)[i];}-> N193
+line 1077:	N193 -{[!(((unsigned long)cfg) == ((unsigned long)((struct s3c_hwmon_chcfg *)0)))]}-> N196
+line 1082:	N194 -{[!((cfg->mult) > 65535U)]}-> N200
+line 1088:	N198 -{[!((cfg->div) == 0U)]}-> N204
+lines 1094-1095:	N202 -{s3c_hwmon_create_attr(&(dev->dev), (pdata->in)[i], ((struct s3c_hwmon_attr *)(&(hwmon->attrs))) + ((unsigned int)i), i)}-> N91
+line 966:	N93 -{int ret;}-> N94
+line 969:	N94 -{snprintf((char *)(&(attrs->in_name)), 12U, "in%d_input", channel);}-> N95
+line 972:	N97 -{ldv_sysfs()}-> N403
+line 1361:	N404 -{ldv_count_1 = ldv_count_1 + 1;}-> N405
+line 976:	N101 -{ldv_device_create_file_5(dev, (const struct device_attribute *)(&(attr->dev_attr)))}-> N354
+line 1281:	N356 -{ldv_device_create_file_dev_attr_of_sensor_device_attribute(ldv_func_arg2)}-> N408
+line 1371:	N409 -{[ldv_call_dev_attr_of_sensor_device_attribute == 0]}-> N411
+line 1372:	N411 -{ldv_count_2 = ldv_count_2 + 1;}-> N413
+line 1373:	N413 -{ldv_call_dev_attr_of_sensor_device_attribute = 1;}-> N414
+line 1374:	N414 -{[ldv_count_1 >= ldv_count_2]}-> N416
+line 977:	N102 -{[!(ret < 0)]}-> N105
+lines 983-1000:	N103 -{unsigned long __CPAchecker_TMP_0 = (unsigned long)(cfg->name);}-> N111
+line 983:	N111 -{[!(__CPAchecker_TMP_0 != ((unsigned long)((const char *)0)))]}-> N110
+line 1096:	N207 -{[!(ret != 0)]}-> N210
+line 1116:	N224 -{i = i + 1;}-> N225
+line 1118:	N226 -{[((unsigned int)i) <= 7U]}-> N228
+line 1119:	N228 -{Goto: ldv_9893}-> N191
+line 1076:	N192 -{cfg = (pdata->in)[i];}-> N193
+line 1077:	N193 -{[!(((unsigned long)cfg) == ((unsigned long)((struct s3c_hwmon_chcfg *)0)))]}-> N196
+line 1082:	N194 -{[!((cfg->mult) > 65535U)]}-> N200
+line 1088:	N198 -{[!((cfg->div) == 0U)]}-> N204
+lines 1094-1095:	N202 -{s3c_hwmon_create_attr(&(dev->dev), (pdata->in)[i], ((struct s3c_hwmon_attr *)(&(hwmon->attrs))) + ((unsigned int)i), i)}-> N91
+line 969:	N94 -{snprintf((char *)(&(attrs->in_name)), 12U, "in%d_input", channel);}-> N95
+line 972:	N97 -{ldv_sysfs()}-> N403
+line 1361:	N404 -{ldv_count_1 = ldv_count_1 + 1;}-> N405
+line 976:	N101 -{ldv_device_create_file_5(dev, (const struct device_attribute *)(&(attr->dev_attr)))}-> N354
+line 1281:	N356 -{ldv_device_create_file_dev_attr_of_sensor_device_attribute(ldv_func_arg2)}-> N408
+line 1371:	N409 -{[ldv_call_dev_attr_of_sensor_device_attribute == 0]}-> N411
+line 1372:	N411 -{ldv_count_2 = ldv_count_2 + 1;}-> N413
+line 1374:	N414 -{[!(ldv_count_1 >= ldv_count_2)]}-> N417
+line 1377:	N417 -{ldv_error()}-> N366
+line 1300:	N368 -{__VERIFIER_error();}-> N369

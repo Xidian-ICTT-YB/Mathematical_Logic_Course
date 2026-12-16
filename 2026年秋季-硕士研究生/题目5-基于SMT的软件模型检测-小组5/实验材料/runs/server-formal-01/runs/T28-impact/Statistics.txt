@@ -1,0 +1,181 @@
+PredicateCPA statistics
+-----------------------
+Number of abstractions:            155 (4% of all post computations)
+  Times abstraction was reused:    0
+  Because of function entry/exit:  0 (0%)
+  Because of loop head:            147 (95%)
+  Because of join nodes:           0 (0%)
+  Because of threshold:            0 (0%)
+  Because of target state:         8 (5%)
+  Times precision was empty:       15 (10%)
+  Times precision was {false}:     0 (0%)
+  Times result was cached:         0 (0%)
+  Times cartesian abs was used:    0 (0%)
+  Times boolean abs was used:      140 (90%)
+  Times result was 'false':        7 (5%)
+Number of strengthen sat checks:   0
+Number of coverage checks:         3641
+  BDD entailment checks:           3463
+Number of SMT sat checks:          5120
+  trivial:                         76
+  cached:                          4870
+
+Max ABE block size:                       99
+Number of predicates discovered:          7
+Number of abstraction locations:          0
+Max number of predicates per location:    0
+Avg number of predicates per location:    0
+Total predicates per abstraction:         980
+Max number of predicates per abstraction: 7
+Avg number of predicates per abstraction: 7.00
+Number of irrelevant predicates:          0 (0%)
+Number of preds handled by boolean abs:   980 (100%)
+  Total number of models for allsat:      134
+  Max number of models for allsat:        2
+  Avg number of models for allsat:        0.96
+
+
+Time for post operator:                  0.419s
+  Time for path formula creation:        0.414s
+Time for strengthen operator:            0.009s
+Time for prec operator:                  0.423s
+  Time for abstraction:                  0.400s (Max:     0.044s, Count: 155)
+    Boolean abstraction:                 0.231s
+    Solving time:                        0.188s (Max:     0.033s)
+    Model enumeration time:              0.009s
+    Time for BDD construction:           0.006s (Max:     0.001s)
+Time for merge operator:                 0.052s
+Time for coverage check:                 0.105s
+  Time for BDD entailment checks:        0.103s
+Total time for SMT solver (w/o itp):     0.436s
+
+
+PrecisionBootstrap statistics
+-----------------------------
+Init. function predicates:                         0
+Init. global predicates:                           0
+Init. location predicates:                         0
+
+Invariant Generation statistics
+-------------------------------
+
+AutomatonAnalysis (SVCOMP) statistics
+-------------------------------------
+Number of states:                                  1
+Total time for successor computation:                  0.020s
+Automaton transfers with branching:                0
+Automaton transfer successors:                         3575 (count: 3575, min: 1, max: 1, avg: 1.00) [1 x 3575]
+
+Predicate Forced Covering statistics
+------------------------------------
+Attempted forced coverings:             1677
+Successful forced coverings:            59 (4%)
+No of times elment was already covered: 0
+
+CPA algorithm statistics
+------------------------
+Number of iterations:            1533
+Max size of waitlist:            59
+Average size of waitlist:        17
+Number of computed successors:   1698
+Max successors for one state:    2
+Number of times merged:          89
+Number of times stopped:         89
+Number of times breaked:         1
+
+Total time for CPA algorithm:        53.610s (Max:    53.262s)
+  Time for choose from waitlist:      0.007s
+  Time for forced covering:          52.393s
+  Time for precision adjustment:      0.485s
+  Time for transfer relation:         0.536s
+  Time for merge operator:            0.065s
+  Time for stop operator:             0.092s
+  Time for adding to reached set:     0.015s
+
+Static Predicate Refiner statistics
+-----------------------------------
+Number of predicates found statically:                    7 (count: 1, min: 7, max: 7, avg: 7.00)
+
+Total time for static refinement:                      0.088s
+  Time for path feasibility check:                     0.071s
+  Time for predicate extraction from CFA:              0.008s
+  Time for ARG update:                                 0.008s
+
+Impact Refiner statistics
+-------------------------
+Number of predicate refinements:                   0
+
+CEGAR algorithm statistics
+--------------------------
+Number of refinements:                1
+Number of successful refinements:     1
+Number of failed refinements:         0
+Max. size of reached set before ref.: 284
+Max. size of reached set after ref.:  1
+Avg. size of reached set before ref.: 284.00
+Avg. size of reached set after ref.:  1.00
+
+Total time for CEGAR algorithm:      53.699s
+Time for refinements:                 0.089s
+Average time for refinement:          0.089s
+Max time for refinement:              0.089s
+
+Counterexample-Check Algorithm statistics
+-----------------------------------------
+Number of counterexample checks:    0
+
+Code Coverage
+-----------------------------
+  Function coverage:      0.783
+  Visited lines:          1117
+  Total lines:            1203
+  Line coverage:          0.929
+  Visited conditions:     170
+  Total conditions:       218
+  Condition coverage:     0.780
+
+CPAchecker general statistics
+-----------------------------
+Number of program locations:     1595
+Number of CFA edges:             1713
+Number of relevant variables:    188
+Number of functions:             60
+Number of loops:                 6
+Size of reached set:             1320
+  Number of reached locations:   535 (34%)
+    Avg states per location:     2
+    Max states per location:     59 (at node N283)
+  Number of reached functions:   47 (78%)
+  Number of partitions:          1197
+    Avg size of partitions:      1
+    Max size of partitions:      59 (with key [N283 (before line 3840), Function idmouse_create_image called from node N358, stack depth 3 [368d5c00], stack [main, idmouse_open, idmouse_create_image]])
+  Number of target states:       0
+  Size of final wait list        59
+
+Time for analysis setup:          1.749s
+  Time for loading CPAs:          0.510s
+  Time for loading parser:        0.243s
+  Time for CFA construction:      0.922s
+    Time for parsing file(s):     0.279s
+    Time for AST to CFA:          0.333s
+    Time for CFA sanity check:    0.041s
+    Time for post-processing:     0.232s
+      Time for var class.:        0.115s
+    Time for CFA export:          0.352s
+Time for Analysis:               53.699s
+CPU time for analysis:           57.390s
+Total time for CPAchecker:       55.452s
+Total CPU time for CPAchecker:   60.730s
+Time for statistics:              0.135s
+
+Time for Garbage Collector:       0.184s (in 12 runs)
+Garbage Collector(s) used:    PS MarkSweep, PS Scavenge
+Used heap memory:                166MB (   158 MiB) max;     89MB (    85 MiB) avg;    170MB (   162 MiB) peak
+Used non-heap memory:             43MB (    41 MiB) max;     42MB (    40 MiB) avg;     43MB (    41 MiB) peak
+Used in PS Old Gen pool:          20MB (    19 MiB) max;     20MB (    19 MiB) avg;     20MB (    19 MiB) peak
+Allocated heap memory:           195MB (   186 MiB) max;    182MB (   174 MiB) avg
+Allocated non-heap memory:        44MB (    42 MiB) max;     43MB (    41 MiB) avg
+Total process virtual memory:   4003MB (  3818 MiB) max;   3999MB (  3813 MiB) avg
+
+Verification result: UNKNOWN, incomplete analysis.
+More details about the verification run can be found in the directory "/tmp/vstte-run-yhya22uu/output".

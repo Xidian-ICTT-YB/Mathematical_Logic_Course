@@ -1,0 +1,479 @@
+Running CPAchecker with Java heap of size 1500M.
+Running CPAchecker with default stack size (1024k). Specify a larger value with -stack if needed.
+Using the following resource limits: Thread CPU-time limit of 10000s (ResourceLimitChecker.fromConfiguration, INFO)
+
+CPAchecker 1.6.1-svn 23022 (OpenJDK 64-Bit Server VM 1.8.0_514) started (CPAchecker.run, INFO)
+
+line 1576: Function pointer *(outer_cache.sync) with type void (*)() is called, but no possible target functions were found. (CFunctionPointerResolver.replaceFunctionPointerCall, WARNING)
+
+The following configuration options were specified but are not used:
+ properties 
+ (CPAchecker.printConfigurationWarnings, WARNING)
+
+Starting analysis ... (CPAchecker.runAlgorithm, INFO)
+
+Using the following resource limits: Thread CPU-time limit of 10000s (Parallel analysis 2:ResourceLimitChecker.fromConfiguration, INFO)
+
+Using the following resource limits: Thread CPU-time limit of 10000s (Parallel analysis 1:ResourceLimitChecker.fromConfiguration, INFO)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (Parallel analysis 1:PredicateCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+Using predicate analysis with MathSAT5 version 5.3.12 (fd820dac73f2) (Aug  8 2016 11:12:19, gmp 5.1.3, gcc 5.3.0, 64-bit). (Parallel analysis 1:PredicateCPA:PredicateCPA.<init>, INFO)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (Parallel analysis 1:AssumptionStorageCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (Parallel analysis 1:ValueAnalysisCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (Parallel analysis 1:InductionStepCase:PredicateCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+Using predicate analysis with MathSAT5 version 5.3.12 (fd820dac73f2) (Aug  8 2016 11:12:19, gmp 5.1.3, gcc 5.3.0, 64-bit). (Parallel analysis 1:InductionStepCase:PredicateCPA:PredicateCPA.<init>, INFO)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (Parallel analysis 1:InductionStepCase:AssumptionStorageCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (Parallel analysis 1:InductionStepCase:ValueAnalysisCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+Creating formula for program (Parallel analysis 1:AbstractBMCAlgorithm.run, INFO)
+
+Destroying the void * pointer  ldv_zalloc::tmp produces garbage or the memory pointed by it is unused! (in the following line(s):
+ line 2529:	N691 -{tmp = ldv_zalloc(136U);}-> N692) (Parallel analysis 1:PredicateCPA:DynamicMemoryHandler.handleDeferredAllocationPointerRemoval, WARNING)
+
+Assuming external function ldv_initialize to be a constant function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function memset to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function platform_driver_probe to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function ldv_check_final_state to be a constant function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Starting satisfiability check... (Parallel analysis 1:AbstractBMCAlgorithm.boundedModelCheck, INFO)
+
+Starting assertions check... (Parallel analysis 1:AbstractBMCAlgorithm.checkBoundingAssertions, INFO)
+
+Running algorithm to create induction hypothesis (Parallel analysis 1:KInductionProver.check, INFO)
+
+Assuming external function ldv_probe_2 to be a constant function. (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function dev_get_drvdata to be a pure function. (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function platform_get_resource to be a pure function. (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function free_irq to be a pure function. (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function rtc_device_unregister to be a pure function. (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function tegra_iounmap to be a pure function. (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function __release_region to be a pure function. (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function dev_set_drvdata to be a pure function. (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function __const_udelay to be a pure function. (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+line 1576: Ignoring function call through function pointer *(outer_cache.sync): (*(outer_cache.sync))(); (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, WARNING)
+
+Assuming external function _raw_spin_unlock_irqrestore to be a pure function. (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function ldv_probe_3 to be a constant function. (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function ldv_release_3 to be a constant function. (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function rtc_time_to_tm to be a pure function. (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function rtc_valid_tm to be a pure function. (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function rtc_tm_to_time to be a pure function. (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function platform_driver_probe to be a pure function. (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function platform_driver_unregister to be a pure function. (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function ldv_check_final_state to be a constant function. (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function rtc_update_irq to be a pure function. (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function dev_err to be a pure function. (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Adjusting interestingVariableLimit to 1 (Parallel analysis 2:InvariantsCPA:InvariantsCPA$InterestingVariableLimitAdjuster.adjustConditions, INFO)
+
+Adjusting precision for CPA org.sosy_lab.cpachecker.cpa.invariants.InvariantsCPA@72d0606e (Parallel analysis 2:ParallelAlgorithm.runParallelAnalysis, INFO)
+
+Updating reached set provided to other analyses (Parallel analysis 2:ParallelAlgorithm.runParallelAnalysis, INFO)
+
+Adjusting interestingVariableLimit to 2 (Parallel analysis 2:InvariantsCPA:InvariantsCPA$InterestingVariableLimitAdjuster.adjustConditions, INFO)
+
+Adjusting precision for CPA org.sosy_lab.cpachecker.cpa.invariants.InvariantsCPA@72d0606e (Parallel analysis 2:ParallelAlgorithm.runParallelAnalysis, INFO)
+
+Updating reached set provided to other analyses (Parallel analysis 2:ParallelAlgorithm.runParallelAnalysis, INFO)
+
+Adjusting interestingVariableLimit to 3 (Parallel analysis 2:InvariantsCPA:InvariantsCPA$InterestingVariableLimitAdjuster.adjustConditions, INFO)
+
+Adjusting precision for CPA org.sosy_lab.cpachecker.cpa.invariants.InvariantsCPA@72d0606e (Parallel analysis 2:ParallelAlgorithm.runParallelAnalysis, INFO)
+
+Updating reached set provided to other analyses (Parallel analysis 2:ParallelAlgorithm.runParallelAnalysis, INFO)
+
+Adjusting interestingVariableLimit to 5 (Parallel analysis 2:InvariantsCPA:InvariantsCPA$InterestingVariableLimitAdjuster.adjustConditions, INFO)
+
+Adjusting precision for CPA org.sosy_lab.cpachecker.cpa.invariants.InvariantsCPA@72d0606e (Parallel analysis 2:ParallelAlgorithm.runParallelAnalysis, INFO)
+
+Updating reached set provided to other analyses (Parallel analysis 2:ParallelAlgorithm.runParallelAnalysis, INFO)
+
+Adjusting interestingVariableLimit to 6 (Parallel analysis 2:InvariantsCPA:InvariantsCPA$InterestingVariableLimitAdjuster.adjustConditions, INFO)
+
+Adjusting precision for CPA org.sosy_lab.cpachecker.cpa.invariants.InvariantsCPA@72d0606e (Parallel analysis 2:ParallelAlgorithm.runParallelAnalysis, INFO)
+
+Updating reached set provided to other analyses (Parallel analysis 2:ParallelAlgorithm.runParallelAnalysis, INFO)
+
+Starting induction check... (Parallel analysis 1:KInductionProver.check, INFO)
+
+Adjusting maximum formula depth to 3 (Parallel analysis 2:InvariantsCPA:InvariantsCPA$FormulaDepthAdjuster.adjustConditions, INFO)
+
+Adjusting precision for CPA org.sosy_lab.cpachecker.cpa.invariants.InvariantsCPA@72d0606e (Parallel analysis 2:ParallelAlgorithm.runParallelAnalysis, INFO)
+
+Updating reached set provided to other analyses (Parallel analysis 2:ParallelAlgorithm.runParallelAnalysis, INFO)
+
+Adjusting interestingVariableLimit to 8 (Parallel analysis 2:InvariantsCPA:InvariantsCPA$InterestingVariableLimitAdjuster.adjustConditions, INFO)
+
+Adjusting precision for CPA org.sosy_lab.cpachecker.cpa.invariants.InvariantsCPA@72d0606e (Parallel analysis 2:ParallelAlgorithm.runParallelAnalysis, INFO)
+
+Updating reached set provided to other analyses (Parallel analysis 2:ParallelAlgorithm.runParallelAnalysis, INFO)
+
+Adjusting maxLoopIterations to 2 (Parallel analysis 1:BoundsCPA:BoundsCPA.adjustPrecision, INFO)
+
+Creating formula for program (Parallel analysis 1:AbstractBMCAlgorithm.run, INFO)
+
+Assuming external function ldv_probe_2 to be a constant function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function dev_get_drvdata to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function platform_get_resource to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function free_irq to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function rtc_device_unregister to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function tegra_iounmap to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function __release_region to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function dev_set_drvdata to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function __const_udelay to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function platform_driver_unregister to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Starting satisfiability check... (Parallel analysis 1:AbstractBMCAlgorithm.boundedModelCheck, INFO)
+
+Starting assertions check... (Parallel analysis 1:AbstractBMCAlgorithm.checkBoundingAssertions, INFO)
+
+Running algorithm to create induction hypothesis (Parallel analysis 1:KInductionProver.check, INFO)
+
+Starting induction check... (Parallel analysis 1:KInductionProver.check, INFO)
+
+Adjusting maxLoopIterations to 3 (Parallel analysis 1:BoundsCPA:BoundsCPA.adjustPrecision, INFO)
+
+Creating formula for program (Parallel analysis 1:AbstractBMCAlgorithm.run, INFO)
+
+Starting satisfiability check... (Parallel analysis 1:AbstractBMCAlgorithm.boundedModelCheck, INFO)
+
+Error found, creating error path (Parallel analysis 1:BMCAlgorithm.analyzeCounterexample, INFO)
+
+Error path found, starting counterexample check with CBMC. (Parallel analysis 1:CounterexampleCheckAlgorithm.checkCounterexample, INFO)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <command-line>: warning: "__STDC_VERSION__" redefined (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <built-in>: note: this is the location of the previous definition (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: file <builtin-library-calloc> line 7: error: conflicting function declarations `calloc' (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: old definition in module `path7194615915973753905' file /tmp/path7194615915973753905.i line 1559 (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: void * (unsigned int, unsigned int) (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: new definition in module `<built-in-library>' file <builtin-library-calloc> line 7 (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: void * (unsigned long int nmemb, unsigned long int size) (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+CBMC returned successfully, but printed warnings, ignoring the result. Please check the log above! (Parallel analysis 1:CBMCChecker.checkCounterexample, WARNING)
+
+Warning: Counterexample found, but feasibility could not be verified (Counterexample could not be analyzed: CBMC could not verify the program (CBMC exit code was 0)!) (Parallel analysis 1:CBMCChecker.checkCounterexample, WARNING)
+
+Error path found, starting counterexample check with CBMC. (Parallel analysis 1:CounterexampleCheckAlgorithm.checkCounterexample, INFO)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <command-line>: warning: "__STDC_VERSION__" redefined (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <built-in>: note: this is the location of the previous definition (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: file <builtin-library-calloc> line 7: error: conflicting function declarations `calloc' (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: old definition in module `path8564947644656871870' file /tmp/path8564947644656871870.i line 1559 (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: void * (unsigned int, unsigned int) (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: new definition in module `<built-in-library>' file <builtin-library-calloc> line 7 (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: void * (unsigned long int nmemb, unsigned long int size) (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+CBMC returned successfully, but printed warnings, ignoring the result. Please check the log above! (Parallel analysis 1:CBMCChecker.checkCounterexample, WARNING)
+
+Warning: Counterexample found, but feasibility could not be verified (Counterexample could not be analyzed: CBMC could not verify the program (CBMC exit code was 0)!) (Parallel analysis 1:CBMCChecker.checkCounterexample, WARNING)
+
+Error path found, starting counterexample check with CBMC. (Parallel analysis 1:CounterexampleCheckAlgorithm.checkCounterexample, INFO)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <command-line>: warning: "__STDC_VERSION__" redefined (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <built-in>: note: this is the location of the previous definition (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: file <builtin-library-calloc> line 7: error: conflicting function declarations `calloc' (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: old definition in module `path4937048268445317443' file /tmp/path4937048268445317443.i line 1559 (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: void * (unsigned int, unsigned int) (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: new definition in module `<built-in-library>' file <builtin-library-calloc> line 7 (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: void * (unsigned long int nmemb, unsigned long int size) (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+CBMC returned successfully, but printed warnings, ignoring the result. Please check the log above! (Parallel analysis 1:CBMCChecker.checkCounterexample, WARNING)
+
+Warning: Counterexample found, but feasibility could not be verified (Counterexample could not be analyzed: CBMC could not verify the program (CBMC exit code was 0)!) (Parallel analysis 1:CBMCChecker.checkCounterexample, WARNING)
+
+Error path found, starting counterexample check with CBMC. (Parallel analysis 1:CounterexampleCheckAlgorithm.checkCounterexample, INFO)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <command-line>: warning: "__STDC_VERSION__" redefined (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <built-in>: note: this is the location of the previous definition (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: file <builtin-library-calloc> line 7: error: conflicting function declarations `calloc' (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: old definition in module `path3785886010462028372' file /tmp/path3785886010462028372.i line 1559 (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: void * (unsigned int, unsigned int) (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: new definition in module `<built-in-library>' file <builtin-library-calloc> line 7 (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: void * (unsigned long int nmemb, unsigned long int size) (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+CBMC returned successfully, but printed warnings, ignoring the result. Please check the log above! (Parallel analysis 1:CBMCChecker.checkCounterexample, WARNING)
+
+Warning: Counterexample found, but feasibility could not be verified (Counterexample could not be analyzed: CBMC could not verify the program (CBMC exit code was 0)!) (Parallel analysis 1:CBMCChecker.checkCounterexample, WARNING)
+
+Error path found, starting counterexample check with CBMC. (Parallel analysis 1:CounterexampleCheckAlgorithm.checkCounterexample, INFO)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <command-line>: warning: "__STDC_VERSION__" redefined (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <built-in>: note: this is the location of the previous definition (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: file <builtin-library-calloc> line 7: error: conflicting function declarations `calloc' (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: old definition in module `path6566244159462265721' file /tmp/path6566244159462265721.i line 1559 (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: void * (unsigned int, unsigned int) (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: new definition in module `<built-in-library>' file <builtin-library-calloc> line 7 (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: void * (unsigned long int nmemb, unsigned long int size) (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+CBMC returned successfully, but printed warnings, ignoring the result. Please check the log above! (Parallel analysis 1:CBMCChecker.checkCounterexample, WARNING)
+
+Warning: Counterexample found, but feasibility could not be verified (Counterexample could not be analyzed: CBMC could not verify the program (CBMC exit code was 0)!) (Parallel analysis 1:CBMCChecker.checkCounterexample, WARNING)
+
+Error path found, starting counterexample check with CBMC. (Parallel analysis 1:CounterexampleCheckAlgorithm.checkCounterexample, INFO)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <command-line>: warning: "__STDC_VERSION__" redefined (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <built-in>: note: this is the location of the previous definition (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: file <builtin-library-calloc> line 7: error: conflicting function declarations `calloc' (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: old definition in module `path1850476001245918265' file /tmp/path1850476001245918265.i line 1559 (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: void * (unsigned int, unsigned int) (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: new definition in module `<built-in-library>' file <builtin-library-calloc> line 7 (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: void * (unsigned long int nmemb, unsigned long int size) (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+CBMC returned successfully, but printed warnings, ignoring the result. Please check the log above! (Parallel analysis 1:CBMCChecker.checkCounterexample, WARNING)
+
+Warning: Counterexample found, but feasibility could not be verified (Counterexample could not be analyzed: CBMC could not verify the program (CBMC exit code was 0)!) (Parallel analysis 1:CBMCChecker.checkCounterexample, WARNING)
+
+Error path found, starting counterexample check with CBMC. (Parallel analysis 1:CounterexampleCheckAlgorithm.checkCounterexample, INFO)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <command-line>: warning: "__STDC_VERSION__" redefined (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <built-in>: note: this is the location of the previous definition (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: file <builtin-library-calloc> line 7: error: conflicting function declarations `calloc' (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: old definition in module `path7875163140284684338' file /tmp/path7875163140284684338.i line 1559 (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: void * (unsigned int, unsigned int) (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: new definition in module `<built-in-library>' file <builtin-library-calloc> line 7 (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: void * (unsigned long int nmemb, unsigned long int size) (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+CBMC returned successfully, but printed warnings, ignoring the result. Please check the log above! (Parallel analysis 1:CBMCChecker.checkCounterexample, WARNING)
+
+Warning: Counterexample found, but feasibility could not be verified (Counterexample could not be analyzed: CBMC could not verify the program (CBMC exit code was 0)!) (Parallel analysis 1:CBMCChecker.checkCounterexample, WARNING)
+
+Error path found, starting counterexample check with CBMC. (Parallel analysis 1:CounterexampleCheckAlgorithm.checkCounterexample, INFO)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <command-line>: warning: "__STDC_VERSION__" redefined (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <built-in>: note: this is the location of the previous definition (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: file <builtin-library-calloc> line 7: error: conflicting function declarations `calloc' (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: old definition in module `path6890012128718651408' file /tmp/path6890012128718651408.i line 1559 (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: void * (unsigned int, unsigned int) (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: new definition in module `<built-in-library>' file <builtin-library-calloc> line 7 (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: void * (unsigned long int nmemb, unsigned long int size) (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+CBMC returned successfully, but printed warnings, ignoring the result. Please check the log above! (Parallel analysis 1:CBMCChecker.checkCounterexample, WARNING)
+
+Warning: Counterexample found, but feasibility could not be verified (Counterexample could not be analyzed: CBMC could not verify the program (CBMC exit code was 0)!) (Parallel analysis 1:CBMCChecker.checkCounterexample, WARNING)
+
+Error path found, starting counterexample check with CBMC. (Parallel analysis 1:CounterexampleCheckAlgorithm.checkCounterexample, INFO)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <command-line>: warning: "__STDC_VERSION__" redefined (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <built-in>: note: this is the location of the previous definition (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: file <builtin-library-calloc> line 7: error: conflicting function declarations `calloc' (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: old definition in module `path3207514501644280503' file /tmp/path3207514501644280503.i line 1559 (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: void * (unsigned int, unsigned int) (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: new definition in module `<built-in-library>' file <builtin-library-calloc> line 7 (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: void * (unsigned long int nmemb, unsigned long int size) (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+CBMC returned successfully, but printed warnings, ignoring the result. Please check the log above! (Parallel analysis 1:CBMCChecker.checkCounterexample, WARNING)
+
+Warning: Counterexample found, but feasibility could not be verified (Counterexample could not be analyzed: CBMC could not verify the program (CBMC exit code was 10)!) (Parallel analysis 1:CBMCChecker.checkCounterexample, WARNING)
+
+Error path found, starting counterexample check with CBMC. (Parallel analysis 1:CounterexampleCheckAlgorithm.checkCounterexample, INFO)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <command-line>: warning: "__STDC_VERSION__" redefined (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <built-in>: note: this is the location of the previous definition (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: file <builtin-library-calloc> line 7: error: conflicting function declarations `calloc' (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: old definition in module `path6367398352529516153' file /tmp/path6367398352529516153.i line 1559 (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: void * (unsigned int, unsigned int) (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: new definition in module `<built-in-library>' file <builtin-library-calloc> line 7 (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: void * (unsigned long int nmemb, unsigned long int size) (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+CBMC returned successfully, but printed warnings, ignoring the result. Please check the log above! (Parallel analysis 1:CBMCChecker.checkCounterexample, WARNING)
+
+Warning: Counterexample found, but feasibility could not be verified (Counterexample could not be analyzed: CBMC could not verify the program (CBMC exit code was 10)!) (Parallel analysis 1:CBMCChecker.checkCounterexample, WARNING)
+
+Error path found, starting counterexample check with CBMC. (Parallel analysis 1:CounterexampleCheckAlgorithm.checkCounterexample, INFO)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <command-line>: warning: "__STDC_VERSION__" redefined (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: <built-in>: note: this is the location of the previous definition (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: file <builtin-library-calloc> line 7: error: conflicting function declarations `calloc' (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: old definition in module `path465127580445794349' file /tmp/path465127580445794349.i line 1559 (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: void * (unsigned int, unsigned int) (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: new definition in module `<built-in-library>' file <builtin-library-calloc> line 7 (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+/data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc error output: void * (unsigned long int nmemb, unsigned long int size) (Parallel analysis 1:ProcessExecutor.handleErrorOutput, WARNING)
+
+timeout: sending signal TERM to command ‘taskset’
+Exit code from /data/pwh/cpachecker-linux-demo/tool/CPAchecker/lib/native/x86_64-linux/cbmc was 15 (Parallel analysis 1:ProcessExecutor.handleExitCode, WARNING)
+
+CBMC returned successfully, but printed warnings, ignoring the result. Please check the log above! (Parallel analysis 1:CBMCChecker.checkCounterexample, WARNING)
+
+Warning: Counterexample found, but feasibility could not be verified (Counterexample could not be analyzed: CBMC could not verify the program (CBMC exit code was 15)!) (Parallel analysis 1:CBMCChecker.checkCounterexample, WARNING)
+
+Shutdown requested (The JVM is shutting down, probably because Ctrl+C was pressed.), waiting for termination. (ForceTerminationOnShutdown$1.shutdownRequested, WARNING)
+
+Analysis was terminated (Parallel analysis 2:ParallelAlgorithm.runParallelAnalysis, INFO)
+
+Warning: Analysis interrupted (AbstractFuture.get, WARNING)
+
+Parallel Algorithm statistics
+-----------------------------
+Number of algorithms used:        2
+
+
+Statistics for: config/invariantGeneration-no-out.properties
+============================================================
+Time spent in analysis thread:    38.074s
+
+AutomatonAnalysis (SVCOMP) statistics
+-------------------------------------
+Number of states:                                  1
+Total time for successor computation:                  0.112s
+Automaton transfers with branching:                0
+Automaton transfer successors:                        47672 (count: 47746, min: 0, max: 1, avg: 1.00) [0 x 74, 1 x 47672]
+
+CPA algorithm statistics
+------------------------
+Number of iterations:            29895
+Max size of waitlist:            53
+Average size of waitlist:        24
+Number of computed successors:   32756
+Max successors for one state:    2
+Number of times merged:          9534
+Number of times stopped:         11527
+Number of times breaked:         0
+
+Total time for CPA algorithm:        52.765s (Max:    34.991s)
+  Time for choose from waitlist:      0.057s
+  Time for precision adjustment:      0.223s
+  Time for transfer relation:         6.066s
+  Time for merge operator:           44.661s
+  Time for stop operator:             1.497s
+  Time for adding to reached set:     0.092s
+
+
+Statistics for: config/induction-noAI/sv-comp16--k-induction-noAI.properties
+============================================================================
+Time spent in analysis thread:    33.020s
+Infeasible counterexample found, but could not remove it from the ARG. Therefore, we cannot prove safety. (Parallel analysis 1:ExceptionHandlingAlgorithm.handleExceptionWithErrorPath, WARNING)
+
+Another infeasible counterexample found which could not be removed from the ARG. (Parallel analysis 1:ExceptionHandlingAlgorithm.handleExceptionWithErrorPath, INFO)
+
+Another infeasible counterexample found which could not be removed from the ARG. (Parallel analysis 1:ExceptionHandlingAlgorithm.handleExceptionWithErrorPath, INFO)
+
+Another infeasible counterexample found which could not be removed from the ARG. (Parallel analysis 1:ExceptionHandlingAlgorithm.handleExceptionWithErrorPath, INFO)
+
+Another infeasible counterexample found which could not be removed from the ARG. (Parallel analysis 1:ExceptionHandlingAlgorithm.handleExceptionWithErrorPath, INFO)
+
+Another infeasible counterexample found which could not be removed from the ARG. (Parallel analysis 1:ExceptionHandlingAlgorithm.handleExceptionWithErrorPath, INFO)
+
+Exception in thread "main" java.util.ConcurrentModificationException
+	at java.util.LinkedHashMap$LinkedHashIterator.nextNode(LinkedHashMap.java:719)
+	at java.util.LinkedHashMap$LinkedKeyIterator.next(LinkedHashMap.java:742)
+	at java.util.Collections$UnmodifiableCollection$1.next(Collections.java:1044)
+	at com.google.common.collect.Iterators$7.computeNext(Iterators.java:674)
+	at com.google.common.collect.AbstractIterator.tryToComputeNext(AbstractIterator.java:143)
+	at com.google.common.collect.AbstractIterator.hasNext(AbstractIterator.java:138)
+	at org.sosy_lab.cpachecker.cpa.arg.ARGStatistics.getAllCounterexamples(ARGStatistics.java:296)
+	at org.sosy_lab.cpachecker.cpa.arg.ARGStatistics.printStatistics(ARGStatistics.java:181)
+	at org.sosy_lab.cpachecker.core.algorithm.ParallelAlgorithm$ParallelAlgorithmStatistics.printSubStatistics(ParallelAlgorithm.java:569)
+	at org.sosy_lab.cpachecker.core.algorithm.ParallelAlgorithm$ParallelAlgorithmStatistics.printStatistics(ParallelAlgorithm.java:545)
+	at org.sosy_lab.cpachecker.core.MainCPAStatistics.printSubStatistics(MainCPAStatistics.java:391)
+	at org.sosy_lab.cpachecker.core.MainCPAStatistics.printStatistics(MainCPAStatistics.java:280)
+	at org.sosy_lab.cpachecker.core.CPAcheckerResult.printStatistics(CPAcheckerResult.java:106)
+	at org.sosy_lab.cpachecker.cmdline.CPAMain.printResultAndStatistics(CPAMain.java:407)
+	at org.sosy_lab.cpachecker.cmdline.CPAMain.main(CPAMain.java:169)
+Another infeasible counterexample found which could not be removed from the ARG. (Parallel analysis 1:ExceptionHandlingAlgorithm.handleExceptionWithErrorPath, INFO)
+
+Another infeasible counterexample found which could not be removed from the ARG. (Parallel analysis 1:ExceptionHandlingAlgorithm.handleExceptionWithErrorPath, INFO)
+

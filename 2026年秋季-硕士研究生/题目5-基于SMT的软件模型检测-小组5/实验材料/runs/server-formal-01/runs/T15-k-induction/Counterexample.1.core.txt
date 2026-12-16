@@ -1,0 +1,18 @@
+line 2366:	N809 -{int tmp;}-> N810
+line 2372:	N813 -{ldv_initialize();}-> N814
+line 2373:	N814 -{ldv_handler_precall();}-> N815
+line 2374:	N815 -{driver_ni6527_init_module()}-> N785
+line 2334:	N788 -{retval = comedi_driver_register(&driver_ni6527);}-> N789
+line 2335:	N789 -{[!(retval < 0)]}-> N792
+line 2375:	N816 -{[!(tmp != 0)]}-> N819
+line 2403:	N849 -{tmp___1 = __VERIFIER_nondet_int();}-> N850
+line 2404:	N850 -{[!(tmp___1 != 0)]}-> N853
+line 2410:	N851 -{ldv_handler_precall();}-> N855
+line 2411:	N855 -{driver_ni6527_cleanup_module()}-> N798
+line 2350:	N799 -{pci_unregister_driver(&driver_ni6527_pci_driver);}-> N800
+line 2351:	N800 -{comedi_driver_unregister(&driver_ni6527);}-> N801
+line 2413:	N857 -{ldv_check_final_state()}-> N870
+line 2443:	N874 -{tmp = ldv_module_license();}-> N875
+line 2444:	N875 -{[!(tmp == 1)]}-> N878
+line 2447:	N878 -{ldv_error()}-> N861
+line 2422:	N863 -{__VERIFIER_error();}-> N864

@@ -1,0 +1,571 @@
+none:	N350 -{INIT GLOBAL VARS}-> N571
+line 1:	N571 -{void __VERIFIER_error();}-> N572
+line 5:	N572 -{typedef unsigned char __u8;}-> N573
+line 6:	N573 -{typedef unsigned short __u16;}-> N574
+line 7:	N574 -{typedef unsigned int __u32;}-> N575
+line 8:	N575 -{typedef unsigned long long __u64;}-> N576
+line 9:	N576 -{typedef unsigned char u8;}-> N577
+line 10:	N577 -{typedef unsigned short u16;}-> N578
+line 11:	N578 -{typedef unsigned int u32;}-> N579
+line 12:	N579 -{typedef long long s64;}-> N580
+line 13:	N580 -{typedef unsigned long long u64;}-> N581
+line 14:	N581 -{typedef unsigned short __kernel_mode_t;}-> N582
+line 15:	N582 -{typedef unsigned int __kernel_size_t;}-> N583
+line 16:	N583 -{typedef int __kernel_ssize_t;}-> N584
+line 17:	N584 -{typedef long __kernel_time_t;}-> N585
+line 18:	N585 -{typedef int __kernel_clockid_t;}-> N586
+line 19:	N586 -{typedef long long __kernel_loff_t;}-> N587
+line 20:	N587 -{typedef __u32 __kernel_dev_t;}-> N588
+line 21:	N588 -{typedef __kernel_dev_t dev_t;}-> N589
+line 22:	N589 -{typedef __kernel_mode_t mode_t;}-> N590
+line 23:	N590 -{typedef __kernel_clockid_t clockid_t;}-> N591
+line 24:	N591 -{typedef _Bool bool;}-> N592
+line 25:	N592 -{typedef __kernel_loff_t loff_t;}-> N593
+line 26:	N593 -{typedef __kernel_size_t size_t;}-> N594
+line 27:	N594 -{typedef __kernel_ssize_t ssize_t;}-> N595
+line 28:	N595 -{typedef unsigned int gfp_t;}-> N596
+line 29:	N596 -{typedef u32 phys_addr_t;}-> N597
+line 30:	N597 -{typedef phys_addr_t resource_size_t;}-> N598
+lines 31-33:	N598 -{struct __anonstruct_atomic_t_6 {   int counter; } ;}-> N599
+line 34:	N599 -{typedef struct __anonstruct_atomic_t_6 atomic_t;}-> N600
+lines 35-38:	N600 -{struct list_head {   struct list_head *next;   struct list_head *prev; } ;}-> N601
+line 39:	N601 -{struct thread_info ;}-> N602
+line 40:	N602 -{struct task_struct ;}-> N603
+line 41:	N603 -{struct module ;}-> N604
+line 42:	N604 -{struct completion ;}-> N605
+lines 43-51:	N605 -{struct resource {   resource_size_t start;   resource_size_t end;   const char *name;   unsigned long flags;   struct resource *parent;   struct resource *sibling;   struct resource *child; } ;}-> N606
+line 52:	N606 -{struct device ;}-> N607
+line 53:	N607 -{struct lockdep_map ;}-> N608
+line 54:	N608 -{typedef atomic_t atomic_long_t;}-> N609
+lines 55-60:	N609 -{struct stack_trace {   unsigned int nr_entries;   unsigned int max_entries;   unsigned long *entries;   int skip; } ;}-> N610
+lines 61-63:	N610 -{struct lockdep_subclass_key {   char __one_byte; } ;}-> N611
+lines 64-66:	N611 -{struct lock_class_key {   struct lockdep_subclass_key subkeys[8U]; } ;}-> N612
+lines 67-83:	N612 -{struct lock_class {   struct list_head hash_entry;   struct list_head lock_entry;   struct lockdep_subclass_key *key;   unsigned int subclass;   unsigned int dep_gen_id;   unsigned long usage_mask;   struct stack_trace usage_traces[13U];   struct list_head locks_after;   struct list_head locks_before;   unsigned int version;   unsigned long ops;   const char *name;   int name_version;   unsigned long contention_point[4U];   unsigned long contending_point[4U]; } ;}-> N613
+lines 84-90:	N613 -{struct lockdep_map {   struct lock_class_key *key;   struct lock_class *class_cache[2U];   const char *name;   int cpu;   unsigned long ip; } ;}-> N614
+line 91:	N614 -{struct sock ;}-> N615
+line 92:	N615 -{struct kobject ;}-> N616
+lines 93-97:	N616 -{enum kobj_ns_type {   KOBJ_NS_TYPE_NONE = 0,   KOBJ_NS_TYPE_NET = 1,   KOBJ_NS_TYPES = 2 } ;}-> N617
+lines 98-103:	N617 -{struct kobj_ns_type_operations {   enum kobj_ns_type type;   const void * (*current_ns)();   const void * (*netlink_ns)(struct sock *);   const void * (*initial_ns)(); } ;}-> N618
+lines 104-109:	N618 -{struct attribute {   const char *name;   mode_t mode;   struct lock_class_key *key;   struct lock_class_key skey; } ;}-> N619
+lines 110-114:	N619 -{struct attribute_group {   const char *name;   mode_t  (*is_visible)(struct kobject *, struct attribute *, int);   struct attribute **attrs; } ;}-> N620
+line 115:	N620 -{struct file ;}-> N621
+line 116:	N621 -{struct vm_area_struct ;}-> N622
+lines 117-126:	N622 -{struct bin_attribute {   struct attribute attr;   size_t size;   void *private;   ssize_t  (*read)(struct file *, struct kobject *, struct bin_attribute *, char *, loff_t , size_t );   ssize_t  (*write)(struct file *, struct kobject *, struct bin_attribute *, char *, loff_t , size_t );   int (*mmap)(struct file *, struct kobject *, struct bin_attribute *, struct vm_area_struct *); } ;}-> N623
+lines 127-130:	N623 -{struct sysfs_ops {   ssize_t  (*show)(struct kobject *, struct attribute *, char *);   ssize_t  (*store)(struct kobject *, struct attribute *, const char *, size_t ); } ;}-> N624
+line 131:	N624 -{struct sysfs_dirent ;}-> N625
+line 132:	N625 -{struct timespec ;}-> N626
+lines 133-140:	N626 -{struct __anonstruct_futex_9 {   u32 *uaddr;   u32 val;   u32 flags;   u32 bitset;   u64 time;   u32 *uaddr2; } ;}-> N627
+lines 141-145:	N627 -{struct __anonstruct_nanosleep_10 {   clockid_t index;   struct timespec *rmtp;   u64 expires; } ;}-> N628
+line 146:	N628 -{struct pollfd ;}-> N629
+lines 147-153:	N629 -{struct __anonstruct_poll_11 {   struct pollfd *ufds;   int nfds;   int has_timeout;   unsigned long tv_sec;   unsigned long tv_nsec; } ;}-> N630
+lines 154-158:	N630 -{union __anonunion_ldv_2945_8 {   struct __anonstruct_futex_9 futex;   struct __anonstruct_nanosleep_10 nanosleep;   struct __anonstruct_poll_11 poll; } ;}-> N631
+lines 159-162:	N631 -{struct restart_block {   long int (*fn)(struct restart_block *);   union __anonunion_ldv_2945_8 ldv_2945; } ;}-> N632
+lines 163-169:	N632 -{struct vfp_hard_struct {   __u64 fpregs[16U];   __u32 fpexc;   __u32 fpscr;   __u32 fpinst;   __u32 fpinst2; } ;}-> N633
+lines 170-172:	N633 -{union vfp_state {   struct vfp_hard_struct hard; } ;}-> N634
+lines 173-175:	N634 -{struct fp_hard_struct {   unsigned int save[35U]; } ;}-> N635
+lines 176-178:	N635 -{struct fp_soft_struct {   unsigned int save[35U]; } ;}-> N636
+lines 179-182:	N636 -{union fp_state {   struct fp_hard_struct hard;   struct fp_soft_struct soft; } ;}-> N637
+lines 183-187:	N637 -{struct crunch_state {   unsigned int mvdx[16U][2U];   unsigned int mvax[4U][3U];   unsigned int dspsc[2U]; } ;}-> N638
+line 188:	N638 -{struct exec_domain ;}-> N639
+line 189:	N639 -{typedef unsigned long mm_segment_t;}-> N640
+lines 190-202:	N640 -{struct cpu_context_save {   __u32 r4;   __u32 r5;   __u32 r6;   __u32 r7;   __u32 r8;   __u32 r9;   __u32 sl;   __u32 fp;   __u32 sp;   __u32 pc;   __u32 extra[2U]; } ;}-> N641
+lines 203-219:	N641 -{struct thread_info {   unsigned long flags;   int preempt_count;   mm_segment_t addr_limit;   struct task_struct *task;   struct exec_domain *exec_domain;   __u32 cpu;   __u32 cpu_domain;   struct cpu_context_save cpu_context;   __u32 syscall;   __u8 used_cp[16U];   unsigned long tp_value;   struct crunch_state crunchstate;   union fp_state fpstate;   union vfp_state vfpstate;   struct restart_block restart_block; } ;}-> N642
+lines 220-222:	N642 -{struct __anonstruct_arch_spinlock_t_12 {   volatile unsigned int slock; } ;}-> N643
+line 223:	N643 -{typedef struct __anonstruct_arch_spinlock_t_12 arch_spinlock_t;}-> N644
+lines 224-230:	N644 -{struct raw_spinlock {   arch_spinlock_t raw_lock;   unsigned int magic;   unsigned int owner_cpu;   void *owner;   struct lockdep_map dep_map; } ;}-> N645
+lines 231-234:	N645 -{struct __anonstruct_ldv_3083_15 {   u8 __padding[1U];   struct lockdep_map dep_map; } ;}-> N646
+lines 235-238:	N646 -{union __anonunion_ldv_3084_14 {   struct raw_spinlock rlock;   struct __anonstruct_ldv_3083_15 ldv_3083; } ;}-> N647
+lines 239-241:	N647 -{struct spinlock {   union __anonunion_ldv_3084_14 ldv_3084; } ;}-> N648
+line 242:	N648 -{typedef struct spinlock spinlock_t;}-> N649
+lines 243-245:	N649 -{struct kref {   atomic_t refcount; } ;}-> N650
+lines 246-249:	N650 -{struct __wait_queue_head {   spinlock_t lock;   struct list_head task_list; } ;}-> N651
+line 250:	N651 -{typedef struct __wait_queue_head wait_queue_head_t;}-> N652
+line 251:	N652 -{struct kset ;}-> N653
+line 252:	N653 -{struct kobj_type ;}-> N654
+lines 253-266:	N654 -{struct kobject {   const char *name;   struct list_head entry;   struct kobject *parent;   struct kset *kset;   struct kobj_type *ktype;   struct sysfs_dirent *sd;   struct kref kref;   unsigned char state_initialized;   unsigned char state_in_sysfs;   unsigned char state_add_uevent_sent;   unsigned char state_remove_uevent_sent;   unsigned char uevent_suppress; } ;}-> N655
+lines 267-273:	N655 -{struct kobj_type {   void (*release)(struct kobject *);   const struct sysfs_ops *sysfs_ops;   struct attribute **default_attrs;   const struct kobj_ns_type_operations * (*child_ns_type)(struct kobject *);   const void * (*namespace)(struct kobject *); } ;}-> N656
+lines 274-279:	N656 -{struct kobj_uevent_env {   char *envp[32U];   int envp_idx;   char buf[2048U];   int buflen; } ;}-> N657
+lines 280-284:	N657 -{struct kset_uevent_ops {   const int (*filter)(struct kset *, struct kobject *);   const const char * (*name)(struct kset *, struct kobject *);   const int (*uevent)(struct kset *, struct kobject *, struct kobj_uevent_env *); } ;}-> N658
+lines 285-290:	N658 -{struct kset {   struct list_head list;   spinlock_t list_lock;   struct kobject kobj;   const struct kset_uevent_ops *uevent_ops; } ;}-> N659
+line 291:	N659 -{struct klist_node ;}-> N660
+lines 292-296:	N660 -{struct klist_node {   void *n_klist;   struct list_head n_node;   struct kref n_ref; } ;}-> N661
+lines 297-300:	N661 -{struct timespec {   __kernel_time_t tv_sec;   long tv_nsec; } ;}-> N662
+line 301:	N662 -{typedef void (*ctor_fn_t)();}-> N663
+lines 302-310:	N663 -{struct mutex {   atomic_t count;   spinlock_t wait_lock;   struct list_head wait_list;   struct thread_info *owner;   const char *name;   void *magic;   struct lockdep_map dep_map; } ;}-> N664
+lines 311-313:	N664 -{union ktime {   s64 tv64; } ;}-> N665
+line 314:	N665 -{typedef union ktime ktime_t;}-> N666
+line 315:	N666 -{struct tvec_base ;}-> N667
+lines 316-327:	N667 -{struct timer_list {   struct list_head entry;   unsigned long expires;   struct tvec_base *base;   void (*function)(unsigned long);   unsigned long data;   int slack;   int start_pid;   void *start_site;   char start_comm[16U];   struct lockdep_map lockdep_map; } ;}-> N668
+line 328:	N668 -{struct work_struct ;}-> N669
+lines 329-334:	N669 -{struct work_struct {   atomic_long_t data;   struct list_head entry;   void (*func)(struct work_struct *);   struct lockdep_map lockdep_map; } ;}-> N670
+line 335:	N670 -{typedef __u32 Elf32_Addr;}-> N671
+line 336:	N671 -{typedef __u16 Elf32_Half;}-> N672
+line 337:	N672 -{typedef __u32 Elf32_Word;}-> N673
+lines 338-345:	N673 -{struct elf32_sym {   Elf32_Word st_name;   Elf32_Addr st_value;   Elf32_Word st_size;   unsigned char st_info;   unsigned char st_other;   Elf32_Half st_shndx; } ;}-> N674
+line 346:	N674 -{typedef struct elf32_sym Elf32_Sym;}-> N675
+line 347:	N675 -{struct kernel_param ;}-> N676
+lines 348-352:	N676 -{struct kernel_param_ops {   int (*set)(const char *, const struct kernel_param *);   int (*get)(char *, const struct kernel_param *);   void (*free)(void *); } ;}-> N677
+line 353:	N677 -{struct kparam_string ;}-> N678
+line 354:	N678 -{struct kparam_array ;}-> N679
+lines 355-359:	N679 -{union __anonunion_ldv_6601_22 {   void *arg;   const struct kparam_string *str;   const struct kparam_array *arr; } ;}-> N680
+lines 360-366:	N680 -{struct kernel_param {   const char *name;   const struct kernel_param_ops *ops;   u16 perm;   u16 flags;   union __anonunion_ldv_6601_22 ldv_6601; } ;}-> N681
+lines 367-370:	N681 -{struct kparam_string {   unsigned int maxlen;   char *string; } ;}-> N682
+lines 371-377:	N682 -{struct kparam_array {   unsigned int max;   unsigned int *num;   const struct kernel_param_ops *ops;   unsigned int elemsize;   void *elem; } ;}-> N683
+lines 378-381:	N683 -{struct completion {   unsigned int done;   wait_queue_head_t wait; } ;}-> N684
+line 382:	N684 -{struct tracepoint ;}-> N685
+lines 383-386:	N685 -{struct tracepoint_func {   void *func;   void *data; } ;}-> N686
+lines 387-393:	N686 -{struct tracepoint {   const char *name;   int state;   void (*regfunc)();   void (*unregfunc)();   struct tracepoint_func *funcs; } ;}-> N687
+line 394:	N687 -{struct unwind_table ;}-> N688
+lines 395-397:	N688 -{struct mod_arch_specific {   struct unwind_table *unwind[5U]; } ;}-> N689
+lines 398-401:	N689 -{struct kernel_symbol {   unsigned long value;   const char *name; } ;}-> N690
+lines 402-410:	N690 -{struct module_attribute {   struct attribute attr;   ssize_t  (*show)(struct module_attribute *, struct module *, char *);   ssize_t  (*store)(struct module_attribute *, struct module *, const char *, size_t );   void (*setup)(struct module *, const char *);   int (*test)(struct module *);   void (*free)(struct module *); } ;}-> N691
+line 411:	N691 -{struct module_param_attrs ;}-> N692
+lines 412-417:	N692 -{struct module_kobject {   struct kobject kobj;   struct module *mod;   struct kobject *drivers_dir;   struct module_param_attrs *mp; } ;}-> N693
+line 418:	N693 -{struct exception_table_entry ;}-> N694
+lines 419-423:	N694 -{enum module_state {   MODULE_STATE_LIVE = 0,   MODULE_STATE_COMING = 1,   MODULE_STATE_GOING = 2 } ;}-> N695
+lines 424-427:	N695 -{struct module_ref {   unsigned int incs;   unsigned int decs; } ;}-> N696
+line 428:	N696 -{struct module_sect_attrs ;}-> N697
+line 429:	N697 -{struct module_notes_attrs ;}-> N698
+line 430:	N698 -{struct ftrace_event_call ;}-> N699
+lines 431-492:	N699 -{struct module {   enum module_state state;   struct list_head list;   char name[60U];   struct module_kobject mkobj;   struct module_attribute *modinfo_attrs;   const char *version;   const char *srcversion;   struct kobject *holders_dir;   const struct kernel_symbol *syms;   const unsigned long *crcs;   unsigned int num_syms;   struct kernel_param *kp;   unsigned int num_kp;   unsigned int num_gpl_syms;   const struct kernel_symbol *gpl_syms;   const unsigned long *gpl_crcs;   const struct kernel_symbol *unused_syms;   const unsigned long *unused_crcs;   unsigned int num_unused_syms;   unsigned int num_unused_gpl_syms;   const struct kernel_symbol *unused_gpl_syms;   const unsigned long *unused_gpl_crcs;   const struct kernel_symbol *gpl_future_syms;   const unsigned long *gpl_future_crcs;   unsigned int num_gpl_future_syms;   unsigned int num_exentries;   struct exception_table_entry *extable;   int (*init)();   void *module_init;   void *module_core;   unsigned int init_size;   unsigned int core_size;   unsigned int init_text_size;   unsigned int core_text_size;   unsigned int init_ro_size;   unsigned int core_ro_size;   struct mod_arch_specific arch;   unsigned int taints;   Elf32_Sym *symtab;   Elf32_Sym *core_symtab;   unsigned int num_symtab;   unsigned int core_num_syms;   char *strtab;   char *core_strtab;   struct module_sect_attrs *sect_attrs;   struct module_notes_attrs *notes_attrs;   char *args;   const struct tracepoint **tracepoints_ptrs;   unsigned int num_tracepoints;   const char **trace_bprintk_fmt_start;   unsigned int num_trace_bprintk_fmt;   struct ftrace_event_call **trace_events;   unsigned int num_trace_events;   struct list_head source_list;   struct list_head target_list;   struct task_struct *waiter;   void (*exit)();   struct module_ref *refptr;   ctor_fn_t  (**ctors)();   unsigned int num_ctors; } ;}-> N700
+lines 493-495:	N700 -{struct pm_message {   int event; } ;}-> N701
+line 496:	N701 -{typedef struct pm_message pm_message_t;}-> N702
+lines 497-515:	N702 -{struct dev_pm_ops {   int (*prepare)(struct device *);   void (*complete)(struct device *);   int (*suspend)(struct device *);   int (*resume)(struct device *);   int (*freeze)(struct device *);   int (*thaw)(struct device *);   int (*poweroff)(struct device *);   int (*restore)(struct device *);   int (*suspend_noirq)(struct device *);   int (*resume_noirq)(struct device *);   int (*freeze_noirq)(struct device *);   int (*thaw_noirq)(struct device *);   int (*poweroff_noirq)(struct device *);   int (*restore_noirq)(struct device *);   int (*runtime_suspend)(struct device *);   int (*runtime_resume)(struct device *);   int (*runtime_idle)(struct device *); } ;}-> N703
+lines 516-521:	N703 -{enum rpm_status {   RPM_ACTIVE = 0,   RPM_RESUMING = 1,   RPM_SUSPENDED = 2,   RPM_SUSPENDING = 3 } ;}-> N704
+lines 522-528:	N704 -{enum rpm_request {   RPM_REQ_NONE = 0,   RPM_REQ_IDLE = 1,   RPM_REQ_SUSPEND = 2,   RPM_REQ_AUTOSUSPEND = 3,   RPM_REQ_RESUME = 4 } ;}-> N705
+line 529:	N705 -{struct wakeup_source ;}-> N706
+lines 530-564:	N706 -{struct dev_pm_info {   pm_message_t power_state;   unsigned char can_wakeup;   unsigned char async_suspend;   unsigned char in_suspend;   spinlock_t lock;   struct list_head entry;   struct completion completion;   struct wakeup_source *wakeup;   struct timer_list suspend_timer;   unsigned long timer_expires;   struct work_struct work;   wait_queue_head_t wait_queue;   atomic_t usage_count;   atomic_t child_count;   unsigned char disable_depth;   unsigned char ignore_children;   unsigned char idle_notification;   unsigned char request_pending;   unsigned char deferred_resume;   unsigned char run_wake;   unsigned char runtime_auto;   unsigned char no_callbacks;   unsigned char irq_safe;   unsigned char use_autosuspend;   unsigned char timer_autosuspends;   enum rpm_request request;   enum rpm_status runtime_status;   int runtime_error;   int autosuspend_delay;   unsigned long last_busy;   unsigned long active_jiffies;   unsigned long suspended_jiffies;   unsigned long accounting_timestamp; } ;}-> N707
+lines 565-567:	N707 -{struct dev_power_domain {   struct dev_pm_ops ops; } ;}-> N708
+lines 568-570:	N708 -{struct dev_archdata { } ;}-> N709
+lines 571-573:	N709 -{struct pdev_archdata { } ;}-> N710
+line 574:	N710 -{struct device_private ;}-> N711
+line 575:	N711 -{struct device_driver ;}-> N712
+line 576:	N712 -{struct driver_private ;}-> N713
+line 577:	N713 -{struct class ;}-> N714
+line 578:	N714 -{struct subsys_private ;}-> N715
+line 579:	N715 -{struct bus_type ;}-> N716
+line 580:	N716 -{struct device_node ;}-> N717
+lines 581-585:	N717 -{struct bus_attribute {   struct attribute attr;   ssize_t  (*show)(struct bus_type *, char *);   ssize_t  (*store)(struct bus_type *, const char *, size_t ); } ;}-> N718
+line 586:	N718 -{struct device_attribute ;}-> N719
+line 587:	N719 -{struct driver_attribute ;}-> N720
+lines 588-602:	N720 -{struct bus_type {   const char *name;   struct bus_attribute *bus_attrs;   struct device_attribute *dev_attrs;   struct driver_attribute *drv_attrs;   int (*match)(struct device *, struct device_driver *);   int (*uevent)(struct device *, struct kobj_uevent_env *);   int (*probe)(struct device *);   int (*remove)(struct device *);   void (*shutdown)(struct device *);   int (*suspend)(struct device *, pm_message_t );   int (*resume)(struct device *);   const struct dev_pm_ops *pm;   struct subsys_private *p; } ;}-> N721
+line 603:	N721 -{struct of_device_id ;}-> N722
+lines 604-619:	N722 -{struct device_driver {   const char *name;   struct bus_type *bus;   struct module *owner;   const char *mod_name;   bool suppress_bind_attrs;   const struct of_device_id *of_match_table;   int (*probe)(struct device *);   int (*remove)(struct device *);   void (*shutdown)(struct device *);   int (*suspend)(struct device *, pm_message_t );   int (*resume)(struct device *);   const struct attribute_group **groups;   const struct dev_pm_ops *pm;   struct driver_private *p; } ;}-> N723
+lines 620-624:	N723 -{struct driver_attribute {   struct attribute attr;   ssize_t  (*show)(struct device_driver *, char *);   ssize_t  (*store)(struct device_driver *, const char *, size_t ); } ;}-> N724
+line 625:	N724 -{struct class_attribute ;}-> N725
+lines 626-643:	N725 -{struct class {   const char *name;   struct module *owner;   struct class_attribute *class_attrs;   struct device_attribute *dev_attrs;   struct bin_attribute *dev_bin_attrs;   struct kobject *dev_kobj;   int (*dev_uevent)(struct device *, struct kobj_uevent_env *);   char * (*devnode)(struct device *, mode_t *);   void (*class_release)(struct class *);   void (*dev_release)(struct device *);   int (*suspend)(struct device *, pm_message_t );   int (*resume)(struct device *);   const struct kobj_ns_type_operations *ns_type;   const void * (*namespace)(struct device *);   const struct dev_pm_ops *pm;   struct subsys_private *p; } ;}-> N726
+line 644:	N726 -{struct device_type ;}-> N727
+lines 645-649:	N727 -{struct class_attribute {   struct attribute attr;   ssize_t  (*show)(struct class *, struct class_attribute *, char *);   ssize_t  (*store)(struct class *, struct class_attribute *, const char *, size_t ); } ;}-> N728
+lines 650-657:	N728 -{struct device_type {   const char *name;   const struct attribute_group **groups;   int (*uevent)(struct device *, struct kobj_uevent_env *);   char * (*devnode)(struct device *, mode_t *);   void (*release)(struct device *);   const struct dev_pm_ops *pm; } ;}-> N729
+lines 658-663:	N729 -{struct device_attribute {   struct attribute attr;   ssize_t  (*show)(struct device *, struct device_attribute *, char *);   ssize_t  (*store)(struct device *, struct device_attribute *, const char *, size_t ); } ;}-> N730
+lines 664-667:	N730 -{struct device_dma_parameters {   unsigned int max_segment_size;   unsigned long segment_boundary_mask; } ;}-> N731
+line 668:	N731 -{struct dma_coherent_mem ;}-> N732
+lines 669-695:	N732 -{struct device {   struct device *parent;   struct device_private *p;   struct kobject kobj;   const char *init_name;   struct device_type *type;   struct mutex mutex;   struct bus_type *bus;   struct device_driver *driver;   void *platform_data;   struct dev_pm_info power;   struct dev_power_domain *pwr_domain;   u64 *dma_mask;   u64 coherent_dma_mask;   struct device_dma_parameters *dma_parms;   struct list_head dma_pools;   struct dma_coherent_mem *dma_mem;   struct dev_archdata archdata;   struct device_node *of_node;   dev_t devt;   spinlock_t devres_lock;   struct list_head devres_head;   struct klist_node knode_class;   struct class *class;   const struct attribute_group **groups;   void (*release)(struct device *); } ;}-> N733
+lines 696-710:	N733 -{struct wakeup_source {   char *name;   struct list_head entry;   spinlock_t lock;   struct timer_list timer;   unsigned long timer_expires;   ktime_t total_time;   ktime_t max_time;   ktime_t last_time;   unsigned long event_count;   unsigned long active_count;   unsigned long relax_count;   unsigned long hit_count;   unsigned char active; } ;}-> N734
+line 711:	N734 -{struct platform_device ;}-> N735
+line 712:	N735 -{typedef unsigned long kernel_ulong_t;}-> N736
+lines 713-718:	N736 -{struct of_device_id {   char name[32U];   char type[32U];   char compatible[128U];   void *data; } ;}-> N737
+lines 719-722:	N737 -{struct platform_device_id {   char name[20U];   kernel_ulong_t driver_data; } ;}-> N738
+line 723:	N738 -{struct mfd_cell ;}-> N739
+lines 724-733:	N739 -{struct platform_device {   const char *name;   int id;   struct device dev;   u32 num_resources;   struct resource *resource;   const struct platform_device_id *id_entry;   struct mfd_cell *mfd_cell;   struct pdev_archdata archdata; } ;}-> N740
+lines 734-742:	N740 -{struct platform_driver {   int (*probe)(struct platform_device *);   int (*remove)(struct platform_device *);   void (*shutdown)(struct platform_device *);   int (*suspend)(struct platform_device *, pm_message_t );   int (*resume)(struct platform_device *);   struct device_driver driver;   const struct platform_device_id *id_table; } ;}-> N741
+lines 743-746:	N741 -{struct sensor_device_attribute {   struct device_attribute dev_attr;   int index; } ;}-> N742
+line 747:	N742 -{struct s3c_adc_client ;}-> N743
+lines 748-752:	N743 -{struct s3c_hwmon_chcfg {   const char *name;   unsigned int mult;   unsigned int div; } ;}-> N744
+lines 753-755:	N744 -{struct s3c_hwmon_pdata {   struct s3c_hwmon_chcfg *in[8U]; } ;}-> N745
+lines 756-761:	N745 -{struct s3c_hwmon_attr {   struct sensor_device_attribute in;   struct sensor_device_attribute label;   char in_name[12U];   char label_name[12U]; } ;}-> N746
+lines 762-767:	N746 -{struct s3c_hwmon {   struct mutex lock;   struct s3c_adc_client *client;   struct device *hwmon_dev;   struct s3c_hwmon_attr attrs[8U]; } ;}-> N747
+line 768:	N747 -{int snprintf(char *, size_t , const char *, ...);}-> N748
+line 769:	N748 -{bool  ldv_is_err(const void *ptr);}-> N749
+line 770:	N749 -{long int ldv_ptr_err(const void *ptr);}-> N750
+line 771:	N750 -{void * ldv_malloc(size_t size);}-> N751
+line 772:	N751 -{void * ldv_zalloc(size_t size);}-> N752
+line 773:	N752 -{void * memset(void *, int, size_t );}-> N753
+line 774:	N753 -{void __mutex_init(struct mutex *, const char *, struct lock_class_key *);}-> N754
+line 775:	N754 -{int mutex_lock_interruptible_nested(struct mutex *, unsigned int);}-> N755
+line 776:	N755 -{void mutex_unlock(struct mutex *);}-> N756
+line 777:	N756 -{extern struct module __this_module;}-> N757
+line 778:	N757 -{int ldv_device_create_file_7(struct device *ldv_func_arg1, const struct device_attribute *ldv_func_arg2);}-> N758
+line 779:	N758 -{int ldv_device_create_file_8(struct device *ldv_func_arg1, const struct device_attribute *ldv_func_arg2);}-> N759
+line 780:	N759 -{void device_remove_file(struct device *, const struct device_attribute *);}-> N760
+line 781:	N760 -{void * dev_get_drvdata(const struct device *);}-> N761
+line 782:	N761 -{void dev_set_drvdata(struct device *, void *);}-> N762
+line 783:	N762 -{int dev_printk(const char *, const struct device *, const char *, ...);}-> N763
+line 784:	N763 -{int dev_err(const struct device *, const char *, ...);}-> N764
+line 785:	N764 -{int dev_warn(const struct device *, const char *, ...);}-> N765
+line 786:	N765 -{int ldv_device_create_file();}-> N766
+line 787:	N766 -{void kfree(const void *);}-> N767
+line 788:	N767 -{void * ldv_kzalloc_9(size_t size, gfp_t flags);}-> N768
+line 789:	N768 -{void * malloc(size_t );}-> N769
+line 790:	N769 -{void * calloc(size_t , size_t );}-> N770
+line 791:	N770 -{int __VERIFIER_nondet_int();}-> N771
+line 792:	N771 -{unsigned long int __VERIFIER_nondet_ulong();}-> N772
+line 793:	N772 -{void * __VERIFIER_nondet_pointer();}-> N773
+line 794:	N773 -{void __VERIFIER_assume(int);}-> N774
+lines 831-842:	N774 -{void * ldv_init_zalloc(size_t size);}-> N775
+lines 843-851:	N775 -{void * ldv_memset(void *s, int c, size_t n);}-> N776
+lines 852-860:	N776 -{int ldv_undef_int();}-> N777
+lines 861-869:	N777 -{void * ldv_undef_ptr();}-> N778
+lines 870-878:	N778 -{unsigned long int ldv_undef_ulong();}-> N779
+lines 879-887:	N779 -{void ldv_stop();}-> N780
+line 888:	N780 -{int LDV_IN_INTERRUPT = 1;}-> N781
+line 889:	N781 -{int ref_cnt = 0;}-> N782
+line 890:	N782 -{int ldv_state_variable_1 = 0;}-> N783
+line 891:	N783 -{struct platform_device *s3c_hwmon_driver_group1 = 0;}-> N784
+line 892:	N784 -{int probed_1 = 0;}-> N785
+line 893:	N785 -{int ldv_state_variable_0 = 0;}-> N786
+line 894:	N786 -{void ldv_platform_probe_1(int (*probe)(struct platform_device *));}-> N787
+line 895:	N787 -{void ldv_platform_driver_init_1();}-> N788
+line 896:	N788 -{long int PTR_ERR(const void *ptr);}-> N789
+line 897:	N789 -{long int IS_ERR(const void *ptr);}-> N790
+line 898:	N790 -{int platform_driver_register(struct platform_driver *);}-> N791
+line 899:	N791 -{void platform_driver_unregister(struct platform_driver *);}-> N792
+lines 900-908:	N792 -{void * platform_get_drvdata(const struct platform_device *pdev);}-> N793
+lines 909-917:	N793 -{void platform_set_drvdata(struct platform_device *pdev, void *data);}-> N794
+line 918:	N794 -{struct device * hwmon_device_register(struct device *);}-> N795
+line 919:	N795 -{void hwmon_device_unregister(struct device *);}-> N796
+line 920:	N796 -{int s3c_adc_read(struct s3c_adc_client *, unsigned int);}-> N797
+lines 921-925:	N797 -{struct s3c_adc_client * s3c_adc_register(struct platform_device *, void (*)(struct s3c_adc_client *, unsigned int), void (*)(struct s3c_adc_client *, unsigned int, unsigned int, unsigned int *), unsigned int);}-> N798
+line 926:	N798 -{void s3c_adc_release(struct s3c_adc_client *);}-> N799
+lines 927-943:	N799 -{int s3c_hwmon_read_ch(struct device *dev, struct s3c_hwmon *hwmon, int channel);}-> N800
+lines 944-951:	N800 -{int s3c_hwmon_add_raw(struct device *dev);}-> N801
+lines 952-959:	N801 -{void s3c_hwmon_remove_raw(struct device *dev);}-> N802
+lines 960-994:	N802 -{ssize_t  s3c_hwmon_ch_show(struct device *dev, struct device_attribute *attr, char *buf);}-> N803
+lines 995-1012:	N803 -{ssize_t  s3c_hwmon_label_show(struct device *dev, struct device_attribute *attr, char *buf);}-> N804
+lines 1013-1052:	N804 -{int s3c_hwmon_create_attr(struct device *dev, struct s3c_hwmon_chcfg *cfg, struct s3c_hwmon_attr *attrs, int channel);}-> N805
+lines 1053-1062:	N805 -{void s3c_hwmon_remove_attr(struct device *dev, struct s3c_hwmon_attr *attrs);}-> N806
+lines 1063-1186:	N806 -{int s3c_hwmon_probe(struct platform_device *dev);}-> N807
+lines 1187-1212:	N807 -{int s3c_hwmon_remove(struct platform_device *dev);}-> N808
+lines 1213-1215:	N808 -{struct platform_driver s3c_hwmon_driver = { &s3c_hwmon_probe, &s3c_hwmon_remove, 0, 0, 0, { "s3c-hwmon", 0, &__this_module, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, 0 };}-> N809
+lines 1216-1224:	N809 -{int s3c_hwmon_init();}-> N810
+lines 1225-1233:	N810 -{void s3c_hwmon_exit();}-> N811
+line 1234:	N811 -{int ldv_retval_0 = 0;}-> N812
+line 1235:	N812 -{int ldv_retval_1 = 0;}-> N813
+line 1236:	N813 -{void ldv_initialize();}-> N814
+line 1237:	N814 -{void ldv_check_final_state();}-> N815
+line 1238:	N815 -{int ldv_retval_2 = 0;}-> N816
+lines 1265-1381:	N816 -{int main();}-> N817
+lines 1427-1435:	N817 -{void ldv_error();}-> N818
+lines 1436-1451:	N818 -{int ldv_undef_int_negative();}-> N819
+lines 1460-1467:	N819 -{void * ldv_err_ptr(long error);}-> N820
+lines 1476-1494:	N820 -{bool  ldv_is_err_or_null(const void *ptr);}-> N821
+line 1495:	N821 -{int ldv_count_1 = 0;}-> N822
+line 1496:	N822 -{int ldv_count_2 = 0;}-> N823
+lines 1497-1505:	N823 -{void ldv_sysfs();}-> N824
+none:	N824 -{Function start dummy edge}-> N351
+line 1267:	N351 -{int tmp;}-> N352
+line 1268:	N352 -{int tmp___0;}-> N353
+line 1269:	N353 -{int tmp___1;}-> N354
+line 1272:	N354 -{ldv_initialize()}-> N562
+none:	N562 -{Function start dummy edge}-> N563
+line 1532:	N563 -{return;}-> N561
+line 1272:	N561 -{Return edge from ldv_initialize to main: ldv_initialize();}-> N355
+line 1273:	N355 -{ldv_state_variable_1 = 0;}-> N356
+line 1274:	N356 -{ref_cnt = 0;}-> N357
+line 1275:	N357 -{ldv_state_variable_0 = 1;}-> N358
+lines 1276-1277:	N358 -{Label: ldv_10083}-> N359
+line 1277:	N359 -{tmp = __VERIFIER_nondet_int();}-> N360
+lines 1278-1374:	N360 -{switch (tmp)}-> N361
+line 1279:	N361 -{[!(tmp == 0)]}-> N365
+line 1331:	N365 -{[tmp == 1]}-> N415
+line 1332:	N415 -{[!(ldv_state_variable_0 != 0)]}-> N419
+none:	N419 -{}-> N417
+line 1371:	N417 -{Goto: ldv_10075}-> N458
+line 1376:	N458 -{Goto: ldv_10083}-> N359
+line 1277:	N359 -{tmp = __VERIFIER_nondet_int();}-> N360
+lines 1278-1374:	N360 -{switch (tmp)}-> N361
+line 1279:	N361 -{[tmp == 0]}-> N364
+line 1280:	N364 -{[ldv_state_variable_1 != 0]}-> N367
+line 1281:	N367 -{tmp___0 = __VERIFIER_nondet_int();}-> N369
+lines 1282-1325:	N369 -{switch (tmp___0)}-> N370
+line 1283:	N370 -{[tmp___0 == 0]}-> N373
+line 1284:	N373 -{[ldv_state_variable_1 == 1]}-> N376
+line 1285:	N376 -{s3c_hwmon_probe(s3c_hwmon_driver_group1)}-> N187
+none:	N187 -{Function start dummy edge}-> N188
+line 1065:	N188 -{struct s3c_hwmon_pdata *pdata;}-> N189
+line 1066:	N189 -{struct s3c_hwmon *hwmon;}-> N190
+line 1067:	N190 -{int ret;}-> N191
+line 1068:	N191 -{int i;}-> N192
+line 1069:	N192 -{void *tmp;}-> N193
+line 1070:	N193 -{struct lock_class_key __key;}-> N194
+line 1071:	N194 -{long tmp___0;}-> N195
+line 1072:	N195 -{long tmp___1;}-> N196
+line 1073:	N196 -{long tmp___2;}-> N197
+line 1074:	N197 -{long tmp___3;}-> N198
+line 1075:	N198 -{struct s3c_hwmon_chcfg *cfg;}-> N199
+line 1078:	N199 -{pdata = (struct s3c_hwmon_pdata *)(dev->dev.platform_data);}-> N200
+line 1079:	N200 -{ret = 0;}-> N201
+line 1080:	N201 -{[!(((unsigned long)pdata) == ((unsigned long)((struct s3c_hwmon_pdata *)0)))]}-> N204
+none:	N204 -{}-> N202
+line 1086:	N202 -{ldv_kzalloc_9(800U, 208U)}-> N489
+none:	N489 -{Function start dummy edge}-> N490
+line 1420:	N490 -{void *tmp;}-> N491
+line 1423:	N491 -{ldv_zalloc(size)}-> N16
+none:	N16 -{Function start dummy edge}-> N17
+line 815:	N17 -{void *p;}-> N18
+line 816:	N18 -{void *tmp;}-> N19
+line 817:	N19 -{int tmp___0;}-> N20
+line 820:	N20 -{tmp___0 = __VERIFIER_nondet_int();}-> N21
+line 821:	N21 -{[!(tmp___0 != 0)]}-> N24
+line 824:	N24 -{tmp = calloc(1U, size);}-> N26
+line 825:	N26 -{p = tmp;}-> N27
+line 826:	N27 -{[((unsigned long)p) != ((unsigned long)((void *)0))]}-> N28
+line 827:	N28 -{return p;}-> N15
+line 1423:	N15 -{Return edge from ldv_zalloc to ldv_kzalloc_9: tmp = ldv_zalloc(size);}-> N492
+line 1424:	N492 -{return tmp;}-> N488
+line 1086:	N488 -{Return edge from ldv_kzalloc_9 to s3c_hwmon_probe: tmp = ldv_kzalloc_9(800U, 208U);}-> N207
+line 1087:	N207 -{hwmon = (struct s3c_hwmon *)tmp;}-> N208
+line 1088:	N208 -{[!(((unsigned long)hwmon) == ((unsigned long)((struct s3c_hwmon *)0)))]}-> N211
+none:	N211 -{}-> N209
+line 1094:	N209 -{platform_set_drvdata(dev, (void *)hwmon)}-> N75
+none:	N75 -{Function start dummy edge}-> N76
+line 914:	N76 -{dev_set_drvdata(&(pdev->dev), data);}-> N77
+line 915:	N77 -{return;}-> N74
+line 1094:	N74 -{Return edge from platform_set_drvdata to s3c_hwmon_probe: platform_set_drvdata(dev, (void *)hwmon);}-> N214
+line 1095:	N214 -{__mutex_init(&(hwmon->lock), "&hwmon->lock", &__key);}-> N215
+lines 1096-1098:	N215 -{hwmon->client = s3c_adc_register(dev, (void (*)(struct s3c_adc_client *, unsigned int))0, (void (*)(struct s3c_adc_client *, unsigned int, unsigned int, unsigned int *))0, 0U);}-> N216
+line 1099:	N216 -{const void *__CPAchecker_TMP_0 = (const void *)(hwmon->client);}-> N217
+line 1099:	N217 -{IS_ERR(__CPAchecker_TMP_0)}-> N471
+none:	N471 -{Function start dummy edge}-> N472
+line 1393:	N472 -{_Bool tmp;}-> N473
+line 1396:	N473 -{ldv_is_err(ptr)}-> N512
+none:	N512 -{Function start dummy edge}-> N513
+line 1457:	N513 -{return ((unsigned long)ptr) > 2012UL;}-> N511
+line 1396:	N511 -{Return edge from ldv_is_err to IS_ERR: tmp = ldv_is_err(ptr);}-> N474
+line 1397:	N474 -{return (long)tmp;}-> N470
+line 1099:	N470 -{Return edge from IS_ERR to s3c_hwmon_probe: tmp___1 = IS_ERR(__CPAchecker_TMP_0);}-> N218
+line 1100:	N218 -{[!(tmp___1 != 0L)]}-> N221
+none:	N221 -{}-> N219
+line 1108:	N219 -{s3c_hwmon_add_raw(&(dev->dev))}-> N93
+none:	N93 -{Function start dummy edge}-> N94
+line 949:	N94 -{return 0;}-> N92
+line 1108:	N92 -{Return edge from s3c_hwmon_add_raw to s3c_hwmon_probe: ret = s3c_hwmon_add_raw(&(dev->dev));}-> N227
+line 1109:	N227 -{[!(ret != 0)]}-> N230
+none:	N230 -{}-> N228
+line 1114:	N228 -{hwmon->hwmon_dev = hwmon_device_register(&(dev->dev));}-> N232
+line 1115:	N232 -{const void *__CPAchecker_TMP_2 = (const void *)(hwmon->hwmon_dev);}-> N233
+line 1115:	N233 -{IS_ERR(__CPAchecker_TMP_2)}-> N471
+none:	N471 -{Function start dummy edge}-> N472
+line 1393:	N472 -{_Bool tmp;}-> N473
+line 1396:	N473 -{ldv_is_err(ptr)}-> N512
+none:	N512 -{Function start dummy edge}-> N513
+line 1457:	N513 -{return ((unsigned long)ptr) > 2012UL;}-> N511
+line 1396:	N511 -{Return edge from ldv_is_err to IS_ERR: tmp = ldv_is_err(ptr);}-> N474
+line 1397:	N474 -{return (long)tmp;}-> N470
+line 1115:	N470 -{Return edge from IS_ERR to s3c_hwmon_probe: tmp___3 = IS_ERR(__CPAchecker_TMP_2);}-> N234
+line 1116:	N234 -{[!(tmp___3 != 0L)]}-> N237
+none:	N237 -{}-> N235
+line 1124:	N235 -{i = 0;}-> N243
+line 1125:	N243 -{Goto: ldv_10013}-> N280
+line 1169:	N280 -{[((unsigned int)i) <= 7U]}-> N282
+line 1170:	N282 -{Goto: ldv_10012}-> N245
+lines 1126-1127:	N245 -{Label: ldv_10012}-> N246
+line 1127:	N246 -{cfg = (pdata->in)[i];}-> N247
+line 1128:	N247 -{[!(((unsigned long)cfg) == ((unsigned long)((struct s3c_hwmon_chcfg *)0)))]}-> N250
+none:	N250 -{}-> N248
+line 1133:	N248 -{[!((cfg->mult) > 65535U)]}-> N254
+none:	N254 -{}-> N252
+line 1139:	N252 -{[!((cfg->div) == 0U)]}-> N258
+none:	N258 -{}-> N256
+lines 1145-1146:	N256 -{s3c_hwmon_create_attr(&(dev->dev), (pdata->in)[i], ((struct s3c_hwmon_attr *)(&(hwmon->attrs))) + ((unsigned int)i), i)}-> N147
+none:	N147 -{Function start dummy edge}-> N148
+line 1016:	N148 -{struct sensor_device_attribute *attr;}-> N149
+line 1017:	N149 -{int ret;}-> N150
+line 1020:	N150 -{snprintf((char *)(&(attrs->in_name)), 12U, "in%d_input", channel);}-> N151
+line 1021:	N151 -{attr = &(attrs->in);}-> N152
+line 1022:	N152 -{attr->index = channel;}-> N153
+line 1023:	N153 -{attr->dev_attr.attr.name = (const char *)(&(attrs->in_name));}-> N154
+line 1024:	N154 -{attr->dev_attr.attr.mode = 292U;}-> N155
+line 1025:	N155 -{attr->dev_attr.show = &s3c_hwmon_ch_show;}-> N156
+line 1026:	N156 -{ldv_device_create_file_7(dev, (const struct device_attribute *)(&(attr->dev_attr)))}-> N477
+none:	N477 -{Function start dummy edge}-> N478
+line 1402:	N478 -{int tmp;}-> N479
+line 1405:	N479 -{ldv_device_create_file()}-> N545
+none:	N545 -{Function start dummy edge}-> N546
+line 1508:	N546 -{int nondetermined;}-> N547
+line 1509:	N547 -{int tmp;}-> N548
+line 1512:	N548 -{ldv_undef_int()}-> N46
+none:	N46 -{Function start dummy edge}-> N47
+line 854:	N47 -{int tmp;}-> N48
+line 857:	N48 -{tmp = __VERIFIER_nondet_int();}-> N49
+line 858:	N49 -{return tmp;}-> N45
+line 1512:	N45 -{Return edge from ldv_undef_int to ldv_device_create_file: nondetermined = ldv_undef_int();}-> N549
+line 1513:	N549 -{[!(nondetermined != 0)]}-> N552
+line 1522:	N552 -{ldv_undef_int_negative()}-> N500
+none:	N500 -{Function start dummy edge}-> N501
+line 1438:	N501 -{int ret;}-> N502
+line 1439:	N502 -{int tmp;}-> N503
+line 1442:	N503 -{ldv_undef_int()}-> N46
+none:	N46 -{Function start dummy edge}-> N47
+line 854:	N47 -{int tmp;}-> N48
+line 857:	N48 -{tmp = __VERIFIER_nondet_int();}-> N49
+line 858:	N49 -{return tmp;}-> N45
+line 1442:	N45 -{Return edge from ldv_undef_int to ldv_undef_int_negative: tmp = ldv_undef_int();}-> N504
+line 1443:	N504 -{ret = tmp;}-> N505
+line 1444:	N505 -{[!(ret >= 0)]}-> N508
+none:	N508 -{}-> N506
+line 1449:	N506 -{return ret;}-> N499
+line 1522:	N499 -{Return edge from ldv_undef_int_negative to ldv_device_create_file: tmp = ldv_undef_int_negative();}-> N559
+line 1523:	N559 -{return tmp;}-> N544
+line 1405:	N544 -{Return edge from ldv_device_create_file to ldv_device_create_file_7: tmp = ldv_device_create_file();}-> N480
+line 1406:	N480 -{return tmp;}-> N476
+line 1026:	N476 -{Return edge from ldv_device_create_file_7 to s3c_hwmon_create_attr: ret = ldv_device_create_file_7(dev, (const struct device_attribute *)(&(attr->dev_attr)));}-> N157
+line 1027:	N157 -{[!(ret < 0)]}-> N160
+none:	N160 -{}-> N158
+lines 1033-1049:	N158 -{unsigned long __CPAchecker_TMP_0 = (unsigned long)(cfg->name);}-> N166
+line 1033:	N166 -{[!(__CPAchecker_TMP_0 != ((unsigned long)((const char *)0U)))]}-> N165
+none:	N165 -{}-> N163
+line 1050:	N163 -{return ret;}-> N146
+lines 1145-1146:	N146 -{Return edge from s3c_hwmon_create_attr to s3c_hwmon_probe: ret = s3c_hwmon_create_attr(&(dev->dev), (pdata->in)[i], ((struct s3c_hwmon_attr *)(&(hwmon->attrs))) + ((unsigned int)i), i);}-> N261
+line 1147:	N261 -{[ret != 0]}-> N263
+lines 1148-1149:	N263 -{dev_err((const struct device *)(&(dev->dev)), "error creating channel %d\n", i);}-> N265
+line 1150:	N265 -{i = i - 1;}-> N266
+line 1151:	N266 -{Goto: ldv_10009}-> N272
+line 1156:	N272 -{[!(i >= 0)]}-> N275
+none:	N275 -{}-> N273
+line 1162:	N273 -{Goto: err_hwmon_register}-> N286
+lines 1176-1177:	N286 -{Label: err_hwmon_register}-> N287
+line 1177:	N287 -{hwmon_device_unregister(hwmon->hwmon_dev);}-> N288
+lines 1178-1179:	N288 -{Label: err_raw_attribute}-> N289
+line 1179:	N289 -{s3c_hwmon_remove_raw(&(dev->dev))}-> N97
+none:	N97 -{Function start dummy edge}-> N98
+line 957:	N98 -{return;}-> N96
+line 1179:	N96 -{Return edge from s3c_hwmon_remove_raw to s3c_hwmon_probe: s3c_hwmon_remove_raw(&(dev->dev));}-> N290
+lines 1180-1181:	N290 -{Label: err_registered}-> N291
+line 1181:	N291 -{s3c_adc_release(hwmon->client);}-> N292
+lines 1182-1183:	N292 -{Label: err_mem}-> N293
+line 1183:	N293 -{kfree((const void *)hwmon);}-> N294
+line 1184:	N294 -{return ret;}-> N186
+line 1285:	N186 -{Return edge from s3c_hwmon_probe to main: ldv_retval_1 = s3c_hwmon_probe(s3c_hwmon_driver_group1);}-> N378
+line 1286:	N378 -{[!(ldv_retval_1 == 0)]}-> N381
+none:	N381 -{}-> N379
+none:	N379 -{}-> N375
+line 1296:	N375 -{Goto: ldv_10072}-> N413
+none:	N413 -{}-> N366
+line 1330:	N366 -{Goto: ldv_10075}-> N458
+line 1376:	N458 -{Goto: ldv_10083}-> N359
+line 1277:	N359 -{tmp = __VERIFIER_nondet_int();}-> N360
+lines 1278-1374:	N360 -{switch (tmp)}-> N361
+line 1279:	N361 -{[tmp == 0]}-> N364
+line 1280:	N364 -{[ldv_state_variable_1 != 0]}-> N367
+line 1281:	N367 -{tmp___0 = __VERIFIER_nondet_int();}-> N369
+lines 1282-1325:	N369 -{switch (tmp___0)}-> N370
+line 1283:	N370 -{[tmp___0 == 0]}-> N373
+line 1284:	N373 -{[ldv_state_variable_1 == 1]}-> N376
+line 1285:	N376 -{s3c_hwmon_probe(s3c_hwmon_driver_group1)}-> N187
+none:	N187 -{Function start dummy edge}-> N188
+line 1065:	N188 -{struct s3c_hwmon_pdata *pdata;}-> N189
+line 1066:	N189 -{struct s3c_hwmon *hwmon;}-> N190
+line 1067:	N190 -{int ret;}-> N191
+line 1068:	N191 -{int i;}-> N192
+line 1069:	N192 -{void *tmp;}-> N193
+line 1070:	N193 -{struct lock_class_key __key;}-> N194
+line 1071:	N194 -{long tmp___0;}-> N195
+line 1072:	N195 -{long tmp___1;}-> N196
+line 1073:	N196 -{long tmp___2;}-> N197
+line 1074:	N197 -{long tmp___3;}-> N198
+line 1075:	N198 -{struct s3c_hwmon_chcfg *cfg;}-> N199
+line 1078:	N199 -{pdata = (struct s3c_hwmon_pdata *)(dev->dev.platform_data);}-> N200
+line 1079:	N200 -{ret = 0;}-> N201
+line 1080:	N201 -{[!(((unsigned long)pdata) == ((unsigned long)((struct s3c_hwmon_pdata *)0)))]}-> N204
+none:	N204 -{}-> N202
+line 1086:	N202 -{ldv_kzalloc_9(800U, 208U)}-> N489
+none:	N489 -{Function start dummy edge}-> N490
+line 1420:	N490 -{void *tmp;}-> N491
+line 1423:	N491 -{ldv_zalloc(size)}-> N16
+none:	N16 -{Function start dummy edge}-> N17
+line 815:	N17 -{void *p;}-> N18
+line 816:	N18 -{void *tmp;}-> N19
+line 817:	N19 -{int tmp___0;}-> N20
+line 820:	N20 -{tmp___0 = __VERIFIER_nondet_int();}-> N21
+line 821:	N21 -{[!(tmp___0 != 0)]}-> N24
+line 824:	N24 -{tmp = calloc(1U, size);}-> N26
+line 825:	N26 -{p = tmp;}-> N27
+line 826:	N27 -{[((unsigned long)p) != ((unsigned long)((void *)0))]}-> N28
+line 827:	N28 -{return p;}-> N15
+line 1423:	N15 -{Return edge from ldv_zalloc to ldv_kzalloc_9: tmp = ldv_zalloc(size);}-> N492
+line 1424:	N492 -{return tmp;}-> N488
+line 1086:	N488 -{Return edge from ldv_kzalloc_9 to s3c_hwmon_probe: tmp = ldv_kzalloc_9(800U, 208U);}-> N207
+line 1087:	N207 -{hwmon = (struct s3c_hwmon *)tmp;}-> N208
+line 1088:	N208 -{[!(((unsigned long)hwmon) == ((unsigned long)((struct s3c_hwmon *)0)))]}-> N211
+none:	N211 -{}-> N209
+line 1094:	N209 -{platform_set_drvdata(dev, (void *)hwmon)}-> N75
+none:	N75 -{Function start dummy edge}-> N76
+line 914:	N76 -{dev_set_drvdata(&(pdev->dev), data);}-> N77
+line 915:	N77 -{return;}-> N74
+line 1094:	N74 -{Return edge from platform_set_drvdata to s3c_hwmon_probe: platform_set_drvdata(dev, (void *)hwmon);}-> N214
+line 1095:	N214 -{__mutex_init(&(hwmon->lock), "&hwmon->lock", &__key);}-> N215
+lines 1096-1098:	N215 -{hwmon->client = s3c_adc_register(dev, (void (*)(struct s3c_adc_client *, unsigned int))0, (void (*)(struct s3c_adc_client *, unsigned int, unsigned int, unsigned int *))0, 0U);}-> N216
+line 1099:	N216 -{const void *__CPAchecker_TMP_0 = (const void *)(hwmon->client);}-> N217
+line 1099:	N217 -{IS_ERR(__CPAchecker_TMP_0)}-> N471
+none:	N471 -{Function start dummy edge}-> N472
+line 1393:	N472 -{_Bool tmp;}-> N473
+line 1396:	N473 -{ldv_is_err(ptr)}-> N512
+none:	N512 -{Function start dummy edge}-> N513
+line 1457:	N513 -{return ((unsigned long)ptr) > 2012UL;}-> N511
+line 1396:	N511 -{Return edge from ldv_is_err to IS_ERR: tmp = ldv_is_err(ptr);}-> N474
+line 1397:	N474 -{return (long)tmp;}-> N470
+line 1099:	N470 -{Return edge from IS_ERR to s3c_hwmon_probe: tmp___1 = IS_ERR(__CPAchecker_TMP_0);}-> N218
+line 1100:	N218 -{[!(tmp___1 != 0L)]}-> N221
+none:	N221 -{}-> N219
+line 1108:	N219 -{s3c_hwmon_add_raw(&(dev->dev))}-> N93
+none:	N93 -{Function start dummy edge}-> N94
+line 949:	N94 -{return 0;}-> N92
+line 1108:	N92 -{Return edge from s3c_hwmon_add_raw to s3c_hwmon_probe: ret = s3c_hwmon_add_raw(&(dev->dev));}-> N227
+line 1109:	N227 -{[!(ret != 0)]}-> N230
+none:	N230 -{}-> N228
+line 1114:	N228 -{hwmon->hwmon_dev = hwmon_device_register(&(dev->dev));}-> N232
+line 1115:	N232 -{const void *__CPAchecker_TMP_2 = (const void *)(hwmon->hwmon_dev);}-> N233
+line 1115:	N233 -{IS_ERR(__CPAchecker_TMP_2)}-> N471
+none:	N471 -{Function start dummy edge}-> N472
+line 1393:	N472 -{_Bool tmp;}-> N473
+line 1396:	N473 -{ldv_is_err(ptr)}-> N512
+none:	N512 -{Function start dummy edge}-> N513
+line 1457:	N513 -{return ((unsigned long)ptr) > 2012UL;}-> N511
+line 1396:	N511 -{Return edge from ldv_is_err to IS_ERR: tmp = ldv_is_err(ptr);}-> N474
+line 1397:	N474 -{return (long)tmp;}-> N470
+line 1115:	N470 -{Return edge from IS_ERR to s3c_hwmon_probe: tmp___3 = IS_ERR(__CPAchecker_TMP_2);}-> N234
+line 1116:	N234 -{[!(tmp___3 != 0L)]}-> N237
+none:	N237 -{}-> N235
+line 1124:	N235 -{i = 0;}-> N243
+line 1125:	N243 -{Goto: ldv_10013}-> N280
+line 1169:	N280 -{[((unsigned int)i) <= 7U]}-> N282
+line 1170:	N282 -{Goto: ldv_10012}-> N245
+lines 1126-1127:	N245 -{Label: ldv_10012}-> N246
+line 1127:	N246 -{cfg = (pdata->in)[i];}-> N247
+line 1128:	N247 -{[!(((unsigned long)cfg) == ((unsigned long)((struct s3c_hwmon_chcfg *)0)))]}-> N250
+none:	N250 -{}-> N248
+line 1133:	N248 -{[!((cfg->mult) > 65535U)]}-> N254
+none:	N254 -{}-> N252
+line 1139:	N252 -{[!((cfg->div) == 0U)]}-> N258
+none:	N258 -{}-> N256
+lines 1145-1146:	N256 -{s3c_hwmon_create_attr(&(dev->dev), (pdata->in)[i], ((struct s3c_hwmon_attr *)(&(hwmon->attrs))) + ((unsigned int)i), i)}-> N147
+none:	N147 -{Function start dummy edge}-> N148
+line 1016:	N148 -{struct sensor_device_attribute *attr;}-> N149
+line 1017:	N149 -{int ret;}-> N150
+line 1020:	N150 -{snprintf((char *)(&(attrs->in_name)), 12U, "in%d_input", channel);}-> N151
+line 1021:	N151 -{attr = &(attrs->in);}-> N152
+line 1022:	N152 -{attr->index = channel;}-> N153
+line 1023:	N153 -{attr->dev_attr.attr.name = (const char *)(&(attrs->in_name));}-> N154
+line 1024:	N154 -{attr->dev_attr.attr.mode = 292U;}-> N155
+line 1025:	N155 -{attr->dev_attr.show = &s3c_hwmon_ch_show;}-> N156
+line 1026:	N156 -{ldv_device_create_file_7(dev, (const struct device_attribute *)(&(attr->dev_attr)))}-> N477
+none:	N477 -{Function start dummy edge}-> N478
+line 1402:	N478 -{int tmp;}-> N479
+line 1405:	N479 -{ldv_device_create_file()}-> N545
+none:	N545 -{Function start dummy edge}-> N546
+line 1508:	N546 -{int nondetermined;}-> N547
+line 1509:	N547 -{int tmp;}-> N548
+line 1512:	N548 -{ldv_undef_int()}-> N46
+none:	N46 -{Function start dummy edge}-> N47
+line 854:	N47 -{int tmp;}-> N48
+line 857:	N48 -{tmp = __VERIFIER_nondet_int();}-> N49
+line 858:	N49 -{return tmp;}-> N45
+line 1512:	N45 -{Return edge from ldv_undef_int to ldv_device_create_file: nondetermined = ldv_undef_int();}-> N549
+line 1513:	N549 -{[nondetermined != 0]}-> N551
+line 1514:	N551 -{ldv_count_2 = ldv_count_2 + 1;}-> N553
+line 1515:	N553 -{[ldv_count_1 < ldv_count_2]}-> N555
+line 1516:	N555 -{ldv_error()}-> N495
+none:	N495 -{Function start dummy edge}-> N496
+line 1432:	N496 -{Label: ERROR}-> N497
+line 1433:	N497 -{__VERIFIER_error();}-> N498

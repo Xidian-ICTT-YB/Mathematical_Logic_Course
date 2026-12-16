@@ -1,0 +1,153 @@
+PredicateCPA statistics
+-----------------------
+Number of abstractions:            0 (0% of all post computations)
+Number of strengthen sat checks:   0
+Number of coverage checks:         32330
+  BDD entailment checks:           0
+Number of SMT sat checks:          0
+  trivial:                         0
+  cached:                          0
+
+Max ABE block size:                       0
+Number of predicates discovered:          0
+
+
+Time for post operator:                  8.595s
+  Time for path formula creation:        8.535s
+Time for strengthen operator:            0.238s
+Time for prec operator:                  0.180s
+Time for merge operator:                 3.822s
+Time for coverage check:                 0.003s
+Total time for SMT solver (w/o itp):     0.000s
+
+
+PrecisionBootstrap statistics
+-----------------------------
+Init. function predicates:                         0
+Init. global predicates:                           0
+Init. location predicates:                         0
+
+Invariant Generation statistics
+-------------------------------
+
+Bounds CPA statistics
+---------------------
+Bound k:                                           11
+Maximum loop iteration reached:                    12
+
+
+ValueAnalysisCPA statistics
+---------------------------
+Number of variables:                                1630575 (count: 202770, min: 0, max: 14, avg: 8.04)
+Number of global variables:                          858152 (count: 202770, min: 0, max: 8, avg: 4.23)
+
+ValueAnalysisPrecisionAdjustment statistics
+-------------------------------------------
+Number of abstraction computations:                  222864
+Total time for liveness abstraction:                   0.000s
+Total time for abstraction computation:                0.472s
+Total time for path thresholds:                        0.000s
+Number of tracked memory locations:                57
+
+ValueAnalysisTransferRelation statistics
+----------------------------------------
+Number of Assumptions:                                34816
+Number of deterministic Assumptions:                  15316
+Level of Determinism:                              44%
+
+ConstraintsStrengthenOperator statistics
+----------------------------------------
+Total time for strengthening by ConstraintsCPA:     0.000s
+Replaced symbolic expressions: 0
+
+AutomatonAnalysis (SVCOMP) statistics
+-------------------------------------
+Number of states:                                  1
+Total time for successor computation:                  0.200s
+Automaton transfers with branching:                0
+Automaton transfer successors:                       222865 (count: 222865, min: 1, max: 1, avg: 1.00) [1 x 222865]
+
+CPA algorithm statistics
+------------------------
+Number of iterations:            220425
+Max size of waitlist:            1234
+Average size of waitlist:        325
+Number of computed successors:   222865
+Max successors for one state:    2
+Number of times merged:          16165
+Number of times stopped:         16165
+Number of times breaked:         0
+
+Total time for CPA algorithm:        20.956s (Max:     4.547s)
+  Time for choose from waitlist:      0.077s
+  Time for precision adjustment:      3.449s
+  Time for transfer relation:        11.792s
+  Time for merge operator:            4.311s
+  Time for stop operator:             0.243s
+  Time for adding to reached set:     0.446s
+
+BMC algorithm statistics
+------------------------
+Time for BMC formula creation:          28.645s
+Time for final sat check:                0.001s
+Time for bounding assertions check:     31.685s
+
+Counterexample-Check Algorithm statistics
+-----------------------------------------
+Number of counterexample checks:    0
+
+Code Coverage
+-----------------------------
+  Function coverage:      0.526
+  Visited lines:          540
+  Total lines:            680
+  Line coverage:          0.794
+  Visited conditions:     71
+  Total conditions:       114
+  Condition coverage:     0.623
+
+CPAchecker general statistics
+-----------------------------
+Number of program locations:     900
+Number of CFA edges:             959
+Number of relevant variables:    113
+Number of functions:             38
+Number of loops:                 8
+Size of reached set:             202770
+  Number of reached locations:   689 (77%)
+    Avg states per location:     294
+    Max states per location:     8478 (at node N26)
+  Number of reached functions:   20 (53%)
+  Number of partitions:          202770
+    Avg size of partitions:      1
+    Max size of partitions:      1
+  Number of target states:       0
+  Size of final wait list        45
+
+Time for analysis setup:          1.500s
+  Time for loading CPAs:          0.411s
+  Time for loading parser:        0.284s
+  Time for CFA construction:      0.758s
+    Time for parsing file(s):     0.249s
+    Time for AST to CFA:          0.275s
+    Time for CFA sanity check:    0.031s
+    Time for post-processing:     0.164s
+      Time for var class.:        0.102s
+    Time for CFA export:          0.172s
+Time for Analysis:               54.050s
+CPU time for analysis:           68.010s
+Total time for CPAchecker:       55.556s
+Total CPU time for CPAchecker:   70.810s
+Time for statistics:              9.316s
+
+Time for Garbage Collector:       5.884s (in 53 runs)
+Garbage Collector(s) used:    PS MarkSweep, PS Scavenge
+Used heap memory:                554MB (   528 MiB) max;    226MB (   215 MiB) avg;    766MB (   730 MiB) peak
+Used non-heap memory:             45MB (    43 MiB) max;     39MB (    37 MiB) avg;     46MB (    44 MiB) peak
+Used in PS Old Gen pool:         146MB (   140 MiB) max;     60MB (    57 MiB) avg;    276MB (   264 MiB) peak
+Allocated heap memory:           646MB (   617 MiB) max;    430MB (   410 MiB) avg
+Allocated non-heap memory:        46MB (    44 MiB) max;     45MB (    43 MiB) avg
+Total process virtual memory:   4543MB (  4333 MiB) max;   4253MB (  4056 MiB) avg
+
+Verification result: UNKNOWN, incomplete analysis.
+More details about the verification run can be found in the directory "/tmp/vstte-run-yqb4uo_f/output".

@@ -1,0 +1,173 @@
+PredicateCPA statistics
+-----------------------
+Number of abstractions:            2 (0% of all post computations)
+  Times abstraction was reused:    0
+  Because of function entry/exit:  0 (0%)
+  Because of loop head:            0 (0%)
+  Because of join nodes:           0 (0%)
+  Because of threshold:            0 (0%)
+  Because of target state:         2 (100%)
+  Times precision was empty:       2 (100%)
+  Times precision was {false}:     0 (0%)
+  Times result was cached:         0 (0%)
+  Times cartesian abs was used:    0 (0%)
+  Times boolean abs was used:      0 (0%)
+  Times result was 'false':        0 (0%)
+Number of strengthen sat checks:   0
+Number of coverage checks:         46
+  BDD entailment checks:           0
+Number of SMT sat checks:          0
+  trivial:                         0
+  cached:                          0
+
+Max ABE block size:                       134
+Number of predicates discovered:          0
+
+
+Time for post operator:                  0.183s
+  Time for path formula creation:        0.180s
+Time for strengthen operator:            0.004s
+Time for prec operator:                  0.003s
+  Time for abstraction:                  0.001s (Max:     0.001s, Count: 2)
+    Solving time:                        0.000s (Max:     0.000s)
+    Model enumeration time:              0.000s
+    Time for BDD construction:           0.000s (Max:     0.000s)
+Time for merge operator:                 0.019s
+Time for coverage check:                 0.000s
+Total time for SMT solver (w/o itp):     0.000s
+
+
+PrecisionBootstrap statistics
+-----------------------------
+Init. function predicates:                         0
+Init. global predicates:                           0
+Init. location predicates:                         0
+
+Invariant Generation statistics
+-------------------------------
+
+Bounds CPA statistics
+---------------------
+Bound k:                                           2
+Maximum loop iteration reached:                    3
+
+
+ValueAnalysisCPA statistics
+---------------------------
+Number of variables:                                   4826 (count: 686, min: 0, max: 15, avg: 7.03)
+Number of global variables:                            3454 (count: 686, min: 0, max: 10, avg: 5.03)
+
+ValueAnalysisPrecisionAdjustment statistics
+-------------------------------------------
+Number of abstraction computations:                     715
+Total time for liveness abstraction:                   0.000s
+Total time for abstraction computation:                0.020s
+Total time for path thresholds:                        0.000s
+Number of tracked memory locations:                30
+
+ValueAnalysisTransferRelation statistics
+----------------------------------------
+Number of Assumptions:                                  102
+Number of deterministic Assumptions:                     28
+Level of Determinism:                              27%
+
+ConstraintsStrengthenOperator statistics
+----------------------------------------
+Total time for strengthening by ConstraintsCPA:     0.000s
+Replaced symbolic expressions: 0
+
+AutomatonAnalysis (SVCOMP) statistics
+-------------------------------------
+Number of states:                                  1
+Total time for successor computation:                  0.009s
+Automaton transfers with branching:                0
+Automaton transfer successors:                          715 (count: 717, min: 0, max: 1, avg: 1.00) [0 x 2, 1 x 715]
+
+CPA algorithm statistics
+------------------------
+Number of iterations:            696
+Max size of waitlist:            11
+Average size of waitlist:        4
+Number of computed successors:   715
+Max successors for one state:    2
+Number of times merged:          23
+Number of times stopped:         23
+Number of times breaked:         0
+
+Total time for CPA algorithm:         0.364s (Max:     0.197s)
+  Time for choose from waitlist:      0.006s
+  Time for precision adjustment:      0.054s
+  Time for transfer relation:         0.265s
+  Time for merge operator:            0.023s
+  Time for stop operator:             0.001s
+  Time for adding to reached set:     0.008s
+
+BMC algorithm statistics
+------------------------
+Time for BMC formula creation:           0.366s
+Time for final sat check:                0.139s
+Time for error path creation:            0.255s
+Time for bounding assertions check:      0.022s
+
+Counterexample-Check Algorithm statistics
+-----------------------------------------
+Number of counterexample checks:    1
+Number of infeasible paths:         0 (0%)
+Time for counterexample checks:         0.710s
+Time for running CBMC:                  0.679s
+
+Code Coverage
+-----------------------------
+  Function coverage:      0.639
+  Visited lines:          377
+  Total lines:            500
+  Line coverage:          0.754
+  Visited conditions:     54
+  Total conditions:       82
+  Condition coverage:     0.659
+
+CPAchecker general statistics
+-----------------------------
+Number of program locations:     697
+Number of CFA edges:             728
+Number of relevant variables:    102
+Number of functions:             36
+Number of loops:                 5
+Size of reached set:             686
+  Number of reached locations:   514 (74%)
+    Avg states per location:     1
+    Max states per location:     15 (at node N56)
+  Number of reached functions:   23 (64%)
+  Number of partitions:          686
+    Avg size of partitions:      1
+    Max size of partitions:      1
+  Number of target states:       0
+
+Time for analysis setup:          1.437s
+  Time for loading CPAs:          0.487s
+  Time for loading parser:        0.272s
+  Time for CFA construction:      0.619s
+    Time for parsing file(s):     0.242s
+    Time for AST to CFA:          0.181s
+    Time for CFA sanity check:    0.047s
+    Time for post-processing:     0.119s
+      Time for var class.:        0.065s
+    Time for CFA export:          0.159s
+Time for Analysis:                1.697s
+CPU time for analysis:            1.890s
+Time for analyzing result:        0.001s
+Total time for CPAchecker:        3.141s
+Total CPU time for CPAchecker:    4.540s
+Time for statistics:              0.537s
+
+Time for Garbage Collector:       0.133s (in 9 runs)
+Garbage Collector(s) used:    PS MarkSweep, PS Scavenge
+Used heap memory:                 89MB (    85 MiB) max;     51MB (    49 MiB) avg;    112MB (   107 MiB) peak
+Used non-heap memory:             37MB (    35 MiB) max;     29MB (    28 MiB) avg;     40MB (    39 MiB) peak
+Used in PS Old Gen pool:          19MB (    18 MiB) max;     16MB (    15 MiB) avg;     19MB (    18 MiB) peak
+Allocated heap memory:           126MB (   121 MiB) max;    101MB (    97 MiB) avg
+Allocated non-heap memory:        38MB (    37 MiB) max;     31MB (    29 MiB) avg
+Total process virtual memory:   4136MB (  3945 MiB) max;   3947MB (  3764 MiB) avg
+
+Verification result: UNKNOWN, incomplete analysis.
+More details about the verification run can be found in the directory "/tmp/vstte-run-_fu9r2c4/output".

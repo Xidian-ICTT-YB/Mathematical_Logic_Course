@@ -1,0 +1,277 @@
+Running CPAchecker with Java heap of size 1500M.
+Running CPAchecker with default stack size (1024k). Specify a larger value with -stack if needed.
+Using the following resource limits: Thread CPU-time limit of 10000s (ResourceLimitChecker.fromConfiguration, INFO)
+
+CPAchecker 1.6.1-svn 23022 (OpenJDK 64-Bit Server VM 1.8.0_514) started (CPAchecker.run, INFO)
+
+Inline assembler ignored, analysis is probably unsound! (CFABuilder.createCFA, WARNING)
+
+line 597: Function pointer *(augment->propagate) with type void (*)(struct rb_node *, struct rb_node *) is called, but no possible target functions were found. (CFunctionPointerResolver.replaceFunctionPointerCall, WARNING)
+
+The following configuration options were specified but are not used:
+ properties 
+ (CPAchecker.printConfigurationWarnings, WARNING)
+
+Starting analysis ... (CPAchecker.runAlgorithm, INFO)
+
+Using the following resource limits: Thread CPU-time limit of 10000s (Parallel analysis 2:ResourceLimitChecker.fromConfiguration, INFO)
+
+Using the following resource limits: Thread CPU-time limit of 10000s (Parallel analysis 1:ResourceLimitChecker.fromConfiguration, INFO)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (Parallel analysis 1:PredicateCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+Using predicate analysis with MathSAT5 version 5.3.12 (fd820dac73f2) (Aug  8 2016 11:12:19, gmp 5.1.3, gcc 5.3.0, 64-bit). (Parallel analysis 1:PredicateCPA:PredicateCPA.<init>, INFO)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (Parallel analysis 1:AssumptionStorageCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (Parallel analysis 1:ValueAnalysisCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (Parallel analysis 1:InductionStepCase:PredicateCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+Using predicate analysis with MathSAT5 version 5.3.12 (fd820dac73f2) (Aug  8 2016 11:12:19, gmp 5.1.3, gcc 5.3.0, 64-bit). (Parallel analysis 1:InductionStepCase:PredicateCPA:PredicateCPA.<init>, INFO)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (Parallel analysis 1:InductionStepCase:AssumptionStorageCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (Parallel analysis 1:InductionStepCase:ValueAnalysisCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+Creating formula for program (Parallel analysis 1:AbstractBMCAlgorithm.run, INFO)
+
+Assuming external function ldv_handler_precall to be a constant function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function prandom_u32_state to be a pure function. (Parallel analysis 1:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Starting satisfiability check... (Parallel analysis 1:AbstractBMCAlgorithm.boundedModelCheck, INFO)
+
+Starting assertions check... (Parallel analysis 1:AbstractBMCAlgorithm.checkBoundingAssertions, INFO)
+
+Running algorithm to create induction hypothesis (Parallel analysis 1:KInductionProver.check, INFO)
+
+Assuming external function prandom_u32_state to be a pure function. (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function warn_slowpath_null to be a pure function. (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function rb_first to be a pure function. (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function rb_next to be a pure function. (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+line 577: Ignoring function call through function pointer *(augment->copy): (*(augment->copy))(node, successor); (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, WARNING)
+
+line 578: Ignoring function call through function pointer *(augment->propagate): (*(augment->propagate))(parent, successor); (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, WARNING)
+
+line 562: Ignoring function call through function pointer *(augment->copy): (*(augment->copy))(node, successor); (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, WARNING)
+
+line 597: Ignoring function call through function pointer *(augment->propagate): (*(augment->propagate))(tmp, 0); (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, WARNING)
+
+Assuming external function __rb_erase_color to be a pure function. (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function __rb_insert_augmented to be a pure function. (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function rb_erase to be a pure function. (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function rb_insert_color to be a pure function. (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function ldv_handler_precall to be a constant function. (Parallel analysis 1:InductionStepCase:PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+config/invariantGeneration-no-out.properties finished successfully. (ParallelAlgorithm.handleFutureResults, INFO)
+
+Analysis was terminated (Parallel analysis 1:ParallelAlgorithm.runParallelAnalysis, INFO)
+
+Stopping analysis ... (CPAchecker.runAlgorithm, INFO)
+
+Parallel Algorithm statistics
+-----------------------------
+Number of algorithms used:        2
+Successful analysis: config/invariantGeneration-no-out.properties
+
+
+Statistics for: config/invariantGeneration-no-out.properties
+============================================================
+Time spent in analysis thread:     0.005s
+
+AutomatonAnalysis (SVCOMP) statistics
+-------------------------------------
+Number of states:                                  1
+Total time for successor computation:                  0.108s
+Automaton transfers with branching:                0
+Automaton transfer successors:                        38749 (count: 38749, min: 1, max: 1, avg: 1.00) [1 x 38749]
+
+CPA algorithm statistics
+------------------------
+Number of iterations:            28754
+Max size of waitlist:            100
+Average size of waitlist:        44
+Number of computed successors:   32203
+Max successors for one state:    2
+Number of times merged:          11788
+Number of times stopped:         13859
+Number of times breaked:         0
+
+Total time for CPA algorithm:        19.031s (Max:    19.031s)
+  Time for choose from waitlist:      0.041s
+  Time for precision adjustment:      0.324s
+  Time for transfer relation:         8.568s
+  Time for merge operator:            9.424s
+  Time for stop operator:             0.426s
+  Time for adding to reached set:     0.073s
+
+
+Statistics for: config/induction-noAI/sv-comp16--k-induction-noAI.properties
+============================================================================
+Time spent in analysis thread:     9.204s
+
+PredicateCPA statistics
+-----------------------
+Number of abstractions:            0 (0% of all post computations)
+Number of strengthen sat checks:   0
+Number of coverage checks:         0
+  BDD entailment checks:           0
+Number of SMT sat checks:          0
+  trivial:                         0
+  cached:                          0
+
+Max ABE block size:                       0
+Number of predicates discovered:          0
+
+
+Time for post operator:                  0.241s
+  Time for path formula creation:        0.237s
+Time for strengthen operator:            0.004s
+Time for prec operator:                  0.001s
+Time for merge operator:                 0.000s
+Time for coverage check:                 0.000s
+Total time for SMT solver (w/o itp):     0.000s
+
+
+PrecisionBootstrap statistics
+-----------------------------
+Init. function predicates:                         0
+Init. global predicates:                           0
+Init. location predicates:                         0
+
+Invariant Generation statistics
+-------------------------------
+
+Bounds CPA statistics
+---------------------
+Bound k:                                           1
+Maximum loop iteration reached:                    2
+
+
+ValueAnalysisCPA statistics
+---------------------------
+Number of variables:                                    223 (count: 187, min: 0, max: 7, avg: 1.19)
+Number of global variables:                             131 (count: 187, min: 0, max: 2, avg: 0.70)
+
+ValueAnalysisPrecisionAdjustment statistics
+-------------------------------------------
+Number of abstraction computations:                     186
+Total time for liveness abstraction:                   0.000s
+Total time for abstraction computation:                0.008s
+Total time for path thresholds:                        0.000s
+Number of tracked memory locations:                9
+
+ValueAnalysisTransferRelation statistics
+----------------------------------------
+Number of Assumptions:                                    8
+Number of deterministic Assumptions:                      8
+Level of Determinism:                              100%
+
+ConstraintsStrengthenOperator statistics
+----------------------------------------
+Total time for strengthening by ConstraintsCPA:     0.000s
+Replaced symbolic expressions: 0
+
+AutomatonAnalysis (SVCOMP) statistics
+-------------------------------------
+Number of states:                                  1
+Total time for successor computation:                  0.001s
+Automaton transfers with branching:                0
+Automaton transfer successors:                          186 (count: 186, min: 1, max: 1, avg: 1.00) [1 x 186]
+
+CPA algorithm statistics
+------------------------
+Number of iterations:            187
+Max size of waitlist:            1
+Average size of waitlist:        1
+Number of computed successors:   186
+Max successors for one state:    1
+Number of times merged:          0
+Number of times stopped:         0
+Number of times breaked:         0
+
+Total time for CPA algorithm:         0.344s (Max:     0.344s)
+  Time for choose from waitlist:      0.001s
+  Time for precision adjustment:      0.035s
+  Time for transfer relation:         0.297s
+  Time for stop operator:             0.005s
+  Time for adding to reached set:     0.004s
+
+BMC algorithm statistics
+------------------------
+Time for BMC formula creation:           0.348s
+Time for final sat check:                0.000s
+Time for bounding assertions check:      0.227s
+
+Counterexample-Check Algorithm statistics
+-----------------------------------------
+Number of counterexample checks:    0
+
+
+Other statistics
+================
+
+Code Coverage
+-----------------------------
+  Function coverage:      0.732
+  Visited lines:          309
+  Total lines:            676
+  Line coverage:          0.457
+  Visited conditions:     146
+  Total conditions:       174
+  Condition coverage:     0.839
+
+CPAchecker general statistics
+-----------------------------
+Number of program locations:     971
+Number of CFA edges:             1201
+Number of relevant variables:    180
+Number of functions:             41
+Number of loops:                 22
+Size of reached set:             18345
+  Number of reached locations:   530 (55%)
+    Avg states per location:     34
+    Max states per location:     1440 (at node N807)
+  Number of reached functions:   30 (73%)
+  Number of partitions:          18345
+    Avg size of partitions:      1
+    Max size of partitions:      1
+  Number of target states:       0
+
+Time for analysis setup:          1.105s
+  Time for loading CPAs:          0.218s
+  Time for loading parser:        0.244s
+  Time for CFA construction:      0.612s
+    Time for parsing file(s):     0.171s
+    Time for AST to CFA:          0.191s
+    Time for CFA sanity check:    0.045s
+    Time for post-processing:     0.167s
+      Time for var class.:        0.093s
+    Time for CFA export:          0.193s
+Time for Analysis:               19.843s
+CPU time for analysis:           39.190s
+Time for analyzing result:        0.014s
+Total time for CPAchecker:       20.954s
+Total CPU time for CPAchecker:   41.310s
+Time for statistics:             15.115s
+
+Time for Garbage Collector:       2.843s (in 54 runs)
+Garbage Collector(s) used:    PS MarkSweep, PS Scavenge
+Used heap memory:                575MB (   548 MiB) max;    220MB (   209 MiB) avg;    643MB (   613 MiB) peak
+Used non-heap memory:             48MB (    46 MiB) max;     43MB (    41 MiB) avg;     53MB (    50 MiB) peak
+Used in PS Old Gen pool:         105MB (   100 MiB) max;     49MB (    46 MiB) avg;    129MB (   123 MiB) peak
+Allocated heap memory:           651MB (   621 MiB) max;    426MB (   406 MiB) avg
+Allocated non-heap memory:        50MB (    47 MiB) max;     45MB (    42 MiB) avg
+Total process virtual memory:   4219MB (  4024 MiB) max;   4198MB (  4004 MiB) avg
+
+Verification result: TRUE. No property violation found by chosen configuration.
+More details about the verification run can be found in the directory "/tmp/vstte-run-402v6sy7/output".
