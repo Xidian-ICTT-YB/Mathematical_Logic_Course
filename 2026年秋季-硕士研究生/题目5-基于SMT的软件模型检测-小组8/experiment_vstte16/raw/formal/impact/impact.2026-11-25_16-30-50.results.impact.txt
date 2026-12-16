@@ -1,0 +1,83 @@
+   BENCHMARK INFORMATION
+benchmark definition:    /home/dev/hgfs/gx/experiment_vstte16/configs/impact.xml
+name:                    impact
+run sets:                impact
+date:                    Wed, 2026-11-25 16:30:50 UTC
+tool:                    CPAchecker 1.6.1-svn 23022
+tool executable:         /home/dev/hgfs/gx/experiment_vstte16/supplements-vstte/CPAchecker/scripts/cpa.sh
+options:                 -heap 4736M -noout -predicateAnalysis-ImpactRefiner-ABEl-bitprecise -setprop cpa.predicate.encodeFloatAs=FLOAT -setprop analysis.checkCounterexamples=true -setprop counterexample.checker=CBMC -setprop cpa.forcedCovering=cpa.predicate.PredicateForcedCovering -timelimit 900s -stats -64
+resource limits:
+- memory:                6656.0 MB
+- time:                  900 s
+hardware requirements:
+- memory:                6656.0 MB
+------------------------------------------------------------
+
+   SYSTEM INFORMATION
+host:                    adminvm
+os:                      Linux-6.8.0-151-generic-x86_64-with-glibc2.39
+cpu:                     11th Gen Intel Core i5-1135G7 @ 2.40GHz
+- cores:                 2
+- max frequency:         2419.209 MHz
+ram:                     8277.458944 MB
+------------------------------------------------------------
+
+
+
+impact
+Run set 1 of 1 with options '-heap 4736M -noout -predicateAnalysis-ImpactRefiner-ABEl-bitprecise -setprop cpa.predicate.encodeFloatAs=FLOAT -setprop analysis.checkCounterexamples=true -setprop counterexample.checker=CBMC -setprop cpa.forcedCovering=cpa.predicate.PredicateForcedCovering -timelimit 900s -stats -64' and propertyfile 'None'
+
+inputfile               status                       cpu time   wall time        host
+-------------------------------------------------------------------------------------
+T001/T001.yml           true                             5.41        3.95        None
+T002/T002.yml           true                             5.68        4.38        None
+T003/T003.yml           true                            13.34       10.77        None
+T004/T004.yml           true                             3.12        2.88        None
+T005/T005.yml           true                             2.91        6.64        None
+T006/T006.yml           true                             2.84        2.55        None
+T007/T007.yml           true                             3.54        2.98        None
+T008/T008.yml           true                             4.52        3.47        None
+T009/T009.yml           true                             4.74        3.65        None
+T010/T010.yml           true                             4.45        3.74        None
+T011/T011.yml           true                             6.82        5.60        None
+T012/T012.yml           true                             4.97        3.85        None
+T013/T013.yml           true                             3.50        3.15        None
+T014/T014.yml           ERROR (recursion)               13.59        7.83        None
+T015/T015.yml           OUT OF MEMORY                  100.31      184.16        None
+T016/T016.yml           false                            8.68        6.06        None
+T017/T017.yml           ERROR (recursion)               21.33       13.75        None
+T018/T018.yml           OUT OF MEMORY                  230.13      531.76        None
+T019/T019.yml           false                           17.73       14.89        None
+T020/T020.yml           TIMEOUT                        911.67      906.44        None
+T021/T021.yml           TIMEOUT                        901.62      887.76        None
+T022/T022.yml           ERROR (recursion)                6.76        4.66        None
+T023/T023.yml           TIMEOUT                        901.88      886.40        None
+T024/T024.yml           true                             3.70        3.04        None
+T025/T025.yml           true                             5.76        8.35        None
+T026/T026.yml           true                             4.36        3.47        None
+T027/T027.yml           ERROR (recursion)                6.78        4.59        None
+T028/T028.yml           ERROR (recursion)               19.51       14.56        None
+T029/T029.yml           true                             3.50        2.95        None
+T030/T030.yml           true                             3.28        2.83        None
+T031/T031.yml           true                             4.54        3.58        None
+T032/T032.yml           true                             5.40        4.16        None
+T033/T033.yml           true                             6.92        5.57        None
+T034/T034.yml           true                             6.19        4.65        None
+T035/T035.yml           true                             4.89        3.92        None
+T036/T036.yml           true                             4.98        3.61        None
+T037/T037.yml           true                             3.63        2.88        None
+T038/T038.yml           true                             3.73        3.02        None
+T039/T039.yml           true                             4.17        7.17        None
+T040/T040.yml           true                             3.65        6.82        None
+-------------------------------------------------------------------------------------
+Run set 1               done                          3039.31     3592.36           -
+
+Statistics:             40 Files
+  correct:              30
+    correct true:       28
+    correct false:       2
+  incorrect:             0
+    incorrect true:      0
+    incorrect false:     0
+  unknown:              10
+  Score:                58 (max: 70)

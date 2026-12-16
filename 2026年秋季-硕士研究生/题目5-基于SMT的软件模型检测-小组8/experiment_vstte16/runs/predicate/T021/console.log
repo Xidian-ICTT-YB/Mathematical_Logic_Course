@@ -1,0 +1,325 @@
+/home/dev/hgfs/gx/experiment_vstte16/supplements-vstte/CPAchecker/scripts/cpa.sh -heap 4736M -noout -predicateAnalysis-PredAbsRefiner-ABEl-bitprecise -setprop cpa.predicate.encodeFloatAs=FLOAT -setprop analysis.checkCounterexamples=true -setprop counterexample.checker=CBMC -timelimit 900s -stats -64 -spec /home/dev/hgfs/gx/experiment_vstte16/tasks/T021/ALL.prp /home/dev/hgfs/gx/experiment_vstte16/tasks/T021/program.c
+
+
+--------------------------------------------------------------------------------
+
+
+Running CPAchecker with Java heap of size 4736M.
+Running CPAchecker with default stack size (1024k). Specify a larger value with -stack if needed.
+Running CPAchecker with the following extra VM options:  -Djava.io.tmpdir=/tmp/BenchExec_run_h3e21ben/tmp
+Using the following resource limits: CPU-time limit of 900s (ResourceLimitChecker.fromConfiguration, INFO)
+
+CPAchecker 1.6.1-svn 23022 (OpenJDK 64-Bit Server VM 1.8.0_514) started (CPAchecker.run, INFO)
+
+line 3832: Dead code detected: Goto: case_1 (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 3835: Dead code detected: Goto: case_2 (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 3838: Dead code detected: Goto: case_4 (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 3844: Dead code detected: Goto: switch_default (CFACreationUtils.addEdgeToCFA, INFO)
+
+Dead code detected: Label switch_default is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label case_4 is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label case_1 is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label case_2 is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+line 6633: Dead code detected: Goto: while_break (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 6666: Dead code detected: Goto: while_break___0 (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 6706: Dead code detected: Goto: while_break___1 (CFACreationUtils.addEdgeToCFA, INFO)
+
+Dead code detected: Label while_break is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+line 9896: Dead code detected: Goto: case_1 (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 9899: Dead code detected: Goto: case_2 (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 9905: Dead code detected: Goto: case_8 (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 9908: Dead code detected: Goto: switch_default (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 9945: Dead code detected: Goto: switch_break (CFACreationUtils.addEdgeToCFA, INFO)
+
+Dead code detected: Label case_8 is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label switch_break is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label switch_default is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label case_1 is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label case_2 is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Inline assembler ignored, analysis is probably unsound! (CFABuilder.createCFA, WARNING)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (PredicateCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+Using predicate analysis with MathSAT5 version 5.3.12 (fd820dac73f2) (Aug  8 2016 11:12:19, gmp 5.1.3, gcc 5.3.0, 64-bit) and JFactory 1.21. (PredicateCPA:PredicateCPA.<init>, INFO)
+
+Using refinement for predicate analysis with PredicateAbstractionRefinementStrategy strategy. (PredicateCPA:PredicateCPARefiner.<init>, INFO)
+
+The following configuration options were specified but are not used:
+ counterexample.checker.config 
+ (CPAchecker.printConfigurationWarnings, WARNING)
+
+Starting analysis ... (CPAchecker.runAlgorithm, INFO)
+
+Assuming external function ldv_initialize to be a constant function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function __pci_register_driver to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function dmi_check_system to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function register_reboot_notifier to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function _raw_spin_lock to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function __wake_up to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function _raw_spin_unlock to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function lock_fb_info to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+line 14122: Ignoring call via function pointer atyfb_reboot_notify::__cil_tmp20 for which no suitable target was found in line: (*__cil_tmp20)(__cil_tmp21, __cil_tmp25); (FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 14122: Ignoring function call through function pointer *__cil_tmp20: (*__cil_tmp20)(__cil_tmp21, __cil_tmp25); (PredicateCPA:ExpressionToFormulaVisitor.visit, WARNING)
+
+Assuming external function ___udelay to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function cfb_imageblit to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function cfb_copyarea to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function cfb_fillrect to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function dev_get_drvdata to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function console_lock to be a constant function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+line 10112: Ignoring call via function pointer aty_resume_chip::__cil_tmp22 for which no suitable target was found in line: (*__cil_tmp22)(__cil_tmp23, __cil_tmp26); (FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 10112: Ignoring function call through function pointer *__cil_tmp22: (*__cil_tmp22)(__cil_tmp23, __cil_tmp26); (PredicateCPA:ExpressionToFormulaVisitor.visit, WARNING)
+
+line 8538: Ignoring call via function pointer atyfb_set_par::__cil_tmp28 for which no suitable target was found in line: err = (*__cil_tmp28)(__cil_tmp29, pixclock, __cil_tmp32, __cil_tmp35); (FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8538: Ignoring function call through function pointer *__cil_tmp28: err = (*__cil_tmp28)(__cil_tmp29, pixclock, __cil_tmp32, __cil_tmp35); (PredicateCPA:ExpressionToFormulaVisitor.visit, WARNING)
+
+line 8619: Ignoring call via function pointer atyfb_set_par::__cil_tmp74 for which no suitable target was found in line: (*__cil_tmp74)(__cil_tmp75, __cil_tmp79, __cil_tmp82, __cil_tmp85); (FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8619: Ignoring function call through function pointer *__cil_tmp74: (*__cil_tmp74)(__cil_tmp75, __cil_tmp79, __cil_tmp82, __cil_tmp85); (PredicateCPA:ExpressionToFormulaVisitor.visit, WARNING)
+
+line 8632: Ignoring call via function pointer atyfb_set_par::__cil_tmp92 for which no suitable target was found in line: (*__cil_tmp92)(__cil_tmp93, __cil_tmp97); (FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 8632: Ignoring function call through function pointer *__cil_tmp92: (*__cil_tmp92)(__cil_tmp93, __cil_tmp97); (PredicateCPA:ExpressionToFormulaVisitor.visit, WARNING)
+
+Shutdown requested (The JVM is shutting down, probably because Ctrl+C was pressed.), waiting for termination. (ForceTerminationOnShutdown$1.shutdownRequested, WARNING)
+
+Warning: Analysis interrupted (The JVM is shutting down, probably because Ctrl+C was pressed.) (ShutdownNotifier.shutdownIfNecessary, WARNING)
+
+PredicateCPA statistics
+-----------------------
+Number of abstractions:            1695 (0% of all post computations)
+  Times abstraction was reused:    0
+  Because of function entry/exit:  0 (0%)
+  Because of loop head:            1682 (99%)
+  Because of join nodes:           0 (0%)
+  Because of threshold:            0 (0%)
+  Because of target state:         13 (1%)
+  Times precision was empty:       2 (0%)
+  Times precision was {false}:     0 (0%)
+  Times result was cached:         1344 (79%)
+  Times cartesian abs was used:    0 (0%)
+  Times boolean abs was used:      349 (21%)
+  Times result was 'false':        17 (1%)
+Number of strengthen sat checks:   0
+Number of coverage checks:         29603
+  BDD entailment checks:           887
+Number of SMT sat checks:          0
+  trivial:                         0
+  cached:                          0
+
+Max ABE block size:                       1989
+Number of predicates discovered:          4
+Number of abstraction locations:          2
+Max number of predicates per location:    3
+Avg number of predicates per location:    3
+Total predicates per abstraction:         815
+Max number of predicates per abstraction: 3
+Avg number of predicates per abstraction: 2.34
+Number of irrelevant predicates:          116 (14%)
+Number of preds handled by boolean abs:   699 (86%)
+  Total number of models for allsat:      332
+  Max number of models for allsat:        1
+  Avg number of models for allsat:        0.95
+
+Number of path formula cache hits:   11478 (3%)
+
+Time for post operator:                  8.720s
+  Time for path formula creation:        8.650s
+    Actual computation:                  7.658s
+Time for strengthen operator:            0.184s
+Time for prec operator:                867.564s
+  Time for abstraction:                867.392s (Max:   143.157s, Count: 1695)
+    Boolean abstraction:               852.709s
+    Solving time:                      848.751s (Max:   142.495s)
+    Model enumeration time:              4.349s
+    Time for BDD construction:           0.040s (Max:     0.003s)
+Time for merge operator:                 1.779s
+Time for coverage check:                 0.016s
+  Time for BDD entailment checks:        0.012s
+Total time for SMT solver (w/o itp):   853.102s
+
+Number of BDD nodes:                               207
+Size of BDD node table:                            220747
+Size of BDD cache:                                 22073
+Size of BDD node cleanup queue:                         344 (count: 2298, min: 0, max: 144, avg: 0.15)
+Time for BDD node cleanup:                             0.000s
+Time for BDD garbage collection:                       0.000s (in 0 runs)
+
+PrecisionBootstrap statistics
+-----------------------------
+Init. function predicates:                         0
+Init. global predicates:                           0
+Init. location predicates:                         0
+
+Invariant Generation statistics
+-------------------------------
+
+AutomatonAnalysis (SVCOMP) statistics
+-------------------------------------
+Number of states:                                  1
+Total time for successor computation:                  0.290s
+Automaton transfers with branching:                0
+Automaton transfer successors:                       440106 (count: 440106, min: 1, max: 1, avg: 1.00) [1 x 440106]
+
+CPA algorithm statistics
+------------------------
+Number of iterations:            184267
+Max size of waitlist:            704
+Average size of waitlist:        349
+Number of computed successors:   200271
+Max successors for one state:    2
+Number of times merged:          14358
+Number of times stopped:         15245
+Number of times breaked:         2
+
+Total time for CPA algorithm:       882.756s (Max:   875.152s)
+  Time for choose from waitlist:      0.047s
+  Time for precision adjustment:    868.537s
+  Time for transfer relation:        11.349s
+  Time for merge operator:            1.977s
+  Time for stop operator:             0.176s
+  Time for adding to reached set:     0.289s
+
+Static Predicate Refiner statistics
+-----------------------------------
+Number of predicates found statically:                    2 (count: 1, min: 2, max: 2, avg: 2.00)
+
+Total time for static refinement:                      0.079s
+  Time for path feasibility check:                     0.052s
+  Time for predicate extraction from CFA:              0.023s
+  Time for ARG update:                                 0.002s
+
+Predicate-Abstraction Refiner statistics
+----------------------------------------
+Number of predicate refinements:                   1
+Avg. length of target path (in blocks):                   6 (count: 1, min: 6, max: 6, avg: 6.00)
+Number of infeasible sliced prefixes:                     0 (count: 0, min: 0, max: 0, avg: 0.00)
+
+Time for refinement:                                   0.226s
+  Counterexample analysis:                             0.253s (Max:     0.201s, Calls: 2)
+    Refinement sat check:                              0.182s
+    Interpolant computation:                           0.000s
+  Path-formulas extraction:                            0.000s
+  Error path post-processing:                          0.000s
+  Predicate creation:                                  0.001s
+  Precision update:                                    0.002s
+  ARG update:                                          0.021s
+
+Length of refined path (in blocks):                       2 (count: 1, min: 2, max: 2, avg: 2.00)
+Number of affected states:                                1 (count: 1, min: 1, max: 1, avg: 1.00)
+Length (states) of path with itp 'true':                  0 (count: 1, min: 0, max: 0, avg: 0.00)
+Length (states) of path with itp non-trivial itp:         1 (count: 1, min: 1, max: 1, avg: 1.00)
+Length (states) of path with itp 'false':                 1 (count: 1, min: 1, max: 1, avg: 1.00)
+Different non-trivial interpolants along paths:           0 (count: 1, min: 0, max: 0, avg: 0.00)
+Equal non-trivial interpolants along paths:               0 (count: 1, min: 0, max: 0, avg: 0.00)
+Number of refs with location-based cutoff:                0
+
+CEGAR algorithm statistics
+--------------------------
+Number of refinements:                2
+Number of successful refinements:     2
+Number of failed refinements:         0
+Max. size of reached set before ref.: 6168
+Max. size of reached set after ref.:  22
+Avg. size of reached set before ref.: 3161.50
+Avg. size of reached set after ref.:  11.50
+
+Total time for CEGAR algorithm:     883.083s
+Time for refinements:                 0.326s
+Average time for refinement:          0.163s
+Max time for refinement:              0.235s
+
+Counterexample-Check Algorithm statistics
+-----------------------------------------
+Number of counterexample checks:    0
+
+Code Coverage
+-----------------------------
+  Function coverage:      0.450
+  Visited lines:          6956
+  Total lines:            14633
+  Line coverage:          0.475
+  Visited conditions:     594
+  Total conditions:       1376
+  Condition coverage:     0.432
+
+CPAchecker general statistics
+-----------------------------
+Number of program locations:     16303
+Number of CFA edges:             17526
+Number of relevant variables:    4204
+Number of functions:             140
+Number of loops:                 37
+Size of reached set:             178709
+  Number of reached locations:   2007 (12%)
+    Avg states per location:     89
+    Max states per location:     4133 (at node N192)
+  Number of reached functions:   63 (45%)
+  Number of partitions:          178709
+    Avg size of partitions:      1
+    Max size of partitions:      1
+  Number of target states:       0
+  Size of final wait list        698
+
+Time for analysis setup:          3.574s
+  Time for loading CPAs:          0.707s
+  Time for loading parser:        0.291s
+  Time for CFA construction:      2.455s
+    Time for parsing file(s):     0.623s
+    Time for AST to CFA:          0.786s
+    Time for CFA sanity check:    0.321s
+    Time for post-processing:     0.658s
+      Time for var class.:        0.371s
+Time for Analysis:              883.083s
+CPU time for analysis:          893.770s
+Total time for CPAchecker:      886.663s
+Total CPU time for CPAchecker:  899.900s
+Time for statistics:              0.708s
+
+Time for Garbage Collector:       2.149s (in 18 runs)
+Garbage Collector(s) used:    PS MarkSweep, PS Scavenge
+Used heap memory:               1155MB (  1102 MiB) max;    346MB (   330 MiB) avg;   1196MB (  1140 MiB) peak
+Used non-heap memory:             39MB (    37 MiB) max;     38MB (    37 MiB) avg;     40MB (    38 MiB) peak
+Used in PS Old Gen pool:         185MB (   177 MiB) max;     60MB (    57 MiB) avg;    185MB (   177 MiB) peak
+Allocated heap memory:          1287MB (  1228 MiB) max;    684MB (   653 MiB) avg
+Allocated non-heap memory:        41MB (    39 MiB) max;     40MB (    38 MiB) avg
+Total process virtual memory:   8328MB (  7942 MiB) max;   8137MB (  7760 MiB) avg
+
+Verification result: UNKNOWN, incomplete analysis.
+More details about the verification run can be found in the directory "./output".

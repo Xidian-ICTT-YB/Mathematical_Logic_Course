@@ -1,0 +1,209 @@
+/home/dev/hgfs/gx/experiment_vstte16/supplements-vstte/CPAchecker/scripts/cpa.sh -heap 4736M -noout -predicateAnalysis-ImpactRefiner-ABEl-bitprecise -setprop cpa.predicate.encodeFloatAs=FLOAT -setprop analysis.checkCounterexamples=true -setprop counterexample.checker=CBMC -setprop cpa.forcedCovering=cpa.predicate.PredicateForcedCovering -timelimit 900s -stats -64 -spec /home/dev/hgfs/gx/experiment_vstte16/tasks/T028/ALL.prp /home/dev/hgfs/gx/experiment_vstte16/tasks/T028/program.c
+
+
+--------------------------------------------------------------------------------
+
+
+Running CPAchecker with Java heap of size 4736M.
+Running CPAchecker with default stack size (1024k). Specify a larger value with -stack if needed.
+Running CPAchecker with the following extra VM options:  -Djava.io.tmpdir=/tmp/BenchExec_run_etpw5cvg/tmp
+Using the following resource limits: CPU-time limit of 900s (ResourceLimitChecker.fromConfiguration, INFO)
+
+CPAchecker 1.6.1-svn 23022 (OpenJDK 64-Bit Server VM 1.8.0_514) started (CPAchecker.run, INFO)
+
+Dead code detected: Label switch_break is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label switch_break is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+line 5717: Dead code detected: Goto: case_2___0 (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 5720: Dead code detected: Goto: case_3___1 (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 5726: Dead code detected: Goto: switch_default___2 (CFACreationUtils.addEdgeToCFA, INFO)
+
+Dead code detected: Label case_3___1 is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label switch_break is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label case_2___0 is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label switch_break is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (PredicateCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+Using predicate analysis with MathSAT5 version 5.3.12 (fd820dac73f2) (Aug  8 2016 11:12:19, gmp 5.1.3, gcc 5.3.0, 64-bit). (PredicateCPA:PredicateCPA.<init>, INFO)
+
+Using refinement for predicate analysis with ImpactRefinementStrategy strategy. (PredicateCPA:PredicateCPARefiner.<init>, INFO)
+
+The following configuration options were specified but are not used:
+ counterexample.checker.config 
+ (CPAchecker.printConfigurationWarnings, WARNING)
+
+Starting analysis ... (CPAchecker.runAlgorithm, INFO)
+
+Assuming external function ldv_initialize to be a constant function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function ldv_check_final_state to be a constant function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function i2c_transfer to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function msleep to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+line 6682: Ignoring call via function pointer dib3000mc_set_frontend::__cil_tmp37 for which no suitable target was found in line: (*__cil_tmp37)(fe); (FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 6682: Ignoring function call through function pointer *__cil_tmp37: (*__cil_tmp37)(fe); (PredicateCPA:ExpressionToFormulaVisitor.visit, WARNING)
+
+Recursion detected, aborting. To ignore recursion, add -skipRecursion to the command line. (CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, INFO)
+
+Error: line 6682: Unsupported feature (recursion): dib3000mc_set_frontend(fe); (line was originally pointer call(dib3000mc_set_frontend) (*__cil_tmp37)(fe);) (CallstackTransferRelation.getAbstractSuccessorsForEdge, SEVERE)
+
+PredicateCPA statistics
+-----------------------
+Number of abstractions:            21 (0% of all post computations)
+  Times abstraction was reused:    0
+  Because of function entry/exit:  0 (0%)
+  Because of loop head:            21 (100%)
+  Because of join nodes:           0 (0%)
+  Because of threshold:            0 (0%)
+  Because of target state:         0 (0%)
+  Times precision was empty:       21 (100%)
+  Times precision was {false}:     0 (0%)
+  Times result was cached:         0 (0%)
+  Times cartesian abs was used:    0 (0%)
+  Times boolean abs was used:      0 (0%)
+  Times result was 'false':        0 (0%)
+Number of strengthen sat checks:   0
+Number of coverage checks:         848
+  BDD entailment checks:           10
+Number of SMT sat checks:          10
+  trivial:                         10
+  cached:                          0
+
+Max ABE block size:                       4651
+Number of predicates discovered:          0
+
+
+Time for post operator:                 10.210s
+  Time for path formula creation:       10.183s
+Time for strengthen operator:            0.019s
+Time for prec operator:                  0.009s
+  Time for abstraction:                  0.002s (Max:     0.001s, Count: 21)
+    Solving time:                        0.000s (Max:     0.000s)
+    Model enumeration time:              0.000s
+    Time for BDD construction:           0.000s (Max:     0.000s)
+Time for merge operator:                 0.218s
+Time for coverage check:                 0.000s
+  Time for BDD entailment checks:        0.000s
+Total time for SMT solver (w/o itp):     0.000s
+
+
+PrecisionBootstrap statistics
+-----------------------------
+Init. function predicates:                         0
+Init. global predicates:                           0
+Init. location predicates:                         0
+
+Invariant Generation statistics
+-------------------------------
+
+AutomatonAnalysis (SVCOMP) statistics
+-------------------------------------
+Number of states:                                  1
+Total time for successor computation:                  0.059s
+Automaton transfers with branching:                0
+Automaton transfer successors:                        24778 (count: 24778, min: 1, max: 1, avg: 1.00) [1 x 24778]
+
+Predicate Forced Covering statistics
+------------------------------------
+Attempted forced coverings:             0
+No of times elment was already covered: 0
+
+CPA algorithm statistics
+------------------------
+Number of iterations:            3505
+Max size of waitlist:            23
+Average size of waitlist:        14
+Number of computed successors:   3936
+Max successors for one state:    2
+Number of times merged:          419
+Number of times stopped:         419
+Number of times breaked:         0
+
+Total time for CPA algorithm:        10.953s (Max:    10.953s)
+  Time for choose from waitlist:      0.007s
+  Time for forced covering:           0.010s
+  Time for precision adjustment:      0.070s
+  Time for transfer relation:        10.536s
+  Time for merge operator:            0.254s
+  Time for stop operator:             0.013s
+  Time for adding to reached set:     0.024s
+
+Static Predicate Refiner statistics
+-----------------------------------
+
+Impact Refiner statistics
+-------------------------
+Number of predicate refinements:                   0
+
+CEGAR algorithm statistics
+--------------------------
+Number of refinements:                0
+
+Counterexample-Check Algorithm statistics
+-----------------------------------------
+Number of counterexample checks:    0
+
+Code Coverage
+-----------------------------
+  Function coverage:      0.450
+  Visited lines:          2652
+  Total lines:            4015
+  Line coverage:          0.661
+  Visited conditions:     140
+  Total conditions:       254
+  Condition coverage:     0.551
+
+CPAchecker general statistics
+-----------------------------
+Number of program locations:     4267
+Number of CFA edges:             4541
+Number of relevant variables:    1333
+Number of functions:             40
+Number of loops:                 8
+Size of reached set:             3518
+  Number of reached locations:   580 (14%)
+    Avg states per location:     6
+    Max states per location:     216 (at node N150)
+  Number of reached functions:   18 (45%)
+  Number of partitions:          3508
+    Avg size of partitions:      1
+    Max size of partitions:      2 (with key [N1026 (before line 4411), Function dib3000mc_set_bandwidth called from node N3193, stack depth 3 [27fe9713], stack [main, dib3000mc_set_frontend, dib3000mc_set_bandwidth]])
+  Number of target states:       0
+  Size of final wait list        14
+
+Time for analysis setup:          2.607s
+  Time for loading CPAs:          0.625s
+  Time for loading parser:        0.294s
+  Time for CFA construction:      1.524s
+    Time for parsing file(s):     0.545s
+    Time for AST to CFA:          0.465s
+    Time for CFA sanity check:    0.103s
+    Time for post-processing:     0.356s
+      Time for var class.:        0.219s
+Time for Analysis:               10.955s
+CPU time for analysis:           14.620s
+Total time for CPAchecker:       13.573s
+Total CPU time for CPAchecker:   18.470s
+Time for statistics:              0.108s
+
+Time for Garbage Collector:       0.221s (in 20 runs)
+Garbage Collector(s) used:    PS MarkSweep, PS Scavenge
+Used heap memory:                422MB (   402 MiB) max;    138MB (   131 MiB) avg;    441MB (   421 MiB) peak
+Used non-heap memory:             36MB (    35 MiB) max;     33MB (    32 MiB) avg;     37MB (    36 MiB) peak
+Used in PS Old Gen pool:          21MB (    20 MiB) max;     18MB (    17 MiB) avg;     23MB (    22 MiB) peak
+Allocated heap memory:           481MB (   459 MiB) max;    313MB (   298 MiB) avg
+Allocated non-heap memory:        39MB (    37 MiB) max;     35MB (    34 MiB) avg
+Total process virtual memory:   7459MB (  7114 MiB) max;   7451MB (  7106 MiB) avg
+
+Verification result: UNKNOWN, incomplete analysis.
+More details about the verification run can be found in the directory "./output".

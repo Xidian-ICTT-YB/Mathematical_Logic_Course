@@ -1,0 +1,277 @@
+/home/dev/hgfs/gx/experiment_vstte16/supplements-vstte/CPAchecker/scripts/cpa.sh -heap 4736M -noout -bmc -setprop solver.solver=MATHSAT5 -setprop cpa.predicate.encodeBitvectorAs=BITVECTOR -setprop cpa.predicate.encodeFloatAs=FLOAT -setprop analysis.checkCounterexamples=true -setprop counterexample.checker=CBMC -setprop cpa.bounds.maxLoopIterationsUpperBound=0 -setprop cpa.bounds.maxLoopIterations=1 -setprop cpa.bounds.maxLoopIterationAdjusterFactory=INCREMENT -timelimit 900s -stats -64 -spec /home/dev/hgfs/gx/experiment_vstte16/tasks/T016/ALL.prp /home/dev/hgfs/gx/experiment_vstte16/tasks/T016/program.c
+
+
+--------------------------------------------------------------------------------
+
+
+Running CPAchecker with Java heap of size 4736M.
+Running CPAchecker with default stack size (1024k). Specify a larger value with -stack if needed.
+Running CPAchecker with the following extra VM options:  -Djava.io.tmpdir=/tmp/BenchExec_run_f94u31l5/tmp
+Using the following resource limits: CPU-time limit of 900s (ResourceLimitChecker.fromConfiguration, INFO)
+
+CPAchecker 1.6.1-svn 23022 (OpenJDK 64-Bit Server VM 1.8.0_514) started (CPAchecker.run, INFO)
+
+line 2818: Dead code detected: Goto: case_1 (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 2821: Dead code detected: Goto: case_2 (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 2824: Dead code detected: Goto: case_4 (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 2830: Dead code detected: Goto: switch_default (CFACreationUtils.addEdgeToCFA, INFO)
+
+Dead code detected: Label switch_default is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label case_4 is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label case_1 is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label case_2 is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+line 2903: Dead code detected: Goto: case_1 (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 2906: Dead code detected: Goto: case_2 (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 2909: Dead code detected: Goto: case_4 (CFACreationUtils.addEdgeToCFA, INFO)
+
+line 2915: Dead code detected: Goto: switch_default (CFACreationUtils.addEdgeToCFA, INFO)
+
+Dead code detected: Label switch_default is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label case_4 is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label case_1 is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label case_2 is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label switch_break is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label switch_break is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Inline assembler ignored, analysis is probably unsound! (CFABuilder.createCFA, WARNING)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (PredicateCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+Using predicate analysis with MathSAT5 version 5.3.12 (fd820dac73f2) (Aug  8 2016 11:12:19, gmp 5.1.3, gcc 5.3.0, 64-bit). (PredicateCPA:PredicateCPA.<init>, INFO)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (AssumptionStorageCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (ValueAnalysisCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+The following configuration options were specified but are not used:
+ counterexample.checker.config 
+ (CPAchecker.printConfigurationWarnings, WARNING)
+
+Starting analysis ... (CPAchecker.runAlgorithm, INFO)
+
+line 13306: Ignoring call via function pointer controller_show::__cil_tmp12 for which no suitable target was found in line: tmp = (*__cil_tmp12)(ctr); (TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Recursion detected, aborting. To ignore recursion, add -skipRecursion to the command line. (TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, INFO)
+
+Recursion detected. Defaulting to selecting all locations as potential target locations. (TargetLocationProvider:TargetLocationProviderImpl.tryGetAutomatonTargetLocations, INFO)
+
+line 13306: Ignoring call via function pointer controller_show::__cil_tmp12 for which no suitable target was found in line: tmp = (*__cil_tmp12)(ctr); (TargetLocationProvider:FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Recursion detected, aborting. To ignore recursion, add -skipRecursion to the command line. (TargetLocationProvider:CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, INFO)
+
+Recursion detected. Defaulting to selecting all locations as potential target locations. (TargetLocationProvider:TargetLocationProviderImpl.tryGetAutomatonTargetLocations, INFO)
+
+Creating formula for program (AbstractBMCAlgorithm.run, INFO)
+
+Assuming external function ldv_initialize to be a constant function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function seq_open to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function ldv_check_return_value to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function seq_printf to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+line 13306: Ignoring call via function pointer controller_show::__cil_tmp12 for which no suitable target was found in line: tmp = (*__cil_tmp12)(ctr); (FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+line 11980: Ignoring parameters passed as varargs to function bufprint: bufprint(cdb, __cil_tmp65, __cil_tmp68, __cil_tmp72, __cil_tmp76, __cil_tmp80) (PredicateCPA:CtoFormulaConverter.makeFunctionCall, WARNING)
+
+Assuming external function __builtin_va_start to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Cannot get declaration of function __builtin_va_start, ignoring calls to it. (PredicateCPA:ExpressionToFormulaVisitor.visit, WARNING)
+
+Assuming external function vsnprintf to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+line 10743: Return type of function __builtin_va_end is void, but result is used as type int: __builtin_va_end(f); (PredicateCPA:CtoFormulaConverter.getReturnType, WARNING)
+
+Assuming external function __builtin_va_end to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+line 10825: Return type of function __builtin_va_end is void, but result is used as type int: __builtin_va_end(f); (PredicateCPA:CtoFormulaConverter.getReturnType, WARNING)
+
+line 11275: Ignoring parameters passed as varargs to function bufprint: bufprint(cdb, __cil_tmp20) (PredicateCPA:CtoFormulaConverter.makeFunctionCall, WARNING)
+
+line 11571: Ignoring parameters passed as varargs to function bufprint: bufprint(cdb, __cil_tmp223, slen, name) (PredicateCPA:CtoFormulaConverter.makeFunctionCall, WARNING)
+
+Recursion detected, aborting. To ignore recursion, add -skipRecursion to the command line. (CallstackCPA:CallstackTransferRelation.getAbstractSuccessorsForEdge, INFO)
+
+Error: line 11605: Unsupported feature (recursion): cdb = protocol_message_2_pars(cdb, cmsg, __cil_tmp246); (CallstackTransferRelation.getAbstractSuccessorsForEdge, SEVERE)
+
+PredicateCPA statistics
+-----------------------
+Number of abstractions:            4 (0% of all post computations)
+  Times abstraction was reused:    0
+  Because of function entry/exit:  0 (0%)
+  Because of loop head:            0 (0%)
+  Because of join nodes:           0 (0%)
+  Because of threshold:            0 (0%)
+  Because of target state:         4 (100%)
+  Times precision was empty:       4 (100%)
+  Times precision was {false}:     0 (0%)
+  Times result was cached:         0 (0%)
+  Times cartesian abs was used:    0 (0%)
+  Times boolean abs was used:      0 (0%)
+  Times result was 'false':        0 (0%)
+Number of strengthen sat checks:   0
+Number of coverage checks:         108
+  BDD entailment checks:           0
+Number of SMT sat checks:          0
+  trivial:                         0
+  cached:                          0
+
+Max ABE block size:                       121
+Number of predicates discovered:          0
+
+
+Time for post operator:                  0.516s
+  Time for path formula creation:        0.504s
+Time for strengthen operator:            0.008s
+Time for prec operator:                  0.009s
+  Time for abstraction:                  0.001s (Max:     0.001s, Count: 4)
+    Solving time:                        0.000s (Max:     0.000s)
+    Model enumeration time:              0.000s
+    Time for BDD construction:           0.000s (Max:     0.000s)
+Time for merge operator:                 0.073s
+Time for coverage check:                 0.000s
+Total time for SMT solver (w/o itp):     0.000s
+
+
+PrecisionBootstrap statistics
+-----------------------------
+Init. function predicates:                         0
+Init. global predicates:                           0
+Init. location predicates:                         0
+
+Invariant Generation statistics
+-------------------------------
+
+Bounds CPA statistics
+---------------------
+Bound k:                                           1
+Maximum loop iteration reached:                    2
+
+
+ValueAnalysisCPA statistics
+---------------------------
+Number of variables:                                  42804 (count: 2738, min: 0, max: 29, avg: 15.63)
+Number of global variables:                           25373 (count: 2738, min: 0, max: 13, avg: 9.27)
+
+ValueAnalysisPrecisionAdjustment statistics
+-------------------------------------------
+Number of abstraction computations:                    2791
+Total time for liveness abstraction:                   0.000s
+Total time for abstraction computation:                0.045s
+Total time for path thresholds:                        0.000s
+Number of tracked memory locations:                88
+
+ValueAnalysisTransferRelation statistics
+----------------------------------------
+Number of Assumptions:                                  200
+Number of deterministic Assumptions:                     40
+Level of Determinism:                              20%
+
+ConstraintsStrengthenOperator statistics
+----------------------------------------
+Total time for strengthening by ConstraintsCPA:     0.000s
+Replaced symbolic expressions: 0
+
+AutomatonAnalysis (SVCOMP) statistics
+-------------------------------------
+Number of states:                                  1
+Total time for successor computation:                  0.007s
+Automaton transfers with branching:                0
+Automaton transfer successors:                         2791 (count: 2795, min: 0, max: 1, avg: 1.00) [0 x 4, 1 x 2791]
+
+CPA algorithm statistics
+------------------------
+Number of iterations:            2720
+Max size of waitlist:            28
+Average size of waitlist:        9
+Number of computed successors:   2791
+Max successors for one state:    2
+Number of times merged:          54
+Number of times stopped:         54
+Number of times breaked:         0
+
+Total time for CPA algorithm:         0.915s (Max:     0.915s)
+  Time for choose from waitlist:      0.007s
+  Time for precision adjustment:      0.095s
+  Time for transfer relation:         0.692s
+  Time for merge operator:            0.084s
+  Time for stop operator:             0.006s
+  Time for adding to reached set:     0.012s
+
+BMC algorithm statistics
+------------------------
+Time for BMC formula creation:           1.104s
+
+Counterexample-Check Algorithm statistics
+-----------------------------------------
+Number of counterexample checks:    0
+
+Code Coverage
+-----------------------------
+  Function coverage:      0.272
+  Visited lines:          1999
+  Total lines:            8577
+  Line coverage:          0.233
+  Visited conditions:     150
+  Total conditions:       962
+  Condition coverage:     0.156
+
+CPAchecker general statistics
+-----------------------------
+Number of program locations:     9589
+Number of CFA edges:             10237
+Number of relevant variables:    2188
+Number of functions:             125
+Number of loops:                 28
+Size of reached set:             2738
+  Number of reached locations:   2313 (24%)
+    Avg states per location:     1
+    Max states per location:     8 (at node N4061)
+  Number of reached functions:   34 (27%)
+  Number of partitions:          2738
+    Avg size of partitions:      1
+    Max size of partitions:      1
+  Number of target states:       4
+  Size of final wait list        19
+
+Time for analysis setup:          3.103s
+  Time for loading CPAs:          0.662s
+  Time for loading parser:        0.251s
+  Time for CFA construction:      2.080s
+    Time for parsing file(s):     0.538s
+    Time for AST to CFA:          0.717s
+    Time for CFA sanity check:    0.213s
+    Time for post-processing:     0.578s
+      Time for var class.:        0.270s
+Time for Analysis:                1.177s
+CPU time for analysis:            1.990s
+Total time for CPAchecker:        4.290s
+Total CPU time for CPAchecker:    6.980s
+Time for statistics:              0.226s
+
+Time for Garbage Collector:       0.226s (in 10 runs)
+Garbage Collector(s) used:    PS MarkSweep, PS Scavenge
+Used heap memory:                140MB (   134 MiB) max;     63MB (    60 MiB) avg;    191MB (   182 MiB) peak
+Used non-heap memory:             35MB (    33 MiB) max;     27MB (    26 MiB) avg;     36MB (    34 MiB) peak
+Used in PS Old Gen pool:          30MB (    29 MiB) max;     20MB (    19 MiB) avg;     33MB (    31 MiB) peak
+Allocated heap memory:           296MB (   282 MiB) max;    203MB (   194 MiB) avg
+Allocated non-heap memory:        36MB (    35 MiB) max;     29MB (    28 MiB) avg
+Total process virtual memory:   7454MB (  7109 MiB) max;   7439MB (  7094 MiB) avg
+
+Verification result: UNKNOWN, incomplete analysis.
+More details about the verification run can be found in the directory "./output".

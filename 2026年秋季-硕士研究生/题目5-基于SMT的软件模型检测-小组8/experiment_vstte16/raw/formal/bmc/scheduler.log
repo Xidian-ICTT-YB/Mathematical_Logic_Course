@@ -1,0 +1,65 @@
+Running as unit: run-r988ead4acf4b4e2998dc41bc4bd6db3b.scope; invocation ID: 2d9f4600754c483797c2b92584be1a7d
+2026-11-25 10:14:46,396 - INFO - Unable to find pqos_wrapper, please install it for cache allocation and monitoring if your CPU supports Intel RDT (cf. https://gitlab.com/sosy-lab/software/pqos-wrapper).
+
+executing run set 'bmc'     (40 files)
+10:14:46   T001/T001.yml           2026-11-25 10:29:39,011 - WARNING - System has swapped during benchmarking. Benchmark results are unreliable!
+TIMEOUT                    907.43  892.47
+10:29:39   T002/T002.yml           TIMEOUT                    904.55  889.79
+10:44:29   T003/T003.yml           OUT OF MEMORY              726.08  707.45
+10:56:16   T004/T004.yml           OUT OF MEMORY              289.81  288.81
+11:01:04   T005/T005.yml           2026-11-25 11:05:47,365 - WARNING - System has swapped during benchmarking. Benchmark results are unreliable!
+OUT OF MEMORY              284.10  282.27
+11:05:47   T006/T006.yml           OUT OF MEMORY              284.75  283.08
+11:10:31   T007/T007.yml           2026-11-25 11:25:29,989 - WARNING - System has swapped during benchmarking. Benchmark results are unreliable!
+TIMEOUT                    904.02  899.14
+11:25:30   T008/T008.yml           2026-11-25 11:42:11,023 - WARNING - Killing process 27932 due to wall time timeout.
+TIMEOUT                    751.15 1001.31
+11:42:11   T009/T009.yml           2026-11-25 11:52:09,865 - WARNING - System has swapped during benchmarking. Benchmark results are unreliable!
+OUT OF MEMORY              605.41  598.94
+11:52:09   T010/T010.yml           TIMEOUT                    905.89  899.59
+12:07:09   T011/T011.yml           TIMEOUT                    903.09  896.43
+12:22:07   T012/T012.yml           OUT OF MEMORY              404.46  400.68
+12:28:47   T013/T013.yml           2026-11-25 12:43:49,314 - WARNING - System has swapped during benchmarking. Benchmark results are unreliable!
+TIMEOUT                    901.54  901.71
+12:43:49   T014/T014.yml           ERROR (recursion)           10.58   10.48
+12:43:59   T015/T015.yml           OUT OF MEMORY              177.07  167.38
+12:46:48   T016/T016.yml           ERROR (recursion)            8.14    5.28
+12:46:53   T017/T017.yml           ERROR (recursion)           18.10   10.38
+12:47:04   T018/T018.yml           OUT OF MEMORY               90.91  139.97
+12:49:25   T019/T019.yml           false                      135.51  130.96
+12:51:36   T020/T020.yml           ERROR (recursion)            8.64    9.30
+12:51:46   T021/T021.yml           ERROR (recursion)           40.26   26.82
+12:52:13   T022/T022.yml           ERROR (recursion)            9.03    5.68
+12:52:18   T023/T023.yml           OUT OF MEMORY              624.03  551.32
+13:01:30   T024/T024.yml           true                         3.52    2.99
+13:01:33   T025/T025.yml           OUT OF MEMORY              463.01  374.37
+13:07:47   T026/T026.yml           TIMEOUT                    907.22  900.60
+13:22:47   T027/T027.yml           ERROR (recursion)            8.46    5.51
+13:22:53   T028/T028.yml           ERROR (recursion)           12.00    7.69
+13:23:00   T029/T029.yml           true                         3.00    2.61
+13:23:03   T030/T030.yml           true                         2.74    6.40
+13:23:10   T031/T031.yml           2026-11-25 13:37:58,487 - WARNING - System has swapped during benchmarking. Benchmark results are unreliable!
+TIMEOUT                    904.26  888.24
+13:37:58   T032/T032.yml           TIMEOUT                    902.42  890.49
+13:52:49   T033/T033.yml           OUT OF MEMORY              668.59  644.81
+14:03:34   T034/T034.yml           OUT OF MEMORY              819.38  727.92
+14:15:41   T035/T035.yml           TIMEOUT                    902.92  892.54
+14:30:33   T036/T036.yml           true                         4.74    3.45
+14:30:37   T037/T037.yml           true                         3.66    2.98
+14:30:40   T038/T038.yml           true                         4.07    3.17
+14:30:43   T039/T039.yml           true                         4.45    3.38
+14:30:47   T040/T040.yml           true                         3.92    3.02
+2026-11-25 14:30:50,785 - WARNING - System has swapped during benchmarking. Benchmark results are unreliable!
+
+Statistics:             40 Files
+  correct:               9
+    correct true:        8
+    correct false:       1
+  incorrect:             0
+    incorrect true:      0
+    incorrect false:     0
+  unknown:              31
+  Score:                17 (max: 70)
+
+In order to get HTML and CSV tables, run
+../../tools/benchexec-current/bin/table-generator /home/dev/hgfs/gx/experiment_vstte16/raw/formal/bmc/bmc.2026-11-25_10-14-45.results.bmc.xml.bz2

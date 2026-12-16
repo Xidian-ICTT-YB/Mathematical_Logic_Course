@@ -1,0 +1,256 @@
+/home/dev/hgfs/gx/experiment_vstte16/supplements-vstte/CPAchecker/scripts/cpa.sh -heap 4736M -noout -predicateAnalysis-ImpactRefiner-ABEl-bitprecise -setprop cpa.predicate.encodeFloatAs=FLOAT -setprop analysis.checkCounterexamples=true -setprop counterexample.checker=CBMC -setprop cpa.forcedCovering=cpa.predicate.PredicateForcedCovering -timelimit 900s -stats -64 -spec /home/dev/hgfs/gx/experiment_vstte16/tasks/T025/ALL.prp /home/dev/hgfs/gx/experiment_vstte16/tasks/T025/program.c
+
+
+--------------------------------------------------------------------------------
+
+
+Running CPAchecker with Java heap of size 4736M.
+Running CPAchecker with default stack size (1024k). Specify a larger value with -stack if needed.
+Running CPAchecker with the following extra VM options:  -Djava.io.tmpdir=/tmp/BenchExec_run_99__6koj/tmp
+Using the following resource limits: CPU-time limit of 900s (ResourceLimitChecker.fromConfiguration, INFO)
+
+CPAchecker 1.6.1-svn 23022 (OpenJDK 64-Bit Server VM 1.8.0_514) started (CPAchecker.run, INFO)
+
+Dead code detected: Label switch_break is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Dead code detected: Label switch_break is not reachable. (CFAFunctionBuilder.leave, INFO)
+
+Inline assembler ignored, analysis is probably unsound! (CFABuilder.createCFA, WARNING)
+
+line 1893: Function pointer *__cil_tmp12 with type int (*)(struct serio *, unsigned char) is called, but no possible target functions were found. (CFunctionPointerResolver.replaceFunctionPointerCall, WARNING)
+
+MathSAT5 is available for research and evaluation purposes only. It can not be used in a commercial environment, particularly as part of a commercial product, without written permission. MathSAT5 is provided as is, without any warranty. Please write to mathsat@fbk.eu for additional questions regarding licensing MathSAT5 or obtaining more up-to-date versions. (PredicateCPA:JavaSMT:Mathsat5SolverContext.<init>, WARNING)
+
+Using predicate analysis with MathSAT5 version 5.3.12 (fd820dac73f2) (Aug  8 2016 11:12:19, gmp 5.1.3, gcc 5.3.0, 64-bit). (PredicateCPA:PredicateCPA.<init>, INFO)
+
+Using refinement for predicate analysis with ImpactRefinementStrategy strategy. (PredicateCPA:PredicateCPARefiner.<init>, INFO)
+
+The following configuration options were specified but are not used:
+ counterexample.checker.config 
+ (CPAchecker.printConfigurationWarnings, WARNING)
+
+Starting analysis ... (CPAchecker.runAlgorithm, INFO)
+
+Assuming external function ldv_initialize to be a constant function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function __serio_register_driver to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function dev_get_drvdata to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function memmove to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function snprintf to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function strlcpy to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function input_event to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+line 1893: Ignoring call via function pointer serio_write::__cil_tmp12 for which no suitable target was found in line: tmp = (*__cil_tmp12)(serio, __cil_tmp14); (FunctionPointerCPA:FunctionPointerTransferRelation.getAbstractSuccessorsForEdge, WARNING)
+
+Assuming external function __const_udelay to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function serio_close to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function dev_set_drvdata to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function input_unregister_device to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function input_allocate_device to be a constant function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function strlcat to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function input_set_abs_params to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function serio_open to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function input_register_device to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function input_free_device to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function ldv_check_return_value to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function serio_unregister_driver to be a pure function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Assuming external function ldv_check_final_state to be a constant function. (PredicateCPA:ExpressionToFormulaVisitor.visit, INFO)
+
+Stopping analysis ... (CPAchecker.runAlgorithm, INFO)
+
+PredicateCPA statistics
+-----------------------
+Number of abstractions:            48 (1% of all post computations)
+  Times abstraction was reused:    0
+  Because of function entry/exit:  0 (0%)
+  Because of loop head:            46 (96%)
+  Because of join nodes:           0 (0%)
+  Because of threshold:            0 (0%)
+  Because of target state:         2 (4%)
+  Times precision was empty:       25 (52%)
+  Times precision was {false}:     0 (0%)
+  Times result was cached:         0 (0%)
+  Times cartesian abs was used:    0 (0%)
+  Times boolean abs was used:      23 (48%)
+  Times result was 'false':        3 (6%)
+Number of strengthen sat checks:   0
+Number of coverage checks:         268
+  BDD entailment checks:           26
+Number of SMT sat checks:          26
+  trivial:                         26
+  cached:                          0
+
+Max ABE block size:                       276
+Number of predicates discovered:          3
+Number of abstraction locations:          0
+Max number of predicates per location:    0
+Avg number of predicates per location:    0
+Total predicates per abstraction:         23
+Max number of predicates per abstraction: 1
+Avg number of predicates per abstraction: 1.00
+Number of irrelevant predicates:          0 (0%)
+Number of preds handled by boolean abs:   23 (100%)
+  Total number of models for allsat:      20
+  Max number of models for allsat:        1
+  Avg number of models for allsat:        0.87
+
+
+Time for post operator:                  0.485s
+  Time for path formula creation:        0.472s
+Time for strengthen operator:            0.011s
+Time for prec operator:                  0.692s
+  Time for abstraction:                  0.684s (Max:     0.093s, Count: 48)
+    Boolean abstraction:                 0.511s
+    Solving time:                        0.466s (Max:     0.077s)
+    Model enumeration time:              0.023s
+    Time for BDD construction:           0.003s (Max:     0.001s)
+Time for merge operator:                 0.048s
+Time for coverage check:                 0.001s
+  Time for BDD entailment checks:        0.000s
+Total time for SMT solver (w/o itp):     0.489s
+
+
+PrecisionBootstrap statistics
+-----------------------------
+Init. function predicates:                         0
+Init. global predicates:                           0
+Init. location predicates:                         0
+
+Invariant Generation statistics
+-------------------------------
+
+AutomatonAnalysis (SVCOMP) statistics
+-------------------------------------
+Number of states:                                  1
+Total time for successor computation:                  0.028s
+Automaton transfers with branching:                0
+Automaton transfer successors:                         6697 (count: 6697, min: 1, max: 1, avg: 1.00) [1 x 6697]
+
+Predicate Forced Covering statistics
+------------------------------------
+Attempted forced coverings:             0
+No of times elment was already covered: 0
+
+CPA algorithm statistics
+------------------------
+Number of iterations:            1530
+Max size of waitlist:            20
+Average size of waitlist:        12
+Number of computed successors:   1660
+Max successors for one state:    2
+Number of times merged:          121
+Number of times stopped:         121
+Number of times breaked:         1
+
+Total time for CPA algorithm:         1.452s (Max:     0.891s)
+  Time for choose from waitlist:      0.005s
+  Time for forced covering:           0.003s
+  Time for precision adjustment:      0.728s
+  Time for transfer relation:         0.618s
+  Time for merge operator:            0.065s
+  Time for stop operator:             0.006s
+  Time for adding to reached set:     0.011s
+
+Static Predicate Refiner statistics
+-----------------------------------
+Number of predicates found statically:                    3 (count: 1, min: 3, max: 3, avg: 3.00)
+
+Total time for static refinement:                      0.053s
+  Time for path feasibility check:                     0.019s
+  Time for predicate extraction from CFA:              0.027s
+  Time for ARG update:                                 0.005s
+
+Impact Refiner statistics
+-------------------------
+Number of predicate refinements:                   0
+
+CEGAR algorithm statistics
+--------------------------
+Number of refinements:                1
+Number of successful refinements:     1
+Number of failed refinements:         0
+Max. size of reached set before ref.: 744
+Max. size of reached set after ref.:  1
+Avg. size of reached set before ref.: 744.00
+Avg. size of reached set after ref.:  1.00
+
+Total time for CEGAR algorithm:       1.517s
+Time for refinements:                 0.064s
+Average time for refinement:          0.064s
+Max time for refinement:              0.064s
+
+Counterexample-Check Algorithm statistics
+-----------------------------------------
+Number of counterexample checks:    0
+
+Code Coverage
+-----------------------------
+  Function coverage:      0.813
+  Visited lines:          1370
+  Total lines:            1398
+  Line coverage:          0.980
+  Visited conditions:     80
+  Total conditions:       88
+  Condition coverage:     0.909
+
+CPAchecker general statistics
+-----------------------------
+Number of program locations:     1572
+Number of CFA edges:             1650
+Number of relevant variables:    227
+Number of functions:             32
+Number of loops:                 6
+Size of reached set:             794
+  Number of reached locations:   347 (22%)
+    Avg states per location:     2
+    Max states per location:     24 (at node N7)
+  Number of reached functions:   26 (81%)
+  Number of partitions:          782
+    Avg size of partitions:      1
+    Max size of partitions:      5 (with key [N802 (before line 2724), Function vsxxxaa_parse_buffer called from node N883, stack depth 3 [529cfee5], stack [main, vsxxxaa_interrupt, vsxxxaa_parse_buffer]])
+  Number of target states:       0
+
+Time for analysis setup:          1.927s
+  Time for loading CPAs:          0.440s
+  Time for loading parser:        0.271s
+  Time for CFA construction:      1.024s
+    Time for parsing file(s):     0.371s
+    Time for AST to CFA:          0.335s
+    Time for CFA sanity check:    0.057s
+    Time for post-processing:     0.185s
+      Time for var class.:        0.104s
+Time for Analysis:                1.520s
+CPU time for analysis:            2.200s
+Time for analyzing result:        0.000s
+Total time for CPAchecker:        3.454s
+Total CPU time for CPAchecker:    4.870s
+Time for statistics:              0.080s
+
+Time for Garbage Collector:       0.103s (in 6 runs)
+Garbage Collector(s) used:    PS MarkSweep, PS Scavenge
+Used heap memory:                 94MB (    89 MiB) max;     48MB (    46 MiB) avg;    106MB (   101 MiB) peak
+Used non-heap memory:             34MB (    32 MiB) max;     27MB (    26 MiB) avg;     35MB (    33 MiB) peak
+Used in PS Old Gen pool:          20MB (    19 MiB) max;     14MB (    13 MiB) avg;     25MB (    24 MiB) peak
+Allocated heap memory:           179MB (   171 MiB) max;    152MB (   145 MiB) avg
+Allocated non-heap memory:        36MB (    34 MiB) max;     29MB (    28 MiB) avg
+Total process virtual memory:   7461MB (  7115 MiB) max;   7443MB (  7098 MiB) avg
+
+Verification result: TRUE. No property violation found by chosen configuration.
+More details about the verification run can be found in the directory "./output".
